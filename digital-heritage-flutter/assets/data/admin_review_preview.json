@@ -1,0 +1,50 @@
+{
+  "samples": [
+    {
+      "key": "example-place",
+      "title": "Example place contribution",
+      "pillar": "Places",
+      "location": "Sylhet Pilot",
+      "status": "Submitted",
+      "description": "Illustrative place documentation and supporting evidence for the review interface.",
+      "note": "Example stage: awaiting initial review",
+      "purpose": "ILLUSTRATIVE_WORKFLOW_ONLY",
+      "dataStatus": "NON_AUTHORITATIVE_PROTOTYPE"
+    },
+    {
+      "key": "example-food",
+      "title": "Example food contribution",
+      "pillar": "Food",
+      "location": "Sylhet Pilot",
+      "status": "Under Review",
+      "description": "Illustrative food documentation and supporting evidence for the review interface.",
+      "note": "Example stage: information being considered",
+      "purpose": "ILLUSTRATIVE_WORKFLOW_ONLY",
+      "dataStatus": "NON_AUTHORITATIVE_PROTOTYPE"
+    },
+    {
+      "key": "example-culture",
+      "title": "Example cultural contribution",
+      "pillar": "Culture",
+      "location": "Sylhet Pilot",
+      "status": "Changes Requested",
+      "description": "Illustrative cultural documentation and supporting evidence for the review interface.",
+      "note": "Example stage: clarification requested",
+      "purpose": "ILLUSTRATIVE_WORKFLOW_ONLY",
+      "dataStatus": "NON_AUTHORITATIVE_PROTOTYPE"
+    }
+  ],
+  "statuses": [
+    "Submitted",
+    "Under Review",
+    "Changes Requested",
+    "Approved",
+    "Rejected"
+  ],
+  "checklist": [
+    "Details are sufficiently clear.",
+    "Location information is consistent.",
+    "Supporting evidence has been examined.",
+    "Privacy and sensitive cultural information have been considered."
+  ]
+}

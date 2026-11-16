@@ -1,0 +1,92 @@
+{
+  "jaintapurRajbari": {
+    "assetPath": "assets/images/jaintapur-rajbari.jpg",
+    "alt": "Overgrown domed brick ruin at Jaintapur Rajbari",
+    "creator": "User-supplied prototype photograph; original creator not stated",
+    "sourceUrl": null,
+    "licenseName": "Permission not confirmed",
+    "licenseUrl": null,
+    "rightsStatus": "prototype-only",
+    "modifications": "Used as supplied in this private prototype."
+  },
+  "gopalMishtyGhor": {
+    "assetPath": "assets/images/gopal-misti-ghor.png",
+    "alt": "Bowls and trays displaying orange and white sweets at Gopal Misti Ghor",
+    "creator": "User-supplied prototype photograph; original creator not stated",
+    "sourceUrl": null,
+    "licenseName": "Permission not confirmed",
+    "licenseUrl": null,
+    "rightsStatus": "prototype-only",
+    "modifications": "Supplied as a 723 by 1024 pixel PNG; rendered without cropping in this private prototype."
+  },
+  "prithimpashaZamindarBari": {
+    "assetPath": "assets/images/prithimpasha-zamindar-bari.jpg",
+    "alt": "White heritage building with arched verandas and a red roof at Prithimpasha Zamindar Bari",
+    "creator": "User-supplied prototype photograph; original creator not stated",
+    "sourceUrl": null,
+    "licenseName": "Permission not confirmed",
+    "licenseUrl": null,
+    "rightsStatus": "prototype-only",
+    "modifications": "Used as supplied in this private prototype."
+  },
+  "sylhetiDhamail": {
+    "assetPath": "assets/images/sylheti-dhamail.jpg",
+    "alt": "Women in colorful saris performing Dhamail in a circle with live musicians",
+    "creator": "User-supplied prototype photograph; original creator not stated",
+    "sourceUrl": null,
+    "licenseName": "Permission not confirmed",
+    "licenseUrl": null,
+    "rightsStatus": "prototype-only",
+    "modifications": "Used as supplied in this private prototype."
+  },
+  "jaintapurMegaliths": {
+    "assetPath": "assets/images/jaintapur-megaliths.jpg",
+    "alt": "Standing stones and horizontal megalithic slabs beneath a large tree in Jaintiapur",
+    "creator": "Anik Sarker",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Megalithic_Monument_1.jpg",
+    "licenseName": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "rightsStatus": "cleared",
+    "modifications": "Resized and compressed for web delivery."
+  },
+  "shahJalalDargah": {
+    "assetPath": "assets/images/shah-jalal-dargah.jpg",
+    "alt": "Blue-and-white entrance building at the Shah Jalal Dargah complex beneath palm trees",
+    "creator": "Unknown; user-supplied prototype photograph",
+    "sourceUrl": null,
+    "licenseName": "Permission not documented",
+    "licenseUrl": null,
+    "rightsStatus": "prototype-only",
+    "modifications": "Supplied as a 1600 by 1200 pixel JPEG; rendered with responsive cropping only."
+  },
+  "keaneBridgeClock": {
+    "assetPath": "assets/images/keane-bridge-clock.jpg",
+    "alt": "Keane Bridge and Ali Amjad's Clock beside the Surma River in Sylhet",
+    "creator": "Shafqat Rabbi",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Keane_Bridge_and_Ali_Amjad%27s_Clock,_Sylhet.jpg",
+    "licenseName": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "rightsStatus": "cleared",
+    "modifications": "Compressed for web delivery."
+  },
+  "irabatiPanthashala": {
+    "assetPath": "assets/images/irabati-panthashala.jpg",
+    "alt": "Weathered masonry building with a sloping roof and arched openings at Irabati Panthashala in Jaintiapur",
+    "creator": "Md Rafayat Haque Khan",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Irabati_Pantha_Shala_001.jpg",
+    "licenseName": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "rightsStatus": "cleared",
+    "modifications": "Resized and compressed for web delivery."
+  },
+  "sengKutSnem": {
+    "assetPath": "assets/images/seng-kut-snem.jpg",
+    "alt": "Khasi performers at the 2025 Seng Kut Snem celebration in Kamalganj",
+    "creator": "Mintu Deshwara / The Daily Star",
+    "sourceUrl": "https://www.thedailystar.net/news/bangladesh/news/where-old-year-ends-prayer-khasi-community-welcomes-new-dawn-moulvibazar",
+    "licenseName": "Permission not confirmed",
+    "licenseUrl": null,
+    "rightsStatus": "prototype-only",
+    "modifications": "Resized and compressed for this private prototype."
+  }
+}

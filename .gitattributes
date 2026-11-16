@@ -1,0 +1,4 @@
+# Preserve the imported reference and its binary/fixture/golden hashes exactly.
+* -text
+scripts/cloud/*.sh text eol=lf
+.github/workflows/*.yml text eol=lf
