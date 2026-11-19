@@ -1,40 +1,56 @@
-# Source only. No credentials, machine configuration, dependencies or outputs.
-.cloud-tools/
-artifacts/
-**/node_modules/
-**/.next/
-**/.dart_tool/
-**/.gradle/
-**/.kotlin/
-**/.idea/
-**/.vscode/
-**/.vercel/
-**/build/
-**/coverage/
-**/out/
-**/playwright-report/
-**/test-results/
-**/failures/
-**/.pub-cache/
-**/.pub/
-**/.env
-**/.env.*
-**/.npmrc
-**/.netrc
-**/local.properties
+# Miscellaneous
+*.class
+*.log
+*.pyc
+*.swp
+.DS_Store
+.atom/
+.build/
+.buildlog/
+.history
+.svn/
+.swiftpm/
+migrate_working_dir/
+
+# Local credentials and signing material must never enter source control.
+.env*
+*.pem
+*.p12
+*.pfx
 **/key.properties
-**/credentials.json
-**/service-account*.json
-**/*.pem
-**/*.key
-**/*.p12
-**/*.pfx
-**/*.jks
 **/*.keystore
-**/*.apk
-**/*.aab
-**/*.log
-**/*.iml
-**/*.tsbuildinfo
-**/.flutter-plugins-dependencies
-**/next-env.d.ts
+**/*.jks
+
+# IntelliJ related
+*.iml
+*.ipr
+*.iws
+.idea/
+
+# The .vscode folder contains launch configuration and tasks you configure in
+# VS Code which you may wish to be included in version control, so this line
+# is commented out by default.
+#.vscode/
+
+# Flutter/Dart/Pub related
+**/doc/api/
+**/ios/Flutter/.last_build_id
+.dart_tool/
+.flutter-plugins-dependencies
+.pub-cache/
+.pub/
+/build/
+/coverage/
+# Generated golden-test failure comparisons are local diagnostics, not baselines.
+/test/failures/
+
+# Symbolication related
+app.*.symbols
+
+# Obfuscation related
+app.*.map.json
+
+# Android Studio will place build artifacts here
+/android/app/debug
+/android/app/profile
+/android/app/release

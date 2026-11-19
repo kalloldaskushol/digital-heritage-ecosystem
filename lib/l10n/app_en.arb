@@ -1,0 +1,2088 @@
+{
+  "@@locale": "en",
+  "mdf4d4e165438": "— Preview",
+  "mec2f42039547": "; this preview does not reclassify records.",
+  "m3c3df392349a": "{arg0} — edit preview",
+  "@m3c3df392349a": {
+    "placeholders": {
+      "arg0": {
+        "type": "String"
+      }
+    }
+  },
+  "m24c9ad5e5af0": "{arg0} — Preview",
+  "@m24c9ad5e5af0": {
+    "placeholders": {
+      "arg0": {
+        "type": "String"
+      }
+    }
+  },
+  "md4870e36c1be": "{arg0} destinations",
+  "@md4870e36c1be": {
+    "placeholders": {
+      "arg0": {
+        "type": "String"
+      }
+    }
+  },
+  "mff777558c275": "{arg0} detail will be available in a later build step. No record was changed.",
+  "@mff777558c275": {
+    "placeholders": {
+      "arg0": {
+        "type": "String"
+      }
+    }
+  },
+  "m25dd8bf1596c": "{arg0} dossier",
+  "@m25dd8bf1596c": {
+    "placeholders": {
+      "arg0": {
+        "type": "String"
+      }
+    }
+  },
+  "me6fbf67e76ea": "{arg0} evidence item{arg1} attached locally.",
+  "@me6fbf67e76ea": {
+    "placeholders": {
+      "arg0": {
+        "type": "String"
+      },
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "m68fd26303c30": "{arg0} evidence placeholder",
+  "@m68fd26303c30": {
+    "placeholders": {
+      "arg0": {
+        "type": "String"
+      }
+    }
+  },
+  "m135106d048bd": "{arg0} field{arg1} previewed in memory only. Reloading or leaving this screen discards the preview.",
+  "@m135106d048bd": {
+    "placeholders": {
+      "arg0": {
+        "type": "String"
+      },
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "m4bbff9e7d9a0": "{arg0} for {arg1}",
+  "@m4bbff9e7d9a0": {
+    "placeholders": {
+      "arg0": {
+        "type": "String"
+      },
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "mdd48e0b258b0": "{arg0} illustrative administrators",
+  "@mdd48e0b258b0": {
+    "placeholders": {
+      "arg0": {
+        "type": "String"
+      }
+    }
+  },
+  "m2db82fa82bb3": "{arg0} illustrative requests",
+  "@m2db82fa82bb3": {
+    "placeholders": {
+      "arg0": {
+        "type": "String"
+      }
+    }
+  },
+  "m25abe32208e0": "{arg0} local draft{arg1} stored on this device",
+  "@m25abe32208e0": {
+    "placeholders": {
+      "arg0": {
+        "type": "String"
+      },
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "m653a0a2ffd50": "{arg0} of {arg1} checks selected in this preview",
+  "@m653a0a2ffd50": {
+    "placeholders": {
+      "arg0": {
+        "type": "String"
+      },
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "mc2a284a76fcb": "{arg0} of {arg1} illustrative examples",
+  "@mc2a284a76fcb": {
+    "placeholders": {
+      "arg0": {
+        "type": "String"
+      },
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "mc707a8b11653": "{arg0} of {arg1} local pilot records",
+  "@mc707a8b11653": {
+    "placeholders": {
+      "arg0": {
+        "type": "String"
+      },
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "m02d5f95c6218": "{arg0} of {arg1} local tag examples",
+  "@m02d5f95c6218": {
+    "placeholders": {
+      "arg0": {
+        "type": "String"
+      },
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "m0a95d313d6c4": "{arg0} of {arg1} photographs",
+  "@m0a95d313d6c4": {
+    "placeholders": {
+      "arg0": {
+        "type": "String"
+      },
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "m19c1439fcdb6": "{arg0} of {arg1} prototype records",
+  "@m19c1439fcdb6": {
+    "placeholders": {
+      "arg0": {
+        "type": "String"
+      },
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "m650c7ee2f2b9": "{arg0} of {arg1} selected in this preview",
+  "@m650c7ee2f2b9": {
+    "placeholders": {
+      "arg0": {
+        "type": "String"
+      },
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "m31f65011f4f7": "{arg0} placeholder",
+  "@m31f65011f4f7": {
+    "placeholders": {
+      "arg0": {
+        "type": "String"
+      }
+    }
+  },
+  "mcec0bbdd9490": "{arg0} record is coming in a later step.",
+  "@mcec0bbdd9490": {
+    "placeholders": {
+      "arg0": {
+        "type": "String"
+      }
+    }
+  },
+  "m8ec994d43a13": "{arg0} removed from your prototype registry.",
+  "@m8ec994d43a13": {
+    "placeholders": {
+      "arg0": {
+        "type": "String"
+      }
+    }
+  },
+  "m4b6c8f568a4e": "{arg0} saved",
+  "@m4b6c8f568a4e": {
+    "placeholders": {
+      "arg0": {
+        "type": "String"
+      }
+    }
+  },
+  "m4443d26065fc": "{arg0} saved heritage",
+  "@m4443d26065fc": {
+    "placeholders": {
+      "arg0": {
+        "type": "String"
+      }
+    }
+  },
+  "mff4e286f6b2f": "{arg0} saved record{arg1}",
+  "@mff4e286f6b2f": {
+    "placeholders": {
+      "arg0": {
+        "type": "String"
+      },
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "m3db028470eaf": "{arg0} saved record{arg1}{arg2}",
+  "@m3db028470eaf": {
+    "placeholders": {
+      "arg0": {
+        "type": "String"
+      },
+      "arg1": {
+        "type": "String"
+      },
+      "arg2": {
+        "type": "String"
+      }
+    }
+  },
+  "m96a4092da5fa": "{arg0} saved temporarily. Device storage is unavailable.",
+  "@m96a4092da5fa": {
+    "placeholders": {
+      "arg0": {
+        "type": "String"
+      }
+    }
+  },
+  "mf3fac462e583": "{arg0} saved to your prototype registry.",
+  "@mf3fac462e583": {
+    "placeholders": {
+      "arg0": {
+        "type": "String"
+      }
+    }
+  },
+  "mb3d8be818b7b": "{arg0} will be available in a later build step.",
+  "@mb3d8be818b7b": {
+    "placeholders": {
+      "arg0": {
+        "type": "String"
+      }
+    }
+  },
+  "m1828c2993cff": "{arg0} will be available in a later build step. No administrative changes were made.",
+  "@m1828c2993cff": {
+    "placeholders": {
+      "arg0": {
+        "type": "String"
+      }
+    }
+  },
+  "m96cf6784bdf7": "{arg0} will be available in a later step.",
+  "@m96cf6784bdf7": {
+    "placeholders": {
+      "arg0": {
+        "type": "String"
+      }
+    }
+  },
+  "m3625cfe0986b": "{arg0}. {arg1}",
+  "@m3625cfe0986b": {
+    "placeholders": {
+      "arg0": {
+        "type": "String"
+      },
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "mc62a137fff8b": "/ 3 added",
+  "m86223ac721bd": "← Back to Explore",
+  "m5fb46f52f6ac": "0.8 km",
+  "m57f10a20ae37": "1. Select Heritage Pillar",
+  "m7db8d5397af0": "2 placeholders",
+  "mb408f0f9c742": "2. Heritage Details",
+  "m1b2a9f523dbb": "21 Scenic Spots",
+  "m411326072dd7": "3. Field Evidence",
+  "med5493e5c915": "3.2 km",
+  "m7c2856b1cbdc": "38 Preserved Sites",
+  "maba604eb1be2": "4. Tradition Bearer",
+  "mfb8bec0d592d": "404: This page could not be found.",
+  "mad82b846a097": "5 disciplines",
+  "m84b4d68fb443": "A communal song-and-dance tradition associated with Sylheti celebrations, performed through circular movement, rhythmic clapping, and collective singing.",
+  "m6c86cbb5cfdd": "A contribution enters review when submission services are connected.",
+  "m9c4d7e2fe9cb": "A contribution is prepared before submission.",
+  "mcc42ba44bf46": "A historic roadside structure associated with Princess Irabati, listed by the Department of Archaeology. Its original use and construction date require further research.",
+  "m13f543815f43": "A Khasi community observance included for careful cultural documentation while its local context and publication permissions undergo review.",
+  "m6b14c84c8b05": "A maximum of three evidence items can be attached.",
+  "mc217ade9702c": "A name and pillar are required for the local preview.",
+  "m0e429c4f5865": "A public heritage dossier is not available for this pilot record yet.",
+  "m72644531299a": "A reason is required when requesting changes or rejecting a contribution.",
+  "m9e3b45edc10f": "A responsive prototype experience for the Sylhet Digital Heritage Pilot.",
+  "m661982e8e8f1": "A Sylhet-city sweet shop included as a food heritage candidate while its history, founder, specialties, and cultural significance await reliable verification.",
+  "mc34c7fe5cd22": "A valid pilot scope is required.",
+  "m5f963b03c910": "Access & Visiting Hours",
+  "m9979a0314842": "Access management not connected.",
+  "me4a2e6cf620c": "Access management notice",
+  "mc27ac8d2b32b": "Access Overview",
+  "mc42e7c658ae8": "Access Principles",
+  "m0d5cdfde68bc": "Access Requests",
+  "m96b74b3503dc": "Access saved heritage, local drafts, and the pilot submission-status screen. Accounts and sign-in are not connected.",
+  "m42382152f81d": "Access status",
+  "m551e0300599a": "Access your saved heritage and local contribution workspace.",
+  "m5b1591a00a56": "Account Access",
+  "mbc6be4023d2d": "Account access mode",
+  "m31a53c4c4c75": "Account not connected",
+  "m3efdc96ef7ee": "Accounts and sign-in are not connected in this pilot. You can still browse heritage, save records, and prepare a local draft.",
+  "m97c89a4d6630": "Action",
+  "mfece43d15e9b": "Action type",
+  "mc3cd636a585b": "Actions",
+  "ma733b809d2f1": "Active",
+  "m31eaf991bbbe": "Active Administrators",
+  "m955dbdb8c853": "Active religious site; confirm access locally before visiting",
+  "m39d693c0537a": "Active: Activity & Audit",
+  "m481acf57f707": "Active: Activity &amp; Audit",
+  "md25312c26c31": "Active: Media Library",
+  "m36da9f2cd074": "Active: Verification Manager",
+  "mcd4be1af53b9": "Activity & Audit",
+  "m088ba9b6fb86": "Activity &amp; Audit",
+  "mc31e7d4557d3": "Activity Detail Preview",
+  "mc4cc7b8f52bb": "Activity example not found",
+  "mffbf4b8427e9": "Activity logging is not connected.",
+  "mdb21f9d2009e": "Activity logging is not connected. Browse separately labelled, read-only interface examples.",
+  "m82f55e8efc8c": "Activity logging is not connected. No live administrative history is available.",
+  "m64881c34582c": "Activity logging not connected",
+  "mcbd19b5c397e": "Actor",
+  "m2ced0db7da19": "Actor / Time",
+  "m61cc55aa0453": "Add",
+  "m36e03cb34de7": "Add a village, mauza, or local landmark before continuing.",
+  "m44867d2672cb": "Add an asset title before continuing.",
+  "mda47f1809c6f": "Add context, restrictions or pilot remarks…",
+  "mb28302f70ac5": "Add evidence preview",
+  "m4933efb1d8bb": "Add Heritage",
+  "m172415f02e56": "added",
+  "mb68734c25910": "Added",
+  "m0ae84aa12611": "Added:",
+  "ma575655954e9": "Additional academic or institutional sources",
+  "m4dc25e46a33c": "Admin Access Requests",
+  "m2b2fdc582eb7": "Admin applications are not connected in this prototype. No request was sent and no permissions changed.",
+  "m9f1362cde54e": "Admin Dashboard",
+  "m7c2f1b1d3346": "Admin Request Detail",
+  "m9d95f6cfdde3": "Admin request preview",
+  "md090adf0da14": "Admin request preview fields",
+  "mf0b36a594e3d": "Admin request preview result",
+  "m0eda564bdb03": "Admin Workspace Preview",
+  "m568daac5d7ee": "Administration is not connected in this prototype. No live submissions, assigned permissions or publication actions are available.",
+  "m07f7b6249afd": "Administration not connected",
+  "me3efc29ef33a": "Administrative and publication actions are not connected. This preview is held in memory only and disappears when you reload or leave this screen.",
+  "m8184c5d4423e": "Administrative changes will be recorded here when the service is connected.",
+  "m9d246c8267bd": "Administrative Responsibilities",
+  "m53027a6984f6": "Administrative workspace",
+  "m55268f78599c": "Administrative Workspace",
+  "m0421f9e121a5": "Administrative workspace · Prototype preview",
+  "mec74786448c0": "Administrator access proposal",
+  "m6464c786d673": "Administrator Detail",
+  "m7b14d2faf741": "Administrator Detail & Permissions",
+  "m69189a95ef78": "administrators",
+  "m0d4d418ad5a0": "Administrators",
+  "m0c323470f706": "Administrators operate only within assigned permissions.",
+  "m3b6c64ffddb1": "Affected record",
+  "m3f725c7723f0": "Ali Amjad's Clock & Keane Bridge",
+  "mc23e24ed2f7e": "Ali Amjad’s Clock & Keane Bridge",
+  "m48f00f040c83": "Ali Amjad's Clock is a nineteenth-century clock tower beside Chandnighat on the north bank of the Surma River. Government and published accounts consistently date it to 1874 and connect it with the Prithimpasha zamindar family. They differ on whether Ali Amjad Khan or his father, Ali Ahmed Khan, initiated the structure, so this prototype records the disagreement rather than assigning a definitive patron.",
+  "m6a72085653e4": "All",
+  "m049561d2ea54": "All (38)",
+  "mb215f98381d6": "All Areas",
+  "md9d9b8d30aca": "All candidates",
+  "m41b40e508324": "All Culture",
+  "m656f294ebed6": "All highlights",
+  "m90f425ddc7b6": "All highlights will be available in a later build step.",
+  "m90f55b4a6a6b": "All Pillars",
+  "m1f5c41d27cf9": "All pilot areas",
+  "m449ff8beda2a": "All Pilot Areas",
+  "m6405179d241b": "All statuses",
+  "m9cb29e734a6c": "All Statuses",
+  "med75d8aeac24": "All Upazilas",
+  "m3780bb7365ca": "Also known as Prithimpasha Nawab Bari, this living zamindari-era estate includes residential buildings, an ornate imambara, a mosque, and a large pond with masonry ghats.",
+  "mecb187e20999": "Alternative review outcomes",
+  "m78a57fffb589": "An access request does not grant administrator access.",
+  "mfa2556caf604": "An active shrine and mosque complex in central Sylhet associated with the fourteenth-century Sufi saint Shah Jalal and visited throughout the year.",
+  "m16f669703d82": "An authorized reviewer considers the contribution.",
+  "m0341ac65414b": "An explicit valid proposal is required.",
+  "m6e22504bb4dc": "An illustrative event, not a saved edit or a live audit entry.",
+  "mecb4cc9bb13b": "Ancient upright stone slabs attributed to Khasi-Jaintia matriarchal tribal assemblies, locally acknowledged as ancestral boundary markers.",
+  "mc68c44358b84": "Applicant Details",
+  "madc608f23929": "Applicant Information",
+  "m9fde20da0055": "Applicant Name",
+  "m61b7d0f4fad1": "Applicant Profile",
+  "m01062fa6f521": "Approach carefully from a safe roadside stopping point, follow any site restrictions, avoid climbing or touching fragile masonry, and leave the structure and its surroundings undisturbed.",
+  "mefd3a660eff1": "Approval and publication are separate decisions.",
+  "m4c3b95e98e8f": "Approval does not automatically publish a record. Public visibility requires a separate authorized decision.",
+  "m3a00d52b1c3d": "Approval does not mean publication.",
+  "m4383d349f11c": "Approval does not mean publication. These actions open a local confirmation preview only.",
+  "m5bac3beb1f7a": "Approve access",
+  "mf861aeaf8915": "Approve Contribution",
+  "m41b81eb8db1b": "Approved",
+  "mbc8932563def": "Archaeological Recognition",
+  "mf1a1adfe0141": "Architectural Detail",
+  "m2f9a6ca5c0dd": "Architectural Ensemble",
+  "m19af078accf4": "Architectural Heritage",
+  "m238215d343de": "Archival Description",
+  "m9b581d1c94f6": "Archive · BD-SYL",
+  "m2745debaa64a": "Area",
+  "m1fbc5ab39864": "Area filter",
+  "md8df99f98852": "Asset Title / ঐতিহ্যবাহী নাম",
+  "ma9f0887a52b2": "Associated city landmark • Sylhet",
+  "m83282838fcb9": "Associated landmark • Sylhet city",
+  "m8bde825e024a": "Atlas will be available with mapping in a later step.",
+  "meae1f776782c": "Attached field evidence preview",
+  "m8b39de954e47": "Attribution and prototype-use notices remain in Image Credits. Detailed rights-management tools are deferred.",
+  "macdac205f5e2": "Audio",
+  "m54990a0df396": "Authentication is not connected. No login or account creation occurred.",
+  "m0e39c1690b05": "Authentication not connected",
+  "m3176c188c2f7": "Authentication preview result",
+  "mdd45bf5970a3": "Auto-saved",
+  "m567eca845413": "Auto-saved just now",
+  "m71fceff68d9d": "Avoid presenting one performance as representative of every Sylheti community.",
+  "mb52b36b7269f": "Back",
+  "md0de7c013cc3": "Back to Activity & Audit",
+  "m666367165a4f": "Back to Activity &amp; Audit",
+  "mdd11a43a772b": "Back to Add Heritage",
+  "m1db51bab78b1": "Back to Admin Dashboard",
+  "mc97bc895fa9d": "Back to Administrators",
+  "m7e1434b4a3c2": "Back to Citizen App",
+  "m589b5259619c": "Back to disconnected queue",
+  "m24295cd5e0fa": "Back to Editing",
+  "m38824a3d1818": "Back to Explore",
+  "m18f00e1900c8": "Back to Heritage Records",
+  "ma4f524eff464": "Back to Media Library",
+  "m03aa25acbd14": "Back to My Drafts",
+  "m55f5e08a5901": "Back to My Submissions",
+  "m50d13f8a471a": "Back to Places Vault",
+  "m14f5f8853df1": "Back to Requests",
+  "me3a45b0c6351": "Back to Review Queue",
+  "ma9d4ce08e5b2": "Back to Status Manager",
+  "m2780eb7e4bb4": "Back to Tags Manager",
+  "m67bbedbe4131": "Back to User Profile",
+  "m80d56263fd58": "Back to Verification Manager",
+  "m82b211c20390": "Background or Community Connection",
+  "m9c152541c428": "Bagerhat Sadar / বাগেরহাট সদর",
+  "ma6e0a5022ae9": "Bangla Name",
+  "m02e48b1b6b6f": "Bangla name (optional)",
+  "m2cd6a452384e": "Bangla Title",
+  "m9fd94d8775ed": "Bhatpara, Jaintiapur",
+  "m908facaa8e82": "Bhobanipur Ancient Menhir",
+  "m15f9152a6cab": "Blue-and-white entrance building at the Shah Jalal Dargah complex beneath palm trees",
+  "m91693136414f": "Bookmark place",
+  "mb6c3eb0442f4": "Bookmarks could not be saved on this device. Your selection remains available for this session.",
+  "m4e1a14348ed6": "Both landmarks have histories of wartime damage, repair and continuing public concern for their preservation.",
+  "mdd9381ce8b29": "Bowls and trays displaying orange and white sweets at Gopal Misti Ghor",
+  "m161214b3069c": "Browse existing non-authoritative pilot records and open a local editing preview.",
+  "m9d4e57a0499e": "Browse existing pilot photographs and their usage.",
+  "m278bd8000974": "Browse illustrative administrators and inspect example access settings.",
+  "m13337b58aca8": "Browse illustrative applications and preview access decisions.",
+  "me6ad9f14d57b": "Browse local pilot records without changing verification or publication status.",
+  "m3dfa00d3378b": "Browse local pilot records. No live verification queue or saved decisions are available.",
+  "m544b4655cc49": "Browse nearby heritage",
+  "ma4e23c943507": "Browse photographs used across the Sylhet pilot.",
+  "mcbfb9d22db3a": "Browse the pilot’s Places, Food and Culture records.",
+  "m30282e536390": "Busy hilltop shrine and mosque complex with steps and courtyards",
+  "m72ba9f86ce52": "Busy urban riverfront with bridge approaches, steps and mixed traffic",
+  "m77dfd2135f4d": "Cancel",
+  "m24adaef74f44": "Cancel Changes",
+  "mb014df8c3b6b": "Cancel Preview",
+  "md7d87ee0d9af": "Candidate does not mean verified heritage",
+  "m29000ce8bb29": "Candidate dossier",
+  "m627269270c11": "Chandnighat, Surma Riverfront, Sylhet Sadar, Bangladesh",
+  "m754a8877cd2d": "Change Note",
+  "m4b811395d29c": "Change Notes",
+  "m78b2710ee916": "Change Notes (optional)",
+  "mdd75708344b4": "Change: {arg0}",
+  "@mdd75708344b4": {
+    "placeholders": {
+      "arg0": {
+        "type": "String"
+      }
+    }
+  },
+  "m6e2c05f984bc": "Changes discarded. No tag or record assignment was changed.",
+  "mfa7c4346c034": "Changes Preview Summary",
+  "mee8a655e28de": "Changes Previewed",
+  "m624adaa5eee6": "Changes Requested",
+  "mb986c9551603": "Changes stay in this screen only. No record will be updated or published.",
+  "mc87a9f188a2b": "Changes Summary",
+  "m9e818e332a35": "Changing district clears an incompatible upazila.",
+  "mb9ba3848e0ec": "Chant narration excerpt",
+  "m6d042e3303df": "Check the highlighted fields before previewing your request.",
+  "me95303eeec18": "Check the highlighted fields. No login or account creation occurred.",
+  "md4b06bff134d": "Checklist Selections",
+  "m478407e21f25": "Checklist selections are for this local preview only.",
+  "m8731adaaaa20": "checks selected in this preview",
+  "m3f241a676b86": "Choose a decision for this local preview. No application is processed.",
+  "mefbb0234ba34": "Choose a district",
+  "m93d690d04037": "Choose a pillar",
+  "m1371da2c9477": "Choose a pillar for this preview.",
+  "mb6bbb794af81": "Choose a pilot district.",
+  "m212ee097912b": "Choose a proposed decision.",
+  "m0de0e3ec55ca": "Choose a proposed publication visibility for this preview.",
+  "m7154efdaa4b8": "Choose a proposed review outcome for this preview.",
+  "m9a813c118186": "Choose an example access status.",
+  "m4292a0b77dd0": "Choose an upazila",
+  "m7f7805a9c33a": "Choose an upazila within the selected district.",
+  "m6c2e4498538d": "Choose only the listed example permissions.",
+  "m4083f9235f49": "Choose pilot location",
+  "m4f0d4a3e5807": "Choose survey scope",
+  "m1ee9cc3793a0": "Choose your language",
+  "m41fe657dafa1": "Choosing an option does not configure real access permissions or server rules.",
+  "m7897e9d46823": "Circular group formation",
+  "m7800c9883b5e": "Citizen contributions must be reviewed before publication.",
+  "mc7dc17e1b312": "Citizen contributions will appear here when submission services are connected. Review access depends on assigned scope and permissions.",
+  "m55d38f061c44": "Citizen stewardship",
+  "m482cfd887ed1": "Citizen workspace",
+  "m9c6ad7b413db": "Classifications",
+  "m853f18fd6216": "Clear culture search",
+  "m664b15556ca6": "Clear Example Fields",
+  "m381c4bf1d409": "Clear Filters",
+  "m6ce262e420d2": "Clear food search",
+  "m52ad21922449": "Clear saved heritage search",
+  "m67300d0fed7c": "Clear search",
+  "ma5654a379120": "Cleared",
+  "md5ea61f89a91": "CLEARED",
+  "md493bc8b06aa": "Clock tower: 1874 • Keane Bridge: opened 1936 • Surma Riverfront",
+  "mc8669528f031": "Close access preview",
+  "m36e1f9571ba4": "Close changes preview",
+  "m5b13d152f309": "Close draft summary",
+  "m25d23f824379": "Close Evidence Preview",
+  "m5f86867256b9": "Close language selector",
+  "m6d6a8c423f90": "Close location selector",
+  "m5541f1e82c84": "Close new tag preview",
+  "med326ddc1511": "Close Preview",
+  "mdc5c841922ee": "Close preview dialog",
+  "mec38a81772c6": "Close Super Admin menu",
+  "mc222149daa5c": "Close workspace menu",
+  "m110f0eb42a4c": "Collective singing",
+  "m5aa930542398": "Colonial Landmark",
+  "m1a8c6ac0f256": "Community evidence",
+  "md0f5c0876202": "Community Festival",
+  "m902bab706b99": "Community Memory",
+  "m6e26928d02cc": "Community significance supported by reliable local evidence",
+  "m45d06f1ada71": "Community Traditions",
+  "ma343ecc3309c": "Community visibility does not automatically make cultural knowledge appropriate for unrestricted publication. Records must respect consent, sacred boundaries, localized oral memory, and community publication decisions.",
+  "m369d04875d6f": "Community volunteer",
+  "m81e6c2856136": "Community-reviewed terminology",
+  "m2a03ee43fbae": "Compare proposed changes locally. No record is updated or published.",
+  "me19e83849714": "Completed in example",
+  "m54c860e3d9ab": "Compressed for web delivery.",
+  "me68aa117519a": "Confirm Decision Preview",
+  "m311de40d0db0": "Confirm Local Preview",
+  "m6d115e17db3a": "confirm password",
+  "mc2d404cb7bad": "Confirm Password",
+  "m9b86a06df395": "Confirm preview: {arg0}",
+  "@m9b86a06df395": {
+    "placeholders": {
+      "arg0": {
+        "type": "String"
+      }
+    }
+  },
+  "md506af4e365a": "Connected Heritage",
+  "m4fb98421e098": "Connected Pilot Records",
+  "mdf8048e4761f": "Consent and publication level",
+  "m8bdaac17a669": "Consider community consent, private residences, sensitive locations and media permission before public release.",
+  "m67f5a5461bad": "Content Status",
+  "m62a3f290d34e": "Content status comes from existing prototype fixtures. Publication metadata is not connected.",
+  "m52286d055d0d": "Content status is not the same as official verification.",
+  "mcc715dfcd85d": "Continue Editing",
+  "mad25f3c2f754": "Continue your heritage draft and follow your contributions.",
+  "m22fdcee1c005": "Continue your local heritage draft.",
+  "m58e227e6ca35": "Continue your locally saved heritage draft. Submission tracking is not connected in this pilot.",
+  "m296a567c029c": "Continuing devotional practice, oral traditions and public visitation connect the site to generations of local memory.",
+  "md8df687485ee": "Contribute an Asset",
+  "m97e6243b3fb9": "Contribute Heritage",
+  "md1039ca21cbe": "Contribute Heritage / অবদান রাখুন",
+  "m80ca2f38ed22": "Contribution approval, verification and publication are separate decisions.",
+  "m9c2f194b4d4c": "Contribution approval, verification and publication are separate decisions. Source Reviewed does not mean officially verified.",
+  "mf2115b9c77d9": "Contribution progress: step 1 of 4",
+  "m19f22a970083": "Contribution Queue",
+  "m35cd9eaefbe5": "Contribution Review",
+  "mb80593c52c9e": "Contribution review example",
+  "mccc87382cd24": "Contribution review, verification and publication are separate responsibilities.",
+  "m7fa3cf2b133a": "Contribution Reviews",
+  "m0f4746ef0e5e": "Contribution title",
+  "m978b8635bc17": "Contribution workspace",
+  "m40dd198b5323": "Contributions Awaiting Review",
+  "m706e250b3d42": "Contributions will appear when submission services are connected. Viewing this workspace does not grant review access.",
+  "m7e73524b4868": "Contributor workspace",
+  "mf6e7b2027577": "Coordinates copied: {arg0}",
+  "@mf6e7b2027577": {
+    "placeholders": {
+      "arg0": {
+        "type": "String"
+      }
+    }
+  },
+  "m2a243e774d71": "Coordinates copied.",
+  "md0b6ea0384e0": "Coordinates pending verification",
+  "m980873e25e60": "Coordinates: {arg0}",
+  "@m980873e25e60": {
+    "placeholders": {
+      "arg0": {
+        "type": "String"
+      }
+    }
+  },
+  "maf74f7c5362a": "Copy",
+  "m9d9082bf017a": "Count unavailable",
+  "meff4fd865f1a": "Create Account",
+  "m817b79b0af2d": "Creator",
+  "m1db19285e437": "Culture",
+  "m0c3bc674838b": "Culture detail photograph",
+  "mdb02f3033a0c": "Culture record",
+  "me9c5c27447e5": "Culture records",
+  "mf113eed5937d": "Culture Vault",
+  "mb7f184d2bf70": "Curatorial Change Note",
+  "m4fc0e2bc8073": "Current",
+  "m06db444e9a7e": "Current content status",
+  "m61b9570b246a": "Current Content Status",
+  "ma17ccb36cfcc": "Current Content Status (Unchanged)",
+  "m3ae44a7ec788": "Current example",
+  "me6f53afed574": "Current example value",
+  "m3e3ffcd4b574": "Current in example",
+  "m7f05befcb064": "Current pilot",
+  "m34ff405d20d1": "Current prototype record",
+  "m3fde292d9a5f": "Current record status",
+  "mb934352f18c8": "Current reference",
+  "ma2deaeecd29d": "Current References",
+  "m6b20cda506b3": "Current Wording (Example)",
+  "m42926f02910c": "Custodial ethics",
+  "m568ce96da425": "Custodial ethics protocol",
+  "md89b89cfffde": "Damage, Repair and Continuity",
+  "mf727b12816e4": "Dargah Mahalla",
+  "m7bea571e8e4a": "Dargah Mahalla, Sylhet Sadar",
+  "m13e75b86d373": "Dargah Mahalla, Sylhet Sadar, Bangladesh",
+  "md87f47b47e4d": "Dashboard",
+  "me3735431828c": "Decision Actions",
+  "ma5858aa46030": "Decision preview only. Nothing was sent to a server or published.",
+  "m9b9ba6115dd0": "Decision Preview Summary",
+  "m9a76f3cbfe0f": "Decision Summary",
+  "md4ad89e07c49": "Demo counts",
+  "m4e58fe70a4ed": "Demo distances",
+  "m39339e8244ca": "Demo grid: 25.1322° N, 92.1198° E",
+  "m896391e6695c": "Demo location: {arg0}",
+  "@m896391e6695c": {
+    "placeholders": {
+      "arg0": {
+        "type": "String"
+      }
+    }
+  },
+  "m8ad6844bb04e": "Demo scope",
+  "m62e83e6f7d17": "Describe your proposed changes",
+  "m55f8ebc805e6": "Description",
+  "m388de6fa3aa3": "Description (optional)",
+  "me04c578c75dc": "Description & Cultural Lore",
+  "m54438a051e1e": "Description & Cultural Lore / বিবরণ ও মৌখিক ইতিহাস",
+  "m38306867fe17": "Description & Verified Chronology",
+  "m741b38f5db9a": "Descriptive Alt Text",
+  "m773a3b986de1": "destinations",
+  "mbd09fabc4b32": "Details are sufficiently clear.",
+  "mc4bb4b3c0690": "Device storage is unavailable. Saved drafts cannot be read or restored here.",
+  "ma7c9156ac0cd": "Device storage is unavailable. You can still browse and save temporarily, but bookmarks may be lost when this page is reloaded.",
+  "m61262874d55d": "Device storage is unavailable. Your bookmarks are kept for this session only.",
+  "m3103b6ce81ab": "Device storage is unavailable. Your edits can be used here, but cannot be saved or restored after leaving this page.",
+  "m570de4d3846c": "Device storage unavailable",
+  "m4c4821cd1c55": "Dhamail is a communal performance tradition associated with Sylheti social and ceremonial gatherings. Participants commonly move in a circle while singing and clapping in rhythm. This prototype record remains under source review and should not be treated as an authoritative cultural registry entry.",
+  "mc30d54766413": "Dhamail is documented as a participatory form sustained through collective performance.",
+  "m139b0436891d": "Did a local village elder or master artisan share this lore with you? Record their name to preserve community custodianship.",
+  "md8316ad33094": "Digital Heritage Ecosystem",
+  "m19c89b225b31": "DIGITAL HERITAGE ECOSYSTEM",
+  "m1a182e0d98f2": "Digital Heritage Ecosystem emblem",
+  "mf814a9fb4687": "Directions",
+  "m4df01071b29f": "Directions remain deferred until the map phase.",
+  "m8173108cbca2": "Directions will be available with mapping in a later step.",
+  "m771e05f27b99": "Disconnected",
+  "m1c0919538e3a": "Disconnected administrative workspace preview for the Sylhet pilot. Viewing this dashboard grants no permissions.",
+  "me5f08dfbfecf": "Disconnected Sylhet pilot review queue with explicitly illustrative samples. No submissions or administrative permissions are connected.",
+  "mc0cb139cce34": "District",
+  "mfaf360323c26": "District filters",
+  "mbbbec4441626": "Division",
+  "meb1e28542319": "Division (read-only)",
+  "m68c4157f3d6d": "Do not publish restricted ceremonial knowledge.",
+  "m687553a1276a": "Do not publish unverified claims automatically.",
+  "m4242342a3069": "Document living traditions, community practices, music, festivals, and cultural knowledge with dignity, evidence, and custodial consent.",
+  "m8a75ad6ca85d": "Document traditional foods and generational food businesses without promoting unverified history as fact.",
+  "m9e9cf3221a30": "Documentation",
+  "m2a59919f80c2": "Dossiers",
+  "m23d33e22acfc": "Draft",
+  "ma25fa23ce2e8": "Draft could not be saved. Device storage may be unavailable or contain an unreadable draft. Your edits remain on this page only.",
+  "m6625fc23828b": "Draft could not be saved. Your edits remain on this page only.",
+  "mb95c181889a2": "Draft reset.",
+  "m2ec4699fc101": "Draft saved on this device.",
+  "m53678a24ab44": "Draft status",
+  "m94398011f8ae": "Draft storage is unavailable. Your edits remain on this page only.",
+  "m4e141c6d3967": "Draft Summary",
+  "m22a31d86e018": "Drafts",
+  "meafe19b49444": "Drafts ({arg0})",
+  "@meafe19b49444": {
+    "placeholders": {
+      "arg0": {
+        "type": "String"
+      }
+    }
+  },
+  "m4ee98ee00285": "Drafts are unavailable on this device",
+  "mb74a7827efa7": "Dress respectfully, keep prayer areas clear, follow instructions from site caretakers, and obtain consent before photographing people, worship or restricted spaces.",
+  "mb366032da0e2": "Edit decision preview",
+  "me39ca6011b55": "Edit Heritage Record Preview",
+  "mb592c7fda797": "Edit Preview",
+  "me654f118ce55": "Edit Preview: {arg0}",
+  "@me654f118ce55": {
+    "placeholders": {
+      "arg0": {
+        "type": "String"
+      }
+    }
+  },
+  "m98da958d04ff": "Edit records",
+  "m35c5b60ab34a": "Edit Request Details",
+  "m8771f908ff19": "editorial images are included only in this private prototype. They must be licensed or replaced before a public production release.",
+  "m09ba557fd106": "Email Address",
+  "mb4ec66a7d634": "Engineering Heritage",
+  "m930e4769ed67": "English Title",
+  "m646ed1699089": "Enter a reason for rejecting the contribution.",
+  "md77efbd6dbbe": "Enter a reason for requesting changes.",
+  "m5a65ec2db9ee": "Enter a short description.",
+  "mbaaa3029f9f9": "Enter a tag name.",
+  "m3879e80b8fc5": "Enter an English title.",
+  "m5213de2b3d82": "Enter observations, required revisions, or reasons for your decision…",
+  "m8c5f32402bf8": "Entered Notes",
+  "mff9f97759088": "Estate associated with clock patronage • Kulaura",
+  "ma908417351f0": "Every documentary photograph used by this prototype is stored locally. Its original source, creator, license status, and delivery changes are recorded below.",
+  "mb172017ef579": "Every photograph used by this prototype is registered below with its source, license information, modifications and release status.",
+  "m00640566efe0": "Evidence checklist",
+  "me944e1f1e131": "Evidence Preview",
+  "m3fdb73f6de72": "Evidence Still Needed",
+  "md2f1a43e4018": "Examine Record",
+  "m8f297e90938a": "Example Access Baseline",
+  "m32d75672e5d6": "Example access setting:",
+  "m09cf7470173f": "Example access status",
+  "meb473f2d81a0": "Example activity filter",
+  "m9e6440de1760": "Example activity results",
+  "mffb0618b18d0": "Example Administrator {arg0}",
+  "@mffb0618b18d0": {
+    "placeholders": {
+      "arg0": {
+        "type": "String"
+      }
+    }
+  },
+  "m46a51921cf60": "Example administrator not found",
+  "m9829e2198b70": "Example Applicant A",
+  "m73b5eff94a9c": "Example Applicant B",
+  "m7dac1e166e99": "Example Applicant C",
+  "me0fa627bb3ee": "Example Change Comparison",
+  "m79b1d179b139": "Example change: {arg0}",
+  "@m79b1d179b139": {
+    "placeholders": {
+      "arg0": {
+        "type": "String"
+      }
+    }
+  },
+  "mb37e334be72d": "Example contribution",
+  "m2827843def6d": "Example cultural contribution",
+  "m3ee282a0ccb4": "Example current description for a record edit.",
+  "m23ba3fbd9aca": "Example current visitor guidance.",
+  "m7910d59da938": "Example directory filters",
+  "m252f0740afa4": "Example directory results",
+  "md24a069faae0": "Example fields have been cleared.",
+  "m828cebfad154": "Example food contribution",
+  "m6b955e2f84ac": "Example heritage contribution",
+  "mcb744c2ac385": "Example label for exploring local sweet-shop candidates.",
+  "mc0cf2e7fc9ce": "Example label for historic residential estates.",
+  "m690c4c4a2157": "Example label for traditional dance practices.",
+  "m896268ec88d5": "Example labels, not an official taxonomy or saved assignments.",
+  "m3b3c3ae0ec5d": "Example name",
+  "m08781084cc92": "Example note explaining a proposed wording change.",
+  "mb06f793344a8": "Example note explaining how a contribution could be reviewed. No decision has been saved.",
+  "ma9ba653a8c1a": "Example note requesting clarification of a culture contribution. No request has been sent.",
+  "me79b4767afd4": "Example only",
+  "madcac1d7c233": "Example password",
+  "mb6abfcef5b22": "Example permissions",
+  "m40f860e68e53": "Example place contribution",
+  "maa4409b15a29": "Example proposed description for review.",
+  "m141c46a53d04": "Example proposed visitor guidance for review.",
+  "m8739d752d71b": "Example request not found",
+  "m962d39880b36": "Example Review Note",
+  "m202cc65b6139": "Example reviewer",
+  "m227173d9e413": "Example scope",
+  "mc458bfd851af": "Example Scope",
+  "m348835bbe51c": "Example stage: awaiting initial review",
+  "m01deb7ddd8ba": "Example stage: clarification requested",
+  "m001e37cde6a7": "Example stage: information being considered",
+  "m7a6e8633ce3d": "Example tag not available",
+  "m9a60a1d266d6": "Example tag results",
+  "mef796e2dba2c": "Example tag search and filters",
+  "mcec74777b8b8": "Example Tags",
+  "m7e216e66f004": "Existing Example Description",
+  "m139890072548": "Existing location values only, displayed read-only; no GPS or map.",
+  "m8755238bba0f": "Existing Media",
+  "m4996ff8868bc": "Existing Media Retained",
+  "m4a8ce16110dd": "Existing non-authoritative pilot heritage records",
+  "mdcdd48eec439": "Existing photograph retained · Contain view",
+  "mb2a74decb261": "Existing photograph retained. Media replacement is not included in this step. Alt-text edits are previewed only and do not change the media register.",
+  "m0c30972a89cd": "Existing photograph retained. Uploads, replacements and media editing are not included in this step.",
+  "m8476c4675c22": "Existing photograph, descriptive alt text and actual pilot usage destinations. Media editing is deferred.",
+  "m7fcdcb448e0a": "Existing prototype information; no definitive chronology is implied. Unprovided information starts blank.",
+  "m31d1eccb2d2e": "Existing Record Description",
+  "m4e68998a9b3d": "Existing Record Photograph",
+  "m86caeaaef399": "Existing record photograph; editing media is deferred",
+  "m5b5aafe6b9e2": "Experience",
+  "m3982ffb416b3": "Explain your review or identify information still needed.",
+  "mb965ae66fcc4": "Explore",
+  "mea8ef9fbfb8f": "Explore Atlas",
+  "m48f70a9659b3": "Explore Culture Record",
+  "mfe8b0d3347c3": "Explore example applications before access management is connected.",
+  "m5223cb7026c9": "Explore example tags and preview local label changes.",
+  "mfbda671cde52": "Explore example tags for organizing Food, Places and Culture.",
+  "m51b31972ae1e": "Explore Heritage",
+  "m400db7b63576": "Explore protected monoliths, culinary heritage, and living traditions across the Surma Valley.",
+  "m4959ec5e13c6": "Explore Record",
+  "m1b6f082cba19": "Explore the admin request form. Only Super Admin can approve access and assign permissions.",
+  "m76fed6afa3db": "Explore the source-reviewed prototype dossier for Irabati Panthashala near Sarighat, Jaintiapur, Sylhet.",
+  "m340b807ca0af": "Festivals",
+  "m2da0b68df884": "field",
+  "m11794b1f34e1": "Field evidence",
+  "me9f51507c2c3": "Field Evidence",
+  "m441a78b7b2be": "Field:",
+  "m70f132fe13e6": "fields",
+  "m537603f203dc": "File and metadata",
+  "m64b268df9ef9": "File selection is not available on this device.",
+  "m6a975ad95683": "Filter by Area",
+  "m2431b83e9222": "Focus heritage search",
+  "m6b2009a62790": "Folk Dance",
+  "m92e31ba2614a": "Follow the review and publication journey of your heritage contribution.",
+  "m35b259290ec3": "Food",
+  "m896fabfcaa69": "Food candidate detail photograph",
+  "m434f1c5aa727": "Food Heritage Candidate",
+  "mf48efc9fa3c1": "Food heritage candidates",
+  "mfd07ded3a89b": "Food Heritage Vault",
+  "m7a5b4f004164": "Food Vault",
+  "m041a5dec481d": "Format",
+  "m8fa1dadcd5f9": "Founder or family lineage",
+  "me926b81f4d08": "Founding history and establishment date",
+  "me837b5593dae": "Fourteenth-century association • Living Sufi shrine complex • Central Sylhet",
+  "m64346b483c0a": "Full Name",
+  "m4ed16b058b6c": "Further local evidence may still be required.",
+  "m476a60406e15": "Geographic location",
+  "md3bf89394a46": "Geographic scope",
+  "m2aa70b732286": "Geographic Scope",
+  "m6590b3663ca8": "Geographic scope and permissions are separate choices.",
+  "md63075a52aba": "Geographical Demarcation",
+  "m0e16b52652e2": "Get Directions",
+  "m9b3736939212": "Go back to Explore",
+  "m6ebab3581244": "Google Place ID",
+  "m8ac1b60e1cc8": "Gopal Mishty Ghor",
+  "m5e5b25f74973": "Gowainghat",
+  "m6191c69f8719": "Gowainghat, Sylhet / গোয়াইনঘাট",
+  "mf868c4010dc1": "GPS Matched • High Precision",
+  "m139ba2db7fc0": "Greater Sylhet",
+  "m66a13c3aeaf3": "Help preserve local heritage",
+  "mfff66e3b63c3": "Heritage Atlas",
+  "mbf719eebc1ae": "Heritage detail photograph",
+  "mf555c6ff2187": "Heritage Details",
+  "m2d0841495e6d": "Heritage Ecosystem",
+  "m339de4ced222": "Heritage Pillar",
+  "m9fb42e200c3f": "Heritage Place Detail",
+  "mf9e38bad2d29": "Heritage place detail photograph",
+  "m77763e5094bf": "Heritage places",
+  "mb9961a329889": "Heritage record not available",
+  "m64eacdd376b0": "Heritage Records",
+  "m373f7a3ba285": "Heritage researcher",
+  "m87028512444a": "Heritage Vault",
+  "m34d8b60fe253": "Hide",
+  "me40123b4e787": "Hide password",
+  "m1f9c9c4e9b69": "Highlights",
+  "ma34b1f69cd01": "Historic Estate",
+  "mdf2cd48cabcd": "Historic Estates",
+  "mf0a90a748c67": "Historic Rest House",
+  "me39b21fcbe96": "Historic river gateway commissioned by Zamindar Ali Amjad Khan, exemplifying late 19th-century municipal iron engineering.",
+  "md60b0c96fbe9": "Historic Roadside Setting",
+  "m2c3aecc8d646": "Historic Urban Landmark",
+  "m84e3aaf605f9": "Historical Context",
+  "m2104e7a93c45": "Historical Lineage",
+  "m70f8bb9a8a53": "Home",
+  "mcdc815897da3": "How It Is Practiced",
+  "m54b33977bb89": "I understand that only Super Admin can approve access and assign my scope and permissions.",
+  "m9ebf522d6849": "Illustrated stages",
+  "m910e0290988f": "illustrative",
+  "m3fbffcedab27": "Illustrative",
+  "m8219b0517450": "Illustrative Activity Examples",
+  "m3155c910b8ca": "Illustrative administrator",
+  "m6bf625ff42fc": "Illustrative Associated Record",
+  "m5f54b0591f7d": "Illustrative Associations",
+  "m1998e26e341c": "Illustrative contribution",
+  "m26611c038d5a": "Illustrative contribution review and decision preview. No live submission, administrative permission or publication action is connected.",
+  "m39c37bc67d71": "Illustrative cultural documentation and supporting evidence for the review interface.",
+  "m3c17d2d50e95": "Illustrative example",
+  "mad66229ffdd5": "illustrative examples",
+  "m68e064949737": "Illustrative examples",
+  "mfff34cb534c0": "Illustrative food documentation and supporting evidence for the review interface.",
+  "mca1479a68a15": "Illustrative place documentation and supporting evidence for the review interface.",
+  "m8925a6de0415": "Illustrative preview of incoming contributions. No real contributor identities, tracking numbers, dates or reviewer decisions are shown. These are not your saved drafts or actual submissions.",
+  "m8950796e9915": "Illustrative request",
+  "mb113913da1a9": "Illustrative review stages",
+  "m904743f83688": "Illustrative sample contributions, not a live review queue",
+  "m9d511f0afc24": "Illustrative tag — not an assigned record classification.",
+  "m37703c6e8ac7": "Illustrative time",
+  "md3e99cd5eed7": "Image Credits",
+  "m4a6ab646aa62": "Image credits & media rights",
+  "mb42cb016e700": "Image Credits & Rights",
+  "m1df918c87766": "Image credits &amp; media rights",
+  "m45e271c60ff5": "immediately. Archival reviews by regional historians or Department of Archaeology (DoA) curators will upgrade status to",
+  "med836fc285fb": "in your collection",
+  "mb25e7c97077c": "Include a tradition bearer",
+  "m1351fc1c6f20": "Inspect Audio Metadata",
+  "ma64e440a792f": "Inspect contribution details and supporting evidence before making a review decision.",
+  "m04d6c0839bf8": "Inspect example administrators and preview scope or permission changes.",
+  "mfeb41912b204": "Inspect submitted information and supporting evidence.",
+  "m1452bfac8287": "Intended for a defined audience; access rules are not configured.",
+  "m49b126e4e5ef": "Intended for controlled access to sensitive information.",
+  "mefe757c14941": "Intended for general public viewing.",
+  "m515435fcacf0": "Intended to remain outside public publication.",
+  "mb685cac013c6": "Interested in helping document local heritage.",
+  "m16ca3df08250": "Interested in researching local heritage places.",
+  "m38222f3e0293": "Interested in supporting community heritage contributions.",
+  "m6220d3ccd85d": "Intergenerational Cultural Memory",
+  "m5b51333ec89a": "Intergenerational Transmission",
+  "me667de66a219": "Interlocking clapping patterns help establish the pulse.",
+  "m522e3aa4c064": "Irabati Panthashala",
+  "ma1a53e1e2ca6": "Irabati Panthashala is listed among Sylhet's archaeological sites by the Department of Archaeology. The Sylhet District Administration describes a historic structure named after Princess Irabati of the Jaintia kingdom, just beyond Sarighat on the route toward Jaintiapur and Lalakhal. The reviewed sources do not establish a reliable construction date.",
+  "m3ee52fa46b66": "It remains an active destination for prayer, remembrance and year-round visitation rather than a static monument.",
+  "m7316c8b2e748": "items",
+  "md3b1f96f0e05": "Its association with Princess Irabati connects the structure to the remembered heritage of the Jaintia region.",
+  "m49480406fedc": "Its hilltop setting in Dargah Mahalla forms a long-established landmark within central Sylhet.",
+  "maade2cae8697": "Its location near Sarighat connects it with the route toward Jaintiapur and Lalakhal described in district tourism records.",
+  "m7e7221466e26": "Jaintapur Megaliths",
+  "mbca3d14212d9": "Jaintapur Rajbari Ruins",
+  "mc8be9a0e9da1": "Jaintapur, Sylhet / জৈন্তাপুর, সিলেট",
+  "m7f14bf8abe19": "Jaintia Cultural Memory",
+  "md4d1de3d546f": "Jaintia regional heritage • Construction date unresolved • Historic roadside structure",
+  "mbaf0a6463d2d": "Jaintiapur",
+  "m43ab00448160": "Jaintiapur Pilot Grid",
+  "m5dee1747968d": "Jaintiapur, Sylhet",
+  "ma9ee666d028a": "JavaScript is needed for local tag previews. No tag can be created from this page.",
+  "me1ed1a9c97de": "JavaScript is needed for the local preview. No decision can be submitted from this page.",
+  "m25b220699495": "JavaScript is needed for the local preview. No publication decision can be submitted from this page.",
+  "mb7dbf2b829bb": "JavaScript is needed for the local preview. No tag change can be submitted from this page.",
+  "m2e0c32560aa9": "JavaScript is needed for the local preview. No verification decision can be submitted from this page.",
+  "m59995b5c096b": "JavaScript is required for a local preview. No fields can be submitted.",
+  "m34c1f9d84440": "Kamalganj",
+  "mddeff513d935": "Kamalganj, Moulvibazar",
+  "m4ca51569f819": "Keane Bridge and Ali Amjad's Clock beside the Surma River in Sylhet",
+  "m0acda8ba7d1f": "Keane Bridge belongs to a later chapter of the riverfront. Construction began in the 1930s, and the iron-and-steel bridge opened in 1936, named after Michael Keane, then governor of Assam. It linked the two sides of Sylhet across the Surma, was damaged during the 1971 Liberation War, and underwent post-war repair and reconstruction, including work completed in 1977.",
+  "me2d9a72da93c": "Keane Bridge preserves the visual character of a twentieth-century steel crossing and its historic role in connecting the city's two riverbanks.",
+  "me99dcf8fdd34": "Keep the places, food, and traditions you want to revisit.",
+  "md80197da2419": "Khaiyachhara Pathar Para",
+  "mf39775989ef8": "Khasi performers at the 2025 Seng Kut Snem celebration in Kamalganj",
+  "m490ce4328cbc": "Khasi Seng Kut Snem",
+  "m1f91ddde514b": "Know this history?",
+  "m5ee1f56bb56c": "Kulaura",
+  "mf15069b03ab0": "Lamabazar Settlement",
+  "m3229609e1543": "License",
+  "mceeaa744c45b": "Limited",
+  "m2b8e2b665a40": "Linked Records",
+  "m38c613cb0780": "Listen & Observe",
+  "mc38d5b6dbbfc": "Live mapping is deferred.",
+  "m1f2b9fabf094": "Living",
+  "m5bf9f2f61400": "Living Community Practice",
+  "m295741f923af": "Living Craft",
+  "me3f1c649874e": "Living Folklore",
+  "ma08fc850d876": "Living Folklore · Communal Song and Dance",
+  "m827882c7959f": "Living Muharram Heritage",
+  "mb2a1ff6ec736": "Living Pilgrimage Site",
+  "mb08bd9abd176": "Living Religious Practice",
+  "md00e0218831a": "Living Tapestry of Sylhet",
+  "me9b1d2dfed3d": "Living Zamindari Residence",
+  "mac1eda2cd554": "Loading draft…",
+  "m72fa5e076134": "Loading saved heritage…",
+  "mb98820f523d4": "Loading your collection…",
+  "mb83bfb7effda": "Loading your draft…",
+  "m112361104939": "Loading your local draft…",
+  "m33ce417454bf": "Loading…",
+  "mdd995d87ac7f": "Local browser activity",
+  "m4fdcefd61dc4": "Local changes",
+  "m21acb5474170": "Local demonstration",
+  "m83a3413f1661": "Local drafts only · Tracking not connected",
+  "m00f89032acda": "Local examples could not be loaded",
+  "m1012043dc25b": "Local field audio",
+  "m279a2bb4f3fc": "Local field photograph",
+  "mda3afd273eb0": "Local heritage enthusiast",
+  "m1636764dc8db": "Local pilot record — no official registry designation, publication state or reviewer permissions are established by this preview.",
+  "m2075d5153ed7": "local pilot records",
+  "m558d76f3e467": "Local preview completed.",
+  "m0cdea663ac6c": "Local preview only",
+  "m1cd9a131d8dc": "Local preview only — no tag changes have been saved.",
+  "ma261f9127b3a": "Local preview only — no visibility changes will be saved or published.",
+  "m6101bd283493": "Local preview only. No tag will be created or assigned.",
+  "m7b09cdfd244a": "Local preview only. Nothing is sent to a server or saved as an access assignment.",
+  "md72d15789f78": "Local prototype",
+  "m9b8473a855af": "Local prototype — no access or permissions are changed.",
+  "m5cf2cf139eae": "Local prototype — no administrative access granted.",
+  "m3ababc138b82": "Local prototype — no administrative changes are sent to a server.",
+  "m677de4154532": "Local prototype — no publication decisions or visibility changes are sent to a server.",
+  "md9c0942687ad": "Local prototype — no tags or record assignments are saved or sent to a server.",
+  "md04bcb627cbc": "Local prototype — no verification decisions are saved or sent to a server.",
+  "m19b2b2f83352": "Local prototype media. Viewing a photograph does not verify its associated heritage record.",
+  "m080a3b1d5393": "Local prototype records. Editing opens a preview and does not change published content.",
+  "m77273776b5da": "Local record editing preview",
+  "mc99966c48755": "Local researcher, educator or heritage enthusiast",
+  "mcbb515f2a544": "local tag examples",
+  "m9611921b41a1": "Local tag preview — nothing has been created or assigned.",
+  "mb95472ac66b6": "Local Verification Note",
+  "m53c44115dfb5": "Local-only review outcomes; no official verification, publication or saved decisions.",
+  "mb058a9b22f57": "Locality",
+  "md219c68101f5": "Location",
+  "med090470c68e": "Location & Coordinates",
+  "m7a8df45a9eb8": "Location Context / ভৌগোলিক পরিচয়",
+  "m9e26bd24661c": "Location Data",
+  "m11d5399fa90e": "Location Information",
+  "m47fd842218ac": "Location information has been considered.",
+  "m27021c96307b": "Location information is consistent.",
+  "md4ba78b386f4": "Location not selected",
+  "m2b14f3b5cfd5": "Maintain heritage records",
+  "ma8787c591408": "Maintain Heritage Records",
+  "m34fbfb323c33": "Manage Food, Places and Culture within assigned scope.",
+  "mcacb00bef07d": "Manage publication",
+  "ma1d220a2eec9": "Manage publication visibility",
+  "mb2f3136b1ace": "Manage tags",
+  "m79dea2d02e27": "Manipuri Weaving Guild",
+  "mab478f3efc84": "Map",
+  "m5e99cfe83bb4": "Map view",
+  "maf2dfa9fef94": "Map view will be available in a later step.",
+  "m171c2cefd46d": "Map will be available in a later build step.",
+  "me62dbef2ab1f": "Media Detail Preview",
+  "m490b38f739b0": "Media Library",
+  "mde43f986a2dd": "Media pillar filter",
+  "m8bbaff8b2968": "Media provenance register",
+  "m925a018492f0": "MEDIA REGISTER",
+  "m43d4136edcbe": "Media results",
+  "m9fab02b92682": "Megalithic Stone Tombs",
+  "mcb635e80bcc4": "Megaliths",
+  "m90d7feb43ef9": "Mobile primary",
+  "m9c437ae6181b": "Mobile workspace",
+  "md6a06199cc12": "Motivation",
+  "m8a56ee6c3c5c": "Moulvibazar",
+  "m28258312f143": "My Submissions",
+  "m32580b7a4abc": "Name not provided yet",
+  "m9b42ba7ce6ff": "Nawab Ali Amjad Khan",
+  "mf5da65e3d9ec": "Nawab Ali Amjad Khan Legacy",
+  "mcc061f45796d": "Near Sarighat",
+  "m6d14172ecfe9": "Near Sarighat, Jaintiapur, Sylhet",
+  "mde91d1e67d27": "Near Sarighat, Sylhet–Tamabil Road, Jaintiapur, Sylhet",
+  "mf1536c351720": "Nearby",
+  "m844dca1b02ac": "Nearby heritage",
+  "m98559790ecc4": "New tag fields",
+  "mf132585bf68b": "New Tag Preview",
+  "m1244c4986c2d": "No administrator scope, permissions or access status was changed.",
+  "m6537bfdfa517": "No change note entered.",
+  "mde952f466475": "No changes to preview.",
+  "m8b5cd8f73abf": "No confirmed public hours; check access locally",
+  "mf7036c617e98": "No contributions to review yet",
+  "m5b944b8b0549": "No culture records found",
+  "mc7734c408594": "No dedicated heritage detail page is available for this photograph. Use the existing destinations above.",
+  "mc81fe7915eb2": "No draft saved yet",
+  "m645f21c82a5b": "No field changes to preview. Edit a record field first.",
+  "m60abe9730abe": "No field-level change comparison is included in this review example.",
+  "m3a7da6684367": "No fixed public hours; prior permission advised",
+  "m49ad656af305": "No food candidates found",
+  "m7983bd984e33": "No heritage found",
+  "mbd5edfbfa380": "No heritage records found",
+  "m49b05b7bddcd": "No highlights found",
+  "m7b6d9291b3be": "No illustrative examples match these filters. This is not a live directory.",
+  "m5b740dbfba5d": "No illustrative matches found",
+  "md2cb867cf595": "No live review queue is connected.",
+  "m8f8421497b0c": "No live submission, assigned permissions or administrative decisions are connected.",
+  "m83955b642c0d": "No matching contributions",
+  "m0e7a9493f962": "No matching example",
+  "md68cc46d052b": "No matching example {arg0}.",
+  "@md68cc46d052b": {
+    "placeholders": {
+      "arg0": {
+        "type": "String"
+      }
+    }
+  },
+  "m52b29e3af2b2": "No matching example administrators.",
+  "me5e80acf917a": "No matching example requests.",
+  "m57fa52554d19": "No matching example tags.",
+  "m1a1994508d1e": "No matching heritage found",
+  "mbe234fa65e99": "No matching photographs",
+  "m4e99a2d61534": "No matching pilot records",
+  "m8cce9c0f1b4e": "No matching places",
+  "m748bd377da02": "No matching records",
+  "mf89c6de0c226": "No matching sample contributions",
+  "m6223f8990047": "No notes entered.",
+  "m2dcc2d3efb17": "No notes provided.",
+  "m1ef1d7053879": "No photographs found",
+  "mcc4100f8a828": "No pilot records found",
+  "mb9317f10235f": "No places found",
+  "m58eb8e51f8df": "No publication settings, record status or access permissions were changed.",
+  "m8adec66822d9": "No published record, media credit, saved draft, queue status or permission was changed.",
+  "m5ed8b21d3ae1": "No queue status, citizen submission, heritage record or permission was changed.",
+  "m38bcfa3e392b": "No readable local draft",
+  "m519dd114de77": "No real attachment exists. This dialog demonstrates evidence inspection only.",
+  "m88a207bb4e82": "No real photo or audio is attached. These placeholders demonstrate the evidence interface only.",
+  "m07462c00d590": "No record was updated or published.",
+  "mbcadefb3d0a2": "No request was processed and no administrator access was granted or removed.",
+  "m6dd6ec10b802": "No request was sent and no permissions changed.",
+  "ma626bf878739": "No reviewer feedback entered.",
+  "mf408152ba429": "No saved heritage found",
+  "m2e040ce0b459": "No saved records in this category",
+  "mec8d54c1b31e": "No saved records match your search.",
+  "ma69e46bb7ace": "No scope assigned",
+  "md1c2cb77846c": "No tag was created or assigned to a heritage record.",
+  "m9b632a671edd": "No tag, record association or heritage classification was changed.",
+  "m73874b66f231": "Non-authoritative prototype candidate",
+  "m6eef6648406c": "None",
+  "m55d15c4777ae": "None provided.",
+  "m5798946a6382": "None selected",
+  "m8b02f3de3906": "Not connected",
+  "mae0bf46cb41c": "Not included in this draft",
+  "m20a0418296f5": "Not provided",
+  "meba93a6713bf": "Not provided in this example",
+  "mbd5a8567993d": "Not provided yet",
+  "me7909a8ee8e6": "Not Published",
+  "m3d56409d02fb": "Not saved",
+  "m0a1dc843dfd0": "Not saved yet",
+  "m8a850a51bb13": "Not selected:",
+  "m19795c9a1d8d": "Not selected: {arg0}",
+  "@m19795c9a1d8d": {
+    "placeholders": {
+      "arg0": {
+        "type": "String"
+      }
+    }
+  },
+  "m25fa1c122fde": "Not supplied",
+  "m8f05b70e62e4": "Not supplied. No filename, duration, size, coordinates or documentary image is available.",
+  "m355a36cb6fb6": "Notes stay in memory and are discarded when you leave or reload.",
+  "me85572b74016": "Nothing in this prototype matches “{arg0}”.",
+  "@me85572b74016": {
+    "placeholders": {
+      "arg0": {
+        "type": "String"
+      }
+    }
+  },
+  "mb75c41b44af2": "Nothing was saved, published or sent to a server. Existing records and public pages remain unchanged.",
+  "me3074ee7194c": "Nothing was saved, published or sent to a server. The record’s status is unchanged.",
+  "m8f83c71d766e": "Nothing will be sent to a server. Confirming only displays these proposed changes in memory.",
+  "mdcd624d0233c": "Obtain consent before photographing or recording participants.",
+  "mde04fa0e29f9": "of",
+  "mf4c38a377bd3": "Offline prototype draft saved on this device.",
+  "ma7f9620cca32": "On this device",
+  "m83119d9d7986": "Only if approved",
+  "mb6614601333b": "Only selected pilot locations are available. Requested scope is never assumed.",
+  "ma9624754c7f8": "Only Super Admin can approve admin access and assign geographic scope and permissions.",
+  "m8f5af24efa5e": "Only Super Admin can assign geographic scope and permissions.",
+  "mc87a385f6988": "Open Administrator Preview",
+  "me8b0df24592e": "Open Administrator Preview: {arg0}",
+  "@me8b0df24592e": {
+    "placeholders": {
+      "arg0": {
+        "type": "String"
+      }
+    }
+  },
+  "ma488b0da8dac": "Open Administrators",
+  "mcc55d42335e9": "Open archive search",
+  "maa1d6fc199b2": "Open citizen profile",
+  "m7e7a56c90a0f": "Open Heritage Record",
+  "m318024e1fe13": "Open Image Credits",
+  "m838ee218c3b4": "Open location selector",
+  "md50e22d717b6": "Open original source ↗",
+  "m3146b0083dd0": "Open profile",
+  "m1867933176a3": "Open Publication Preview",
+  "mf2d511fc8eff": "Open Publication Preview: {arg0}",
+  "@mf2d511fc8eff": {
+    "placeholders": {
+      "arg0": {
+        "type": "String"
+      }
+    }
+  },
+  "ma833b648fafa": "Open Record",
+  "m14e3c831e61e": "Open Record Edit Preview",
+  "m5953dc31522a": "Open Request Preview",
+  "m82862bb55756": "Open Request Preview: {arg0}",
+  "@m82862bb55756": {
+    "placeholders": {
+      "arg0": {
+        "type": "String"
+      }
+    }
+  },
+  "m85879967a0b1": "Open Requests",
+  "md2ca9041e78b": "Open Review Queue",
+  "md8e10d359318": "Open riverfront setting; confirm current bridge access locally",
+  "m177081a455ed": "Open Sample Submission Review",
+  "m5b003aff8e46": "Open search",
+  "m1547b95f2483": "Open Super Admin menu",
+  "mb63deddaac22": "Open Tag Preview",
+  "md794c16eeaae": "Open Tag Preview: {arg0}",
+  "@md794c16eeaae": {
+    "placeholders": {
+      "arg0": {
+        "type": "String"
+      }
+    }
+  },
+  "m7386c810d07c": "Open Verification Preview",
+  "mbdb9525077e5": "Open Verification Preview: {arg0}",
+  "@mbdb9525077e5": {
+    "placeholders": {
+      "arg0": {
+        "type": "String"
+      }
+    }
+  },
+  "mee0d9b4ecddd": "Open workspace menu",
+  "m0c6c4102d4df": "Optional",
+  "mbd539d1bc618": "Optional notes remain in memory and are discarded when you leave or reload.",
+  "m30ed2f4455fa": "Optional. This note is included in the local preview only.",
+  "m3b9470cb2367": "Other / অন্যান্য অঞ্চল...",
+  "m02c7da5b079e": "Outcome Preview Summary",
+  "mbb259a49b4ee": "Overgrown domed brick ruin at Jaintapur Rajbari",
+  "m0efc2e6be4c2": "Overview",
+  "mbc3023b36063": "Page not found",
+  "mba5d330f005c": "Paharpur, Naogaon / পাহাড়পুর",
+  "m1d7f0b8b6194": "Paired City Icons",
+  "m975d358d98c5": "Participants commonly move together in a circle.",
+  "m8c85020f8c83": "Participatory Heritage",
+  "m8be3c943b160": "Password",
+  "mf7c3cd475924": "Passwords do not match.",
+  "m5b2a7acd999a": "Pause voice note",
+  "md70865c58120": "People, requests and assignments shown below are illustrative examples.",
+  "m9be3dcec26e8": "Performer and tradition-bearer testimony",
+  "m4cdc171e2376": "Permission not confirmed",
+  "mbbf5391d5184": "Permission not documented",
+  "md06d55570938": "Permissions",
+  "m3a989d86a1c6": "Personal collection",
+  "md01d900383e4": "Photo",
+  "m79a1ccddbec9": "Photo and audio attachments are session-only and may need to be reattached.",
+  "meeeba73a15a3": "Photograph",
+  "mad04915760f2": "Photograph creator and publication permission",
+  "m1827b86b1daa": "Photograph Details",
+  "mb6c4ea839195": "Photograph not found",
+  "mab299e9653c0": "Photograph register",
+  "ma66feca153a4": "Photograph Register",
+  "m65cebbc6ce29": "photographs",
+  "m3f5bfad480d8": "Photographs could not be loaded",
+  "m0f7bbd915982": "Pillar",
+  "m977ecd2922c8": "Pillar (Read-only)",
+  "md7770da41300": "Pillar (Unchanged)",
+  "m01d1ede1efe6": "Pillar Classification",
+  "m07bc0f1ece54": "Pillar filter",
+  "med61064d15fc": "Pillar Filter",
+  "m29abbbc242df": "Pillar is fixed to",
+  "mcdbba5f1c0b9": "Pillar, location and record status are read-only. Editing does not change verification or publication status.",
+  "mc12297138c8d": "Pillar:",
+  "m2727a73fb171": "Pillars",
+  "m614fd13a923c": "Pilot archive",
+  "me0517df0cd3f": "Pilot feedback",
+  "mdcd63a136c5e": "Pilot geography: Sylhet Division.",
+  "m34cc9da1fa23": "Pilot highlight photograph",
+  "m1bd1aa28f42b": "Pilot mode: drafts are saved on this device. Submission tracking is not connected yet.",
+  "m20d01f133de9": "Pilot mode: submission tracking is not connected. Drafts are saved on this device.",
+  "m392a23eb9dfc": "Pilot Phase Notice",
+  "m2813c52ad681": "Pilot preview — no account will be created.",
+  "m2375482c3c6f": "Pilot preview — no login will occur.",
+  "mea11cf1c4d1d": "Pilot record not available",
+  "maf6e0ae28080": "Pilot record results",
+  "m82f342f93488": "Pilot record search and filters",
+  "ma572eb869dc5": "Pilot Records",
+  "md65e1381565a": "Pilot scope",
+  "m5533cc411f19": "Pilot scope boundaries",
+  "mae8b41a4b3ba": "Pilot v1.0",
+  "m248375a02557": "PILOT V1.0",
+  "mff5543534583": "placeholder",
+  "m0cd3597453ab": "Places",
+  "md830574c7e42": "Places · Sylhet pilot",
+  "m9aed8c363e7e": "Places Vault",
+  "m11e91b9bd997": "Planned heritage maintenance tools",
+  "m945526859f1c": "Planned review and publication workflow",
+  "m12aacf1d78b1": "Planned workflow",
+  "m7e351e2f1fa3": "Plate I: Clock tower and Keane Bridge",
+  "m65835d662e68": "Plate I: Dargah complex entrance",
+  "m9f8047af1205": "Plate I: Irabati Panthashala",
+  "mbcdc28c372c5": "Plate I: Nawab Bari façade",
+  "m1e95e9da9556": "Play voice note",
+  "md78ade5562b1": "Please acknowledge the Super Admin approval and permissions requirement.",
+  "m81e89ba721d9": "Please confirm your password.",
+  "m13c9d732467b": "Please enter a password.",
+  "m77442c074454": "Please enter a title.",
+  "md2306dd8970f": "Please enter a valid email address.",
+  "me61b6eae7b32": "Please enter an email address.",
+  "m3a8636297cea": "Please enter the tradition bearer’s name.",
+  "m59e7714a7512": "Please enter your full name.",
+  "mfba7636d00a3": "Please identify the tradition bearer.",
+  "m137aab4a401f": "Please provide at least 20 characters.",
+  "mc9f35573f468": "Please select a pilot upazila.",
+  "m477633cac98e": "Possible Review Outcomes",
+  "mec5dc2a5a1aa": "Post-approval publication path",
+  "mab7ca861c87a": "Preferred Geographic Scope",
+  "md8b21a674c89": "Prepared",
+  "m410f47905450": "Preview an admin request for the Sylhet pilot. Nothing is submitted and no permissions are granted.",
+  "m5fe812282aca": "Preview cancelled. No access or permissions were changed.",
+  "m126e5977d620": "Preview Changes",
+  "m49a658871dc3": "Preview changes to this example label. No actual tag or record assignment is edited.",
+  "m8f236b83b41c": "Preview checklist selections",
+  "m4b70e99c878d": "Preview confirmation does not change a real account.",
+  "m758709470a97": "Preview Decision",
+  "mfeccad52c994": "preview fields",
+  "m94f0d57067dc": "Preview New Tag",
+  "m2579fc4926d2": "Preview only",
+  "m7da58cd14d39": "Preview only · No attached file",
+  "ma0f40109e14a": "Preview Proposed Changes",
+  "mc7a6837a61a3": "Preview Request",
+  "m41756385ae4a": "Preview Review Outcome",
+  "m4bf5fe7a3b2f": "Preview Sign In and Register forms. Authentication is not connected; no login or account creation occurs.",
+  "m42cb9662ae42": "Preview state",
+  "me496118ee9b7": "Preview Tag Changes",
+  "m7c566bedce82": "Preview the sign-in and registration experience.",
+  "mf17e7661435c": "Preview Visibility Change",
+  "md776a62293fc": "previewed in memory only. Reloading or leaving this screen discards the preview.",
+  "ma9a96ec01949": "Primary",
+  "m72f70da9c434": "Prithimpasha",
+  "m53d1af0ae2ae": "Prithimpasha Zamindar Bari",
+  "me91d9f73c076": "Prithimpasha Zamindar Bari, also known as Prithimpasha Nawab Bari, is a historic residential estate in Prithimpasha Union, Kulaura. The complex is associated with a zamindar family prominent in greater Sylhet during the British period; sources differ on its earliest chronology, so no single founding year is asserted here.",
+  "m547f3447c0e9": "Prithimpasha, Kulaura, Moulvibazar",
+  "m330df67a1350": "Prithimpasha, Kulaura, Moulvibazar, Bangladesh",
+  "mee0affbc82f7": "Privacy and sensitive cultural information have been considered.",
+  "mff4fc0276e96": "Profile",
+  "mf945080fe321": "Profile will be available in a later build step.",
+  "m70cbd1d6b10a": "Proposed",
+  "mea3c4a0cb7d0": "Proposed Access Status",
+  "m9d87597e4734": "Proposed Bangla Name",
+  "m716852927d0b": "Proposed Changes",
+  "me212f993e8db": "Proposed decision",
+  "mb296ed4bd5a6": "Proposed Decision",
+  "m6bb229278d5e": "Proposed Description",
+  "m7589bb37d85c": "Proposed Geographic Scope",
+  "m42c50e64bb03": "Proposed permissions",
+  "mb61a598e3058": "Proposed Permissions",
+  "m20d0cddc7320": "Proposed pillar",
+  "mc3195050d190": "Proposed publication visibility",
+  "m5f248eefe2a6": "Proposed record changes, not a server update",
+  "me961710d50b4": "Proposed review outcome",
+  "mfe60754f00db": "Proposed Review Outcome",
+  "m0189adc7d6b7": "Proposed review outcomes, not changes to the record’s current status.",
+  "m506c110d1e0d": "Proposed scope",
+  "m2f046ed90e60": "Proposed Tag Name",
+  "m1c4d995cc1d3": "Proposed value",
+  "m1c7aa33eb8be": "Proposed Visibility",
+  "m918035bc9125": "Proposed Wording (Example)",
+  "mdbbc0da31488": "Protected Monument",
+  "m9d6147627da7": "Prototype candidates only",
+  "mb6f9b4c06ecc": "Prototype documentary image · Media rights review pending",
+  "m7637d91d8807": "Prototype GPS location re-detected.",
+  "m1d871785c6f6": "Prototype GPS location re-detected. No device location was collected.",
+  "m50f38f26e59f": "Prototype media rights notice",
+  "m451ecc771bea": "Prototype media—rights review pending",
+  "md7acc91d47c5": "Prototype only",
+  "m43b28288c36f": "Prototype preview",
+  "md4655348f31a": "Prototype preview — authentication not connected.",
+  "meb618edda33b": "Prototype preview — Not submitted",
+  "m47935a379023": "Prototype preview — Nothing is sent to a server.",
+  "md57ba1f83edd": "Prototype preview — requests are not sent.",
+  "m8ebfe060257a": "Prototype record compiled for design and research review. Formal community and institutional verification remains pending.",
+  "mf2cd6f509546": "prototype records",
+  "mcb668628fc4d": "Prototype submitted for curation. Nothing was sent to a server.",
+  "mce7f53fc1850": "Prototype workspace — no live submissions or administrative permissions are connected.",
+  "mf04bccc11efc": "Prototype-only",
+  "m797f05f8b0dc": "PROTOTYPE-ONLY",
+  "m555c8b0687b4": "Prototype-only media must be licensed or replaced before public production release.",
+  "mf88881967fbd": "Prototype-only photographs may be used during private development, but must be licensed or replaced before any public production release.",
+  "mdc5eb704bbca": "Public",
+  "m566d30cd6a9e": "Public riverfront; confirm current bridge access locally",
+  "m145c4309a7c1": "Public Timekeeping",
+  "mc771ffc5b08e": "Public Timekeeping Heritage",
+  "me00441c49bf6": "Publication",
+  "m416a1adbc245": "Publication content status filter",
+  "m32e4c89635ca": "Publication Decision",
+  "m8929564b4906": "Publication notes (optional)",
+  "m3eb2a0172fbf": "Publication pillar filter",
+  "m6cd8652a9c50": "Publication Preview",
+  "mcb1d409e24b6": "Publication visibility",
+  "m5a855c925b9c": "Publication Workflow (Unchanged)",
+  "m77f388668afc": "Publication workflow not connected",
+  "m5c0300f524e1": "Publication workflow: Not connected",
+  "m483bf2075c12": "Published",
+  "mdb614ed4b400": "Published accounts connect Dhamail with community occasions.",
+  "m2e4f71088eb8": "Published accounts offer different interpretations of its original role: a resting place for Princess Iradevi, or a rest house for pilgrims. The Daily Star describes a combination of local, Mughal and Bengali architectural influences. These accounts help explain its heritage context, while its founding history and original function remain open to further documentary and local research.",
+  "mb24c4fa3531a": "Published cultural accounts frequently associate Dhamail songs with the lyrical tradition of Radharaman Dutta. Further local research, oral testimony, and source comparison are required before presenting a definitive chronology.",
+  "m1f1a83eb70e1": "Published Records",
+  "m06a9927ba7df": "Queue connection",
+  "m8a679948a303": "Queue disconnected · Count unavailable",
+  "m1153a72851b7": "Queue results",
+  "ma0969de27ced": "Queue search and filters",
+  "m6275bfa1f741": "Re-detect",
+  "m9b19a5a212de": "Read-only",
+  "md1f9e9abfa77": "Read-only browsing of the nine existing local pilot photographs.",
+  "m9b0f17da9875": "Read-only example wording, not saved values from a record history.",
+  "mdefcf18e62ba": "Read-only preview",
+  "me1ca515b6cc1": "Real photographs improve documentation, but historical claims still require reliable sources, community review, and controlled publication.",
+  "m8aebf36d41d7": "Recent Activity",
+  "m9fb1092f32d4": "Recipes",
+  "m2a59cb3302e9": "Recommend verification",
+  "m1c54132b8e5a": "Record",
+  "m72040e0e20db": "Record area filter",
+  "m95ab2fc05a37": "Record destination feedback",
+  "mb1286873922a": "Record details have been examined.",
+  "mea1516b66ab6": "Record edit example",
+  "m3c09b61bb2e6": "Record Edits",
+  "m68e0752e0c3c": "Record Identity",
+  "m590c96eb1cc8": "Record location",
+  "mf3e7ba023602": "Record overview",
+  "m26e2de134d63": "Record performer, community, location, occasion, and consent status.",
+  "m2930bf130d75": "Record pillar filter",
+  "m91830606715d": "Record results",
+  "m423286ce91ff": "Record search and filters",
+  "me10e238255d0": "Record status",
+  "m98d4071da7ae": "Record status filter",
+  "meb2a1385ff98": "Record title",
+  "me51c55255be9": "Records",
+  "mcc5f6b47cbeb": "Records Directory",
+  "me21df05bee3b": "Records Needing Updates",
+  "m0f217179940c": "Region",
+  "m1881e2073ba3": "Regional placeholder. No exact site, upazila or coordinates supplied.",
+  "m85f6e702f626": "Regional Sufi Heritage",
+  "m035fa15116ce": "Regional variations",
+  "md672995a1465": "Register",
+  "m37d499aa9c08": "Register preview",
+  "m1fd6a805dae7": "Registry",
+  "m6d94f59fe3b2": "Reject Contribution",
+  "m75946dcff21e": "Reject request",
+  "m27eeb7a291bf": "Rejected",
+  "m917df91e1730": "Related",
+  "mfa4980a29300": "Related community heritage",
+  "m56960a7e6392": "Related culture photograph",
+  "m2e4dd9bcc7ef": "Related Heritage",
+  "m3de77f365b83": "Related heritage photograph",
+  "m9a3cfd97a773": "Related Jaintia heritage • Jaintiapur",
+  "m37e1419d6a85": "Related Sample Review",
+  "mb60492372530": "Reliable historical chronology",
+  "md1b9b7809f58": "Relic slab frontal",
+  "me963907dac5c": "Remove",
+  "mc9318bc7a3f1": "Remove {arg0}",
+  "@mc9318bc7a3f1": {
+    "placeholders": {
+      "arg0": {
+        "type": "String"
+      }
+    }
+  },
+  "m2d3ef625c54d": "Remove {arg0} from saved heritage",
+  "@m2d3ef625c54d": {
+    "placeholders": {
+      "arg0": {
+        "type": "String"
+      }
+    }
+  },
+  "m7da72075a1fb": "Remove bookmark",
+  "mb5e77c5c02a9": "Removed",
+  "m3c73341da707": "Removed {arg0} from Saved Heritage.",
+  "@m3c73341da707": {
+    "placeholders": {
+      "arg0": {
+        "type": "String"
+      }
+    }
+  },
+  "mc331654dfaed": "Removed:",
+  "ma4824b6f055e": "Report Evidence",
+  "m2747fd8a88ad": "Report Heritage / প্রতিবেদন",
+  "m29eff21796a6": "Report Update",
+  "mbeba3cd757df": "Request Changes",
+  "m6ad26035e52c": "Request decision proposal",
+  "m1cd0f07e5b56": "Request more information",
+  "m083e4b36cad9": "Request not submitted",
+  "m89a2bc14d84c": "Request permission before entering, respect the private inner quarters, dress appropriately around religious spaces, and obtain consent before photographing residents or ceremonies.",
+  "mf4e017c3cb96": "Request to Become Admin",
+  "m2a17ca456eb4": "Request-changes example",
+  "m85bb4bc0e2f9": "Requested Geographic Scope",
+  "m7964332d9fdf": "Requested Scope",
+  "me430baac91cb": "Requested scope is not assigned access.",
+  "m54faec366d11": "requests",
+  "meed6bfb41051": "Required",
+  "m817fdccc661a": "Required for this local preview.",
+  "md70dee8e45e7": "Research Potential",
+  "mcdca2702c421": "Reset draft",
+  "mda8c56912b1b": "Reset search",
+  "m2275786f8e63": "Residential buildings, an ornamented mosque and imambara, a large pond and masonry ghats preserve a layered historic compound rather than a single isolated monument.",
+  "m09ef66a4d0b5": "Residential compound with lawn, masonry paths and pond-side ghats",
+  "m6063acd014d2": "Resized and compressed for this private prototype.",
+  "mde88eb8d7fc5": "Resized and compressed for web delivery.",
+  "mbe66d3a81b38": "Respect community privacy and sensitive cultural information.",
+  "m98d2025255b0": "Responsible Documentation",
+  "m58bd52310ac8": "Responsible heritage stewardship.",
+  "m9b2e5e71f190": "Responsible Publication Guidance",
+  "maa2a08d2afa2": "Restricted",
+  "mf54ffdd8a082": "Restricted Records",
+  "m536028435f8b": "Retain permission and privacy guidance. Unconfirmed hours or conditions are not supplied automatically.",
+  "meaf44da1a178": "Return to Explore",
+  "m85e179a81e3a": "Return to Heritage Records",
+  "m8500be2c66a3": "Return to Review Queue",
+  "m0ad128e01807": "Return to Status Manager",
+  "m3a689ff1d843": "Return to Tags Manager",
+  "m955cfc61e1bd": "Return to Verification Manager",
+  "me29a79fe0c34": "Review",
+  "m7521f0d1fddc": "Review & Submit Asset",
+  "m7387bb1a94a7": "Review access depends on assigned scope and permissions.",
+  "m27be6ae89629": "Review administrator access requests and preview geographic scope and permissions.",
+  "m1a5e1472a31c": "Review Candidate",
+  "mf490d78010e7": "Review Checklist",
+  "m6516b5a41320": "Review considerations",
+  "m991e6e98ba9e": "Review Contribution",
+  "m76657079d5ec": "Review Contribution: {arg0}",
+  "@m76657079d5ec": {
+    "placeholders": {
+      "arg0": {
+        "type": "String"
+      }
+    }
+  },
+  "m14746242b82b": "Review contributions",
+  "mf54a4e93ce02": "Review Contributions",
+  "mca7d5e3ebf5f": "Review contributions and maintain heritage information within assigned permissions.",
+  "m3c877bd1fc63": "Review contributions before they become heritage records.",
+  "m93ebaf9c7dc7": "Review contributions carefully.",
+  "m67d253ca9e6a": "Review decisions belong in the individual review screen. No review or publication actions are connected here.",
+  "m0970c13957db": "Review Journey",
+  "m541ccf54e0eb": "Review media",
+  "mf8474ab8ab36": "Review Media",
+  "ma76a0e302b5b": "Review Notes",
+  "m732bad5e6c42": "Review Notes (optional)",
+  "m447ff3795612": "Review pilot records and preview a proposed verification outcome.",
+  "m070e2e6489a4": "Review pilot records and supporting information before recommending verification.",
+  "m437a0d05f7ee": "Review Queue",
+  "m6404f06cdeb0": "Review record status and preview publication visibility.",
+  "m692faccb1a27": "Review the history of important administrative actions when activity logging is connected.",
+  "mf4e1d7a36365": "Review the proposed visibility for this local preview only.",
+  "m2525010f904e": "Review verification",
+  "mf37641f2f942": "Review Workflow Guidance",
+  "m2ab7ff23f140": "Review your selected action and feedback in this local demonstration.",
+  "m110bec35183e": "Reviewer Feedback",
+  "m04c932b2ed62": "Reviewer feedback is not connected in this pilot.",
+  "md4e724b01a4f": "Reviewer Guidelines & Protocol",
+  "mc0f30979979c": "Reviewer Guidelines &amp; Protocol",
+  "m62aaa6dd40dd": "Reviewing a local preview does not create an audit event.",
+  "m5344ae94ab8d": "Revisit heritage places, food candidates, and living traditions saved locally on this device.",
+  "m41b86d9d2dd6": "Revisit heritage records saved on this device.",
+  "m776947109fb6": "Rhythmic communal clapping and circular pacing celebrating mystic lyrical verses penned by Radharaman Dutta in seasonal rites.",
+  "mba8ae43356d2": "Rhythmic hand-clapping",
+  "mea3d704bab15": "Rights status",
+  "mfd764db9baa7": "Rights Status",
+  "ma712ddec41a3": "Riverfront Identity",
+  "mefd8f075bb13": "Roadside Heritage",
+  "mddba42d4b20b": "Roadside setting with low-lying masonry and surrounding road traffic",
+  "mc8e6eea9d681": "Role: Administrator",
+  "m4b6c33b591e2": "Sacred Heritage",
+  "m2c0fe2b5a2eb": "Sample contribution — preview only.",
+  "m8b458549928f": "Sample contribution ·",
+  "m1052f922bc1c": "Sample contribution not available",
+  "ma9f0fc7ad048": "Sample contributions",
+  "mf6d45ec55071": "Sample contributions — preview only",
+  "md60fae5ac80d": "Sample Description",
+  "m98293b75db4e": "Sample evidence placeholder —",
+  "mc009e96a2339": "Sample evidence placeholder — {arg0}",
+  "@mc009e96a2339": {
+    "placeholders": {
+      "arg0": {
+        "type": "String"
+      }
+    }
+  },
+  "ma6e98f843a2c": "Sample evidence, not a published heritage record",
+  "me5430dcc646d": "Samsun Nahar (Sylheti Dialect Narrator, Age 74)",
+  "mefc007a393f6": "Save",
+  "m5ab38b058f70": "Save {arg0}",
+  "@m5ab38b058f70": {
+    "placeholders": {
+      "arg0": {
+        "type": "String"
+      }
+    }
+  },
+  "mb4e10a57f687": "Save Offline Draft (খসড়া রাখুন)",
+  "md4afb56a89c2": "Save records while exploring Places, Food, and Culture.",
+  "m726cee05496a": "Saved drafts are local and unverified. Viewing this screen does not submit or publish them.",
+  "me502d99da0e8": "Saved Heritage",
+  "ma2eea4e886ce": "Saved heritage and drafts are local to this browser. They are not synced across devices. Submission tracking is not connected.",
+  "m5756e01a37a5": "Saved heritage filters",
+  "m9bec3a5b9c36": "Saved heritage records",
+  "m87b2e3e36a7b": "Saved Heritage Registry",
+  "m7825090a2776": "Saved just now",
+  "mf7fe28f54817": "Saved locally",
+  "m87222e82bf5d": "Saved on this device",
+  "mef47ceeb5bf2": "Saved on this device. No account required.",
+  "mae7e887517b0": "Saving...",
+  "m56a2285c5b11": "Saving…",
+  "m4651a34e4df9": "Scope",
+  "m471799e199a8": "Scope Assignments",
+  "m62610b7361e5": "Scroll nearby left",
+  "ma3d2ce91dbdf": "Scroll nearby right",
+  "m86dbf1e4899b": "Search and filters apply to examples only.",
+  "m545023f5d23f": "Search archive",
+  "m3b0a61687cf0": "Search contributions",
+  "medba58726e6c": "Search contributions…",
+  "me1e90c867b50": "Search Culture Vault",
+  "m05042bba8eaa": "Search example",
+  "m031a4ddf5f9f": "Search example {arg0}",
+  "@m031a4ddf5f9f": {
+    "placeholders": {
+      "arg0": {
+        "type": "String"
+      }
+    }
+  },
+  "m419780f88d3a": "Search example activity or heritage record",
+  "m5f12cad59b4c": "Search example administrators",
+  "mf657dc23f342": "Search example requests",
+  "mee656934f12a": "Search example tags",
+  "mf25ce91c4eda": "Search example tags…",
+  "m57c0623021cb": "Search food heritage candidates...",
+  "m07d33702ba8d": "Search Food Vault",
+  "md57f05e93cb4": "Search photograph or heritage subject",
+  "m0138494fdcb6": "Search pilot heritage records",
+  "mc0c20cccd61a": "Search pilot records",
+  "m4ff05ee1eb45": "Search pilot records…",
+  "m371d69fce646": "Search Places Vault",
+  "m853481807074": "Search preserved places...",
+  "m081315c68230": "Search relics, recipes, living arts...",
+  "mcf93931a29f1": "Search saved heritage",
+  "m0af0f340f3a2": "Search saved heritage…",
+  "m4006d0000c09": "Search title or location",
+  "m98ecf26e9c00": "Search traditions, festivals, and communities...",
+  "mf8db1960ffdc": "Select a pilot upazila",
+  "mac72d1357fb9": "Select a publication visibility level for this local preview. No option is selected initially.",
+  "m5df041fb10af": "Selected action",
+  "mdc3b68e39308": "Selected action:",
+  "macfd0e4ff22a": "Selected action: {arg0}",
+  "@macfd0e4ff22a": {
+    "placeholders": {
+      "arg0": {
+        "type": "String"
+      }
+    }
+  },
+  "m191d6aa88736": "Selected Outcome",
+  "m09df6c14083b": "Selected pilot locations within Sylhet Division.",
+  "m2e0844789cb4": "Selected:",
+  "m610d27d6757f": "Selected: {arg0}",
+  "@m610d27d6757f": {
+    "placeholders": {
+      "arg0": {
+        "type": "String"
+      }
+    }
+  },
+  "mf8cd2e68bdd2": "Sensitive cultural information may require restricted visibility.",
+  "m9d4f9ca695a8": "Shah Jalal Dargah Complex",
+  "me090d5372a7e": "Short Description",
+  "md97d1ee339e4": "Show",
+  "m145fc0a1b05f": "Show all candidates",
+  "m6de26595915e": "Show all culture",
+  "m6bc587cd3dd5": "Show all heritage",
+  "m6b3dc8a69329": "Show all saved",
+  "m32b43db75861": "Show heritage places",
+  "m044b852f30b6": "Show password",
+  "m5e2b8461de94": "Showing {arg0} of 3 sample contributions",
+  "@m5e2b8461de94": {
+    "placeholders": {
+      "arg0": {
+        "type": "String"
+      }
+    }
+  },
+  "m8352fd5a7427": "shown · {arg0} total",
+  "@m8352fd5a7427": {
+    "placeholders": {
+      "arg0": {
+        "type": "String"
+      }
+    }
+  },
+  "mb6f37b91d9fb": "Shown only when its heritage record is bookmarked",
+  "mf8492cc1deac": "Sign In",
+  "m46b33916db26": "Sign In / Register",
+  "m761b70c0e5ef": "Sign In preview",
+  "m5dff1ab54192": "Signature sweets and traditional preparation methods",
+  "m1ae561eb7444": "Site Conditions",
+  "m443e7ea015b2": "Skip to activity and audit content",
+  "mb18937380574": "Skip to activity audit content",
+  "m5fd374a0402a": "Skip to dashboard content",
+  "m9af46f48a7f6": "Skip to heritage records content",
+  "m174e82ea8d1f": "Skip to media library content",
+  "mbc6670610bff": "Skip to publication content",
+  "mdc831c83d3f8": "Skip to review queue content",
+  "m15a683bf04f0": "Skip to submission review content",
+  "m6d811d3ef945": "Skip to Super Admin content",
+  "maf56f9a89281": "Skip to tag content",
+  "mc9d3e776168a": "Skip to tags content",
+  "m866d1f5955f2": "Skip to verification content",
+  "ma30cdce0dd9e": "Social and ceremonial gatherings",
+  "ma2452733400c": "Songs, movement, and social practice can carry cultural knowledge between generations.",
+  "m1b6f48560470": "Source register",
+  "m686b3af94032": "Source review does not establish official verification. Contribution approval, verification and publication are separate decisions.",
+  "m796e9afb9795": "Source Review Pending",
+  "mc0e7cb89b1bb": "Source Reviewed",
+  "maf2d2f8cef00": "Source-qualified context",
+  "m2b180635aa23": "Source-reviewed prototype: descriptions are compiled from the linked references and are not yet an officially verified project record.",
+  "m50aa2ac42a0b": "Sources & verification",
+  "m309602d4479a": "Sources & Verification",
+  "m6ccd77ce9894": "Sources, licenses, and prototype rights status for project photography.",
+  "m6ddc8a4b6a83": "Sreemangal",
+  "m856c8df52e2e": "Sreemangal, Moulvibazar / শ্রীমঙ্গল",
+  "m55dc291ce9a1": "Standing stones and horizontal megalithic slabs beneath a large tree in Jaintiapur",
+  "m2839f4b8170e": "Start a contribution about a place, food, or living tradition in Sylhet.",
+  "mbae7d5be7082": "Status",
+  "m4cef5a0909e0": "Status filter",
+  "m9c466345d3bf": "Status Manager",
+  "m761162a8b87b": "Stored locally on your device only • Max 3 items",
+  "m8d183dbdcea3": "Subject",
+  "mc7c11c1dedd2": "Submission",
+  "m6c3202538bd5": "Submission does not mean publication.",
+  "mde82f3384bab": "Submission Review",
+  "m49091d793000": "Submission Review: Decision Result",
+  "m12db71f26f95": "Submission Status",
+  "m3405bf0ef234": "Submission tracking is coming later",
+  "m302b5006b1c2": "Submission tracking is not connected",
+  "m23b48d207695": "Submission tracking is not connected in this pilot. Explore an explicitly illustrative review and publication workflow.",
+  "md6f33c151fbb": "Submissions",
+  "mccead75c05a8": "Submissions (0)",
+  "me1b62a20f994": "Submissions are marked as",
+  "m88b7ba26587c": "Submissions are marked as Unverified Community Asset immediately. Archival reviews by regional historians or Department of Archaeology (DoA) curators will upgrade status to Verified Archive.",
+  "m9b2673ba6d07": "Submit a source, interview lead, or field note for later review. Nothing is published automatically.",
+  "md4c5ec09f473": "Submit Heritage Asset",
+  "m75b83e8bf408": "Submit uncataloged shrines, cultivars, or folklore for archival review.",
+  "m2e00359b9802": "Submitted",
+  "m767b27eb0ed6": "Submitted Details",
+  "me1d59f59d6d4": "Submitted for Curation!",
+  "m96913864a91a": "Submitted for prototype curation. No data was sent to a server.",
+  "m993d035a2e07": "Submitting Draft...",
+  "m8c4df7a0a29a": "Sufi Heritage",
+  "m8e7859352bfa": "Suggest Evidence",
+  "m4036397b6c65": "Summary of Entered Request",
+  "m0bb62d4040d5": "Super Admin Dashboard",
+  "m69cfc429032f": "Super Admin menu",
+  "m2b7f39d54120": "Super Admin navigation",
+  "m5c0927768dcb": "Super Admin Workspace",
+  "m1f015c633e58": "Super Admin Workspace Preview",
+  "m750e84729d95": "Supplied as a 1600 by 1200 pixel JPEG; rendered with responsive cropping only.",
+  "mbc0ccd1d3502": "Supplied as a 723 by 1024 pixel PNG; rendered without cropping in this private prototype.",
+  "m02882f00939f": "Support local heritage",
+  "mac46398fd352": "Supporting Evidence",
+  "m254d93dd2eac": "Supporting evidence has been examined.",
+  "mdab6d7e033fa": "Supporting Information",
+  "m78f24ba8abe6": "Supporting information has been reviewed.",
+  "m8ddc56f09a5e": "Supporting information is available through the heritage dossier. Source review remains separate from official verification.",
+  "mc95e78bbbf31": "Supporting References",
+  "m8094ff47d77d": "Surma Riverfront",
+  "m773442e8b7e7": "Surma Riverfront, Sylhet Sadar",
+  "m8e2f4f4474a2": "Survey scope",
+  "m5848286f48e2": "SURVEY SCOPE",
+  "mfef49cb82bbf": "Survey scope changed to {arg0}.",
+  "@mfef49cb82bbf": {
+    "placeholders": {
+      "arg0": {
+        "type": "String"
+      }
+    }
+  },
+  "m794696a72066": "Suspended",
+  "madf46d2f3c50": "Suspended Access",
+  "maca9c1ff38e5": "Suspending this preview does not affect a real account.",
+  "mc7fb90067f5b": "Sweet Shops",
+  "m3e44c920427e": "Switch",
+  "ma46306db9adc": "Switch to Map View (Coming Later)",
+  "mf97c15f86044": "Sylhet",
+  "m0b29aac7fa8c": "Sylhet &gt;",
+  "md35dbf4a06f8": "Sylhet >",
+  "m209e95d28395": "Sylhet > {arg0}",
+  "@m209e95d28395": {
+    "placeholders": {
+      "arg0": {
+        "type": "String"
+      }
+    }
+  },
+  "m5413882f8f19": "Sylhet city",
+  "m9407eef008ca": "Sylhet Division",
+  "mf721a840575a": "Sylhet Division · {arg0} District · {arg1}",
+  "@mf721a840575a": {
+    "placeholders": {
+      "arg0": {
+        "type": "String"
+      },
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "mf0eef0d92a3f": "Sylhet Division · {arg0} District · {arg1} Upazila",
+  "@mf0eef0d92a3f": {
+    "placeholders": {
+      "arg0": {
+        "type": "String"
+      },
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "m236f10774608": "Sylhet Heritage Hub",
+  "m56ed7b6a23b1": "SYLHET HERITAGE HUB",
+  "mfd925b9823ab": "Sylhet pilot",
+  "m755b459a75dc": "Sylhet Pilot",
+  "m1f1e7692727e": "SYLHET PILOT",
+  "m5cbeb110d981": "Sylhet pilot · Candidate register",
+  "me789f607e167": "Sylhet pilot · Living heritage",
+  "mbd90c792c94b": "Sylhet Pilot · No scope assigned.",
+  "mae315db8f19c": "Sylhet Pilot · Prototype workspace",
+  "m1e70b4ae6c1c": "Sylhet Region",
+  "m33ea14e2ced7": "Sylhet Sadar",
+  "m40ccf6363715": "Sylheti Dhamail",
+  "mbf677f8b3db6": "Sylheti Dhamail Folk Dance",
+  "m811e34c66494": "Sylheti Musical Identity",
+  "m5abc3b9416e6": "Tag change feedback",
+  "m675a69b4e955": "Tag change fields",
+  "m1a9bf63ba160": "Tag Change Preview",
+  "m582bfe206180": "Tag Detail Preview",
+  "m51f1a18cb477": "Tag management not connected.",
+  "m7f9b24ab8656": "Tag Manifest Preview",
+  "mfcf2d565ce96": "Tag name",
+  "m8e777b52f59c": "Tag Name",
+  "mbf1920d7a0f2": "Tag pillar filter",
+  "mab1c3af89b31": "Tags and record associations shown here are illustrative examples.",
+  "m7080292a8ace": "Tags Manager",
+  "m3a4e46a210a7": "Tap to attach photo or field audio",
+  "mbb1bdab7d5e3": "Target example contribution",
+  "m3270ea58b061": "Target heritage record",
+  "m75431a3678e7": "Tell us about yourself and the area you would like to support.",
+  "m6d8c14772403": "Temporary bookmarks only. Device storage is unavailable.",
+  "m78ddf377d299": "Temporary collection",
+  "me65031c191a0": "Territorial Topography",
+  "mb4825f27e241": "The 1874 clock recalls an era when a prominent public clock helped residents and travellers coordinate daily activity.",
+  "m03ed4b1a3c17": "The adjacent clock tower and bridge form one of Sylhet's most recognisable riverfront ensembles despite being built decades apart.",
+  "m6cdb87f6da38": "The complex preserves the memory of a major Sufi figure whose name is closely associated with Sylhet's religious history.",
+  "ma3b822fd2107": "The compound remains an occupied family residence. Its surviving ensemble includes residential buildings, a mosque, a Shia imambara, a large pond and masonry ghats. Muharram and Ashura observances connect the architecture to continuing religious and community practice.",
+  "m4d6ca7b1623a": "The contribution is approved after review. Publication remains a separate decision.",
+  "m8ebaac665697": "The contribution is not approved. Reviewer feedback may explain the decision.",
+  "m4331f1c3fe52": "The contributor may be asked for clarification or additional information, then return to review.",
+  "m56f3ee379bf1": "The credited photograph documents a sloping roof, small arched openings and decorative relief on weathered masonry.",
+  "m885bc1718492": "The dargah in central Sylhet is associated with Shah Jalal, the Sufi figure linked in historical and official regional accounts to Sylhet in the early fourteenth century. His shrine became an enduring reference point in the religious and cultural memory of the region, although sources differ on parts of his biography and chronology.",
+  "m937784e4eba0": "The estate is closely associated with Nawab Ali Amjad Khan, remembered in regional public history and through the connected Ali Amjad's Clock in Sylhet city.",
+  "m58f9d9f8c6ee": "The following documentation criteria remain unverified for formal inclusion.",
+  "m0503ee9d3142": "The fortified seat of the erstwhile Jaintia Kingdom, renowned for monolithic coronation stones and matriarchal royal assembly platforms.",
+  "m0038493ed6a7": "The hilltop complex is centred on Shah Jalal's tomb and includes active prayer and visitor spaces. Government tourism records describe it as a year-round place of pilgrimage. Stories about miraculous objects, animals and events remain important community traditions, but this prototype treats them as belief and folklore rather than independently verified history.",
+  "m180e3f54cf03": "The imambara remains connected with Muharram and Ashura observances, giving the estate continuing religious and community significance.",
+  "maa5cb18663a4": "The link could not be opened.",
+  "m229f035762ae": "The local heritage catalogue could not be loaded.",
+  "m83e3143193b3": "The local heritage records could not be loaded.",
+  "ma61eadc73c5d": "The local media library could not be loaded. Try again.",
+  "m97fae3f94a17": "The local review examples could not be loaded.",
+  "m4b583afe18d7": "The performance combines group movement and song.",
+  "mbd3208d9da3b": "The photograph shown above is the existing local pilot image. It does not establish verification.",
+  "m05d3621957b8": "The requested screen does not exist in this prototype.",
+  "m0b18d9ce6f10": "The saved draft could not be read. Existing data was left untouched. Open Add Heritage to prepare and manually save a replacement.",
+  "mc479b6ea78b8": "The saved draft could not be read. Existing data was left untouched. Use Save Offline Draft to replace it with the form below.",
+  "m16fd070b2f42": "The selected listing identifies a business named Gopal Mishty Ghor in Sylhet city. It is included here for structured food-heritage review. The current prototype does not assert its founding date, founder, signature products, historical continuity, or cultural significance.",
+  "m30c57f6e90d6": "The source link could not be opened.",
+  "mf9d9f12ea8c6": "The structure appears in the Department of Archaeology's lists of sites and important archaeological remains in Sylhet.",
+  "maa83c54e1665": "The tradition contributes to the musical and cultural identity associated with greater Sylhet.",
+  "ma47450f5258b": "These are alternative outcomes of a review, not consecutive completed stages. Requested changes may return to review.",
+  "mded9c8e861ba": "These are illustrative permission choices, not a connected authorization policy. No permissions are automatically enabled.",
+  "m9dfd14ee9e05": "These are selected pilot locations, not a complete geographic directory.",
+  "m54e66f2a0741": "These checks do not establish official verification. No real evidence attachments were available in this example.",
+  "m2ea2c7029c98": "These checks do not establish official verification. Selections are optional in this preview.",
+  "m18f81478e32f": "These examples explain the planned interface. They are not actual administrative history.",
+  "md4afd0749dff": "These forms are a prototype preview. They do not sign you in or create an account. Use example details only.",
+  "m37f78a3827d9": "These locations come from the supplied pilot UI fixtures.",
+  "m43fa5e8acffb": "These settings describe an illustrative example, not a real account.",
+  "m52e93e0972e8": "This address is not part of the current prototype. You can return to Explore without changing your saved drafts.",
+  "mf44cc19223db": "This application form is a prototype. Requests are not sent, and no admin access is granted. Use example details only.",
+  "m76d79fe0c549": "This association is an example, not a saved tag assignment.",
+  "m5a6b727bdbae": "This delivery reproduces the supplied heritage list; tourism records are reserved for a later build step.",
+  "m5b28980574f4": "This editing preview needs JavaScript. No record can be submitted or updated.",
+  "mc4841b03513e": "This example does not establish a factual heritage claim.",
+  "me23afcb03855": "This example is not part of the local activity preview. No live audit service is connected.",
+  "mf03639c80f92": "This example is separate from your saved draft. It creates no submission, review decision, or published record.",
+  "mbe369cf9ae4a": "This form preview needs JavaScript. Authentication is not connected.",
+  "m4f8a1c677d2c": "This form preview needs JavaScript. No request can be submitted.",
+  "m22db7984719a": "This is a decision preview only. Nothing will be sent to a server or published. No live status or permission will change.",
+  "ma8272d5f79df": "This is a design preview, not a real submission or review decision.",
+  "mba2633fda210": "This is a local review outcome preview. Confirming does not verify, publish or change the record.",
+  "me9eaf425d336": "This is an illustrative event, not a saved edit or a live audit entry.",
+  "mcdb0898e3a16": "This is an unverified local draft, not a submitted or published heritage record.",
+  "m4803c6d9c576": "This local prototype only provides the three illustrative contributions in the sample queue. No live submission was found or changed.",
+  "mc23c2cc8af5b": "This page records what still needs investigation. It does not convert the shop into verified heritage or assert a history that the current evidence does not establish.",
+  "mcace7e53f7ed": "This path is not in the archive.",
+  "m3ac1061249b3": "This photograph is not in the local pilot media library.",
+  "mc0540dceb78a": "This pilot does not send contributions to a server. Continue working on your saved draft in My Submissions.",
+  "m411d7447d757": "This pilot does not send contributions to a server. Your saved draft remains available under Drafts.",
+  "m2219e2172656": "This preview does not officially verify or publish a record.",
+  "m6f4702cf52c1": "This preview is not saved. Leaving or reloading clears the entered details.",
+  "m57736b02f0e9": "This preview only supports the existing local pilot records. No record was found or changed.",
+  "m401e78291a53": "This record is not part of the local publication preview. No live publication workflow is connected.",
+  "mcceaa7c4bce4": "This record is not part of the local verification preview. No live verification service is connected.",
+  "m5d1418816058": "This screen shows local pilot records.",
+  "m64e24667f9ea": "This source supports preliminary cultural context. Community review and additional institutional or academic evidence remain necessary.",
+  "m6e688ffac450": "This tag is not part of the local interface examples. Tag management is not connected.",
+  "mbd98b1773bf4": "This URL does not identify an illustrative example.",
+  "m6c82e6dd8680": "Time",
+  "mde9fe73fdf21": "Tourism records are reserved for a later build step.",
+  "mdb36fc731f36": "Tourism Vault",
+  "mcfb6154ea985": "Tourism Vault coming later",
+  "m4048343199ea": "Tourism Vault records will be added in a later step.",
+  "mb71b3b9342ce": "Trace changes and review decisions when the service is connected.",
+  "md470ca2ae5e1": "Tracking Not Connected",
+  "m139e983babba": "Tracking view mode",
+  "mb1a555d80bec": "Tradition Bearer",
+  "ma703b09b46f7": "Tradition bearer name",
+  "m5386f3ecdbd8": "Traditional Craft",
+  "m042c862e4467": "Try again",
+  "mc77afd826600": "Try another area or search term from the current prototype collection.",
+  "m343fc4ee86aa": "Try another area or search term from the prototype collection.",
+  "m42343041d90e": "Try another name, place, food, or cultural practice from the current demo collection.",
+  "ma92c091f2b4c": "Try another search or clear the example filters.",
+  "m48bfcf8d60a7": "Try another search or clear the filters.",
+  "mf086dc682959": "Try another search or clear your filters.",
+  "m865cabaa403d": "Try another search or clear your filters. Sample locations are regional placeholders, not assigned local areas.",
+  "mb84d90326c7a": "Try another search or show all records in your collection.",
+  "m538aaf69ea8b": "Try another subject or clear the filters.",
+  "m973901c4bb1d": "Try Dhamail, Seng Kut Snem, or reset the current filters.",
+  "macae7e981fa7": "Try Gopal, Sylhet, or reset the current area filter.",
+  "m3deb74565196": "Type",
+  "m43e97f5ea21b": "Unable to verify",
+  "m18afed2395f9": "Under Review",
+  "ma3519d208587": "Under Review — Preview",
+  "m117846818b6c": "Unknown; user-supplied prototype photograph",
+  "m5e15e6382847": "Unlike an abandoned ruin, the estate continues to be inhabited and maintained by descendants of the Prithimpasha Nawab family.",
+  "m5bc342b08e38": "Untitled draft",
+  "m3970aaa879b1": "Unverified Community Asset",
+  "m406feff2ea8f": "Unverified Draft • খসড়া",
+  "m97fbf94be118": "Upazila",
+  "m2c7e24b2c353": "Upazila or region",
+  "m74b031a635e0": "Use designated pedestrian space, follow current traffic and maintenance restrictions, do not climb the clock structure, and avoid blocking local movement while photographing the landmarks.",
+  "m09f41f11f393": "Use example contact details for this preview.",
+  "m22fa85232989": "Use example details to preview the form.",
+  "m91ffd964718f": "Used as supplied in this private prototype.",
+  "mb33d127a204b": "Used In",
+  "m5f38c2b87329": "User Profile",
+  "m78cf70c9ce7b": "User-supplied field image",
+  "m6f1bd2f70058": "User-supplied file • No source link provided",
+  "m4ae04f620414": "User-supplied file; original source not provided.",
+  "m94013d84815f": "User-supplied prototype image",
+  "mb8526ef772f5": "User-supplied prototype photograph; original creator not stated",
+  "m35a91833af6f": "Vault card photograph",
+  "m6ec34417523e": "Vault selection",
+  "m03128bed9062": "Verification",
+  "m283bf77c27d9": "Verification and publication are separate decisions.",
+  "m544ffffe6a7d": "Verification content status filter",
+  "m45dbd5d681d5": "Verification Detail Preview",
+  "mbc47f1ec458f": "Verification Manager",
+  "mfb9b6829385f": "Verification pillar filter",
+  "m06b7d933d936": "Verification review considerations",
+  "mce89fdef852e": "Verification service not connected",
+  "m760fa1d0a21b": "Verification status",
+  "mb66599c826da": "Verification still needed",
+  "mee18922e77a7": "Verification Transparency Note",
+  "m4d5a7dff8a54": "Verified Archive",
+  "mefd83559209c": "View All",
+  "mbd8614fc4003": "View Draft",
+  "m2dc1c9f1a02b": "View Drafts",
+  "m3afcd1dece89": "View Evidence Details",
+  "m92f5f14a7e15": "View Example Activity",
+  "mc04ec41ed2af": "View Example Details",
+  "m80842fa9e5ee": "View Example Details: {arg0}",
+  "@m80842fa9e5ee": {
+    "placeholders": {
+      "arg0": {
+        "type": "String"
+      }
+    }
+  },
+  "m13624322387f": "View illustrative access-management screens. This does not grant Super Admin access.",
+  "m816a57631d94": "View illustrative samples",
+  "m8a9b391af8d7": "View Media Details",
+  "mdaaccc2a19c8": "View Media Details: {arg0}",
+  "@mdaaccc2a19c8": {
+    "placeholders": {
+      "arg0": {
+        "type": "String"
+      }
+    }
+  },
+  "me7780caa7aba": "View My Drafts",
+  "m702852a3b282": "View Record",
+  "m75af66c074c6": "View Record: {arg0}",
+  "@m75af66c074c6": {
+    "placeholders": {
+      "arg0": {
+        "type": "String"
+      }
+    }
+  },
+  "m31a7604a3c74": "View source",
+  "meaad2ea4ebe8": "View Submission Status",
+  "m1d03cd812b4d": "View the disconnected dashboard. This does not grant admin access.",
+  "m2f57f0f4bac6": "View the pilot tracking state and illustrative workflow.",
+  "m809afcc83532": "Viewing this dashboard does not grant administrative control or permissions.",
+  "m76d489e4cfaf": "Viewing this example does not update a record, grant permissions or create an audit log.",
+  "m9435af5a88fc": "Village, Mauza or Local Landmark",
+  "m8f4d8c8a75db": "Village, mauza, or local landmark",
+  "mcf1429b28b02": "Visibility Preview Summary",
+  "mcae0cb9c3887": "Visiting Hours",
+  "m27af587e94c4": "Visitor Etiquette",
+  "m7775462a6f8c": "Visitor Etiquette:",
+  "m568cb74eb299": "Visitor Guidance",
+  "m3789616e5683": "Visitor Guidance & Site Status",
+  "m5bd306e0ff5a": "Visitor Guide & Stewardship",
+  "m90f5bace9493": "Voice Note",
+  "m454b9ccd592d": "Weathered masonry building with a sloping roof and arched openings at Irabati Panthashala in Jaintiapur",
+  "m811b8a5e0294": "What is currently known",
+  "mfd7fa81e03af": "White heritage building with arched verandas and a red roof at Prithimpasha Zamindar Bari",
+  "m6d54a67328c1": "Why It Matters",
+  "mc8078919af70": "Women in colorful saris performing Dhamail in a circle with live musicians",
+  "medf09eaabd6f": "Work only within assigned geographic scope and permissions.",
+  "md5665e87591b": "Workflow Preview",
+  "mc2d13c079eab": "Workflow Preview — Example Only",
+  "mf736638625de": "Workflow Status",
+  "me2a481c5499a": "Workspace feedback",
+  "m811b560fc611": "Workspace sidebar",
+  "m10fbcb7f04c1": "Workspace Tools",
+  "m8a6082e6d4df": "You can attach a maximum of three files.",
+  "m5ae4d6679b4a": "Your Change Note",
+  "m8ffc5e950807": "Your Feedback",
+  "mfa4716492439": "Your personal collection, not an official heritage register.",
+  "mb971dc0fdb9c": "Your preferred area is a request, not an assigned permission.",
+  "m1cdd459837b0": "Your saved draft needs attention",
+  "mf140d6b21171": "Your saved heritage starts here",
+  "md250cc1849bd": "Your Workspace",
+  "m882cd4958705": "Zamindari-era residential estate • Approximately two centuries of heritage • Prithimpasha Nawab family",
+  "mb6ad6b7d78f3": "বাংলাদেশের ঐতিহ্য · Explore",
+  "mba1b49d2cc1b": "বাংলাদেশের ঐতিহ্য · Food Vault",
+  "mfe8e9b983f5f": "বাংলাদেশের ঐতিহ্য · Places Vault",
+  "m9d0979506ab9": "বাংলাদেশের ঐতিহ্য · Registry",
+  "mf40340b97511": "文 Can be entered in English or বাংলা"
+}

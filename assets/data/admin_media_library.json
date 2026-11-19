@@ -1,0 +1,280 @@
+{
+  "records": [
+    {
+      "key": "jaintapurRajbari",
+      "subject": "Jaintapur Rajbari Ruins",
+      "pillar": "Places",
+      "evidenceOnly": false,
+      "format": "JPEG",
+      "usages": [
+        {
+          "label": "Explore",
+          "href": "/",
+          "context": "Pilot highlight photograph"
+        },
+        {
+          "label": "Irabati Panthashala",
+          "href": "/places/irabati-panthashala",
+          "context": "Related heritage photograph"
+        }
+      ],
+      "imageId": "jaintapurRajbari"
+    },
+    {
+      "key": "prithimpashaZamindarBari",
+      "subject": "Prithimpasha Zamindar Bari",
+      "pillar": "Places",
+      "evidenceOnly": false,
+      "format": "JPEG",
+      "usages": [
+        {
+          "label": "Places Vault",
+          "href": "/places",
+          "context": "Vault card photograph"
+        },
+        {
+          "label": "Prithimpasha Zamindar Bari",
+          "href": "/places/prithimpasha-zamindar-bari",
+          "context": "Heritage place detail photograph"
+        },
+        {
+          "label": "Ali Amjad's Clock & Keane Bridge",
+          "href": "/places/ali-amjad-clock-keane-bridge",
+          "context": "Related heritage photograph"
+        },
+        {
+          "label": "Prithimpasha Zamindar Bari — edit preview",
+          "href": "/admin/heritage-records/prithimpasha-zamindar-bari/edit",
+          "context": "Existing record photograph; editing media is deferred"
+        },
+        {
+          "label": "Saved Heritage Registry",
+          "href": "/registry",
+          "context": "Shown only when its heritage record is bookmarked"
+        }
+      ],
+      "recordHref": "/places/prithimpasha-zamindar-bari",
+      "imageId": "prithimpashaZamindarBari"
+    },
+    {
+      "key": "shahJalalDargah",
+      "subject": "Shah Jalal Dargah Complex",
+      "pillar": "Places",
+      "evidenceOnly": false,
+      "format": "JPEG",
+      "usages": [
+        {
+          "label": "Places Vault",
+          "href": "/places",
+          "context": "Vault card photograph"
+        },
+        {
+          "label": "Shah Jalal Dargah Complex",
+          "href": "/places/shah-jalal-dargah-complex",
+          "context": "Heritage place detail photograph"
+        },
+        {
+          "label": "Shah Jalal Dargah Complex — edit preview",
+          "href": "/admin/heritage-records/shah-jalal-dargah-complex/edit",
+          "context": "Existing record photograph; editing media is deferred"
+        },
+        {
+          "label": "Saved Heritage Registry",
+          "href": "/registry",
+          "context": "Shown only when its heritage record is bookmarked"
+        }
+      ],
+      "recordHref": "/places/shah-jalal-dargah-complex",
+      "imageId": "shahJalalDargah"
+    },
+    {
+      "key": "keaneBridgeClock",
+      "subject": "Ali Amjad’s Clock & Keane Bridge",
+      "pillar": "Places",
+      "evidenceOnly": false,
+      "format": "JPEG",
+      "usages": [
+        {
+          "label": "Places Vault",
+          "href": "/places",
+          "context": "Vault card photograph"
+        },
+        {
+          "label": "Prithimpasha Zamindar Bari",
+          "href": "/places/prithimpasha-zamindar-bari",
+          "context": "Related heritage photograph"
+        },
+        {
+          "label": "Shah Jalal Dargah Complex",
+          "href": "/places/shah-jalal-dargah-complex",
+          "context": "Related heritage photograph"
+        },
+        {
+          "label": "Ali Amjad's Clock & Keane Bridge",
+          "href": "/places/ali-amjad-clock-keane-bridge",
+          "context": "Heritage place detail photograph"
+        },
+        {
+          "label": "Ali Amjad's Clock & Keane Bridge — edit preview",
+          "href": "/admin/heritage-records/ali-amjad-clock-keane-bridge/edit",
+          "context": "Existing record photograph; editing media is deferred"
+        },
+        {
+          "label": "Saved Heritage Registry",
+          "href": "/registry",
+          "context": "Shown only when its heritage record is bookmarked"
+        }
+      ],
+      "recordHref": "/places/ali-amjad-clock-keane-bridge",
+      "imageId": "keaneBridgeClock"
+    },
+    {
+      "key": "irabatiPanthashala",
+      "subject": "Irabati Panthashala",
+      "pillar": "Places",
+      "evidenceOnly": false,
+      "format": "JPEG",
+      "usages": [
+        {
+          "label": "Places Vault",
+          "href": "/places",
+          "context": "Vault card photograph"
+        },
+        {
+          "label": "Irabati Panthashala",
+          "href": "/places/irabati-panthashala",
+          "context": "Heritage place detail photograph"
+        },
+        {
+          "label": "Irabati Panthashala — edit preview",
+          "href": "/admin/heritage-records/irabati-panthashala/edit",
+          "context": "Existing record photograph; editing media is deferred"
+        },
+        {
+          "label": "Saved Heritage Registry",
+          "href": "/registry",
+          "context": "Shown only when its heritage record is bookmarked"
+        }
+      ],
+      "recordHref": "/places/irabati-panthashala",
+      "imageId": "irabatiPanthashala"
+    },
+    {
+      "key": "jaintapurMegaliths",
+      "subject": "Jaintapur Megaliths",
+      "pillar": "Places",
+      "evidenceOnly": true,
+      "format": "JPEG",
+      "usages": [
+        {
+          "label": "Add evidence preview",
+          "href": "/add",
+          "context": "Sample evidence, not a published heritage record"
+        }
+      ],
+      "imageId": "jaintapurMegaliths"
+    },
+    {
+      "key": "gopalMishtyGhor",
+      "subject": "Gopal Mishty Ghor",
+      "pillar": "Food",
+      "evidenceOnly": false,
+      "format": "PNG",
+      "usages": [
+        {
+          "label": "Explore",
+          "href": "/",
+          "context": "Pilot highlight photograph"
+        },
+        {
+          "label": "Food Vault",
+          "href": "/food",
+          "context": "Vault card photograph"
+        },
+        {
+          "label": "Gopal Mishty Ghor",
+          "href": "/food/gopal-mishty-ghor-sylhet",
+          "context": "Food candidate detail photograph"
+        },
+        {
+          "label": "Gopal Mishty Ghor — edit preview",
+          "href": "/admin/heritage-records/gopal-mishty-ghor-sylhet/edit",
+          "context": "Existing record photograph; editing media is deferred"
+        },
+        {
+          "label": "Saved Heritage Registry",
+          "href": "/registry",
+          "context": "Shown only when its heritage record is bookmarked"
+        }
+      ],
+      "recordHref": "/food/gopal-mishty-ghor-sylhet",
+      "imageId": "gopalMishtyGhor"
+    },
+    {
+      "key": "sylhetiDhamail",
+      "subject": "Sylheti Dhamail",
+      "pillar": "Culture",
+      "evidenceOnly": false,
+      "format": "JPEG",
+      "usages": [
+        {
+          "label": "Explore",
+          "href": "/",
+          "context": "Pilot highlight photograph"
+        },
+        {
+          "label": "Culture Vault",
+          "href": "/culture",
+          "context": "Vault card photograph"
+        },
+        {
+          "label": "Sylheti Dhamail Folk Dance",
+          "href": "/culture/sylheti-dhamail",
+          "context": "Culture detail photograph"
+        },
+        {
+          "label": "Sylheti Dhamail Folk Dance — edit preview",
+          "href": "/admin/heritage-records/sylheti-dhamail/edit",
+          "context": "Existing record photograph; editing media is deferred"
+        },
+        {
+          "label": "Saved Heritage Registry",
+          "href": "/registry",
+          "context": "Shown only when its heritage record is bookmarked"
+        }
+      ],
+      "recordHref": "/culture/sylheti-dhamail",
+      "imageId": "sylhetiDhamail"
+    },
+    {
+      "key": "sengKutSnem",
+      "subject": "Khasi Seng Kut Snem",
+      "pillar": "Culture",
+      "evidenceOnly": false,
+      "format": "JPEG",
+      "usages": [
+        {
+          "label": "Culture Vault",
+          "href": "/culture",
+          "context": "Vault card photograph"
+        },
+        {
+          "label": "Sylheti Dhamail Folk Dance",
+          "href": "/culture/sylheti-dhamail",
+          "context": "Related culture photograph"
+        },
+        {
+          "label": "Khasi Seng Kut Snem — edit preview",
+          "href": "/admin/heritage-records/khasi-seng-kut-snem/edit",
+          "context": "Existing record photograph; editing media is deferred"
+        },
+        {
+          "label": "Saved Heritage Registry",
+          "href": "/registry",
+          "context": "Shown only when its heritage record is bookmarked"
+        }
+      ],
+      "imageId": "sengKutSnem"
+    }
+  ]
+}

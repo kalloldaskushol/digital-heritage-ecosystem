@@ -1,0 +1,235 @@
+{
+  "checklist": [
+    "Record details have been examined.",
+    "Location information has been considered.",
+    "Supporting information has been reviewed.",
+    "Privacy and sensitive cultural information have been considered."
+  ],
+  "outcomes": [
+    "Recommend verification",
+    "Request more information",
+    "Unable to verify"
+  ],
+  "visibility": [
+    {
+      "value": "Public",
+      "description": "Intended for general public viewing."
+    },
+    {
+      "value": "Limited",
+      "description": "Intended for a defined audience; access rules are not configured."
+    },
+    {
+      "value": "Restricted",
+      "description": "Intended for controlled access to sensitive information."
+    },
+    {
+      "value": "Not Published",
+      "description": "Intended to remain outside public publication."
+    }
+  ],
+  "orderedRecordIds": [
+    "prithimpasha-zamindar-bari",
+    "gopal-mishty-ghor-sylhet",
+    "sylheti-dhamail",
+    "shah-jalal-dargah-complex",
+    "ali-amjad-clock-keane-bridge",
+    "irabati-panthashala",
+    "khasi-seng-kut-snem"
+  ],
+  "tags": [
+    {
+      "id": "historic-estates",
+      "pillar": "Places",
+      "fields": {
+        "name": "Historic Estates",
+        "banglaName": "",
+        "description": "Example label for historic residential estates."
+      },
+      "exampleRecordId": "prithimpasha-zamindar-bari",
+      "purpose": "ILLUSTRATIVE_TAG_ONLY"
+    },
+    {
+      "id": "sweet-shops",
+      "pillar": "Food",
+      "fields": {
+        "name": "Sweet Shops",
+        "banglaName": "",
+        "description": "Example label for exploring local sweet-shop candidates."
+      },
+      "exampleRecordId": "gopal-mishty-ghor-sylhet",
+      "purpose": "ILLUSTRATIVE_TAG_ONLY"
+    },
+    {
+      "id": "folk-dance",
+      "pillar": "Culture",
+      "fields": {
+        "name": "Folk Dance",
+        "banglaName": "",
+        "description": "Example label for traditional dance practices."
+      },
+      "exampleRecordId": "sylheti-dhamail",
+      "purpose": "ILLUSTRATIVE_TAG_ONLY"
+    }
+  ],
+  "activity": [
+    {
+      "actor": "Example reviewer",
+      "time": "Illustrative time",
+      "purpose": "ILLUSTRATIVE_ACTIVITY_ONLY",
+      "key": "record-edit",
+      "action": "Record edit example",
+      "category": "Record Edits",
+      "pillar": "Places",
+      "target": {
+        "kind": "record",
+        "label": "Prithimpasha Zamindar Bari",
+        "titleBangla": "পৃথিমপাশা জমিদার বাড়ি",
+        "location": "Prithimpasha, Kulaura, Moulvibazar",
+        "recordHref": "/places/prithimpasha-zamindar-bari",
+        "editHref": "/admin/heritage-records/prithimpasha-zamindar-bari/edit"
+      },
+      "changes": [
+        {
+          "field": "Short Description",
+          "current": "Example current description for a record edit.",
+          "proposed": "Example proposed description for review."
+        },
+        {
+          "field": "Visitor Etiquette",
+          "current": "Example current visitor guidance.",
+          "proposed": "Example proposed visitor guidance for review."
+        }
+      ],
+      "note": "Example note explaining a proposed wording change."
+    },
+    {
+      "actor": "Example reviewer",
+      "time": "Illustrative time",
+      "purpose": "ILLUSTRATIVE_ACTIVITY_ONLY",
+      "key": "contribution-review",
+      "action": "Contribution review example",
+      "category": "Contribution Reviews",
+      "pillar": "Places",
+      "target": {
+        "kind": "sample-contribution",
+        "label": "Example place contribution",
+        "sampleHref": "/admin/review-queue/example-place"
+      },
+      "changes": [],
+      "note": "Example note explaining how a contribution could be reviewed. No decision has been saved."
+    },
+    {
+      "actor": "Example reviewer",
+      "time": "Illustrative time",
+      "purpose": "ILLUSTRATIVE_ACTIVITY_ONLY",
+      "key": "request-changes",
+      "action": "Request-changes example",
+      "category": "Contribution Reviews",
+      "pillar": "Culture",
+      "target": {
+        "kind": "sample-contribution",
+        "label": "Example cultural contribution",
+        "sampleHref": "/admin/review-queue/example-culture"
+      },
+      "changes": [],
+      "note": "Example note requesting clarification of a culture contribution. No request has been sent."
+    }
+  ],
+  "pilotAreas": {
+    "Sylhet": [
+      "Sylhet Sadar",
+      "Jaintiapur"
+    ],
+    "Moulvibazar": [
+      "Kulaura"
+    ]
+  },
+  "permissions": [
+    "Review contributions",
+    "Maintain heritage records",
+    "Review media",
+    "Review verification",
+    "Manage publication visibility",
+    "Manage tags"
+  ],
+  "requests": [
+    {
+      "id": "applicant-a",
+      "name": "Example Applicant A",
+      "background": "Local heritage enthusiast",
+      "motivation": "Interested in helping document local heritage.",
+      "scope": {
+        "district": "Sylhet",
+        "upazila": "Sylhet Sadar"
+      },
+      "purpose": "ILLUSTRATIVE_ACCESS_REQUEST_ONLY"
+    },
+    {
+      "id": "applicant-b",
+      "name": "Example Applicant B",
+      "background": "Community volunteer",
+      "motivation": "Interested in supporting community heritage contributions.",
+      "scope": {
+        "district": "Sylhet",
+        "upazila": "Jaintiapur"
+      },
+      "purpose": "ILLUSTRATIVE_ACCESS_REQUEST_ONLY"
+    },
+    {
+      "id": "applicant-c",
+      "name": "Example Applicant C",
+      "background": "Heritage researcher",
+      "motivation": "Interested in researching local heritage places.",
+      "scope": {
+        "district": "Moulvibazar",
+        "upazila": "Kulaura"
+      },
+      "purpose": "ILLUSTRATIVE_ACCESS_REQUEST_ONLY"
+    }
+  ],
+  "administrators": [
+    {
+      "id": "administrator-a",
+      "name": "Example Administrator A",
+      "scope": {
+        "district": "Sylhet",
+        "upazila": "Sylhet Sadar"
+      },
+      "permissions": [
+        "Review contributions",
+        "Maintain heritage records"
+      ],
+      "access": "Active",
+      "purpose": "ILLUSTRATIVE_ADMINISTRATOR_ONLY"
+    },
+    {
+      "id": "administrator-b",
+      "name": "Example Administrator B",
+      "scope": {
+        "district": "Sylhet",
+        "upazila": "Jaintiapur"
+      },
+      "permissions": [
+        "Review contributions",
+        "Maintain heritage records"
+      ],
+      "access": "Active",
+      "purpose": "ILLUSTRATIVE_ADMINISTRATOR_ONLY"
+    },
+    {
+      "id": "administrator-c",
+      "name": "Example Administrator C",
+      "scope": {
+        "district": "Moulvibazar",
+        "upazila": "Kulaura"
+      },
+      "permissions": [
+        "Review contributions",
+        "Maintain heritage records"
+      ],
+      "access": "Suspended",
+      "purpose": "ILLUSTRATIVE_ADMINISTRATOR_ONLY"
+    }
+  ]
+}

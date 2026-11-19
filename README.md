@@ -1,31 +1,231 @@
-# Digital Heritage Ecosystem — private cloud workspace
+# Digital Heritage Ecosystem — Flutter prototype
 
-This repository moves development off the laptop. Flutter is editable; the bilingual Next.js application is included only as the existing visual/behavioral reference.
+## Repository and development status
 
-| Folder | Role |
-| --- | --- |
-| `digital-heritage-flutter/` | Canonical Android-first bilingual prototype |
-| `digital-heritage-app-bilingual/` | Frozen design/content reference; not a second development project |
-| `scripts/cloud/` | Setup, verification and Android tooling |
-| `NEXT_TASK.md` | Approved next delivery: Part 4B |
-| `CLOUD_SETUP.md` | One-time Codex Cloud setup and private APK builds |
+- Canonical Flutter repository: `kalloldaskushol/digital-heritage-ecosystem`, branch `main`. The current Flutter project is now the repository root; the former combined Next.js/Flutter cloud layout remains in Git history, not in the current source tree.
+- Flutter product development is paused while the Next.js application and Supabase backend are completed. This repository separation does not resume Flutter implementation or connect a backend.
+- Clone as `digital-heritage-flutter` to retain existing tool-folder guards. `flutter pub get`, normal analysis/tests and app builds use this project. Historical comparison/import scripts still require the local sibling Next.js reference; older evidence-audit scripts may require backups or build reports that were intentionally not uploaded. They are not standalone CI checks.
+- Dependencies, build output, local environment files, Android signing keys and generated reports are not source deliverables. No cloud workflow or emulator job is launched by this repository move. Existing prototype-media release blocking remains in force.
 
-The initial copy contains the current uncommitted source, lockfiles, tests, 166 golden PNGs, photographs, fonts and attribution files. Dependencies, SDKs, build caches, APKs, reports, machine-specific paths, credential files, Git history and backups are excluded. `source-snapshot.json` records the copy's SHA-256 hashes; the original Windows projects were not edited.
+Android-first bilingual Flutter migration of the Sylhet pilot. Parts 1–3 cover Explore, Places, Food, Culture, six dossiers, Add, Image Credits and the citizen workspace. Part 4A adds the disconnected Admin Dashboard, Review Queue and fictional Submission Review preview. Part 4B adds the Heritage Records directory and local Edit Record preview. The two Next.js applications and all Stitch exports remain unchanged; `digital-heritage-app-bilingual` is the current design/content reference.
 
-## Start remotely
+## Language and local state
 
-Create a Codex environment for this private GitHub repository, follow `CLOUD_SETUP.md`, and publish the environment only after reviewing its setup checks. Then start the Part 4B task in **Work in > Cloud**. An uploaded repository alone does not move an existing local chat into the cloud.
+- Choose বাংলা or English immediately on cold launch/full web reload. No custom splash, timed sequence, or stored language preference is used.
+- The shared footer changes language on the current route without replacing the router or clearing screen state. User edits and restored drafts stay literal.
+- ARB files and Flutter-generated typed messages live in `lib/l10n/`; `tool/sync_bilingual_reference.mjs` is a one-way reference importer, not a runtime dependency.
+- Both languages are searchable regardless of the selected display language. Bangla wording remains a review draft.
+- Invalid saved JSON is preserved. Autosave does not replace it; manual Save Offline Draft or Reset is an explicit replacement action. Storage failures are reported rather than claiming success.
+- OS file-selection cancellation/unsupported selection leaves existing attachments untouched. Attachments are memory-only and limited to three.
+- All citizen vaults share local bookmarks under `digital-heritage-saved-heritage-v1`, using `{version: 1, ids: [...]}` with language-independent IDs. Late restores merge early user changes; failed storage keeps the session usable. Reads do not delete corrupt stored values; an explicit bookmark change replaces them.
+- Dossiers are an immutable, ID-keyed collection of typed place, food and culture records. Related records navigate only when a migrated dossier exists; Seng Kut Snem and Jaintapur Rajbari still show later-step feedback. No missing chronology or coordinates are invented.
 
-```bash
-bash scripts/cloud/setup.sh --with-reference
-source .cloud-tools/env.sh
-bash scripts/cloud/check.sh
+## Prototype boundaries
+
+- All heritage descriptions are non-authoritative fixture data.
+- There is no backend, authentication, map provider, database, real GPS, upload, or publication workflow.
+- Contribution drafts are stored locally under `digital-heritage-contribution-draft-v1`; attachments remain in memory only.
+- Six photographs are prototype-only and block a public production release.
+
+## Routes
+
+- `/` Explore
+- `/places` Places Vault
+- `/places/prithimpasha-zamindar-bari` source-reviewed prototype dossier
+- `/places/shah-jalal-dargah-complex`
+- `/places/ali-amjad-clock-keane-bridge`
+- `/places/irabati-panthashala` (no coordinate-copy control: coordinates remain unconfirmed)
+- `/food` and `/food/gopal-mishty-ghor-sylhet` (Under Review candidate)
+- `/culture` and `/culture/sylheti-dhamail` (Source Review Pending)
+- `/add` and `/add?mode=report` local contribution flow
+- `/image-credits` media register
+- `/registry` Saved Heritage: shared device bookmarks, bilingual search, category filters and removal
+- `/my-submissions` the actual local draft, read-only summary and editing handoff (no fabricated submissions)
+- `/submission-status` disconnected tracking and a separately labelled illustrative review/publication journey
+- `/profile` citizen workspace links, with no invented identity or account statistics
+- `/auth` in-memory Sign In/Register validation previews; no authentication occurs
+- `/request-admin` in-memory request/summary preview; no request is sent and no permissions change
+- `/admin` disconnected Admin Dashboard, with unavailable counts and no assigned scope
+- `/admin/review-queue` disconnected queue; `?preview=samples` explicitly opens three illustrative examples
+- `/admin/review-queue/example-place`, `/example-food` and `/example-culture` fictional review examples, not citizen submissions
+- `/admin/heritage-records` seven non-authoritative pilot records with bilingual search and pillar/area/content-status filters
+- `/admin/heritage-records/:recordId/edit` in-memory editing preview; no record is saved or published
+
+Both `/places/jaintapur-megalithic-tombs` and `/places/jaintiapur-megalithic-tombs` redirect to the canonical dossier. Unknown URLs use a branded fallback. Native review deep links use `digitalheritage://app/add?mode=report` (or another migrated path).
+
+## Local review
+
+```powershell
+flutter pub get
+flutter gen-l10n
+flutter run -d emulator-5554
+# Alternative browser review:
+flutter build web --release --no-web-resources-cdn --no-wasm-dry-run
+node tool/serve_web.mjs 5001
 ```
 
-For APKs, the **Flutter private cloud checks and build** GitHub Actions workflow is manual-only. After it succeeds, its private artifact contains a normal debug APK and web review build. Optional native integration needs an appropriate KVM-enabled runner. No workflow runs just because this source is pushed.
+Review URL: `http://localhost:5001`. The Next.js reference stays on port 3001. API 36 AVD: `Digital_Heritage_API_36` (Pixel 7, Google APIs x86_64). The debug APK is generated at `build/app/outputs/flutter-apk/app-debug.apk`; it is for private prototype review, not public distribution.
 
-## Boundaries
+## Verification
 
-Private/local prototype only. No backend, real account access, maps, server submissions or public publication. Six photographs are prototype-only: release-mode media validation must fail until licensed/replaced. Cloud work must not change those classifications.
+```powershell
+dart format --output=none --set-exit-if-changed .
+flutter analyze
+flutter test
+dart run tool/check_localizations.dart
+dart run tool/check_media_rights.dart
+dart run tool/check_media_rights.dart --release # expected to fail
+flutter build web --release --no-web-resources-cdn --no-wasm-dry-run
+flutter build apk --debug
+flutter test integration_test/app_test.dart -d emulator-5554
+# Rebuild the normal APK after integration_test replaces the test target.
+flutter build apk --debug --target lib/main.dart
+```
 
-The last Windows delivery passed 506 unit/widget/golden tests and four Android integration tests. Cloud/Linux results must be established separately; existing Windows evidence is not passed off as cloud evidence.
+Verified toolchain: Flutter 3.47.9 / Dart 3.13.7, Java 17, Android API 36. Existing package versions were retained apart from SDK-required localization dependencies/transitive compatibility updates.
+
+`tool/capture_parity.mjs --full` captures both apps in isolated Playwright browsers at 390, 540, 820 and 1280 pixels, in both languages; mobile captures include top/middle/bottom. It uses the reference app's already-installed Playwright package, without editing that app. `tool/smoke_bilingual_web.mjs` checks real reloads, deep URLs and redirects. Widget tests additionally cover 320px and 130%/200% text. Goldens are regression candidates for review, not a claim of teacher approval or exact cross-renderer pixel equality.
+
+For Part 2 use `node tool/capture_parity.mjs --part2 --full`, `node tool/smoke_part_two.mjs`, and `node tool/verify_part_two.mjs`. Part 2 captures/logs are separate from the preserved Part 1 evidence. The 38 existing Part 1 goldens are unchanged; 36 additional Part 2 regression captures cover both languages, mobile top/middle/bottom and representative wider layouts. The full suite includes 233 unit/widget/golden tests plus two Android integration tests. Android file cancellation and launcher failure are injected at the platform boundary in integration tests; local storage and navigation run on the actual API 36 emulator.
+
+Before edits, 121 source/asset/configuration files were backed up to the sibling `digital-heritage-flutter-backup-20261103-213134`, with SHA-256 manifests. The pre-migration baseline had 17 golden mismatches after refreshing stale SDK package metadata; those were not treated as approved visual references.
+
+Before Part 2, 162 Flutter source/asset/configuration files were copied to `digital-heritage-flutter-backup-part2-20261112-210348`, with source and Next.js-reference SHA-256 manifests. All nine photographs and their rights classifications are retained.
+
+## Part 3 citizen workspace
+
+The six citizen routes above reuse the existing repository, nine photographs, bilingual dictionaries, bookmark key and contribution draft format. The registry projects the seven savable pilot records, rather than creating another record collection. Seng Kut Snem remains a deferred dossier.
+
+Draft reads do not create or replace a draft. Successful Add saves refresh the workspace; corrupt/unavailable storage has a distinct recoverable notice. Draft titles, landmarks, descriptions and bearer names remain literal user input in both languages. Attachments are not restored from drafts. Continuing editing replaces the workspace route instead of stacking a second stale Add form.
+
+The status preview is not linked to the saved draft: review outcomes are alternatives, approval is separate from publication, and no tracking IDs, reviewers, dates or decisions are invented. Profile is navigation-only. Account inputs stay in screen memory and are cleared after a valid simulated action or mode change. Language changes retain inputs and validation; leaving through workspace navigation discards form previews. Admin scope is limited to Sylhet Sadar/Jaintiapur in Sylhet and Kulaura in Moulvibazar; changing district clears the dependent upazila. Experience & Motivation is intentionally absent. Nothing is sent, authenticated, granted or published.
+
+Part 3 verification commands:
+
+```powershell
+node tool/capture_parity.mjs --part3 --full
+node tool/smoke_part_three.mjs
+node tool/verify_part_three.mjs
+```
+
+Part 3 evidence lives in `build/parity-part3/` and `build/part3-*.log`. All 74 pre-existing goldens remain unchanged; 50 additional regression candidates cover the six screens in both languages, mobile top/middle/bottom, wider layouts, populated collections/drafts and alternate form/workflow views. They are review artifacts, not a claim of exact cross-renderer pixel equality or user approval. The current suite has 370 unit/widget/golden tests and three Android integration tests; browser smoke checks use fresh isolated Chromium and UI-only setup, not the user's browser or stored data.
+
+Before Part 3, 276 Flutter files were backed up to sibling `digital-heritage-flutter-backup-part3-20261112-222830`, together with a hash manifest for 363 Next.js reference files. No existing golden was regenerated to hide a difference.
+
+Beyond the three Part 4A screens below, administrative workspaces, maps, real account access and server services remain deferred. Unmigrated Admin/Super Admin links show localized later-step feedback instead of opening broken routes. No content verification or media permission status is upgraded by this migration.
+
+## Part 4A administrative review preview
+
+Profile's Admin Workspace Preview opens `/admin`; this is navigation, not an access grant. The shared administrative chrome uses a mobile menu and a 240px desktop sidebar. Citizen navigation and layouts are unchanged. Heritage Records now opens Part 4B below; other unmigrated administrative destinations remain localized later-step feedback.
+
+The dashboard is disconnected: there are no invented users, assigned areas, live counts, activity events or permissions. Its Review Queue starts disconnected too. Only an explicit **View illustrative samples** action enables the three example place/food/culture contributions. English/Bangla search, pillar/status/area filters and clear/empty states operate on those immutable examples. Specific upazila filters do not fabricate locally assigned samples.
+
+`assets/data/admin_review_preview.json` is separate from citizen fixtures. `AdminReviewRepository` and its fixture implementation decode typed examples with `ILLUSTRATIVE_WORKFLOW_ONLY` and `NON_AUTHORITATIVE_PROTOTYPE` invariants. No administrative screen reads or writes citizen drafts/bookmarks. The one-way importer copies the reference examples without modifying either Next.js app.
+
+Submission Review provides photo/audio **placeholder disclosures**, not documentary evidence, an optional checklist, literal reviewer notes and approve/request-changes/reject previews. Request Changes and Reject require a nonblank reason. Confirmation is cancellable; confirming creates an immutable in-memory result snapshot only. Editing restores the same notes/checks; language switches retain them. Leaving/reloading discards the preview. Original example statuses, citizen submissions, heritage verification, publication and permissions never change. Unknown example URLs have an accessible unavailable state and a safe queue link.
+
+Part 4A verification commands:
+
+```powershell
+node tool/capture_parity.mjs --part4a --full
+node tool/smoke_part_four_a.mjs
+node tool/verify_part_four_a.mjs
+```
+
+Evidence lives in `build/parity-part4a/` and `build/part4a-*.log`. The existing 124 golden files remain unchanged; 42 additional Part 4A regression candidates cover both languages, mobile top/middle/bottom, representative wider layouts, menu/evidence/confirmation dialogs and all three decision outcomes. These captures support visual review, not a claim of exact cross-renderer pixel equality or user approval. Automated layouts additionally cover 320px, 130%/200% text, keyboard insets and desktop scaling.
+
+The full suite has 506 unit/widget/golden tests and four Android integration tests. The new integration flow runs on the actual API 36 emulator and checks native back, evidence cancellation, required reasons, Bangla switching, decision confirmation and unchanged raw citizen storage. Isolated browser smoke checks verify reloads, direct/query routes, search preservation, evidence/decision dialogs and no non-GET submissions. Builds and prototype media checks pass; the public-release media check remains intentionally blocked by six prototype-only photographs.
+
+Before Part 4A, 255 Flutter source/asset/configuration/test files were backed up to sibling `digital-heritage-flutter-backup-part4a-20261116-145938`, with SHA-256 manifests for that baseline and 363 Next.js reference files. The verifier also checks that all nine photographs, citizen fixture data, media metadata and all pre-existing goldens retain their baseline hashes.
+
+## Part 4B Heritage Records and Edit Record preview
+
+Dashboard and workspace-menu links now open `/admin/heritage-records`. The immutable `AdminRecordsCatalog` projects the same seven Places/Food/Culture records as the bilingual reference into `assets/data/admin_heritage_records.json`. This is not a live administrative registry. Content statuses (`Source Reviewed`, `Source Review Pending`, `Under Review`) remain distinct from contribution-review decisions. Mobile cards and the desktop table share bilingual search, pillar/area/status filters, result counts and clear/empty states. Available dossiers open their existing citizen routes; Khasi Seng Kut Snem provides localized later-step feedback.
+
+Each record has an ID-keyed editing route. Eight literal fields are editable: English/Bangla titles, short description, historical context, access hours, site conditions, visitor etiquette and descriptive alt text. Only English title and short description are required. Pillar, location, content status, photograph and media rights are read-only; missing guidance starts blank. Gopal retains `contain`; other registered photographs retain their reference crops.
+
+These new screens opt into the reference's quiet parchment credits/language footer. Mobile editing reserves footer space around the fixed actions and hides the preview icon below 640px, as the reference CSS does. Existing citizen and Part 4A footers remain unchanged.
+
+Preview Changes compares raw strings, including whitespace and cleared optional fields. The optional change note stays literal. A cancellable confirmation shows an immutable snapshot; Confirm Local Preview displays it in screen memory only. Back to Editing restores inputs. Cancel, leaving or reloading discards the proposal. Language changes preserve inputs, validation and active filters. Unknown IDs and fixture-read failures have recoverable states. Validation focus is restored after a committed blur frame so Flutter web's semantic input bridge remains connected. No administrative screen reads or writes citizen drafts/bookmarks, changes a fixture, alters media credits, changes a queue status or grants permissions.
+
+Part 4B verification commands:
+
+```powershell
+node tool/capture_parity.mjs --part4b --full
+node tool/capture_record_states.mjs
+node tool/smoke_part_four_b.mjs
+node tool/verify_part_four_b.mjs
+```
+
+Evidence is under `build/parity-part4b/` and `build/part4b-*.log`. Comparisons cover both languages at 390, 540, 820 and 1280px, with mobile top/middle/bottom views and additional confirmation/result captures. Forty new regression candidates cover directory/editor states, Food/Culture variants, empty results, validation, confirmation and results. The original 166 goldens remain unchanged. These artifacts support review; they do not claim exact cross-renderer pixel equality or user approval. Layout tests also cover 320px, 130%/200% text, keyboard insets and enlarged tablet/desktop views.
+
+The suite has 592 unit/widget/golden tests, including 46 record-specific checks, plus five Android integration flows. The API 36 flow covers bilingual record search/editing, validation, native-back confirmation cancellation, a local result, returning to editing, discarding changes, unchanged fixtures and unchanged raw citizen storage. Isolated-browser checks verify actual web typing after validation, switching both languages, Escape cancellation, confirmation, reload/direct routes, unavailable dossiers, no non-GET submissions and no remote image requests. The final normal APK is rebuilt after integration tests; the web review bundles its engine resources locally. The prototype media check passes; public release remains intentionally blocked by six prototype-only photographs.
+
+Before Part 4B, 304 Flutter files were backed up to sibling `digital-heritage-flutter-backup-part4b-20261119`, together with hashes of 361 Next.js-reference files. The final verifier checks those references, the existing goldens, all nine photographs, citizen data, media metadata and review examples. The separate cloud repository is not modified or pushed in this local delivery. Media Library and other administrative work remain deferred for the next review step.
+
+## Part 4C — Media Library (local, read-only)
+
+`/admin/media-library` and `/admin/media-library/:mediaKey` now use the bilingual Next.js Media Library as their presentation and behavior reference. The existing Dashboard tool and workspace navigation open the gallery. Other administrative destinations still give localized later-step feedback.
+
+The register is a typed, immutable projection of the nine existing credited photographs. `assets/data/admin_media_library.json` is imported one-way from the reference by `tool/sync_bilingual_reference.mjs`; it contains subject/pillar/format and actual usage destinations, not uploads or accession claims. Photographs resolve through the unchanged image manifest. The repository validates registered IDs, complete coverage, unique local usage links and supported formats; load failures offer retry, and unknown media keys have branded recovery.
+
+Both languages support subject/alt-text search, composable pillar filters, clear/empty states, opening-language selection, direct URLs with queries, and in-memory language switching. Native/browser back from a pushed detail retains gallery search and filters. The explicit Back to Media Library action opens the default gallery, as in Next.js. Library photographs use 250px contain frames; details use 290px contain frames, preserving the full existing image. The reference intentionally uses a single mobile-derived column at every width, capped at 620px including padding, with the existing adaptive workspace header/sidebar and quiet credits/language footer.
+
+Details show the existing subject, pillar, format, descriptive alt text and actual Used In links, including edit previews. Evidence-only imagery, conditional bookmark uses and related-record photographs are distinguished from built dossiers. Dedicated heritage records and Image Credits are linked where available. This does not verify a heritage record, grant administrative access or change a caption, alt text, file, credit, status or rights classification. Although local caption editing was initially suggested, the approved Next.js reference explicitly defers media editing; this delivery preserves that boundary. No upload controls, replacements, storage writes or backend requests are introduced.
+
+Before editing, 354 Flutter source/asset/test files were backed up in sibling `digital-heritage-flutter-backup-part4c-20261119`, with hashes of 361 read-only Next.js-reference files. The verification audit also checks the original 206 golden images, all nine photographs, citizen fixture data, media metadata, administrative records and review examples. No cloud repository changes or pushes are part of this delivery.
+
+Part 4C QA commands:
+
+```powershell
+flutter test test/admin_media_test.dart
+flutter test
+node tool/capture_parity.mjs --part4c --full
+node tool/smoke_part_four_c.mjs
+node tool/verify_part_four_c.mjs
+```
+
+Evidence is generated under `build/parity-part4c/` and `build/part4c-*`. New Part 4C regression candidates are separate from all existing goldens and are not a claim of user approval or exact cross-renderer pixel equality. Widget checks cover both languages, all nine detail routes, safe recovery, immutable data, navigation, bilingual search, storage isolation, 320–1280px layouts and 100%/130%/200% text. The Android integration flow exercises real text input, language/filter preservation, native back and dossier navigation. Prototype-media checks retain the public-release blocker for six prototype-only photographs.
+
+Review Media Library before beginning the next administrative migration slice (Verification Manager).
+
+Final Part 4C checks: 690 unit/widget/golden tests, including 62 media-specific tests and 36 new regression candidates; six Android integration flows; clean formatting and analysis; 1,551 matched localization messages; local-engine web release and normal `lib/main.dart` debug APK builds. The normal APK was installed and cold-deep-linked to Media Library on the API 36 emulator. Browser smoke passed without page errors, non-GET submissions or remote image requests. The 64 comparison cases cover both languages at 390/540/820/1280px, and all 16 mobile comparisons confirm distinct top/middle/bottom scroll captures. Final machine-readable evidence is `build/part4c-verification.json`; the release-mode media check intentionally fails while the six prototype-only photographs remain.
+
+## Remaining eight steps — administrative prototype migration
+
+The seven remaining management areas are implemented together, followed by the eighth step of cross-app regression and packaging. Next.js, Stitch exports and master documents remain read-only. The source backup for this delivery is sibling `digital-heritage-flutter-backup-remaining-20261119`: 399 files plus hashes for 361 Next.js reference files. No cloud repository or GitHub push is involved.
+
+| Area | Review routes | Local behavior |
+| --- | --- | --- |
+| Verification Manager | `/admin/verification`, `/admin/verification/:recordId` | Seven pilot records, bilingual search/pillar/status filters, optional four-part checklist and notes, three explicit proposed outcomes, inline summary and confirmation. Nothing officially verifies a record. |
+| Status Manager | `/admin/status`, `/admin/status/:recordId/publication` | Four publication-visibility proposals, no initial selection, optional notes, inline preview. Content status, contribution approval and publication remain separate. |
+| Tags Manager | `/admin/tags`, `/admin/tags/:tagId` | Three illustrative tags, search/pillar filters, raw-string edit comparison, new-tag bottom sheet, validation, cancel/edit/confirmation. No tag is created or assigned. |
+| Activity & Audit | `/admin/activity-audit`, `/admin/activity-audit/:exampleKey` | Three static examples, category/search filters, read-only comparison and links to actual pilot/sample screens. Viewing previews never manufactures an audit event. |
+| Super Admin Dashboard | `/super-admin` | Unavailable live counts, access-management notice, directory links and access principles. Not a permission grant. |
+| Admin Access Requests | `/super-admin/requests`, `/super-admin/requests/:exampleId` | Three illustrative applicants. Approval requires an explicitly selected pilot district/upazila; requested scope is not assumed. Rejection skips hidden scope controls. No permissions are automatically checked. |
+| Administrators | `/super-admin/administrators`, `/super-admin/administrators/:exampleId` | Three example baselines, scope/permission/access-status comparisons, no-op detection, immutable snapshots and confirmation. Notes alone are not an access change. |
+
+`FixtureAdminExamplesRepository` decodes `assets/data/administration_examples.json`, imported one-way from the bilingual reference. It validates IDs, classifications, local target links, pilot scopes, permission choices and coverage against the existing typed record/media catalog. Access snapshots canonicalize permissions in policy-display order. Controllers remain above layout and locale changes: user-entered values are never translated. Notes are trimmed for workflow summaries, but access/tag edit strings retain the reference's literal behavior. Search works across English and Bangla independently of the display language.
+
+All new routes retain opening-language selection, direct URLs/query parameters, recoverable unknown-ID/load-error states, accessible labeled controls, keyboard dismissal, native-back/modal cancellation and the shared language footer. Access actions remain visible without covering scrollable content; large text and keyboard layouts reflow safely. Super Admin uses the reference's centered 620px layout; administrative screens retain the adaptive workspace shell. No management feature reads or writes citizen drafts/bookmarks or changes a fixture, media credit, publication status, access policy or live queue.
+
+Local review starts at `http://localhost:5001/admin` or `http://localhost:5001/super-admin` after `node tool/serve_web.mjs 5001`. The normal Android artifact is `build/app/outputs/flutter-apk/app-debug.apk`; it must be rebuilt from `lib/main.dart` after integration tests, which temporarily build a test-listener APK.
+
+QA tools for the complete slice:
+
+```powershell
+flutter test test/administration_test.dart
+flutter test
+node tool/capture_parity.mjs --remaining --full
+node tool/smoke_remaining.mjs
+node tool/review_remaining.mjs
+node tool/verify_remaining.mjs
+```
+
+Evidence lives under `build/parity-remaining/` and `build/remaining-*`. New golden candidates are separate from all 242 earlier baseline images. The comparison matrix covers 13 route types, both languages and 390/540/820/1280px, with distinct mobile top/middle/bottom views. Additional automated layouts exercise 320px, 130%/200% text and keyboard insets. The new Android flows check verification/publication/tag previews, approval scope, permission diffs, language/native back and unchanged citizen storage; earlier Android flows are retained. New goldens support regression review, not user approval or exact cross-renderer pixel equality. The machine-readable verifier checks current-build provenance, protected-reference hashes, photographs, fixtures, regression results and normal APK launch.
+
+This completes the planned prototype UI areas, not a production backend. Authentication, real authorization, submission services, maps, authoritative verification/publication and real audit logging remain deferred. The nine-photo register remains three cleared and six prototype-only, and public release is intentionally blocked by the media-rights validator.
+
+Final regression results for this slice: 936 unit/widget/golden tests, including 134 new workflow checks and 112 new golden candidates, plus eight passing API 36 Android integration flows. Formatting and static analysis are clean, and 1,565 English/Bangla messages match. All 208 comparison cases completed without reported browser errors; all 52 mobile cases confirm distinct top/middle/bottom views. The web interaction smoke check passed with no non-GET submissions or remote image requests. SHA-256 checks confirm all 361 Next.js reference files and all 242 earlier golden files are unchanged. Build, artifact-launch, photograph/fixture-preservation and prototype/release-rights evidence is recorded by `tool/verify_remaining.mjs` in `build/remaining-verification.json`.
+
+The installed Flutter tool reports Gradle/AGP/Kotlin compatibility/deprecation warnings during the successful debug build. Those existing Android project versions were not changed as part of this UI migration.

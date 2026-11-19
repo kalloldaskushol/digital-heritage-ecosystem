@@ -1,0 +1,171 @@
+{
+  "records": [
+    {
+      "id": "prithimpasha-zamindar-bari",
+      "pillar": "Places",
+      "area": "Kulaura",
+      "location": "Prithimpasha, Kulaura, Moulvibazar",
+      "district": "Moulvibazar",
+      "upazila": "Kulaura",
+      "locality": "Prithimpasha",
+      "status": "Source Reviewed",
+      "imageFit": "cover",
+      "href": "/places/prithimpasha-zamindar-bari",
+      "dataStatus": "NON_AUTHORITATIVE_PROTOTYPE",
+      "fields": {
+        "title": "Prithimpasha Zamindar Bari",
+        "titleBangla": "পৃথিমপাশা জমিদার বাড়ি",
+        "description": "Also known as Prithimpasha Nawab Bari, this living zamindari-era estate includes residential buildings, an ornate imambara, a mosque, and a large pond with masonry ghats.",
+        "historicalContext": "Prithimpasha Zamindar Bari, also known as Prithimpasha Nawab Bari, is a historic residential estate in Prithimpasha Union, Kulaura. The complex is associated with a zamindar family prominent in greater Sylhet during the British period; sources differ on its earliest chronology, so no single founding year is asserted here.\n\nThe compound remains an occupied family residence. Its surviving ensemble includes residential buildings, a mosque, a Shia imambara, a large pond and masonry ghats. Muharram and Ashura observances connect the architecture to continuing religious and community practice.",
+        "visitingHours": "No fixed public hours; prior permission advised",
+        "conditions": "Residential compound with lawn, masonry paths and pond-side ghats",
+        "etiquette": "Request permission before entering, respect the private inner quarters, dress appropriately around religious spaces, and obtain consent before photographing residents or ceremonies.",
+        "alt": "White heritage building with arched verandas and a red roof at Prithimpasha Zamindar Bari"
+      },
+      "imageId": "prithimpashaZamindarBari"
+    },
+    {
+      "id": "shah-jalal-dargah-complex",
+      "pillar": "Places",
+      "area": "Sylhet Sadar",
+      "location": "Dargah Mahalla, Sylhet Sadar",
+      "district": "Sylhet",
+      "upazila": "Sylhet Sadar",
+      "locality": "Dargah Mahalla",
+      "status": "Source Reviewed",
+      "imageFit": "cover",
+      "href": "/places/shah-jalal-dargah-complex",
+      "dataStatus": "NON_AUTHORITATIVE_PROTOTYPE",
+      "fields": {
+        "title": "Shah Jalal Dargah Complex",
+        "titleBangla": "হযরত শাহজালাল (র.)-এর দরগাহ",
+        "description": "An active shrine and mosque complex in central Sylhet associated with the fourteenth-century Sufi saint Shah Jalal and visited throughout the year.",
+        "historicalContext": "The dargah in central Sylhet is associated with Shah Jalal, the Sufi figure linked in historical and official regional accounts to Sylhet in the early fourteenth century. His shrine became an enduring reference point in the religious and cultural memory of the region, although sources differ on parts of his biography and chronology.\n\nThe hilltop complex is centred on Shah Jalal's tomb and includes active prayer and visitor spaces. Government tourism records describe it as a year-round place of pilgrimage. Stories about miraculous objects, animals and events remain important community traditions, but this prototype treats them as belief and folklore rather than independently verified history.",
+        "visitingHours": "Active religious site; confirm access locally before visiting",
+        "conditions": "Busy hilltop shrine and mosque complex with steps and courtyards",
+        "etiquette": "Dress respectfully, keep prayer areas clear, follow instructions from site caretakers, and obtain consent before photographing people, worship or restricted spaces.",
+        "alt": "Blue-and-white entrance building at the Shah Jalal Dargah complex beneath palm trees"
+      },
+      "imageId": "shahJalalDargah"
+    },
+    {
+      "id": "ali-amjad-clock-keane-bridge",
+      "pillar": "Places",
+      "area": "Sylhet Sadar",
+      "location": "Surma Riverfront, Sylhet Sadar",
+      "district": "Sylhet",
+      "upazila": "Sylhet Sadar",
+      "locality": "Surma Riverfront",
+      "status": "Source Reviewed",
+      "imageFit": "cover",
+      "href": "/places/ali-amjad-clock-keane-bridge",
+      "dataStatus": "NON_AUTHORITATIVE_PROTOTYPE",
+      "fields": {
+        "title": "Ali Amjad's Clock & Keane Bridge",
+        "titleBangla": "আলী আমজাদের ঘড়ি ও কীন ব্রিজ",
+        "description": "Historic river gateway commissioned by Zamindar Ali Amjad Khan, exemplifying late 19th-century municipal iron engineering.",
+        "historicalContext": "Ali Amjad's Clock is a nineteenth-century clock tower beside Chandnighat on the north bank of the Surma River. Government and published accounts consistently date it to 1874 and connect it with the Prithimpasha zamindar family. They differ on whether Ali Amjad Khan or his father, Ali Ahmed Khan, initiated the structure, so this prototype records the disagreement rather than assigning a definitive patron.\n\nKeane Bridge belongs to a later chapter of the riverfront. Construction began in the 1930s, and the iron-and-steel bridge opened in 1936, named after Michael Keane, then governor of Assam. It linked the two sides of Sylhet across the Surma, was damaged during the 1971 Liberation War, and underwent post-war repair and reconstruction, including work completed in 1977.",
+        "visitingHours": "Open riverfront setting; confirm current bridge access locally",
+        "conditions": "Busy urban riverfront with bridge approaches, steps and mixed traffic",
+        "etiquette": "Use designated pedestrian space, follow current traffic and maintenance restrictions, do not climb the clock structure, and avoid blocking local movement while photographing the landmarks.",
+        "alt": "Keane Bridge and Ali Amjad's Clock beside the Surma River in Sylhet"
+      },
+      "imageId": "keaneBridgeClock"
+    },
+    {
+      "id": "irabati-panthashala",
+      "pillar": "Places",
+      "area": "Jaintiapur",
+      "location": "Near Sarighat, Jaintiapur, Sylhet",
+      "district": "Sylhet",
+      "upazila": "Jaintiapur",
+      "locality": "Near Sarighat",
+      "status": "Source Reviewed",
+      "imageFit": "cover",
+      "href": "/places/irabati-panthashala",
+      "dataStatus": "NON_AUTHORITATIVE_PROTOTYPE",
+      "fields": {
+        "title": "Irabati Panthashala",
+        "titleBangla": "ইরাবতী পান্থশালা",
+        "description": "A historic roadside structure associated with Princess Irabati, listed by the Department of Archaeology. Its original use and construction date require further research.",
+        "historicalContext": "Irabati Panthashala is listed among Sylhet's archaeological sites by the Department of Archaeology. The Sylhet District Administration describes a historic structure named after Princess Irabati of the Jaintia kingdom, just beyond Sarighat on the route toward Jaintiapur and Lalakhal. The reviewed sources do not establish a reliable construction date.\n\nPublished accounts offer different interpretations of its original role: a resting place for Princess Iradevi, or a rest house for pilgrims. The Daily Star describes a combination of local, Mughal and Bengali architectural influences. These accounts help explain its heritage context, while its founding history and original function remain open to further documentary and local research.",
+        "visitingHours": "No confirmed public hours; check access locally",
+        "conditions": "Roadside setting with low-lying masonry and surrounding road traffic",
+        "etiquette": "Approach carefully from a safe roadside stopping point, follow any site restrictions, avoid climbing or touching fragile masonry, and leave the structure and its surroundings undisturbed.",
+        "alt": "Weathered masonry building with a sloping roof and arched openings at Irabati Panthashala in Jaintiapur"
+      },
+      "imageId": "irabatiPanthashala"
+    },
+    {
+      "id": "gopal-mishty-ghor-sylhet",
+      "pillar": "Food",
+      "area": "Sylhet Sadar",
+      "location": "Sylhet city",
+      "district": "Sylhet",
+      "upazila": "Sylhet Sadar",
+      "locality": "Sylhet city",
+      "status": "Under Review",
+      "imageFit": "contain",
+      "href": "/food/gopal-mishty-ghor-sylhet",
+      "dataStatus": "NON_AUTHORITATIVE_PROTOTYPE",
+      "fields": {
+        "historicalContext": "",
+        "visitingHours": "",
+        "conditions": "",
+        "etiquette": "",
+        "title": "Gopal Mishty Ghor",
+        "titleBangla": "",
+        "description": "A Sylhet-city sweet shop included as a food heritage candidate while its history, founder, specialties, and cultural significance await reliable verification.",
+        "alt": "Bowls and trays displaying orange and white sweets at Gopal Misti Ghor"
+      },
+      "imageId": "gopalMishtyGhor"
+    },
+    {
+      "id": "sylheti-dhamail",
+      "pillar": "Culture",
+      "area": "Sylhet Region",
+      "location": "Greater Sylhet",
+      "district": "",
+      "upazila": "",
+      "locality": "",
+      "status": "Source Review Pending",
+      "imageFit": "cover",
+      "href": "/culture/sylheti-dhamail",
+      "dataStatus": "NON_AUTHORITATIVE_PROTOTYPE",
+      "fields": {
+        "historicalContext": "Published cultural accounts frequently associate Dhamail songs with the lyrical tradition of Radharaman Dutta. Further local research, oral testimony, and source comparison are required before presenting a definitive chronology.",
+        "visitingHours": "",
+        "conditions": "",
+        "etiquette": "",
+        "title": "Sylheti Dhamail Folk Dance",
+        "titleBangla": "সিলেটি ধামাইল",
+        "description": "A communal song-and-dance tradition associated with Sylheti celebrations, performed through circular movement, rhythmic clapping, and collective singing.",
+        "alt": "Women in colorful saris performing Dhamail in a circle with live musicians"
+      },
+      "imageId": "sylhetiDhamail"
+    },
+    {
+      "id": "khasi-seng-kut-snem",
+      "pillar": "Culture",
+      "area": "Moulvibazar",
+      "location": "Kamalganj, Moulvibazar",
+      "district": "Moulvibazar",
+      "upazila": "Kamalganj",
+      "locality": "",
+      "status": "Under Review",
+      "imageFit": "cover",
+      "dataStatus": "NON_AUTHORITATIVE_PROTOTYPE",
+      "fields": {
+        "historicalContext": "",
+        "visitingHours": "",
+        "conditions": "",
+        "etiquette": "",
+        "title": "Khasi Seng Kut Snem",
+        "titleBangla": "খাসি সেং কুট স্নেম",
+        "description": "A Khasi community observance included for careful cultural documentation while its local context and publication permissions undergo review.",
+        "alt": "Khasi performers at the 2025 Seng Kut Snem celebration in Kamalganj"
+      },
+      "imageId": "sengKutSnem"
+    }
+  ]
+}
