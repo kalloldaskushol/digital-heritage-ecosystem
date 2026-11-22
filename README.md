@@ -3,13 +3,23 @@
 ## Repository and development status
 
 - Canonical Flutter repository: `kalloldaskushol/digital-heritage-ecosystem`, branch `main`. The current Flutter project is now the repository root; the former combined Next.js/Flutter cloud layout remains in Git history, not in the current source tree.
-- Flutter product development is paused while the Next.js application and Supabase backend are completed. This repository separation does not resume Flutter implementation or connect a backend.
+- Flutter development resumed on 22 November 2026. The current Next.js app is the behavioral reference. Live backend migration starts with account sign-in, registration, sign-out and server-checked account roles; contribution and management screens still require their connected implementations.
 - Clone as `digital-heritage-flutter` to retain existing tool-folder guards. `flutter pub get`, normal analysis/tests and app builds use this project. Historical comparison/import scripts still require the local sibling Next.js reference; older evidence-audit scripts may require backups or build reports that were intentionally not uploaded. They are not standalone CI checks.
 - Dependencies, build output, local environment files, Android signing keys and generated reports are not source deliverables. No cloud workflow or emulator job is launched by this repository move. Existing prototype-media release blocking remains in force.
 
 Android-first bilingual Flutter migration of the Sylhet pilot. Parts 1–3 cover Explore, Places, Food, Culture, six dossiers, Add, Image Credits and the citizen workspace. Part 4A adds the disconnected Admin Dashboard, Review Queue and fictional Submission Review preview. Part 4B adds the Heritage Records directory and local Edit Record preview. The two Next.js applications and all Stitch exports remain unchanged; `digital-heritage-app-bilingual` is the current design/content reference.
 
 ## Language and local state
+
+### Connected account delivery (22 November 2026)
+
+`/auth` now supports real Supabase sign-in, registration, email-confirmation guidance and sign-out when configured. `/profile` reads the signed-in identity. Roles are checked using the existing `api.read_session` SQL function; user metadata never grants access. Existing previews remain available in builds without backend configuration. Registration confirmation currently uses the Supabase project's existing web confirmation URL; native recovery/deep-link setup remains a subsequent step.
+
+Use `powershell -File tool/run_connected.ps1 -Action apk` for a connected debug APK, `-Action web` for a web build, or `-Action run -Device chrome` for review. This helper reads only the two public connection values from the sibling Next.js `.env.local` and passes them to Flutter; it never copies server credentials. On another machine supply `--dart-define=SUPABASE_URL=https://YOUR_PROJECT.supabase.co` and `--dart-define=SUPABASE_PUBLISHABLE_KEY=sb_publishable_...` to Flutter. A secret/service-role key is rejected.
+
+The connected contribution, private evidence, Admin review, record maintenance and Super Admin assignment screens are still pending migration. Existing fixture data and local drafts remain in place. The prototype-era boundaries below describe unconfigured preview builds, not the new configured account flow.
+
+Verification for this delivery: static analysis, 940 unit/widget/golden checks, focused connected-account tests, localization and prototype-media checks, connected web release build and connected debug APK build passed. A real Chromium check covers language selection, direct URL query preservation, form switching and retained email. Test accounts are injected in widget tests; no real user was registered or signed in by these tests. Android installation/live-login acceptance and recovery migration remain pending. The current screenshots are under ignored `build/account-review/`; existing goldens were not regenerated.
 
 - Choose বাংলা or English immediately on cold launch/full web reload. No custom splash, timed sequence, or stored language preference is used.
 - The shared footer changes language on the current route without replacing the router or clearing screen state. User edits and restored drafts stay literal.

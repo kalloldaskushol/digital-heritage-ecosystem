@@ -29,6 +29,8 @@ import 'features/admin/tag_screens.dart';
 import 'features/admin/activity_screens.dart';
 import 'features/admin/super_admin_screens.dart';
 import 'data/administration.dart';
+import 'data/account_repository.dart';
+import 'features/workspace/connected_account_screen.dart';
 
 final appRouter = _createRouter();
 
@@ -174,7 +176,12 @@ GoRouter _createRouter() {
       ),
       GoRoute(
         path: '/auth',
-        builder: (context, state) => const AccountAccessScreen(),
+        builder: (context, state) => Consumer(
+          builder: (context, ref, _) =>
+              ref.watch(accountRepositoryProvider) == null
+              ? const AccountAccessScreen()
+              : const ConnectedAccountScreen(),
+        ),
       ),
       GoRoute(
         path: '/request-admin',

@@ -1,0 +1,35 @@
+param(
+    [ValidateSet('run', 'web', 'apk')][string]$Action = 'run',
+    [string]$Device = 'chrome'
+)
+$ErrorActionPreference = 'Stop'
+$projectRoot = Split-Path -Parent $PSScriptRoot
+$referenceCandidates = @(
+    (Join-Path (Split-Path -Parent $projectRoot) 'digital-heritage-app-bilingual\.env.local'),
+    (Join-Path (Split-Path -Parent $projectRoot) 'digital-heritage-app\.env.local')
+)
+$referenceFile = $referenceCandidates | Where-Object { Test-Path -LiteralPath $_ } | Select-Object -First 1
+if (-not $referenceFile) { throw 'The Next.js .env.local file is unavailable. Supply public Flutter configuration manually as described in README.' }
+$publicConfig = @{}
+foreach ($line in Get-Content -LiteralPath $referenceFile) {
+    if ($line -match '^(NEXT_PUBLIC_SUPABASE_URL|NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY)=(.*)$') {
+        $publicConfig[$matches[1]] = $matches[2].Trim().Trim('"').Trim("'")
+    }
+}
+$publicUrl = $publicConfig['NEXT_PUBLIC_SUPABASE_URL']
+$publicKey = $publicConfig['NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY']
+if (-not $publicUrl -or -not $publicKey -or -not $publicKey.StartsWith('sb_publishable_')) {
+    throw 'Missing HTTPS URL or publishable client key. Never use a service-role or secret key in Flutter.'
+}
+if (([uri]$publicUrl).Scheme -ne 'https') { throw 'HTTPS is required.' }
+$flutterArguments = switch ($Action) {
+    'run' { @('run', '-d', $Device) }
+    'web' { @('build', 'web', '--release', '--no-web-resources-cdn', '--no-wasm-dry-run') }
+    'apk' { @('build', 'apk', '--debug') }
+}
+$flutterArguments += @("--dart-define=SUPABASE_URL=$publicUrl", "--dart-define=SUPABASE_PUBLISHABLE_KEY=$publicKey")
+Push-Location -LiteralPath $projectRoot
+try {
+    & flutter @flutterArguments
+    if ($LASTEXITCODE -ne 0) { throw "Flutter command failed with exit code $LASTEXITCODE." }
+} finally { Pop-Location }

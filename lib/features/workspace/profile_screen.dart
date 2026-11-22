@@ -4,12 +4,15 @@ import '../../core/heritage_theme.dart';
 import '../../l10n/heritage_localizations.dart';
 import '../shared/reference_icon.dart';
 import 'workspace_widgets.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../data/account_repository.dart';
+import 'connected_account_screen.dart';
 
 /// Navigation only: never fabricates identity, account details or contribution counts.
-class UserProfileScreen extends StatelessWidget {
+class UserProfileScreen extends ConsumerWidget {
   const UserProfileScreen({super.key});
   @override
-  Widget build(BuildContext context) => CitizenScaffold(
+  Widget build(BuildContext context, WidgetRef ref) => CitizenScaffold(
     title: 'User Profile',
     children: [
       const WorkspaceHero(
@@ -19,28 +22,36 @@ class UserProfileScreen extends StatelessWidget {
         description:
             'Access your saved heritage and local contribution workspace.',
       ),
-      WorkspaceCard(
-        title: 'Account not connected',
-        description:
-            'Accounts and sign-in are not connected in this pilot. You can still browse heritage, save records, and prepare a local draft.',
-        center: true,
-        leading: const WorkspaceEmblem('user'),
-        children: [
-          ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 384),
-            child: WorkspaceButton(
-              'Sign In / Register',
-              icon: 'user',
-              onPressed: () => context.push('/auth'),
+      if (ref.watch(accountRepositoryProvider) != null) ...[
+        const ConnectedProfileAccount(),
+        WorkspaceButton(
+          'Account Access',
+          icon: 'user',
+          onPressed: () => context.push('/auth'),
+        ),
+      ] else
+        WorkspaceCard(
+          title: 'Account not connected',
+          description:
+              'Accounts and sign-in are not connected in this pilot. You can still browse heritage, save records, and prepare a local draft.',
+          center: true,
+          leading: const WorkspaceEmblem('user'),
+          children: [
+            ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 384),
+              child: WorkspaceButton(
+                'Sign In / Register',
+                icon: 'user',
+                onPressed: () => context.push('/auth'),
+              ),
             ),
-          ),
-          const SizedBox(height: 8),
-          const WorkspaceCopy(
-            'Prototype preview — authentication not connected.',
-            center: true,
-          ),
-        ],
-      ),
+            const SizedBox(height: 8),
+            const WorkspaceCopy(
+              'Prototype preview — authentication not connected.',
+              center: true,
+            ),
+          ],
+        ),
       Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
