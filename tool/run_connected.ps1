@@ -1,6 +1,7 @@
 param(
     [ValidateSet('run', 'web', 'apk')][string]$Action = 'run',
-    [string]$Device = 'chrome'
+    [string]$Device = 'web-server',
+    [ValidateRange(1024, 65535)][int]$Port = 5003
 )
 $ErrorActionPreference = 'Stop'
 $projectRoot = Split-Path -Parent $PSScriptRoot
@@ -28,6 +29,10 @@ $flutterArguments = switch ($Action) {
     'apk' { @('build', 'apk', '--debug') }
 }
 $flutterArguments += @("--dart-define=SUPABASE_URL=$publicUrl", "--dart-define=SUPABASE_PUBLISHABLE_KEY=$publicKey")
+if ($Action -eq 'run' -and $Device -eq 'web-server') {
+    $flutterArguments += @('--web-hostname=127.0.0.1', "--web-port=$Port")
+    Write-Output "When Flutter reports ready, open http://127.0.0.1:$Port in Edge or Chrome. Keep this terminal open."
+}
 Push-Location -LiteralPath $projectRoot
 try {
     & flutter @flutterArguments

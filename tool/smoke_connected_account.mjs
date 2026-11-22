@@ -11,7 +11,7 @@ const page = await browser.newPage({viewport: {width: 390, height: 844}});
 const errors = [];
 page.on('pageerror', error => errors.push(error.message));
 try {
-  await page.goto('http://127.0.0.1:5002/auth?review=flutter');
+  await page.goto(`${process.argv[2] ?? 'http://127.0.0.1:5002'}/auth?review=flutter`);
   await page.locator('flutter-view').waitFor({timeout: 60000});
   const placeholder = page.locator('flt-semantics-placeholder');
   if (await placeholder.count()) await placeholder.evaluate(node => node.click());
