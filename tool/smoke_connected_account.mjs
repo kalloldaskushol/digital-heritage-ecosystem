@@ -18,7 +18,8 @@ try {
   await page.getByRole('button', {name: 'English', exact: true}).click();
   await page.getByRole('textbox', {name: 'Email Address', exact: true}).waitFor();
   assert.equal(new URL(page.url()).search, '?review=flutter');
-  await page.getByRole('textbox', {name: 'Email Address', exact: true}).fill('draft@example.com');
+  await page.getByRole('textbox', {name: 'Email Address', exact: true}).click();
+  await page.getByRole('textbox', {name: 'Email Address', exact: true}).pressSequentially('draft@example.com');
   await page.getByRole('textbox', {name: 'Email Address', exact: true}).press('Tab');
   fs.mkdirSync('build/account-review', {recursive: true});
   await page.screenshot({path: 'build/account-review/auth-390.png'});
