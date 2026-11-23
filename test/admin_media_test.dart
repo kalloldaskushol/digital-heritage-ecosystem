@@ -446,11 +446,13 @@ void main() {
       find.ancestor(of: nav, matching: find.byType(Semantics)).first,
     );
     expect(semantics.properties.selected, isTrue);
-    await tap(tester, find.byKey(const Key('admin-nav-verification-manager')));
     expect(
-      appRouter.routeInformationProvider.value.uri.path,
-      '/admin/verification',
+      find.byKey(const Key('admin-nav-verification-manager')),
+      findsNothing,
     );
+    expect(find.byKey(const Key('admin-nav-status-manager')), findsNothing);
+    await tap(tester, find.byKey(const Key('admin-nav-dashboard')));
+    expect(appRouter.routeInformationProvider.value.uri.path, '/admin');
   });
   testWidgets('unknown key has deterministic branded recovery', (tester) async {
     await open(tester, '$library/unknown');

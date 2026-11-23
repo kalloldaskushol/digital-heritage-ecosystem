@@ -80,10 +80,17 @@ class DiscoveryHeader extends StatelessWidget implements PreferredSizeWidget {
                       ],
                     ),
                   ),
-                  if (MediaQuery.sizeOf(context).width >= mobileBreakpoint)
+                  if (!usesCompactNavigation(context))
                     DesktopNavigation(activePath: culture ? '/' : '/food'),
                   if (culture)
                     IconButton.filled(
+                      style: IconButton.styleFrom(
+                        backgroundColor: const Color(0xFF0D2F23),
+                        fixedSize: const Size(44, 44),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                      ),
                       onPressed: () => context.push('/profile'),
                       tooltip: localize(context, 'Open profile'),
                       icon: const ReferenceIcon('user', color: Colors.white),
@@ -234,10 +241,10 @@ class FilterStrip extends StatelessWidget {
               key: Key('filter-$value'),
               onPressed: () => onSelected(value),
               style: OutlinedButton.styleFrom(
-                minimumSize: const Size(48, 48),
+                minimumSize: const Size(48, 44),
                 padding: const EdgeInsets.symmetric(
                   horizontal: 16,
-                  vertical: 12,
+                  vertical: 10,
                 ),
                 backgroundColor: selected == value
                     ? square

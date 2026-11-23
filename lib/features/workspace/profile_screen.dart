@@ -22,14 +22,9 @@ class UserProfileScreen extends ConsumerWidget {
         description:
             'Access your saved heritage and local contribution workspace.',
       ),
-      if (ref.watch(accountRepositoryProvider) != null) ...[
-        const ConnectedProfileAccount(),
-        WorkspaceButton(
-          'Account Access',
-          icon: 'user',
-          onPressed: () => context.push('/auth'),
-        ),
-      ] else
+      if (ref.watch(accountRepositoryProvider) != null)
+        const ConnectedProfileAccount()
+      else
         WorkspaceCard(
           title: 'Account not connected',
           description:

@@ -57,11 +57,7 @@ class _DiscoveryScreenState extends State<DiscoveryScreen> {
         body: SafeArea(
           top: false,
           child: SingleChildScrollView(
-            padding: EdgeInsets.only(
-              bottom: MediaQuery.sizeOf(context).width < mobileBreakpoint
-                  ? 112
-                  : 48,
-            ),
+            padding: EdgeInsets.zero,
             child: WithMediaFooter(
               child: Padding(
                 padding: EdgeInsets.fromLTRB(
@@ -100,9 +96,12 @@ class _DiscoveryScreenState extends State<DiscoveryScreen> {
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
                           HeritageText(
-                            culture
-                                ? 'Sylhet pilot · Living heritage'
-                                : 'Sylhet pilot · Candidate register',
+                            localize(
+                              context,
+                              culture
+                                  ? 'Sylhet pilot · Living heritage'
+                                  : 'Sylhet pilot · Candidate register',
+                            ).toUpperCase(),
                             style: TextStyle(
                               fontSize: 10,
                               fontWeight: FontWeight.w700,
@@ -166,12 +165,17 @@ class _DiscoveryScreenState extends State<DiscoveryScreen> {
                                 ),
                                 fillColor: Colors.white.withValues(alpha: .12),
                                 prefixIcon: const Padding(
-                                  padding: EdgeInsets.all(14),
+                                  padding: EdgeInsets.only(left: 14, right: 10),
                                   child: ReferenceIcon(
                                     'search',
                                     size: 16,
                                     color: Colors.white,
                                   ),
+                                ),
+                                prefixIconConstraints: const BoxConstraints(
+                                  minWidth: 40,
+                                  maxWidth: 40,
+                                  minHeight: 48,
                                 ),
                                 suffixIcon: _query.isEmpty
                                     ? null
@@ -208,11 +212,23 @@ class _DiscoveryScreenState extends State<DiscoveryScreen> {
                       children: [
                         Expanded(
                           child: HeritageText(
-                            culture ? 'Classifications' : 'Filter by Area',
-                            style: const TextStyle(
-                              fontSize: 11,
-                              fontWeight: FontWeight.w600,
-                            ),
+                            culture
+                                ? localize(
+                                    context,
+                                    'Classifications',
+                                  ).toUpperCase()
+                                : 'Filter by Area',
+                            style: culture
+                                ? context.mono.copyWith(
+                                    fontSize: 10,
+                                    letterSpacing: 1.2,
+                                    fontWeight: FontWeight.w600,
+                                    color: const Color(0xFF59615C),
+                                  )
+                                : const TextStyle(
+                                    fontSize: 11,
+                                    fontWeight: FontWeight.w600,
+                                  ),
                           ),
                         ),
                         Expanded(

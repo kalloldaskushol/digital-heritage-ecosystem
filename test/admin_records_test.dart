@@ -351,13 +351,15 @@ void main() {
         ),
         findsOneWidget,
       );
-      await tap(
-        tester,
+      expect(
         find.byKey(const Key('admin-nav-verification-manager')),
+        findsNothing,
       );
+      expect(find.byKey(const Key('admin-nav-tags-manager')), findsNothing);
+      await tap(tester, find.byKey(const Key('admin-nav-review-queue')));
       expect(
         appRouter.routeInformationProvider.value.uri.path,
-        '/admin/verification',
+        '/admin/review-queue',
       );
     },
   );

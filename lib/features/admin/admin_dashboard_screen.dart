@@ -173,30 +173,6 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
               'gallery',
               'Media Library',
             ),
-            (
-              'Verification Manager',
-              'Review pilot records and preview a proposed verification outcome.',
-              'shield',
-              'Verification Manager',
-            ),
-            (
-              'Status Manager',
-              'Review record status and preview publication visibility.',
-              'eye',
-              'Status Manager',
-            ),
-            (
-              'Tags Manager',
-              'Explore example tags and preview local label changes.',
-              'archive',
-              'Tags Manager',
-            ),
-            (
-              'Activity & Audit',
-              'Trace changes and review decisions when the service is connected.',
-              'history',
-              'Activity & Audit',
-            ),
           ])
             Material(
               color: Colors.white,
@@ -208,10 +184,6 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
                   'Review Queue' => context.go('/admin/review-queue'),
                   'Heritage Records' => context.go('/admin/heritage-records'),
                   'Media Library' => context.go('/admin/media-library'),
-                  'Verification Manager' => context.go('/admin/verification'),
-                  'Status Manager' => context.go('/admin/status'),
-                  'Tags Manager' => context.go('/admin/tags'),
-                  'Activity & Audit' => context.go('/admin/activity-audit'),
                   _ => _defer(destination),
                 },
                 child: Padding(

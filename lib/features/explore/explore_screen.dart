@@ -63,11 +63,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
         body: SafeArea(
           top: false,
           child: SingleChildScrollView(
-            padding: EdgeInsets.only(
-              bottom: MediaQuery.sizeOf(context).width < mobileBreakpoint
-                  ? 92
-                  : 24,
-            ),
+            padding: EdgeInsets.zero,
             child: Column(
               children: <Widget>[
                 ContentWidth(
@@ -422,8 +418,13 @@ class _Hero extends StatelessWidget {
             ),
             hintStyle: TextStyle(color: Color(0xFFE8EEE9), fontSize: 16),
             prefixIcon: Padding(
-              padding: EdgeInsets.all(14),
+              padding: EdgeInsets.only(left: 14, right: 10),
               child: ReferenceIcon('search', size: 16, color: Colors.white),
+            ),
+            prefixIconConstraints: const BoxConstraints(
+              minWidth: 40,
+              maxWidth: 40,
+              minHeight: 48,
             ),
             suffixIcon: controller.text.isEmpty
                 ? null
@@ -1041,60 +1042,121 @@ class _MapPlaceholder extends StatelessWidget {
       ),
       SizedBox(height: 12),
       Container(
-        height: 144,
-        padding: EdgeInsets.all(12),
+        height: MediaQuery.sizeOf(context).width >= smBreakpoint ? 192 : 160,
+        padding: EdgeInsets.all(8),
         decoration: BoxDecoration(
           color: Color(0xFFF9FAFB),
           borderRadius: BorderRadius.circular(22),
           border: Border.all(color: Color(0xFFE8EBE9)),
         ),
-        child: Align(
-          alignment: Alignment.bottomCenter,
-          child: Row(
-            children: <Widget>[
-              Expanded(
-                child: Row(
-                  children: <Widget>[
-                    ReferenceIcon(
-                      'location',
-                      size: 16,
-                      color: context.heritage.terracotta,
+        child: CustomPaint(
+          painter: const _TerritorialGridPainter(),
+          child: Align(
+            alignment: Alignment.bottomCenter,
+            child: Container(
+              width: double.infinity,
+              padding: const EdgeInsets.all(8),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(12),
+                boxShadow: const [
+                  BoxShadow(
+                    color: Color(0x18000000),
+                    blurRadius: 3,
+                    offset: Offset(0, 1),
+                  ),
+                ],
+              ),
+              child: Wrap(
+                spacing: 8,
+                runSpacing: 6,
+                alignment: WrapAlignment.spaceBetween,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                children: [
+                  Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      ReferenceIcon(
+                        'location',
+                        size: 16,
+                        color: context.heritage.terracotta,
+                      ),
+                      const SizedBox(width: 6),
+                      Flexible(
+                        child: HeritageText(
+                          'Demo grid: 25.1322° N, 92.1198° E',
+                          style: context.mono.copyWith(fontSize: 9),
+                        ),
+                      ),
+                    ],
+                  ),
+                  FilledButton(
+                    onPressed: () => showAppMessage(
+                      context,
+                      'Atlas will be available with mapping in a later step.',
                     ),
-                    SizedBox(width: 6),
-                    Expanded(
-                      child: HeritageText(
-                        'Demo location: 25.1322° N, 92.1198° E',
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: context.mono.copyWith(fontSize: 9),
+                    style: FilledButton.styleFrom(
+                      backgroundColor: const Color(0xFF17201C),
+                      minimumSize: const Size(104, 44),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(8),
                       ),
                     ),
-                  ],
-                ),
-              ),
-              FilledButton(
-                onPressed: () => showAppMessage(
-                  context,
-                  'Atlas will be available with mapping in a later step.',
-                ),
-                style: FilledButton.styleFrom(
-                  backgroundColor: Color(0xFF111827),
-                  minimumSize: Size(104, 44),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(8),
+                    child: const HeritageText(
+                      'Explore Atlas',
+                      style: TextStyle(fontSize: 10),
+                    ),
                   ),
-                ),
-                child: HeritageText(
-                  'Explore Atlas',
-                  style: TextStyle(fontSize: 10),
-                ),
+                ],
               ),
-            ],
+            ),
           ),
         ),
       ),
     ],
   );
+}
+
+/// Decorative survey grid only; it does not resolve or render real map data.
+class _TerritorialGridPainter extends CustomPainter {
+  const _TerritorialGridPainter();
+  @override
+  void paint(Canvas canvas, Size size) {
+    final dots = Paint()..color = const Color(0xFFBED0C7);
+    for (double x = 0; x < size.width; x += 16) {
+      for (double y = 0; y < size.height; y += 16) {
+        canvas.drawCircle(Offset(x, y), .8, dots);
+      }
+    }
+    final path = Path()
+      ..moveTo(12, size.height * .55)
+      ..cubicTo(
+        size.width * .25,
+        size.height * .2,
+        size.width * .38,
+        size.height * .7,
+        size.width * .55,
+        size.height * .34,
+      )
+      ..cubicTo(size.width * .7, 20, size.width * .85, 45, size.width - 12, 18);
+    final line = Paint()
+      ..color = const Color(0xFFD6E0D9)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.5;
+    for (final metric in path.computeMetrics()) {
+      for (double distance = 0; distance < metric.length; distance += 10) {
+        canvas.drawPath(metric.extractPath(distance, distance + 4), line);
+      }
+    }
+    canvas.drawCircle(
+      Offset(size.width * .58, size.height * .34),
+      3,
+      Paint()..color = const Color(0xFF688776),
+    );
+  }
+
+  @override
+  bool shouldRepaint(_TerritorialGridPainter oldDelegate) => false;
 }
 
 class _ContributionCard extends StatelessWidget {

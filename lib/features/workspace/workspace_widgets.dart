@@ -41,26 +41,37 @@ class CitizenScaffold extends StatelessWidget {
       child: SingleChildScrollView(
         key: const Key('workspace-scroll'),
         keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-        child: ContentWidth(
-          maxWidth: maxWidth,
-          child: Padding(
-            padding: EdgeInsets.fromLTRB(
-              screenGutter(context),
-              12,
-              screenGutter(context),
-              MediaQuery.sizeOf(context).width < mobileBreakpoint ? 120 : 40,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            ContentWidth(
+              maxWidth: maxWidth,
+              child: Padding(
+                padding: EdgeInsets.fromLTRB(
+                  maxWidth <= 520 &&
+                          MediaQuery.sizeOf(context).width >= smBreakpoint
+                      ? 20
+                      : screenGutter(context),
+                  12,
+                  maxWidth <= 520 &&
+                          MediaQuery.sizeOf(context).width >= smBreakpoint
+                      ? 20
+                      : screenGutter(context),
+                  32,
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    for (final child in children) ...[
+                      child,
+                      const SizedBox(height: 16),
+                    ],
+                  ],
+                ),
+              ),
             ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                for (final child in children) ...[
-                  child,
-                  const SizedBox(height: 16),
-                ],
-                const MediaRightsFooter(),
-              ],
-            ),
-          ),
+            const MediaRightsFooter(),
+          ],
         ),
       ),
     ),
@@ -76,7 +87,7 @@ class _CitizenHeader extends StatelessWidget implements PreferredSizeWidget {
   });
   final String title, activePath, backPath, strip;
   @override
-  Size get preferredSize => const Size.fromHeight(108);
+  Size get preferredSize => const Size.fromHeight(109);
   @override
   Widget build(BuildContext context) => Material(
     color: Colors.white,
@@ -152,7 +163,7 @@ class _CitizenHeader extends StatelessWidget implements PreferredSizeWidget {
                       ],
                     ),
                   ),
-                  if (MediaQuery.sizeOf(context).width >= mobileBreakpoint)
+                  if (!usesCompactNavigation(context))
                     DesktopNavigation(activePath: activePath),
                   IconButton.filled(
                     onPressed: () => context.go('/profile'),
@@ -198,7 +209,7 @@ class _CitizenHeader extends StatelessWidget implements PreferredSizeWidget {
                       const SizedBox(width: 6),
                       Flexible(
                         child: HeritageText(
-                          'Sylhet pilot',
+                          'SYLHET PILOT',
                           maxLines: 1,
                           textScaler: TextScaler.noScaling,
                           style: context.mono.copyWith(
@@ -244,7 +255,12 @@ class WorkspaceHero extends StatelessWidget {
   final Widget? trailing;
   @override
   Widget build(BuildContext context) => Container(
-    padding: EdgeInsets.all(title == 'Saved Heritage' ? 16 : 20),
+    padding: title == 'Saved Heritage'
+        ? const EdgeInsets.all(16)
+        : MediaQuery.sizeOf(context).width >= smBreakpoint
+        ? const EdgeInsets.fromLTRB(24, 28, 24, 24)
+        : const EdgeInsets.fromLTRB(20, 24, 20, 20),
+    clipBehavior: Clip.antiAlias,
     decoration: BoxDecoration(
       color: context.heritage.heritage,
       borderRadius: BorderRadius.circular(22),
@@ -254,17 +270,17 @@ class WorkspaceHero extends StatelessWidget {
       boxShadow: softShadow,
     ),
     child: Stack(
-      clipBehavior: Clip.hardEdge,
+      clipBehavior: Clip.none,
       children: [
         Positioned(
-          right: -26,
-          bottom: -24,
+          right: -44,
+          bottom: -52,
           child: ExcludeSemantics(
             child: Opacity(
               opacity: .1,
               child: Container(
-                width: 150,
-                height: 150,
+                width: title == 'Account Access' ? 128 : 160,
+                height: title == 'Account Access' ? 128 : 160,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
                   border: Border.all(color: Colors.white),
@@ -278,7 +294,7 @@ class WorkspaceHero extends StatelessWidget {
                       'Help preserve local heritage' => 'edit',
                       _ => 'compass',
                     },
-                    size: 86,
+                    size: title == 'Account Access' ? 80 : 96,
                     color: Colors.white,
                   ),
                 ),
@@ -304,7 +320,7 @@ class WorkspaceHero extends StatelessWidget {
                         borderRadius: BorderRadius.circular(6),
                       ),
                       child: HeritageText(
-                        eyebrow,
+                        localize(context, eyebrow).toUpperCase(),
                         style: context.mono.copyWith(
                           fontSize: 9,
                           color: const Color(0xFFC1ECD4),
@@ -321,7 +337,9 @@ class WorkspaceHero extends StatelessWidget {
             HeritageText(
               title,
               style: context.serif.copyWith(
-                fontSize: 26,
+                fontSize: MediaQuery.sizeOf(context).width >= smBreakpoint
+                    ? 30
+                    : 26,
                 fontWeight: FontWeight.w700,
                 color: Colors.white,
                 height: 1.25,
@@ -341,9 +359,13 @@ class WorkspaceHero extends StatelessWidget {
             const SizedBox(height: 8),
             HeritageText(
               description,
-              style: const TextStyle(
-                fontSize: 12,
-                height: 2,
+              style: TextStyle(
+                fontSize: MediaQuery.sizeOf(context).width >= smBreakpoint
+                    ? 14
+                    : 12,
+                height: MediaQuery.sizeOf(context).width >= smBreakpoint
+                    ? 24 / 14
+                    : 2,
                 color: Color(0xFFE8F2EC),
               ),
             ),
@@ -373,7 +395,9 @@ class WorkspaceCard extends StatelessWidget {
   final String? icon;
   @override
   Widget build(BuildContext context) => Container(
-    padding: const EdgeInsets.all(20),
+    padding: EdgeInsets.all(
+      MediaQuery.sizeOf(context).width >= smBreakpoint ? 24 : 20,
+    ),
     decoration: BoxDecoration(
       color: tinted ? const Color(0xFFEAF1ED) : Colors.white,
       borderRadius: BorderRadius.circular(22),
@@ -544,7 +568,7 @@ class WorkspaceButton extends StatelessWidget {
   });
   final String label;
   final String? icon;
-  final VoidCallback onPressed;
+  final VoidCallback? onPressed;
   final bool primary, coral;
   final Key? buttonKey;
   @override
@@ -592,11 +616,13 @@ class WorkspaceTabs extends StatelessWidget {
     required this.labels,
     required this.selected,
     required this.onSelect,
+    this.icons,
     super.key,
   });
   final List<String> labels;
   final int selected;
   final ValueChanged<int> onSelect;
+  final List<String>? icons;
   @override
   Widget build(BuildContext context) => Container(
     padding: const EdgeInsets.all(6),
@@ -629,14 +655,31 @@ class WorkspaceTabs extends StatelessWidget {
                       borderRadius: BorderRadius.circular(12),
                     ),
                   ),
-                  child: HeritageText(
-                    labels[i],
-                    textAlign: TextAlign.center,
-                    style: const TextStyle(
-                      fontSize: 12,
-                      fontWeight: FontWeight.w600,
-                      height: 1.7,
-                    ),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      if (icons != null) ...[
+                        ReferenceIcon(
+                          icons![i],
+                          size: 16,
+                          color: selected == i
+                              ? Colors.white
+                              : context.heritage.muted,
+                        ),
+                        const SizedBox(width: 8),
+                      ],
+                      Flexible(
+                        child: HeritageText(
+                          labels[i],
+                          textAlign: TextAlign.center,
+                          style: const TextStyle(
+                            fontSize: 14,
+                            fontWeight: FontWeight.w600,
+                            height: 1.7,
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
                 ),
               ),

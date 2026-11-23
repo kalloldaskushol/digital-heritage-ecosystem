@@ -16,16 +16,20 @@ try {
   const placeholder = page.locator('flt-semantics-placeholder');
   if (await placeholder.count()) await placeholder.evaluate(node => node.click());
   await page.getByRole('button', {name: 'English', exact: true}).click();
-  await page.getByRole('textbox', {name: 'Email Address', exact: true}).waitFor();
+  // Flutter's web semantics includes the visible placeholder after the label.
+  const emailField = page.getByRole('textbox', {name: /^Email Address\b/});
+  await emailField.waitFor();
   assert.equal(new URL(page.url()).search, '?review=flutter');
-  await page.getByRole('textbox', {name: 'Email Address', exact: true}).click();
-  await page.getByRole('textbox', {name: 'Email Address', exact: true}).pressSequentially('draft@example.com');
-  await page.getByRole('textbox', {name: 'Email Address', exact: true}).press('Tab');
+  await emailField.click();
+  await emailField.pressSequentially('draft@example.com');
+  await emailField.press('Tab');
   fs.mkdirSync('build/account-review', {recursive: true});
   await page.screenshot({path: 'build/account-review/auth-390.png'});
   await page.getByRole('button', {name: 'Register', exact: true}).click();
-  await page.getByRole('textbox', {name: 'Full Name', exact: true}).waitFor();
-  await expect(page.getByRole('textbox', {name: 'Email Address', exact: true})).toHaveValue('draft@example.com');
+  await page.getByRole('textbox', {name: /^Full Name\b/}).waitFor();
+  // A recreated Flutter semantics input receives its editing value on focus.
+  await emailField.click();
+  await expect(emailField).toHaveValue('draft@example.com');
   await page.screenshot({path: 'build/account-review/register-390.png'});
   assert.deepEqual(errors, []);
   console.log('PASS: connected account startup, direct query, sign-in/registration and retained email; no real account created.');

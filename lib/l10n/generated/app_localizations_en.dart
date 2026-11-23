@@ -5215,4 +5215,76 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mf40340b97511 => '文 Can be entered in English or বাংলা';
+
+  @override
+  String get mdf775c369c79 => 'Secure account access';
+
+  @override
+  String get m7fccfc2103db => 'Sign in or create your citizen account.';
+
+  @override
+  String get mb7b60b7ad847 =>
+      'Signing in does not upload local drafts, sync saved heritage, or grant administrative access.';
+
+  @override
+  String get md7f43d894dd5 =>
+      'Browse heritage and keep local drafts without signing in, or connect your citizen account.';
+
+  @override
+  String get m1d5734d8ae59 =>
+      'Account access does not upload drafts or grant administrative permissions.';
+
+  @override
+  String get m1b6c524ffb71 => 'Signed in';
+
+  @override
+  String get m848d80ca32cf => 'Not signed in';
+
+  @override
+  String get ma7d4149abf51 => 'Account access unavailable';
+
+  @override
+  String get madf7ab25a8d8 => 'Checking account connection…';
+
+  @override
+  String get mb403fa961391 => 'Enter your account details to continue.';
+
+  @override
+  String get m0be9d57a2c30 =>
+      'Email confirmation is required before signing in.';
+
+  @override
+  String get m8120ca2025ed =>
+      'Your password is never saved in browser storage.';
+
+  @override
+  String get mb426a311728d => 'Sylhet pilot account';
+
+  @override
+  String get md9047642f7c4 => 'Your full name';
+
+  @override
+  String get m26d745d486c1 => 'Your password';
+
+  @override
+  String get m9f818a97f680 => 'Place type';
+
+  @override
+  String get m70734c104e83 => 'Heritage';
+
+  @override
+  String get m7d62dd12affd => 'Tourism';
+
+  @override
+  String get m5afeca73bef6 => 'Please wait…';
+
+  @override
+  String get mb1c6938113b9 => 'Contributions & evidence';
+
+  @override
+  String get mc4d2dd4f100e =>
+      'Offline drafts and selected files stay on this device. Example text and attachments are illustrative. Replace them with your own contribution before review.';
+
+  @override
+  String get mfab9f40578d8 => 'Check your email';
 }

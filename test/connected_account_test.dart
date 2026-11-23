@@ -60,16 +60,19 @@ void main() {
           englishLocaleOverride,
           accountRepositoryProvider.overrideWithValue(accounts),
         ],
-        child: MaterialApp.router(
-          theme: buildHeritageTheme(),
-          routerConfig: router,
-          localizationsDelegates: const [
-            AppLocalizations.delegate,
-            GlobalMaterialLocalizations.delegate,
-            GlobalWidgetsLocalizations.delegate,
-            GlobalCupertinoLocalizations.delegate,
-          ],
-          supportedLocales: const [Locale('en'), Locale('bn')],
+        child: Consumer(
+          builder: (context, ref, _) => MaterialApp.router(
+            theme: buildHeritageTheme(),
+            locale: ref.watch(localeProvider),
+            routerConfig: router,
+            localizationsDelegates: const [
+              AppLocalizations.delegate,
+              GlobalMaterialLocalizations.delegate,
+              GlobalWidgetsLocalizations.delegate,
+              GlobalCupertinoLocalizations.delegate,
+            ],
+            supportedLocales: const [Locale('en'), Locale('bn')],
+          ),
         ),
       ),
     );
@@ -139,4 +142,65 @@ void main() {
       );
     },
   );
+  testWidgets('registration keeps email and offers distinct labelled fields', (
+    tester,
+  ) async {
+    final accounts = FakeAccounts();
+    await setup(tester, accounts);
+    await tester.enterText(
+      find.byKey(const Key('connected-email')),
+      'literal@example.com',
+    );
+    await tester.ensureVisible(find.byKey(const Key('workspace-tab-1')));
+    await tester.tap(find.byKey(const Key('workspace-tab-1')));
+    await tester.pumpAndSettle();
+    expect(
+      tester
+          .widget<TextFormField>(find.byKey(const Key('connected-email')))
+          .controller!
+          .text,
+      'literal@example.com',
+    );
+    expect(find.byKey(const Key('connected-confirmation')), findsOneWidget);
+    await tester.ensureVisible(find.byKey(const Key('workspace-tab-0')));
+    await tester.tap(find.byKey(const Key('workspace-tab-0')));
+    await tester.pumpAndSettle();
+    expect(
+      tester
+          .widget<TextFormField>(find.byKey(const Key('connected-email')))
+          .controller!
+          .text,
+      'literal@example.com',
+    );
+    expect(find.byKey(const Key('connected-confirmation')), findsNothing);
+  });
+  for (final language in ['en', 'bn']) {
+    for (final width in [320.0, 820.0]) {
+      testWidgets(
+        'connected form $language ${width}px with enlarged text and keyboard stays contained',
+        (tester) async {
+          tester.view.physicalSize = Size(width, 844);
+          tester.view.devicePixelRatio = 1;
+          tester.platformDispatcher.textScaleFactorTestValue = 2;
+          addTearDown(tester.view.resetPhysicalSize);
+          addTearDown(tester.view.resetDevicePixelRatio);
+          addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+          final container = await setup(tester, FakeAccounts());
+          container.read(localeProvider.notifier).choose(language);
+          await tester.pumpAndSettle();
+          await tester.ensureVisible(find.byKey(const Key('connected-email')));
+          expect(tester.takeException(), isNull);
+          tester.view.viewInsets = const FakeViewPadding(bottom: 240);
+          addTearDown(tester.view.resetViewInsets);
+          await tester.tap(find.byKey(const Key('connected-email')));
+          await tester.enterText(
+            find.byKey(const Key('connected-email')),
+            'literal@example.com',
+          );
+          await tester.pumpAndSettle();
+          expect(tester.takeException(), isNull);
+        },
+      );
+    }
+  }
 }

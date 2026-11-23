@@ -20,10 +20,6 @@ const adminItems = <(String, String, String?)>[
   ('Review Queue', 'check', '/admin/review-queue'),
   ('Heritage Records', 'building', '/admin/heritage-records'),
   ('Media Library', 'gallery', '/admin/media-library'),
-  ('Verification Manager', 'shield', '/admin/verification'),
-  ('Status Manager', 'eye', '/admin/status'),
-  ('Tags Manager', 'archive', '/admin/tags'),
-  ('Activity & Audit', 'history', '/admin/activity-audit'),
 ];
 
 class AdminCatalogGate extends ConsumerWidget {

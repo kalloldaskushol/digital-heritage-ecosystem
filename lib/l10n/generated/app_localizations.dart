@@ -9487,6 +9487,138 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'文 Can be entered in English or বাংলা'**
   String get mf40340b97511;
+
+  /// No description provided for @mdf775c369c79.
+  ///
+  /// In en, this message translates to:
+  /// **'Secure account access'**
+  String get mdf775c369c79;
+
+  /// No description provided for @m7fccfc2103db.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in or create your citizen account.'**
+  String get m7fccfc2103db;
+
+  /// No description provided for @mb7b60b7ad847.
+  ///
+  /// In en, this message translates to:
+  /// **'Signing in does not upload local drafts, sync saved heritage, or grant administrative access.'**
+  String get mb7b60b7ad847;
+
+  /// No description provided for @md7f43d894dd5.
+  ///
+  /// In en, this message translates to:
+  /// **'Browse heritage and keep local drafts without signing in, or connect your citizen account.'**
+  String get md7f43d894dd5;
+
+  /// No description provided for @m1d5734d8ae59.
+  ///
+  /// In en, this message translates to:
+  /// **'Account access does not upload drafts or grant administrative permissions.'**
+  String get m1d5734d8ae59;
+
+  /// No description provided for @m1b6c524ffb71.
+  ///
+  /// In en, this message translates to:
+  /// **'Signed in'**
+  String get m1b6c524ffb71;
+
+  /// No description provided for @m848d80ca32cf.
+  ///
+  /// In en, this message translates to:
+  /// **'Not signed in'**
+  String get m848d80ca32cf;
+
+  /// No description provided for @ma7d4149abf51.
+  ///
+  /// In en, this message translates to:
+  /// **'Account access unavailable'**
+  String get ma7d4149abf51;
+
+  /// No description provided for @madf7ab25a8d8.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking account connection…'**
+  String get madf7ab25a8d8;
+
+  /// No description provided for @mb403fa961391.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your account details to continue.'**
+  String get mb403fa961391;
+
+  /// No description provided for @m0be9d57a2c30.
+  ///
+  /// In en, this message translates to:
+  /// **'Email confirmation is required before signing in.'**
+  String get m0be9d57a2c30;
+
+  /// No description provided for @m8120ca2025ed.
+  ///
+  /// In en, this message translates to:
+  /// **'Your password is never saved in browser storage.'**
+  String get m8120ca2025ed;
+
+  /// No description provided for @mb426a311728d.
+  ///
+  /// In en, this message translates to:
+  /// **'Sylhet pilot account'**
+  String get mb426a311728d;
+
+  /// No description provided for @md9047642f7c4.
+  ///
+  /// In en, this message translates to:
+  /// **'Your full name'**
+  String get md9047642f7c4;
+
+  /// No description provided for @m26d745d486c1.
+  ///
+  /// In en, this message translates to:
+  /// **'Your password'**
+  String get m26d745d486c1;
+
+  /// No description provided for @m9f818a97f680.
+  ///
+  /// In en, this message translates to:
+  /// **'Place type'**
+  String get m9f818a97f680;
+
+  /// No description provided for @m70734c104e83.
+  ///
+  /// In en, this message translates to:
+  /// **'Heritage'**
+  String get m70734c104e83;
+
+  /// No description provided for @m7d62dd12affd.
+  ///
+  /// In en, this message translates to:
+  /// **'Tourism'**
+  String get m7d62dd12affd;
+
+  /// No description provided for @m5afeca73bef6.
+  ///
+  /// In en, this message translates to:
+  /// **'Please wait…'**
+  String get m5afeca73bef6;
+
+  /// No description provided for @mb1c6938113b9.
+  ///
+  /// In en, this message translates to:
+  /// **'Contributions & evidence'**
+  String get mb1c6938113b9;
+
+  /// No description provided for @mc4d2dd4f100e.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline drafts and selected files stay on this device. Example text and attachments are illustrative. Replace them with your own contribution before review.'**
+  String get mc4d2dd4f100e;
+
+  /// No description provided for @mfab9f40578d8.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your email'**
+  String get mfab9f40578d8;
 }
 
 class _AppLocalizationsDelegate

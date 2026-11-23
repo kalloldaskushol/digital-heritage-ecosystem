@@ -9,6 +9,18 @@
 
 Android-first bilingual Flutter migration of the Sylhet pilot. Parts 1–3 cover Explore, Places, Food, Culture, six dossiers, Add, Image Credits and the citizen workspace. Part 4A adds the disconnected Admin Dashboard, Review Queue and fictional Submission Review preview. Part 4B adds the Heritage Records directory and local Edit Record preview. The two Next.js applications and all Stitch exports remain unchanged; `digital-heritage-app-bilingual` is the current design/content reference.
 
+## UI corrections - 23 November 2026
+
+- Compared the current Next.js reference with Flutter captures at 390, 540, 820 and 1280 pixels. Preserved the before captures in ignored `build/ui-review-20261123/`; later phases record the corrected screens in both languages.
+- Restored the configured account page's hero, secure-access notice, sign-in/register tabs, separate field labels, password visibility controls, full-width actions and readable spacing. Form switching keeps the email; language switching keeps literal inputs and the active session. Restored the centered Profile account panel and its real sign-out action.
+- Corrected desktop navigation positioning and account-card widths. Mobile navigation now has the reference width limit, proper active/accent states and keyboard handling. Narrow tablets use compact navigation when enlarged/Bengali text needs more room.
+- Corrected Places breakpoints to one/two/four columns, aligned card actions and retained readable descriptions. Local photography is preloaded without blocking navigation, and image repaint boundaries prevent blank card photographs.
+- Corrected Culture/Food header controls, search insets and filter spacing; restored a decorative survey grid for the deferred map placeholder. Footers and the language control now use the shared presentation and reserve space for fixed controls.
+- Added the Add page's local-evidence introduction and place-type selection. These are presentation/local form changes; live contribution/upload migration remains pending. The four retired manager links no longer appear in the Admin drawer or dashboard tools.
+- Synced 24 account/presentation messages from the Next.js Bangla wording, with local translations for the new contribution notice. There are 1,587 matched typed English/Bangla messages.
+- Verification: formatting, analysis, all 946 tests, localization/media checks, connected web release and debug APK builds passed. After reference comparison, 169 changed visual baselines were refreshed; all 354 golden comparisons then passed again without update mode. New tests cover loaded desktop photographs, four-column alignment, email preservation and enlarged bilingual account forms with a keyboard. Chromium checks verify opening selection, retained URLs and form switching. No real account was created or signed in during these checks.
+- APK: `build/app/outputs/flutter-apk/app-debug.apk`. Local review: `node tool/serve_web.mjs 5001`, then open `http://127.0.0.1:5001`. Live device login and the remaining backend migration are separate acceptance work.
+
 ## Language and local state
 
 ### Connected account delivery (22 November 2026)

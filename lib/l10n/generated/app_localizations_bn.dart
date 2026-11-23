@@ -5201,4 +5201,75 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get mf40340b97511 => 'ইংরেজি বা বাংলায় লেখা যাবে';
+
+  @override
+  String get mdf775c369c79 => 'নিরাপদ অ্যাকাউন্ট প্রবেশ';
+
+  @override
+  String get m7fccfc2103db => 'সাইন ইন করুন অথবা নাগরিক অ্যাকাউন্ট খুলুন।';
+
+  @override
+  String get mb7b60b7ad847 =>
+      'সাইন ইন করলে স্থানীয় খসড়া আপলোড, সংরক্ষিত ঐতিহ্য সিঙ্ক বা প্রশাসনিক অধিকার প্রদান করা হয় না।';
+
+  @override
+  String get md7f43d894dd5 =>
+      'সাইন ইন ছাড়াই ঐতিহ্য দেখুন ও স্থানীয় খসড়া রাখুন, অথবা নাগরিক অ্যাকাউন্টে প্রবেশ করুন।';
+
+  @override
+  String get m1d5734d8ae59 =>
+      'অ্যাকাউন্টে প্রবেশ করলে খসড়া আপলোড বা প্রশাসনিক অনুমতি প্রদান করা হয় না।';
+
+  @override
+  String get m1b6c524ffb71 => 'সাইন ইন করা আছে';
+
+  @override
+  String get m848d80ca32cf => 'সাইন ইন করা নেই';
+
+  @override
+  String get ma7d4149abf51 => 'অ্যাকাউন্টে প্রবেশ বন্ধ আছে';
+
+  @override
+  String get madf7ab25a8d8 => 'অ্যাকাউন্ট সংযোগ যাচাই করা হচ্ছে…';
+
+  @override
+  String get mb403fa961391 => 'চালিয়ে যেতে আপনার অ্যাকাউন্টের তথ্য দিন।';
+
+  @override
+  String get m0be9d57a2c30 => 'সাইন ইন করার আগে ইমেইল নিশ্চিত করতে হবে।';
+
+  @override
+  String get m8120ca2025ed =>
+      'আপনার পাসওয়ার্ড কখনো ব্রাউজারের স্টোরেজে রাখা হয় না।';
+
+  @override
+  String get mb426a311728d => 'সিলেট পাইলট অ্যাকাউন্ট';
+
+  @override
+  String get md9047642f7c4 => 'আপনার পুরো নাম';
+
+  @override
+  String get m26d745d486c1 => 'আপনার পাসওয়ার্ড';
+
+  @override
+  String get m9f818a97f680 => 'স্থানের ধরন';
+
+  @override
+  String get m70734c104e83 => 'ঐতিহ্য';
+
+  @override
+  String get m7d62dd12affd => 'পর্যটন';
+
+  @override
+  String get m5afeca73bef6 => 'অনুগ্রহ করে অপেক্ষা করুন…';
+
+  @override
+  String get mb1c6938113b9 => 'অবদান ও প্রমাণ';
+
+  @override
+  String get mc4d2dd4f100e =>
+      'অফলাইন খসড়া ও নির্বাচিত ফাইল এই ডিভাইসেই থাকে। নমুনা লেখা ও সংযুক্তি উদাহরণ হিসেবে দেওয়া। পর্যালোচনার আগে আপনার নিজের অবদানের তথ্য দিন।';
+
+  @override
+  String get mfab9f40578d8 => 'আপনার ইমেইল দেখুন';
 }

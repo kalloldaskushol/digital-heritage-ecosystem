@@ -12,6 +12,7 @@ import '../../data/models.dart';
 import '../../data/providers.dart';
 import '../shared/app_chrome.dart';
 import '../shared/reference_icon.dart';
+import '../workspace/workspace_widgets.dart';
 
 class AddScreen extends ConsumerStatefulWidget {
   const AddScreen({this.reportMode = false, super.key});
@@ -38,6 +39,7 @@ class _AddScreenState extends ConsumerState<AddScreen> {
   bool _autosaveEnabled = true;
   String _storageNotice = '';
   String _draftStatus = 'Not saved yet';
+  String _placeType = 'HERITAGE';
 
   @override
   void initState() {
@@ -246,6 +248,11 @@ class _AddScreenState extends ConsumerState<AddScreen> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: <Widget>[
+                        WorkspaceNotice(
+                          'Contributions & evidence',
+                          'Offline drafts and selected files stay on this device. Example text and attachments are illustrative. Replace them with your own contribution before review.',
+                        ),
+                        const SizedBox(height: 16),
                         _DraftStatus(saving: _saving, status: _draftStatus),
                         if (_storageNotice.isNotEmpty)
                           Padding(
@@ -312,6 +319,9 @@ class _AddScreenState extends ConsumerState<AddScreen> {
                           builder: (context, constraints) {
                             final wide = constraints.maxWidth >= 820;
                             final details = _DetailsCard(
+                              placeType: _placeType,
+                              onPlaceType: (value) =>
+                                  setState(() => _placeType = value),
                               draft: draft,
                               fixtures: catalog.contribution,
                               titleController: _title,
@@ -809,6 +819,8 @@ class _DetailsCard extends StatelessWidget {
     required this.descriptionController,
     required this.onLocation,
     required this.onGps,
+    required this.placeType,
+    required this.onPlaceType,
   });
   final ContributionDraft draft;
   final ContributionFixtures fixtures;
@@ -817,6 +829,8 @@ class _DetailsCard extends StatelessWidget {
   final TextEditingController descriptionController;
   final ValueChanged<String> onLocation;
   final VoidCallback onGps;
+  final String placeType;
+  final ValueChanged<String> onPlaceType;
   @override
   Widget build(BuildContext context) => _FormCard(
     child: Column(
@@ -827,6 +841,36 @@ class _DetailsCard extends StatelessWidget {
           bangla: 'বিবরণ ও অবস্থান',
         ),
         SizedBox(height: 14),
+        if (draft.pillar == 'places') ...[
+          const _FieldLabel('Place type'),
+          const SizedBox(height: 6),
+          DropdownButtonFormField<String>(
+            key: const Key('contribution-place-type'),
+            initialValue: placeType,
+            isExpanded: true,
+            decoration: const InputDecoration(
+              contentPadding: EdgeInsets.symmetric(
+                horizontal: 14,
+                vertical: 12,
+              ),
+            ),
+            items: const ['HERITAGE', 'TOURISM']
+                .map(
+                  (value) => DropdownMenuItem(
+                    value: value,
+                    child: HeritageText(
+                      value == 'HERITAGE' ? 'Heritage' : 'Tourism',
+                      style: const TextStyle(fontSize: 14),
+                    ),
+                  ),
+                )
+                .toList(),
+            onChanged: (value) {
+              if (value != null) onPlaceType(value);
+            },
+          ),
+          const SizedBox(height: 16),
+        ],
         const _FieldLabel('Asset Title / ঐতিহ্যবাহী নাম', required: true),
         SizedBox(height: 6),
         Semantics(

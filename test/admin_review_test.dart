@@ -316,13 +316,15 @@ void main() {
       expect(find.byKey(const Key('admin-nav-media-library')), findsNothing);
       expect(appRouter.routeInformationProvider.value.uri.path, '/admin');
       await tap(tester, find.byKey(const Key('admin-menu-toggle')));
-      await tap(
-        tester,
+      expect(
         find.byKey(const Key('admin-nav-verification-manager')),
+        findsNothing,
       );
+      expect(find.byKey(const Key('admin-nav-activity-audit')), findsNothing);
+      await tap(tester, find.byKey(const Key('admin-nav-media-library')));
       expect(
         appRouter.routeInformationProvider.value.uri.path,
-        '/admin/verification',
+        '/admin/media-library',
       );
     },
   );

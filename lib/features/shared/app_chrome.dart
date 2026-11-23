@@ -1,4 +1,5 @@
 import '../../l10n/heritage_localizations.dart';
+import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -13,6 +14,15 @@ const double smBreakpoint = 640;
 const double mobileBreakpoint = 768;
 const double lgBreakpoint = 1024;
 const double xlBreakpoint = 1280;
+
+/// Leave enough room for Bengali labels and enlarged text on narrower tablets.
+bool usesCompactNavigation(BuildContext context) {
+  final width = MediaQuery.sizeOf(context).width;
+  return width < mobileBreakpoint ||
+      (width < lgBreakpoint &&
+          (Localizations.localeOf(context).languageCode == 'bn' ||
+              MediaQuery.textScalerOf(context).scale(14) > 18));
+}
 
 double screenGutter(BuildContext context) {
   final width = MediaQuery.sizeOf(context).width;
@@ -74,15 +84,37 @@ Future<void> openReferenceLink(BuildContext context, String url) async {
   }
 }
 
-class CatalogGate extends ConsumerWidget {
+class CatalogGate extends ConsumerStatefulWidget {
   const CatalogGate({required this.builder, super.key});
   final Widget Function(BuildContext context, HeritageCatalog catalog) builder;
+  @override
+  ConsumerState<CatalogGate> createState() => _CatalogGateState();
+}
+
+class _CatalogGateState extends ConsumerState<CatalogGate> {
+  HeritageCatalog? _catalog;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     final catalog = ref.watch(catalogProvider);
     return catalog.when(
-      data: (value) => builder(context, value),
+      data: (value) {
+        if (!identical(_catalog, value)) {
+          _catalog = value;
+          unawaited(
+            Future.wait(
+              value.images.values.map(
+                (image) => precacheImage(
+                  AssetImage(image.assetPath),
+                  context,
+                  onError: (error, stack) {},
+                ),
+              ),
+            ),
+          );
+        }
+        return widget.builder(context, value);
+      },
       loading: () =>
           Scaffold(body: Center(child: CircularProgressIndicator.adaptive())),
       error: (error, stackTrace) => Scaffold(
@@ -126,17 +158,26 @@ class HeritageAssetImage extends StatelessWidget {
   Widget build(BuildContext context) => Semantics(
     image: true,
     label: localize(context, image.alt),
-    child: Image.asset(
-      image.assetPath,
-      width: double.infinity,
-      height: double.infinity,
-      fit: fit,
-      alignment: alignment,
-      excludeFromSemantics: true,
-      errorBuilder: (context, error, stackTrace) => ColoredBox(
-        color: Color(0xFFE8ECE9),
-        child: Center(
-          child: ReferenceIcon('camera', color: context.heritage.muted),
+    child: RepaintBoundary(
+      child: Image.asset(
+        image.assetPath,
+        width: double.infinity,
+        height: double.infinity,
+        fit: fit,
+        alignment: alignment,
+        excludeFromSemantics: true,
+        frameBuilder: (context, child, frame, synchronous) =>
+            synchronous || frame != null
+            ? child
+            : const ColoredBox(
+                color: Color(0xFFE8ECE9),
+                child: Center(child: ReferenceIcon('camera', size: 24)),
+              ),
+        errorBuilder: (context, error, stackTrace) => ColoredBox(
+          color: Color(0xFFE8ECE9),
+          child: Center(
+            child: ReferenceIcon('camera', color: context.heritage.muted),
+          ),
         ),
       ),
     ),
@@ -224,7 +265,7 @@ class ArchiveHeader extends StatelessWidget implements PreferredSizeWidget {
                     ],
                   ),
                 ),
-                if (MediaQuery.sizeOf(context).width >= mobileBreakpoint)
+                if (!usesCompactNavigation(context))
                   DesktopNavigation(activePath: activePath),
                 SizedBox(width: 4),
                 _HeaderButton(
@@ -443,7 +484,7 @@ class DesktopNavigation extends StatelessWidget {
       ('Add', '/add'),
       ('Registry', '/registry'),
     ];
-    return Row(
+    final navigation = Row(
       mainAxisSize: MainAxisSize.min,
       children: items
           .map((item) {
@@ -469,7 +510,7 @@ class DesktopNavigation extends StatelessWidget {
               style: TextButton.styleFrom(
                 minimumSize: Size(48, 44),
                 padding: EdgeInsets.symmetric(horizontal: 12),
-                foregroundColor: item.$1 == 'Add'
+                foregroundColor: item.$1 == 'Add' && activePath.isNotEmpty
                     ? context.heritage.terracotta
                     : Color(0xFF626963),
                 backgroundColor: active ? context.heritage.heritageSoft : null,
@@ -479,12 +520,23 @@ class DesktopNavigation extends StatelessWidget {
               ),
               child: HeritageText(
                 item.$1,
-                style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
+                textScaler: MediaQuery.textScalerOf(
+                  context,
+                ).clamp(maxScaleFactor: 1.2),
+                style: TextStyle(
+                  fontSize: MediaQuery.sizeOf(context).width < lgBreakpoint
+                      ? 12
+                      : 14,
+                  fontWeight: FontWeight.w600,
+                ),
               ),
             );
           })
           .toList(growable: false),
     );
+    return MediaQuery.sizeOf(context).width >= lgBreakpoint
+        ? Expanded(flex: 3, child: Center(child: navigation))
+        : navigation;
   }
 }
 
@@ -494,7 +546,8 @@ class HeritageBottomNavigation extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (MediaQuery.sizeOf(context).width >= mobileBreakpoint) {
+    if (!usesCompactNavigation(context) ||
+        MediaQuery.viewInsetsOf(context).bottom > 0) {
       return SizedBox.shrink();
     }
     const items = <(String, String, String)>[
@@ -504,95 +557,105 @@ class HeritageBottomNavigation extends StatelessWidget {
       ('Add', 'plus', '/add'),
       ('Registry', 'archive', '/registry'),
     ];
-    return SafeArea(
-      minimum: EdgeInsets.fromLTRB(12, 0, 12, 8),
-      child: Container(
-        height: 72,
-        decoration: BoxDecoration(
-          color: Colors.white.withValues(alpha: .97),
-          borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: Color(0xFFE2E6E3)),
-          boxShadow: <BoxShadow>[
-            BoxShadow(
-              color: Color(0x2416231C),
-              blurRadius: 30,
-              offset: Offset(0, 12),
+    return Align(
+      alignment: Alignment.bottomCenter,
+      heightFactor: 1,
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 454),
+        child: SafeArea(
+          minimum: EdgeInsets.fromLTRB(12, 0, 12, 8),
+          child: Container(
+            height: 66,
+            decoration: BoxDecoration(
+              color: Colors.white.withValues(alpha: .97),
+              borderRadius: BorderRadius.circular(16),
+              border: Border.all(color: Color(0xFFE2E6E3)),
+              boxShadow: <BoxShadow>[
+                BoxShadow(
+                  color: Color(0x2416231C),
+                  blurRadius: 30,
+                  offset: Offset(0, 12),
+                ),
+              ],
             ),
-          ],
-        ),
-        padding: EdgeInsets.all(6),
-        child: Row(
-          children: items
-              .map((item) {
-                final active = item.$3 == activePath;
-                final isAdd = item.$1 == 'Add';
-                final color = active
-                    ? Color(0xFF17221B)
-                    : isAdd
-                    ? context.heritage.terracotta
-                    : Color(0xFF8B928E);
-                return Expanded(
-                  child: Semantics(
-                    selected: active,
-                    button: true,
-                    label: localize(context, item.$1),
-                    child: InkWell(
-                      key: Key('bottom-nav-${item.$1.toLowerCase()}'),
-                      borderRadius: BorderRadius.circular(12),
-                      onTap: () {
-                        if (item.$3.startsWith('deferred')) {
-                          showAppMessage(
-                            context,
-                            '${item.$1} will be available in a later step.',
-                          );
-                        } else if ([
-                          '/auth',
-                          '/request-admin',
-                        ].contains(GoRouterState.of(context).uri.path)) {
-                          context.go(item.$3);
-                        } else if (item.$3 == '/add') {
-                          context.push(item.$3);
-                        } else {
-                          context.go(item.$3);
-                        }
-                      },
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: <Widget>[
-                          Container(
-                            width: 24,
-                            height: 24,
-                            decoration: BoxDecoration(
-                              color: isAdd
-                                  ? Color(0xFFFFF0EC)
-                                  : Colors.transparent,
-                              shape: BoxShape.circle,
-                            ),
-                            child: Center(
-                              child: ReferenceIcon(
-                                item.$2,
-                                size: 17,
-                                color: color,
+            padding: EdgeInsets.all(6),
+            child: Row(
+              children: items
+                  .map((item) {
+                    final active = item.$3 == activePath;
+                    final isAdd = item.$1 == 'Add' && activePath.isNotEmpty;
+                    final color = active
+                        ? Color(0xFF17221B)
+                        : isAdd
+                        ? context.heritage.terracotta
+                        : Color(0xFF8B928E);
+                    return Expanded(
+                      child: Semantics(
+                        selected: active,
+                        button: true,
+                        label: localize(context, item.$1),
+                        child: InkWell(
+                          key: Key('bottom-nav-${item.$1.toLowerCase()}'),
+                          borderRadius: BorderRadius.circular(12),
+                          onTap: () {
+                            if (item.$3.startsWith('deferred')) {
+                              showAppMessage(
+                                context,
+                                '${item.$1} will be available in a later step.',
+                              );
+                            } else if ([
+                              '/auth',
+                              '/request-admin',
+                            ].contains(GoRouterState.of(context).uri.path)) {
+                              context.go(item.$3);
+                            } else if (item.$3 == '/add') {
+                              context.push(item.$3);
+                            } else {
+                              context.go(item.$3);
+                            }
+                          },
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: <Widget>[
+                              Container(
+                                width: 28,
+                                height: 28,
+                                decoration: BoxDecoration(
+                                  color: isAdd
+                                      ? Color(0xFFFFF0EC)
+                                      : Colors.transparent,
+                                  shape: BoxShape.circle,
+                                ),
+                                child: Center(
+                                  child: ReferenceIcon(
+                                    item.$2,
+                                    size: 18,
+                                    color: color,
+                                  ),
+                                ),
                               ),
-                            ),
+                              SizedBox(height: 4),
+                              HeritageText(
+                                item.$1,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                textScaler: TextScaler.noScaling,
+                                style: TextStyle(
+                                  color: color,
+                                  fontSize: 9,
+                                  height: 16 / 9,
+                                  fontWeight: FontWeight.w500,
+                                ),
+                              ),
+                            ],
                           ),
-                          SizedBox(height: 1),
-                          HeritageText(
-                            item.$1,
-                            textScaler: TextScaler.noScaling,
-                            style: TextStyle(
-                              color: color,
-                              fontSize: 9,
-                              fontWeight: FontWeight.w500,
-                            ),
-                          ),
-                        ],
+                        ),
                       ),
-                    ),
-                  ),
-                );
-              })
-              .toList(growable: false),
+                    );
+                  })
+                  .toList(growable: false),
+            ),
+          ),
         ),
       ),
     );
@@ -600,13 +663,19 @@ class HeritageBottomNavigation extends StatelessWidget {
 }
 
 class MediaRightsFooter extends StatelessWidget {
-  const MediaRightsFooter({super.key});
+  const MediaRightsFooter({this.additionalBottomInset = 0, super.key});
+  final double additionalBottomInset;
 
   @override
   Widget build(BuildContext context) => ColoredBox(
     color: Color(0xFF17261F),
     child: Padding(
-      padding: EdgeInsets.symmetric(vertical: 16),
+      padding: EdgeInsets.fromLTRB(
+        16,
+        20,
+        16,
+        (usesCompactNavigation(context) ? 96 : 20) + additionalBottomInset,
+      ),
       child: Center(
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -636,11 +705,20 @@ class MediaRightsFooter extends StatelessWidget {
 }
 
 class WithMediaFooter extends StatelessWidget {
-  const WithMediaFooter({required this.child, super.key});
+  const WithMediaFooter({
+    required this.child,
+    this.additionalBottomInset = 0,
+    super.key,
+  });
   final Widget child;
+  final double additionalBottomInset;
   @override
   Widget build(BuildContext context) => Column(
-    children: [child, const SizedBox(height: 24), const MediaRightsFooter()],
+    children: [
+      child,
+      const SizedBox(height: 24),
+      MediaRightsFooter(additionalBottomInset: additionalBottomInset),
+    ],
   );
 }
 

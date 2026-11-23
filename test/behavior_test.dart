@@ -3,6 +3,8 @@ import 'package:digital_heritage_app/app.dart';
 import 'package:digital_heritage_app/data/heritage_repository.dart';
 import 'package:digital_heritage_app/data/models.dart';
 import 'package:digital_heritage_app/data/providers.dart';
+import 'package:digital_heritage_app/features/shared/app_chrome.dart';
+import 'package:digital_heritage_app/features/places/places_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -18,10 +20,14 @@ void main() {
     catalog = await FixtureHeritageRepository().loadCatalog();
   });
 
-  Future<void> pumpRoute(WidgetTester tester, String route) async {
+  Future<void> pumpRoute(
+    WidgetTester tester,
+    String route, {
+    double width = 390,
+  }) async {
     SharedPreferencesAsyncPlatform.instance =
         InMemorySharedPreferencesAsync.empty();
-    tester.view.physicalSize = const Size(390, 844);
+    tester.view.physicalSize = Size(width, 844);
     tester.view.devicePixelRatio = 1;
     appRouter.go(route);
     await tester.pumpWidget(
@@ -43,6 +49,60 @@ void main() {
   tearDown(() {
     appRouter.go('/');
   });
+
+  testWidgets(
+    'desktop Places shows four loaded photos and aligned record actions',
+    (tester) async {
+      await pumpRoute(tester, '/places', width: 1280);
+      final imageContext = tester.element(find.byType(PlacesScreen));
+      await tester.runAsync(
+        () => Future.wait(
+          catalog.places.map(
+            (record) => precacheImage(
+              AssetImage(catalog.images[record.imageId]!.assetPath),
+              imageContext,
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+      final titles = [
+        'Prithimpasha Zamindar Bari',
+        'Shah Jalal Dargah Complex',
+        "Ali Amjad's Clock & Keane Bridge",
+        'Irabati Panthashala',
+      ];
+      final positions = titles
+          .map((title) => tester.getTopLeft(find.text(title)))
+          .toList();
+      for (var i = 1; i < positions.length; i++) {
+        expect(positions[i].dx, greaterThan(positions[i - 1].dx));
+        expect((positions[i].dy - positions[0].dy).abs(), lessThan(5));
+      }
+      final actions = find.text('Explore Record');
+      expect(actions, findsNWidgets(4));
+      final baseline = tester.getTopLeft(actions.first).dy;
+      for (var i = 1; i < 4; i++) {
+        expect(
+          (tester.getTopLeft(actions.at(i)).dy - baseline).abs(),
+          lessThan(1),
+        );
+      }
+      expect(
+        tester
+            .widgetList<RawImage>(
+              find.descendant(
+                of: find.byType(HeritageAssetImage),
+                matching: find.byType(RawImage),
+              ),
+            )
+            .where((image) => image.image != null)
+            .length,
+        equals(4),
+      );
+    },
+  );
 
   testWidgets('Explore supports empty search and pilot location selection', (
     tester,

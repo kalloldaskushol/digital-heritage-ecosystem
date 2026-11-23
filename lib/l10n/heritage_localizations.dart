@@ -224,6 +224,9 @@ class LanguageControl extends ConsumerWidget {
     },
     style: OutlinedButton.styleFrom(
       minimumSize: const Size(48, 48),
+      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+      textStyle: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
       foregroundColor: onDark
           ? Colors.white
           : Theme.of(context).colorScheme.primary,
@@ -231,7 +234,14 @@ class LanguageControl extends ConsumerWidget {
     child: Text(
       'Language / ভাষা: ${ref.watch(localeProvider)?.languageCode == 'bn' ? 'বাংলা' : 'English'}',
       textAlign: TextAlign.center,
-      style: const TextStyle(fontFamilyFallback: ['NotoSerifBengali']),
+      style: TextStyle(
+        fontFamily: Localizations.localeOf(context).languageCode == 'bn'
+            ? 'NotoSerifBengali'
+            : 'PlusJakartaSans',
+        fontFamilyFallback: const ['NotoSerifBengali'],
+        fontSize: 14,
+        fontWeight: FontWeight.w600,
+      ),
     ),
   );
 }

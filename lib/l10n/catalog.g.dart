@@ -1854,6 +1854,32 @@ final catalogMessages = <String, String Function(AppLocalizations)>{
   "বাংলাদেশের ঐতিহ্য · Places Vault": (l) => l.mfe8e9b983f5f,
   "বাংলাদেশের ঐতিহ্য · Registry": (l) => l.m9d0979506ab9,
   "文 Can be entered in English or বাংলা": (l) => l.mf40340b97511,
+  "Secure account access": (l) => l.mdf775c369c79,
+  "Sign in or create your citizen account.": (l) => l.m7fccfc2103db,
+  "Signing in does not upload local drafts, sync saved heritage, or grant administrative access.":
+      (l) => l.mb7b60b7ad847,
+  "Browse heritage and keep local drafts without signing in, or connect your citizen account.":
+      (l) => l.md7f43d894dd5,
+  "Account access does not upload drafts or grant administrative permissions.":
+      (l) => l.m1d5734d8ae59,
+  "Signed in": (l) => l.m1b6c524ffb71,
+  "Not signed in": (l) => l.m848d80ca32cf,
+  "Account access unavailable": (l) => l.ma7d4149abf51,
+  "Checking account connection…": (l) => l.madf7ab25a8d8,
+  "Enter your account details to continue.": (l) => l.mb403fa961391,
+  "Email confirmation is required before signing in.": (l) => l.m0be9d57a2c30,
+  "Your password is never saved in browser storage.": (l) => l.m8120ca2025ed,
+  "Sylhet pilot account": (l) => l.mb426a311728d,
+  "Your full name": (l) => l.md9047642f7c4,
+  "Your password": (l) => l.m26d745d486c1,
+  "Place type": (l) => l.m9f818a97f680,
+  "Heritage": (l) => l.m70734c104e83,
+  "Tourism": (l) => l.m7d62dd12affd,
+  "Please wait…": (l) => l.m5afeca73bef6,
+  "Contributions & evidence": (l) => l.mb1c6938113b9,
+  "Offline drafts and selected files stay on this device. Example text and attachments are illustrative. Replace them with your own contribution before review.":
+      (l) => l.mc4d2dd4f100e,
+  "Check your email": (l) => l.mfab9f40578d8,
 };
 final catalogPatterns = <CatalogPattern>[
   CatalogPattern("{0} — edit preview", (l, a) => l.m3c3df392349a(a[0])),

@@ -81,12 +81,9 @@ class _PlacesScreenState extends ConsumerState<PlacesScreen> {
         body: SafeArea(
           top: false,
           child: SingleChildScrollView(
-            padding: EdgeInsets.only(
-              bottom: MediaQuery.sizeOf(context).width < mobileBreakpoint
-                  ? 156
-                  : 88,
-            ),
+            padding: EdgeInsets.zero,
             child: WithMediaFooter(
+              additionalBottomInset: 64,
               child: ContentWidth(
                 child: Padding(
                   padding: EdgeInsets.fromLTRB(
@@ -127,7 +124,12 @@ class _PlacesScreenState extends ConsumerState<PlacesScreen> {
                           ),
                         ],
                       ),
-                      SizedBox(height: 14),
+                      SizedBox(
+                        height:
+                            MediaQuery.sizeOf(context).width >= mobileBreakpoint
+                            ? 24
+                            : 16,
+                      ),
                       Row(
                         children: <Widget>[
                           Expanded(
@@ -144,7 +146,7 @@ class _PlacesScreenState extends ConsumerState<PlacesScreen> {
                             onPressed: () => setState(() => _area = 'All'),
                             child: HeritageText(
                               'All Upazilas',
-                              style: context.mono.copyWith(
+                              style: TextStyle(
                                 fontSize: 16,
                                 fontWeight: FontWeight.w600,
                                 color: context.heritage.terracotta,
@@ -153,6 +155,7 @@ class _PlacesScreenState extends ConsumerState<PlacesScreen> {
                           ),
                         ],
                       ),
+                      const SizedBox(height: 8),
                       SizedBox(
                         height: 45,
                         child: ListView.separated(
@@ -379,35 +382,52 @@ class _PlacesGrid extends StatelessWidget {
   @override
   Widget build(BuildContext context) => LayoutBuilder(
     builder: (context, constraints) {
-      final columns = constraints.maxWidth >= 1120
+      final columns = MediaQuery.sizeOf(context).width >= xlBreakpoint
           ? 4
-          : constraints.maxWidth >= 650
+          : MediaQuery.sizeOf(context).width >= mobileBreakpoint
           ? 2
           : 1;
       final width = (constraints.maxWidth - (columns - 1) * 16) / columns;
-      return Wrap(
-        spacing: 16,
-        runSpacing: 16,
-        children: records
-            .map(
-              (record) => SizedBox(
-                width: width,
-                child: _PlaceCard(
-                  record: record,
-                  image: images[record.imageId]!,
-                ),
+      return Column(
+        children: [
+          for (var row = 0; row < records.length; row += columns) ...[
+            if (row > 0) const SizedBox(height: 16),
+            IntrinsicHeight(
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  for (var column = 0; column < columns; column++) ...[
+                    if (column > 0) const SizedBox(width: 16),
+                    SizedBox(
+                      width: width,
+                      child: row + column < records.length
+                          ? _PlaceCard(
+                              record: records[row + column],
+                              image: images[records[row + column].imageId]!,
+                              stretch: columns > 1,
+                            )
+                          : const SizedBox.shrink(),
+                    ),
+                  ],
+                ],
               ),
-            )
-            .toList(growable: false),
+            ),
+          ],
+        ],
       );
     },
   );
 }
 
 class _PlaceCard extends ConsumerWidget {
-  const _PlaceCard({required this.record, required this.image});
+  const _PlaceCard({
+    required this.record,
+    required this.image,
+    this.stretch = false,
+  });
   final PlaceVaultRecord record;
   final HeritageImage image;
+  final bool stretch;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -530,7 +550,7 @@ class _PlaceCard extends ConsumerWidget {
           SizedBox(height: 10),
           HeritageText(
             record.description,
-            maxLines: 4,
+            maxLines: 5,
             overflow: TextOverflow.ellipsis,
             style: TextStyle(
               fontSize: 12,
@@ -538,6 +558,7 @@ class _PlaceCard extends ConsumerWidget {
               color: Color(0xFF656E68),
             ),
           ),
+          if (stretch) const Spacer(),
           SizedBox(height: 12),
           OutlinedButton(
             onPressed: () =>
@@ -556,9 +577,12 @@ class _PlaceCard extends ConsumerWidget {
               children: <Widget>[
                 ReferenceIcon('book-open', size: 16),
                 SizedBox(width: 8),
-                HeritageText(
-                  'Explore Record',
-                  style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700),
+                Flexible(
+                  child: HeritageText(
+                    'Explore Record',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700),
+                  ),
                 ),
               ],
             ),
