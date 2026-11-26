@@ -46,6 +46,9 @@ dependencies:
   url_launcher: 6.3.2
   flutter_svg: 2.3.0
   supabase_flutter: ^2.18.3
+  crypto: 3.0.7
+  uuid: 4.6.0
+  audioplayers: 6.8.1
 
 dev_dependencies:
   flutter_test:

@@ -30,6 +30,8 @@ import 'features/admin/activity_screens.dart';
 import 'features/admin/super_admin_screens.dart';
 import 'data/administration.dart';
 import 'data/account_repository.dart';
+import 'data/contribution_repository.dart';
+import 'features/workspace/account_contributions.dart';
 import 'features/workspace/connected_account_screen.dart';
 
 final appRouter = _createRouter();
@@ -164,11 +166,24 @@ GoRouter _createRouter() {
       ),
       GoRoute(
         path: '/my-submissions',
-        builder: (context, state) => const MySubmissionsScreen(),
+        builder: (context, state) => Consumer(
+          builder: (context, ref, _) =>
+              ref.watch(contributionGatewayProvider) == null
+              ? const MySubmissionsScreen()
+              : const ConnectedSubmissionsScreen(),
+        ),
       ),
       GoRoute(
         path: '/submission-status',
-        builder: (context, state) => const SubmissionStatusScreen(),
+        builder: (context, state) => Consumer(
+          builder: (context, ref, _) =>
+              ref.watch(contributionGatewayProvider) == null
+              ? const SubmissionStatusScreen()
+              : ConnectedSubmissionsScreen(
+                  key: ValueKey(state.uri.queryParameters['id']),
+                  submissionId: state.uri.queryParameters['id'],
+                ),
+        ),
       ),
       GoRoute(
         path: '/profile',
@@ -232,6 +247,8 @@ GoRouter _createRouter() {
       GoRoute(
         path: '/add',
         builder: (context, state) => AddScreen(
+          key: ValueKey(state.uri.queryParameters['submission']),
+          submissionId: state.uri.queryParameters['submission'],
           reportMode: state.uri.queryParameters['mode'] == 'report',
         ),
       ),

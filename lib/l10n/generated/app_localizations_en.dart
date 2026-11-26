@@ -5287,4 +5287,265 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mfab9f40578d8 => 'Check your email';
+
+  @override
+  String get m123f6c26de6b => 'Submit for Review';
+
+  @override
+  String get m3e92303dcf8a => 'Resubmit for Review';
+
+  @override
+  String get m99aa0b5012d5 => 'Account pilot location';
+
+  @override
+  String get m124b82e81bc9 => 'Choose an enabled pilot location';
+
+  @override
+  String get m25aa84caa549 => 'Historical context (optional)';
+
+  @override
+  String get ma481784aab3f => 'Save account draft';
+
+  @override
+  String get m59a64148c070 => 'Retry account connection';
+
+  @override
+  String get m76571c7cc9ca => 'Retry pending request';
+
+  @override
+  String get me1323d517806 => 'Submit contribution for review?';
+
+  @override
+  String get m54cc0a082700 =>
+      'Only the saved text and explicitly uploaded private evidence will be sent for review. This does not verify or publish a heritage record.';
+
+  @override
+  String get m94c263c16578 => 'Account changed';
+
+  @override
+  String get mf4cc8b28a1ad =>
+      'Account contribution content is hidden. Sign in to the original account or reopen Add Heritage.';
+
+  @override
+  String get m02118339680d => 'Account draft';
+
+  @override
+  String get mafd8b23de95c => 'Play private audio';
+
+  @override
+  String get m79d7d747c0e1 => 'Pause private audio';
+
+  @override
+  String get m75e26343858a =>
+      'The private audio could not be played on this device.';
+
+  @override
+  String get me7289c036e4e => 'The private file could not be displayed.';
+
+  @override
+  String get m7a7e76b6d6e9 =>
+      'Contribution submitted for review with its explicitly uploaded private evidence, if any. It is not verified or published.';
+
+  @override
+  String get mae3e8ff76764 =>
+      'Text draft saved to your account. Your offline draft and attachments were not removed.';
+
+  @override
+  String get m5e3c8f614b66 =>
+      'Private evidence saved to this account draft. It is unverified and not published.';
+
+  @override
+  String get m3e81820da0ae => 'Account Contributions';
+
+  @override
+  String get m645608f34007 =>
+      'Your offline draft stays on this device. Signing in does not upload it.';
+
+  @override
+  String get m50fa0af29ec6 => 'Loading contribution…';
+
+  @override
+  String get mb59f9dd135c9 => 'Upload selected file privately';
+
+  @override
+  String get ma17075d48eac =>
+      'JPEG, PNG, WebP, MP3, WAV, OGG or M4A · Maximum 5 MiB. Basic file checks are not malware scanning or heritage verification.';
+
+  @override
+  String get m6410ab0014b8 => 'Evidence description';
+
+  @override
+  String get me01a483c86c5 => 'Photographer or recorder (optional)';
+
+  @override
+  String get m6222dbecd632 =>
+      'I have permission to share this file privately with the pilot and its assigned Admins. This is not public publication or a verified license.';
+
+  @override
+  String get m9678457735bc => 'Upload privately';
+
+  @override
+  String get m09eece7e571a =>
+      'Sign in to save or submit to your account. Your offline draft stays on this device.';
+
+  @override
+  String get m0f6a0a9c235f =>
+      'Account access could not be confirmed. Please sign in again or contact the pilot administrator.';
+
+  @override
+  String get m817e872a27d8 =>
+      'This contribution is unavailable or does not belong to your account.';
+
+  @override
+  String get mf5f36158909a =>
+      'This contribution changed elsewhere. Reopen it from My Submissions before saving again. Your edits remain here.';
+
+  @override
+  String get m4a8250c4322e =>
+      'This contribution cannot be edited or submitted in its current state.';
+
+  @override
+  String get m20f719b22bd8 =>
+      'Add a title, description, place type and enabled pilot location before submitting.';
+
+  @override
+  String get mea1550d7c1f4 =>
+      'Choose an enabled pilot location before submitting. Other locations can be saved offline.';
+
+  @override
+  String get md16f5511d467 =>
+      'A maximum of three private evidence items can be attached to a draft.';
+
+  @override
+  String get m041d5f160ee4 =>
+      'This account reached the pilot upload allocation limit. Contact the pilot administrator.';
+
+  @override
+  String get m557fad55daa2 =>
+      'This upload reservation expired or the draft changed. Reopen the account draft and choose the file again.';
+
+  @override
+  String get m2fae797175a2 =>
+      'Choose a supported photo or audio file, up to 5 MiB, and complete its description and consent.';
+
+  @override
+  String get m04c4be3c8f7a =>
+      'The save result could not be confirmed. Retry the pending request before editing; it will use the same request key.';
+
+  @override
+  String get m87ccdcc7254e => 'Check the contribution fields and try again.';
+
+  @override
+  String get mf41972d1289c =>
+      'The contribution service is unavailable. Your local draft has not been removed.';
+
+  @override
+  String get md9ef381a1cff => 'Sign in to view account contributions';
+
+  @override
+  String get mc144b895b919 => 'Account Submission Status';
+
+  @override
+  String get m3fb2220cdb72 =>
+      'Account drafts and submissions are private to your signed-in account. Offline drafts remain separate.';
+
+  @override
+  String get ma998b8641dfa => 'Refresh contributions';
+
+  @override
+  String get ma37fe4ad97e7 => 'Loading account contributions…';
+
+  @override
+  String get m3ced09c34aac =>
+      'No account contributions yet. Open Add Heritage to save your first text draft.';
+
+  @override
+  String get me4ea1eff7bbd => 'Edit account draft';
+
+  @override
+  String get m533205d68a61 => 'Previous contributions';
+
+  @override
+  String get m9f16d87930c1 => 'Next contributions';
+
+  @override
+  String get made15a52e213 => 'Refresh status';
+
+  @override
+  String get maf5713db8c8e =>
+      'This account draft has not been submitted for review.';
+
+  @override
+  String get ma1a75aea50ee =>
+      'Changes were requested. Edit your account draft and explicitly resubmit it for review.';
+
+  @override
+  String get mb93032ab4780 =>
+      'Approved by an Admin. This does not verify or publish a heritage record.';
+
+  @override
+  String get mbe6a7ad57faf =>
+      'This contribution was not approved. Read any citizen-visible feedback below.';
+
+  @override
+  String get md77a82103b8d =>
+      'This contribution is waiting for or undergoing review. It is not verified or published.';
+
+  @override
+  String get m900da765aee5 => 'Admin Feedback';
+
+  @override
+  String get mba04cc864ad6 => 'No citizen-visible Admin feedback yet.';
+
+  @override
+  String get m788b50a4a2f4 => 'Private account evidence';
+
+  @override
+  String get mc35d8cdf3e30 => 'Loading private evidence…';
+
+  @override
+  String get ma56a72a3c713 => 'Retry evidence details';
+
+  @override
+  String get m0a870a1de1a1 =>
+      'No uploaded evidence is attached to this account contribution.';
+
+  @override
+  String get m85410b2bb752 =>
+      'Private prototype evidence · Unverified · Rights review pending';
+
+  @override
+  String get m41b7b8e5e3e6 =>
+      'Unfinished upload. The selected file is not restored after reload. Remove this reservation before choosing a replacement.';
+
+  @override
+  String get maa12c1ad30be => 'Loading private file…';
+
+  @override
+  String get mad60693d353a => 'Open private evidence';
+
+  @override
+  String get mfbd492060e61 => 'Remove from account draft';
+
+  @override
+  String get m0ccdc37f3ea6 =>
+      'Community contributions remain unverified. Saving, submitting or Admin approval does not automatically verify or publish a heritage record.';
+
+  @override
+  String get m1cccacd3bad5 => 'GPS is not enabled';
+
+  @override
+  String get m0831e639f555 => 'Choose an account pilot location below';
+
+  @override
+  String get m44ef7e40fe47 =>
+      'View account contributions and continue your drafts.';
+
+  @override
+  String get md37fd078d5da =>
+      'Follow account submissions and citizen-visible Admin feedback.';
+
+  @override
+  String get m9f402d8072de =>
+      'Offline drafts and saved heritage stay on this device. Account contributions sync only through explicit account actions.';
 }

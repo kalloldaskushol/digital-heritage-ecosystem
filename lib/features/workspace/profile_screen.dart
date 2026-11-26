@@ -6,6 +6,7 @@ import '../shared/reference_icon.dart';
 import 'workspace_widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../data/account_repository.dart';
+import '../../data/contribution_repository.dart';
 import 'connected_account_screen.dart';
 
 /// Navigation only: never fabricates identity, account details or contribution counts.
@@ -70,7 +71,7 @@ class UserProfileScreen extends ConsumerWidget {
             spacing: 10,
             runSpacing: 10,
             children: [
-              for (final (title, description, path, icon) in const [
+              for (final (title, description, path, icon) in [
                 (
                   'Saved Heritage',
                   'Revisit heritage records saved on this device.',
@@ -79,13 +80,17 @@ class UserProfileScreen extends ConsumerWidget {
                 ),
                 (
                   'My Submissions',
-                  'Continue your local heritage draft.',
+                  ref.watch(contributionGatewayProvider) == null
+                      ? 'Continue your local heritage draft.'
+                      : 'View account contributions and continue your drafts.',
                   '/my-submissions',
                   'edit',
                 ),
                 (
                   'Submission Status',
-                  'View the pilot tracking state and illustrative workflow.',
+                  ref.watch(contributionGatewayProvider) == null
+                      ? 'View the pilot tracking state and illustrative workflow.'
+                      : 'Follow account submissions and citizen-visible Admin feedback.',
                   '/submission-status',
                   'archive',
                 ),
@@ -180,9 +185,11 @@ class UserProfileScreen extends ConsumerWidget {
           ],
         ],
       ),
-      const WorkspaceNotice(
+      WorkspaceNotice(
         'On this device',
-        'Saved heritage and drafts are local to this browser. They are not synced across devices. Submission tracking is not connected.',
+        ref.watch(contributionGatewayProvider) == null
+            ? 'Saved heritage and drafts are local to this browser. They are not synced across devices. Submission tracking is not connected.'
+            : 'Offline drafts and saved heritage stay on this device. Account contributions sync only through explicit account actions.',
       ),
     ],
   );

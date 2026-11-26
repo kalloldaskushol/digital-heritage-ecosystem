@@ -23,17 +23,20 @@ final evidencePickerProvider = Provider<EvidencePicker>(
 class FieldAttachment {
   FieldAttachment.file(XFile file, {required this.audio})
     : name = file.name,
+      file = file,
       assetPath = null,
       bytes = audio ? null : file.readAsBytes();
   const FieldAttachment.fixture(
     this.name, {
     required this.audio,
     this.assetPath,
-  }) : bytes = null;
+  }) : bytes = null,
+       file = null;
   final String name;
   final bool audio;
   final String? assetPath;
   final Future<Uint8List>? bytes;
+  final XFile? file;
   bool get isFixture =>
       bytes == null && (assetPath != null || name == 'Voice Note');
 }

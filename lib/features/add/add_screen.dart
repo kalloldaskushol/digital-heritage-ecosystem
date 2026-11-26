@@ -3,6 +3,9 @@ import 'dart:async';
 
 import 'dart:typed_data';
 import '../../data/evidence_picker.dart';
+import '../../data/contribution_repository.dart';
+import '../../data/account_repository.dart';
+import 'account_contribution_panel.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -15,8 +18,9 @@ import '../shared/reference_icon.dart';
 import '../workspace/workspace_widgets.dart';
 
 class AddScreen extends ConsumerStatefulWidget {
-  const AddScreen({this.reportMode = false, super.key});
+  const AddScreen({this.reportMode = false, this.submissionId, super.key});
   final bool reportMode;
+  final String? submissionId;
 
   @override
   ConsumerState<AddScreen> createState() => _AddScreenState();
@@ -40,10 +44,24 @@ class _AddScreenState extends ConsumerState<AddScreen> {
   String _storageNotice = '';
   String _draftStatus = 'Not saved yet';
   String _placeType = 'HERITAGE';
+  bool _accountLocked = false;
+  String? _remoteOwner;
+  bool get _connected => ref.read(contributionGatewayProvider) != null;
+  Widget _editable(Widget child) => !_connected
+      ? child
+      : AbsorbPointer(
+          absorbing: _accountLocked,
+          child: Opacity(opacity: _accountLocked ? .65 : 1, child: child),
+        );
 
   @override
   void initState() {
     super.initState();
+    if (_connected) _attachments = [];
+    if (widget.submissionId != null) {
+      _accountLocked = true;
+      _autosaveEnabled = false;
+    }
     for (final controller in <TextEditingController>[
       _title,
       _landmark,
@@ -76,6 +94,15 @@ class _AddScreenState extends ConsumerState<AddScreen> {
   Future<void> _load(ContributionDraft fallback) async {
     final result = await _store.load();
     if (!mounted) return;
+    if (_connected && result.draft == null) {
+      fallback = fallback.copyWith(
+        title: '',
+        landmark: '',
+        description: '',
+        traditionBearer: '',
+        hasTraditionBearer: false,
+      );
+    }
     final loaded =
         result.draft ??
         fallback.copyWith(
@@ -91,7 +118,10 @@ class _AddScreenState extends ConsumerState<AddScreen> {
       _draftStatus = result.draft == null
           ? 'Not saved yet'
           : 'Saved on this device';
-      _autosaveEnabled = !result.invalid && result.storageAvailable;
+      _autosaveEnabled =
+          widget.submissionId == null &&
+          !result.invalid &&
+          result.storageAvailable;
       _storageNotice = result.invalid
           ? 'The saved draft could not be read. Existing data was left untouched. Use Save Offline Draft to replace it with the form below.'
           : !result.storageAvailable
@@ -138,7 +168,7 @@ class _AddScreenState extends ConsumerState<AddScreen> {
   }
 
   Future<void> _save({required bool showFeedback}) async {
-    if (_draft == null) return;
+    if (_draft == null || _remoteOwner != null) return;
     setState(() => _saving = true);
     final saved = await _store.save(
       _currentDraft(),
@@ -167,6 +197,7 @@ class _AddScreenState extends ConsumerState<AddScreen> {
   }
 
   Future<void> _pick(String kind) async {
+    if (_accountLocked) return;
     if (_attachments.length >= 3) {
       showAppMessage(context, 'You can attach a maximum of three files.');
       return;
@@ -174,6 +205,25 @@ class _AddScreenState extends ConsumerState<AddScreen> {
     try {
       final files = await ref.read(evidencePickerProvider)(kind);
       if (files.isEmpty || !mounted) return;
+      if (_connected) {
+        for (final file in files) {
+          final length = await file.length();
+          final mime = evidenceMimeForName(file.name);
+          if (length < 1 ||
+              length > evidenceByteLimit ||
+              (kind == 'image' && !mime.startsWith('image/')) ||
+              (kind == 'audio' && !mime.startsWith('audio/'))) {
+            if (mounted) {
+              showAppMessage(
+                context,
+                'Choose a supported photo or audio file, up to 5 MiB, and complete its description and consent.',
+              );
+            }
+            return;
+          }
+        }
+      }
+      if (!mounted) return;
       setState(
         () => _attachments = <FieldAttachment>[
           ..._attachments,
@@ -220,6 +270,29 @@ class _AddScreenState extends ConsumerState<AddScreen> {
         );
       }
       final draft = _draft!;
+      if (_remoteOwner != null &&
+          ref.watch(accountIdentityProvider).asData?.value?.id !=
+              _remoteOwner) {
+        return CitizenScaffold(
+          title: 'Add Heritage',
+          activePath: '/add',
+          children: [
+            const WorkspaceNotice(
+              'Account changed',
+              'Account contribution content is hidden. Sign in to the original account or reopen Add Heritage.',
+            ),
+            WorkspaceButton(
+              'Sign In / Register',
+              primary: true,
+              onPressed: () => context.push('/auth'),
+            ),
+            WorkspaceButton(
+              'My Submissions',
+              onPressed: () => context.go('/my-submissions'),
+            ),
+          ],
+        );
+      }
       return Scaffold(
         appBar: _AddHeader(
           reportMode: widget.reportMode,
@@ -288,185 +361,257 @@ class _AddScreenState extends ConsumerState<AddScreen> {
                           bangla: 'ধাপ ১: স্তম্ভ নির্বাচন',
                         ),
                         SizedBox(height: 8),
-                        Row(
-                          children: catalog.contribution.pillars.map((pillar) {
-                            final index = catalog.contribution.pillars.indexOf(
+                        _editable(
+                          Row(
+                            children: catalog.contribution.pillars.map((
                               pillar,
-                            );
-                            return Expanded(
-                              child: Padding(
-                                padding: EdgeInsets.only(
-                                  right:
-                                      index ==
-                                          catalog.contribution.pillars.length -
-                                              1
-                                      ? 0
-                                      : 8,
-                                ),
-                                child: _PillarChoice(
-                                  pillar: pillar,
-                                  selected: draft.pillar == pillar.id,
-                                  onTap: () => _updateDraft(
-                                    draft.copyWith(pillar: pillar.id),
+                            ) {
+                              final index = catalog.contribution.pillars
+                                  .indexOf(pillar);
+                              return Expanded(
+                                child: Padding(
+                                  padding: EdgeInsets.only(
+                                    right:
+                                        index ==
+                                            catalog
+                                                    .contribution
+                                                    .pillars
+                                                    .length -
+                                                1
+                                        ? 0
+                                        : 8,
+                                  ),
+                                  child: _PillarChoice(
+                                    pillar: pillar,
+                                    selected: draft.pillar == pillar.id,
+                                    onTap: () => _updateDraft(
+                                      draft.copyWith(pillar: pillar.id),
+                                    ),
                                   ),
                                 ),
-                              ),
-                            );
-                          }).toList(),
+                              );
+                            }).toList(),
+                          ),
                         ),
                         SizedBox(height: 16),
-                        LayoutBuilder(
-                          builder: (context, constraints) {
-                            final wide = constraints.maxWidth >= 820;
-                            final details = _DetailsCard(
-                              placeType: _placeType,
-                              onPlaceType: (value) =>
-                                  setState(() => _placeType = value),
-                              draft: draft,
-                              fixtures: catalog.contribution,
-                              titleController: _title,
-                              landmarkController: _landmark,
-                              descriptionController: _description,
-                              onLocation: (value) =>
-                                  _updateDraft(draft.copyWith(location: value)),
-                              onGps: () => showAppMessage(
-                                context,
-                                'Prototype GPS location re-detected. No device location was collected.',
-                              ),
-                            );
-                            final evidence = _EvidenceCard(
-                              attachments: _attachments,
-                              previewImage:
-                                  catalog.images['jaintapurMegaliths']!,
-                              onPickImage: () => _pick('image'),
-                              onPickAudio: () => _pick('audio'),
-                              onRemove: (index) => setState(
-                                () => _attachments = <FieldAttachment>[
-                                  ..._attachments,
-                                ]..removeAt(index),
-                              ),
-                            );
-                            if (!wide) {
-                              return Column(
+                        _editable(
+                          LayoutBuilder(
+                            builder: (context, constraints) {
+                              final wide = constraints.maxWidth >= 820;
+                              final details = _DetailsCard(
+                                connected: _connected,
+                                placeType: _placeType,
+                                onPlaceType: (value) =>
+                                    setState(() => _placeType = value),
+                                draft: draft,
+                                fixtures: catalog.contribution,
+                                titleController: _title,
+                                landmarkController: _landmark,
+                                descriptionController: _description,
+                                onLocation: (value) => _updateDraft(
+                                  draft.copyWith(location: value),
+                                ),
+                                onGps: () => showAppMessage(
+                                  context,
+                                  'Prototype GPS location re-detected. No device location was collected.',
+                                ),
+                              );
+                              final evidence = _EvidenceCard(
+                                attachments: _attachments,
+                                previewImage:
+                                    catalog.images['jaintapurMegaliths']!,
+                                onPickImage: () => _pick('image'),
+                                onPickAudio: () => _pick('audio'),
+                                onRemove: (index) => setState(
+                                  () => _attachments = <FieldAttachment>[
+                                    ..._attachments,
+                                  ]..removeAt(index),
+                                ),
+                              );
+                              if (!wide) {
+                                return Column(
+                                  children: <Widget>[
+                                    details,
+                                    SizedBox(height: 16),
+                                    evidence,
+                                  ],
+                                );
+                              }
+                              return Row(
+                                crossAxisAlignment: CrossAxisAlignment.start,
                                 children: <Widget>[
-                                  details,
-                                  SizedBox(height: 16),
-                                  evidence,
+                                  Expanded(child: details),
+                                  SizedBox(width: 16),
+                                  Expanded(child: evidence),
                                 ],
                               );
-                            }
-                            return Row(
-                              crossAxisAlignment: CrossAxisAlignment.start,
+                            },
+                          ),
+                        ),
+                        SizedBox(height: 16),
+                        _editable(
+                          _TraditionCard(
+                            draft: draft,
+                            controller: _bearer,
+                            onChanged: (value) => _updateDraft(
+                              draft.copyWith(hasTraditionBearer: value),
+                            ),
+                          ),
+                        ),
+                        SizedBox(height: 16),
+                        if (_connected)
+                          const WorkspaceNotice(
+                            'Verification Transparency Note',
+                            'Community contributions remain unverified. Saving, submitting or Admin approval does not automatically verify or publish a heritage record.',
+                          )
+                        else
+                          const _TransparencyNote(),
+                        SizedBox(height: 16),
+                        if (_connected)
+                          AccountContributionPanel(
+                            submissionId: widget.submissionId,
+                            draft: _currentDraft,
+                            placeType: () => _placeType,
+                            attachments: _attachments,
+                            onLock: (value) {
+                              if (mounted) {
+                                setState(() => _accountLocked = value);
+                              }
+                            },
+                            onUploaded: (file) {
+                              if (mounted) {
+                                setState(
+                                  () => _attachments.removeWhere(
+                                    (v) => v.file == file,
+                                  ),
+                                );
+                              }
+                            },
+                            onLoad: (item, owner) {
+                              _autosave?.cancel();
+                              _autosaveEnabled = false;
+                              final content = item.content;
+                              final loaded = ContributionDraft(
+                                pillar: switch (content.category) {
+                                  'FOOD' => 'food',
+                                  'CULTURE' => 'culture',
+                                  _ => 'places',
+                                },
+                                title: content.title,
+                                location: 'other',
+                                landmark: content.localArea,
+                                description: content.description,
+                                hasTraditionBearer: content.hasTraditionBearer,
+                                traditionBearer: content.traditionBearer,
+                              );
+                              _applyDraft(loaded);
+                              setState(() {
+                                _draft = loaded;
+                                _remoteOwner = owner;
+                                _placeType = content.placeType ?? 'HERITAGE';
+                                _attachments = [];
+                                _draftStatus = 'Account draft';
+                                _accountLocked = !item.revision.state.editable;
+                              });
+                            },
+                          ),
+                        if (!_connected)
+                          FilledButton(
+                            onPressed: _submitted ? null : _submit,
+                            style: FilledButton.styleFrom(
+                              backgroundColor: _submitted
+                                  ? Color(0xFF141B2B)
+                                  : Color(0xFFFD6443),
+                              disabledBackgroundColor: Color(0xFF141B2B),
+                              minimumSize: Size.fromHeight(56),
+                              shape: StadiumBorder(),
+                              elevation: 4,
+                              shadowColor: Color(0x59EB5737),
+                            ),
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
                               children: <Widget>[
-                                Expanded(child: details),
-                                SizedBox(width: 16),
-                                Expanded(child: evidence),
+                                if (_submitted)
+                                  ReferenceIcon(
+                                    'check',
+                                    size: 20,
+                                    color: Colors.white,
+                                  ),
+                                if (_submitted) SizedBox(width: 8),
+                                Flexible(
+                                  child: HeritageText(
+                                    _submitted
+                                        ? 'Submitted for Curation!'
+                                        : 'Review & Submit Asset',
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: TextStyle(
+                                      fontSize: 16,
+                                      fontWeight: FontWeight.w600,
+                                    ),
+                                  ),
+                                ),
+                                if (!_submitted) SizedBox(width: 8),
+                                if (!_submitted)
+                                  ReferenceIcon(
+                                    'arrow-right',
+                                    size: 20,
+                                    color: Colors.white,
+                                  ),
                               ],
-                            );
-                          },
-                        ),
-                        SizedBox(height: 16),
-                        _TraditionCard(
-                          draft: draft,
-                          controller: _bearer,
-                          onChanged: (value) => _updateDraft(
-                            draft.copyWith(hasTraditionBearer: value),
+                            ),
                           ),
-                        ),
-                        SizedBox(height: 16),
-                        const _TransparencyNote(),
-                        SizedBox(height: 16),
-                        FilledButton(
-                          onPressed: _submitted ? null : _submit,
-                          style: FilledButton.styleFrom(
-                            backgroundColor: _submitted
-                                ? Color(0xFF141B2B)
-                                : Color(0xFFFD6443),
-                            disabledBackgroundColor: Color(0xFF141B2B),
-                            minimumSize: Size.fromHeight(56),
-                            shape: StadiumBorder(),
-                            elevation: 4,
-                            shadowColor: Color(0x59EB5737),
-                          ),
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: <Widget>[
-                              if (_submitted)
-                                ReferenceIcon(
-                                  'check',
-                                  size: 20,
-                                  color: Colors.white,
-                                ),
-                              if (_submitted) SizedBox(width: 8),
-                              Flexible(
-                                child: HeritageText(
-                                  _submitted
-                                      ? 'Submitted for Curation!'
-                                      : 'Review & Submit Asset',
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
-                                  style: TextStyle(
-                                    fontSize: 16,
-                                    fontWeight: FontWeight.w600,
-                                  ),
-                                ),
-                              ),
-                              if (!_submitted) SizedBox(width: 8),
-                              if (!_submitted)
-                                ReferenceIcon(
-                                  'arrow-right',
-                                  size: 20,
-                                  color: Colors.white,
-                                ),
-                            ],
-                          ),
-                        ),
                         SizedBox(height: 8),
-                        OutlinedButton(
-                          onPressed: () => _save(showFeedback: true),
-                          style: OutlinedButton.styleFrom(
-                            backgroundColor: Colors.white,
-                            foregroundColor: Color(0xFF191C1E),
-                            side: BorderSide.none,
-                            minimumSize: Size.fromHeight(48),
-                            shape: StadiumBorder(),
-                          ),
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: <Widget>[
-                              ReferenceIcon(
-                                'save',
-                                size: 18,
-                                color: Color(0xFF61636A),
-                              ),
-                              SizedBox(width: 8),
-                              Flexible(
-                                child: HeritageText(
-                                  'Save Offline Draft (খসড়া রাখুন)',
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
-                                  style: TextStyle(
-                                    fontSize: 14,
-                                    fontWeight: FontWeight.w600,
+                        if (_remoteOwner == null)
+                          OutlinedButton(
+                            onPressed: () => _save(showFeedback: true),
+                            style: OutlinedButton.styleFrom(
+                              backgroundColor: Colors.white,
+                              foregroundColor: Color(0xFF191C1E),
+                              side: BorderSide.none,
+                              minimumSize: Size.fromHeight(48),
+                              shape: StadiumBorder(),
+                            ),
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: <Widget>[
+                                ReferenceIcon(
+                                  'save',
+                                  size: 18,
+                                  color: Color(0xFF61636A),
+                                ),
+                                SizedBox(width: 8),
+                                Flexible(
+                                  child: HeritageText(
+                                    'Save Offline Draft (খসড়া রাখুন)',
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: TextStyle(
+                                      fontSize: 14,
+                                      fontWeight: FontWeight.w600,
+                                    ),
                                   ),
                                 ),
-                              ),
-                            ],
+                              ],
+                            ),
                           ),
-                        ),
                         SizedBox(height: 4),
                         TextButton(
-                          onPressed: () async {
-                            await ref.read(draftStoreProvider).clear();
-                            if (!context.mounted) return;
-                            _applyDraft(catalog.contribution.defaultDraft);
-                            setState(() {
-                              _draft = catalog.contribution.defaultDraft;
-                              _attachments = <FieldAttachment>[];
-                              _submitted = false;
-                            });
-                            showAppMessage(context, 'Draft reset.');
-                          },
+                          onPressed: _remoteOwner != null || _accountLocked
+                              ? null
+                              : () async {
+                                  await ref.read(draftStoreProvider).clear();
+                                  if (!context.mounted) return;
+                                  _applyDraft(
+                                    catalog.contribution.defaultDraft,
+                                  );
+                                  setState(() {
+                                    _draft = catalog.contribution.defaultDraft;
+                                    _attachments = <FieldAttachment>[];
+                                    _submitted = false;
+                                  });
+                                  showAppMessage(context, 'Draft reset.');
+                                },
                           child: HeritageText('Reset draft'),
                         ),
                       ],
@@ -821,6 +966,7 @@ class _DetailsCard extends StatelessWidget {
     required this.onGps,
     required this.placeType,
     required this.onPlaceType,
+    this.connected = false,
   });
   final ContributionDraft draft;
   final ContributionFixtures fixtures;
@@ -831,6 +977,7 @@ class _DetailsCard extends StatelessWidget {
   final VoidCallback onGps;
   final String placeType;
   final ValueChanged<String> onPlaceType;
+  final bool connected;
   @override
   Widget build(BuildContext context) => _FormCard(
     child: Column(
@@ -961,14 +1108,18 @@ class _DetailsCard extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: <Widget>[
                         HeritageText(
-                          '25.1328° N, 92.1189° E',
+                          connected
+                              ? 'GPS is not enabled'
+                              : '25.1328° N, 92.1189° E',
                           style: TextStyle(
                             fontSize: 10,
                             fontWeight: FontWeight.w700,
                           ),
                         ),
                         HeritageText(
-                          'GPS Matched • High Precision',
+                          connected
+                              ? 'Choose an account pilot location below'
+                              : 'GPS Matched • High Precision',
                           style: TextStyle(
                             fontSize: 9,
                             color: Color(0xFFB12E11),

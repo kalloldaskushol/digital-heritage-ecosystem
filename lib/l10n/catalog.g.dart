@@ -1880,6 +1880,117 @@ final catalogMessages = <String, String Function(AppLocalizations)>{
   "Offline drafts and selected files stay on this device. Example text and attachments are illustrative. Replace them with your own contribution before review.":
       (l) => l.mc4d2dd4f100e,
   "Check your email": (l) => l.mfab9f40578d8,
+  "Submit for Review": (l) => l.m123f6c26de6b,
+  "Resubmit for Review": (l) => l.m3e92303dcf8a,
+  "Account pilot location": (l) => l.m99aa0b5012d5,
+  "Choose an enabled pilot location": (l) => l.m124b82e81bc9,
+  "Historical context (optional)": (l) => l.m25aa84caa549,
+  "Save account draft": (l) => l.ma481784aab3f,
+  "Retry account connection": (l) => l.m59a64148c070,
+  "Retry pending request": (l) => l.m76571c7cc9ca,
+  "Submit contribution for review?": (l) => l.me1323d517806,
+  "Only the saved text and explicitly uploaded private evidence will be sent for review. This does not verify or publish a heritage record.":
+      (l) => l.m54cc0a082700,
+  "Account changed": (l) => l.m94c263c16578,
+  "Account contribution content is hidden. Sign in to the original account or reopen Add Heritage.":
+      (l) => l.mf4cc8b28a1ad,
+  "Account draft": (l) => l.m02118339680d,
+  "Play private audio": (l) => l.mafd8b23de95c,
+  "Pause private audio": (l) => l.m79d7d747c0e1,
+  "The private audio could not be played on this device.": (l) =>
+      l.m75e26343858a,
+  "The private file could not be displayed.": (l) => l.me7289c036e4e,
+  "Contribution submitted for review with its explicitly uploaded private evidence, if any. It is not verified or published.":
+      (l) => l.m7a7e76b6d6e9,
+  "Text draft saved to your account. Your offline draft and attachments were not removed.":
+      (l) => l.mae3e8ff76764,
+  "Private evidence saved to this account draft. It is unverified and not published.":
+      (l) => l.m5e3c8f614b66,
+  "Account Contributions": (l) => l.m3e81820da0ae,
+  "Your offline draft stays on this device. Signing in does not upload it.":
+      (l) => l.m645608f34007,
+  "Loading contribution…": (l) => l.m50fa0af29ec6,
+  "Upload selected file privately": (l) => l.mb59f9dd135c9,
+  "JPEG, PNG, WebP, MP3, WAV, OGG or M4A · Maximum 5 MiB. Basic file checks are not malware scanning or heritage verification.":
+      (l) => l.ma17075d48eac,
+  "Evidence description": (l) => l.m6410ab0014b8,
+  "Photographer or recorder (optional)": (l) => l.me01a483c86c5,
+  "I have permission to share this file privately with the pilot and its assigned Admins. This is not public publication or a verified license.":
+      (l) => l.m6222dbecd632,
+  "Upload privately": (l) => l.m9678457735bc,
+  "Sign in to save or submit to your account. Your offline draft stays on this device.":
+      (l) => l.m09eece7e571a,
+  "Account access could not be confirmed. Please sign in again or contact the pilot administrator.":
+      (l) => l.m0f6a0a9c235f,
+  "This contribution is unavailable or does not belong to your account.": (l) =>
+      l.m817e872a27d8,
+  "This contribution changed elsewhere. Reopen it from My Submissions before saving again. Your edits remain here.":
+      (l) => l.mf5f36158909a,
+  "This contribution cannot be edited or submitted in its current state.":
+      (l) => l.m4a8250c4322e,
+  "Add a title, description, place type and enabled pilot location before submitting.":
+      (l) => l.m20f719b22bd8,
+  "Choose an enabled pilot location before submitting. Other locations can be saved offline.":
+      (l) => l.mea1550d7c1f4,
+  "A maximum of three private evidence items can be attached to a draft.":
+      (l) => l.md16f5511d467,
+  "This account reached the pilot upload allocation limit. Contact the pilot administrator.":
+      (l) => l.m041d5f160ee4,
+  "This upload reservation expired or the draft changed. Reopen the account draft and choose the file again.":
+      (l) => l.m557fad55daa2,
+  "Choose a supported photo or audio file, up to 5 MiB, and complete its description and consent.":
+      (l) => l.m2fae797175a2,
+  "The save result could not be confirmed. Retry the pending request before editing; it will use the same request key.":
+      (l) => l.m04c4be3c8f7a,
+  "Check the contribution fields and try again.": (l) => l.m87ccdcc7254e,
+  "The contribution service is unavailable. Your local draft has not been removed.":
+      (l) => l.mf41972d1289c,
+  "Sign in to view account contributions": (l) => l.md9ef381a1cff,
+  "Account Submission Status": (l) => l.mc144b895b919,
+  "Account drafts and submissions are private to your signed-in account. Offline drafts remain separate.":
+      (l) => l.m3fb2220cdb72,
+  "Refresh contributions": (l) => l.ma998b8641dfa,
+  "Loading account contributions…": (l) => l.ma37fe4ad97e7,
+  "No account contributions yet. Open Add Heritage to save your first text draft.":
+      (l) => l.m3ced09c34aac,
+  "Edit account draft": (l) => l.me4ea1eff7bbd,
+  "Previous contributions": (l) => l.m533205d68a61,
+  "Next contributions": (l) => l.m9f16d87930c1,
+  "Refresh status": (l) => l.made15a52e213,
+  "This account draft has not been submitted for review.": (l) =>
+      l.maf5713db8c8e,
+  "Changes were requested. Edit your account draft and explicitly resubmit it for review.":
+      (l) => l.ma1a75aea50ee,
+  "Approved by an Admin. This does not verify or publish a heritage record.":
+      (l) => l.mb93032ab4780,
+  "This contribution was not approved. Read any citizen-visible feedback below.":
+      (l) => l.mbe6a7ad57faf,
+  "This contribution is waiting for or undergoing review. It is not verified or published.":
+      (l) => l.md77a82103b8d,
+  "Admin Feedback": (l) => l.m900da765aee5,
+  "No citizen-visible Admin feedback yet.": (l) => l.mba04cc864ad6,
+  "Private account evidence": (l) => l.m788b50a4a2f4,
+  "Loading private evidence…": (l) => l.mc35d8cdf3e30,
+  "Retry evidence details": (l) => l.ma56a72a3c713,
+  "No uploaded evidence is attached to this account contribution.": (l) =>
+      l.m0a870a1de1a1,
+  "Private prototype evidence · Unverified · Rights review pending": (l) =>
+      l.m85410b2bb752,
+  "Unfinished upload. The selected file is not restored after reload. Remove this reservation before choosing a replacement.":
+      (l) => l.m41b7b8e5e3e6,
+  "Loading private file…": (l) => l.maa12c1ad30be,
+  "Open private evidence": (l) => l.mad60693d353a,
+  "Remove from account draft": (l) => l.mfbd492060e61,
+  "Community contributions remain unverified. Saving, submitting or Admin approval does not automatically verify or publish a heritage record.":
+      (l) => l.m0ccdc37f3ea6,
+  "GPS is not enabled": (l) => l.m1cccacd3bad5,
+  "Choose an account pilot location below": (l) => l.m0831e639f555,
+  "View account contributions and continue your drafts.": (l) =>
+      l.m44ef7e40fe47,
+  "Follow account submissions and citizen-visible Admin feedback.": (l) =>
+      l.md37fd078d5da,
+  "Offline drafts and saved heritage stay on this device. Account contributions sync only through explicit account actions.":
+      (l) => l.m9f402d8072de,
 };
 final catalogPatterns = <CatalogPattern>[
   CatalogPattern("{0} — edit preview", (l, a) => l.m3c3df392349a(a[0])),

@@ -535,7 +535,15 @@ class DesktopNavigation extends StatelessWidget {
           .toList(growable: false),
     );
     return MediaQuery.sizeOf(context).width >= lgBreakpoint
-        ? Expanded(flex: 3, child: Center(child: navigation))
+        ? Expanded(
+            flex: 3,
+            child: Center(
+              child: SingleChildScrollView(
+                scrollDirection: Axis.horizontal,
+                child: navigation,
+              ),
+            ),
+          )
         : navigation;
   }
 }

@@ -3,7 +3,7 @@
 ## Repository and development status
 
 - Canonical Flutter repository: `kalloldaskushol/digital-heritage-ecosystem`, branch `main`. The current Flutter project is now the repository root; the former combined Next.js/Flutter cloud layout remains in Git history, not in the current source tree.
-- Flutter development resumed on 22 November 2026. The current Next.js app is the behavioral reference. Live backend migration starts with account sign-in, registration, sign-out and server-checked account roles; contribution and management screens still require their connected implementations.
+- Flutter development resumed on 22 November 2026. The current Next.js app is the behavioral reference. Configured builds now connect citizen accounts, contribution drafts, private evidence and submission tracking to the existing Supabase API. Administrative management remains a disconnected preview.
 - Clone as `digital-heritage-flutter` to retain existing tool-folder guards. `flutter pub get`, normal analysis/tests and app builds use this project. Historical comparison/import scripts still require the local sibling Next.js reference; older evidence-audit scripts may require backups or build reports that were intentionally not uploaded. They are not standalone CI checks.
 - Dependencies, build output, local environment files, Android signing keys and generated reports are not source deliverables. No cloud workflow or emulator job is launched by this repository move. Existing prototype-media release blocking remains in force.
 
@@ -21,6 +21,26 @@ Android-first bilingual Flutter migration of the Sylhet pilot. Parts 1–3 cover
 - Verification: formatting, analysis, all 946 tests, localization/media checks, connected web release and debug APK builds passed. After reference comparison, 169 changed visual baselines were refreshed; all 354 golden comparisons then passed again without update mode. New tests cover loaded desktop photographs, four-column alignment, email preservation and enlarged bilingual account forms with a keyboard. Chromium checks verify opening selection, retained URLs and form switching. No real account was created or signed in during these checks.
 - APK: `build/app/outputs/flutter-apk/app-debug.apk`. Local review: `node tool/serve_web.mjs 5001`, then open `http://127.0.0.1:5001`. Live device login and the remaining backend migration are separate acceptance work.
 
+## Connected citizen contributions - 26 November 2026
+
+- With public Supabase configuration, Add Heritage offers explicit **Save account draft** and **Submit for Review** actions. `/my-submissions` loads bounded account pages; `/submission-status?id=UUID` shows the live state, literal content and citizen-visible Admin feedback. `/add?submission=UUID` loads editable drafts and requested corrections. Submission has a separate confirmation; saving a correction never silently resubmits it.
+- Account location choices come from the existing enabled pilot hierarchy, not from guessed IDs. Server state/version checks, owner access, RLS and the existing private Storage policies stay authoritative. No database migration, role assignment, service key, raw private-table query or Next.js change is required.
+- Offline drafts/bookmarks retain their keys and format. They do not upload automatically. Loaded account drafts never autosave into the device-wide offline draft. Corrupt offline data is preserved. New connected contributions start blank; illustrative fixture photos/audio are not uploadable evidence.
+- Select up to three photos/audio files, save an account draft, then explicitly upload each selected file. A description and private-sharing consent are required; creator is optional. Supported files: JPEG, PNG, WebP, MP3, WAV, OGG, M4A, at most 5 MiB each. The server keeps its existing three-slot/lifetime-budget checks.
+- Uploads reserve an opaque private object, upload without overwriting, then complete/attach using the current draft version. Header/size/SHA-256 checks are basic container screening only, not malware scanning or verification. Interrupted commands freeze remote editing and retry the same immutable payload/key. Reloaded unfinished reservations can be removed before selecting a replacement. Removing correction evidence does not change immutable review snapshots.
+- Private image/audio opening rechecks access and bytes; it creates no public/signed URL. Private audio has play/pause controls. Account changes hide prior account content and discard late responses. Language switching preserves literal edits, selected files and pending commands. GPS remains explicitly simulated/deferred; submission and approval never imply verified or published heritage.
+- Presentation uses the existing headers/cards/form/navigation. Legacy unconfigured preview goldens are not regenerated for this delivery. New connected screen captures cover top/middle/bottom at 390/540/820/1280 pixels in both languages under ignored `build/contribution-review/`.
+- Read-only live connectivity check: `node tool/check_connected_contributions.mjs`. On 26 November it resolved all five pilot areas and confirmed anonymous session access is denied. It sends no authenticated writes. Contract/widget tests use injected accounts; a real-account device check is still required. Recovery/native confirmation callbacks, live Admin review, record maintenance and Super Admin assignment remain subsequent deliveries.
+- Verification: formatting/static analysis, all 1,004 tests (including unchanged legacy goldens), 1,662 matched localization messages, 72 connected visual captures and Chromium startup/direct-route checks passed. Prototype media validation passes; release validation intentionally fails for the six prototype-only photographs. Connected web release and debug APK builds succeed. Existing Gradle/AGP/Kotlin future-support warnings are not build failures and are left for a separate toolchain update. Android real-account login/restart, device file-picker behavior and signed-in end-to-end hosted writes still need the device acceptance checklist below; no Android emulator integration result is claimed for this delivery.
+
+### Device acceptance checklist
+
+1. Build/install the connected debug APK using `powershell -File tool/run_connected.ps1 -Action apk` (or review the connected web build). Sign in with your own confirmed citizen account; restart and confirm session restoration. Never share a password or authentication code.
+2. In Add, enter your own title/description and choose an account pilot location. Save the account draft. Check My Submissions, reopen and edit it. Your offline draft must remain separate.
+3. Select your own small photo/audio file, add its description, confirm private-sharing permission and upload. Open the private evidence. Test removal before submission if desired.
+4. Explicitly submit. Reopen status and refresh it. No verification/publication should be claimed. Admin review in Flutter is not connected yet; an authorized Admin may use the existing Next.js app to request corrections, then you can edit/resubmit in Flutter.
+5. Switch English/Bangla while editing and check that your text/files stay unchanged. Sign out and confirm account content is hidden. Repeat with another account without exposing the first account's submissions.
+
 ## Language and local state
 
 ### Connected account delivery (22 November 2026)
@@ -31,7 +51,7 @@ Use `powershell -File tool/run_connected.ps1 -Action apk` for a connected debug 
 
 If Flutter cannot launch Edge/Chrome, run `powershell -ExecutionPolicy Bypass -File tool/run_connected.ps1` from this folder. The default now uses Flutter's `web-server` target on `http://127.0.0.1:5003`; open that address manually in your browser and keep the terminal running. Use `-Port 5004` if the port is occupied. This keeps the Supabase configuration while avoiding browser-launch failures. Browser debugging is limited in this mode; `-Device chrome` or `-Device edge` remains available for full browser debugging when supported by the machine.
 
-The connected contribution, private evidence, Admin review, record maintenance and Super Admin assignment screens are still pending migration. Existing fixture data and local drafts remain in place. The prototype-era boundaries below describe unconfigured preview builds, not the new configured account flow.
+The connected contribution/private-evidence delivery is described above. Admin review, record maintenance and Super Admin assignment remain pending migration. Existing fixture data and local drafts remain in place. The prototype-era boundaries below describe unconfigured preview builds, not configured account flows.
 
 Verification for this delivery: static analysis, 940 unit/widget/golden checks, focused connected-account tests, localization and prototype-media checks, connected web release build and connected debug APK build passed. A real Chromium check covers language selection, direct URL query preservation, form switching and retained email. Test accounts are injected in widget tests; no real user was registered or signed in by these tests. Android installation/live-login acceptance and recovery migration remain pending. The current screenshots are under ignored `build/account-review/`; existing goldens were not regenerated.
 
@@ -47,7 +67,7 @@ Verification for this delivery: static analysis, 940 unit/widget/golden checks, 
 ## Prototype boundaries
 
 - All heritage descriptions are non-authoritative fixture data.
-- There is no backend, authentication, map provider, database, real GPS, upload, or publication workflow.
+- Unconfigured builds use local previews. Configured builds support the Supabase citizen flows above; maps, real GPS and public publication remain unavailable.
 - Contribution drafts are stored locally under `digital-heritage-contribution-draft-v1`; attachments remain in memory only.
 - Six photographs are prototype-only and block a public production release.
 

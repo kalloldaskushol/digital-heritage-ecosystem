@@ -29,6 +29,23 @@ class _ConnectedAccountScreenState
   String word(String en, String bn) =>
       ref.read(localeProvider)?.languageCode == 'bn' ? bn : en;
 
+  String? _returnRoute() {
+    final value = GoRouterState.of(context).uri.queryParameters['next'];
+    final uri = value == null ? null : Uri.tryParse(value);
+    if (uri == null ||
+        uri.hasScheme ||
+        uri.hasAuthority ||
+        ![
+          '/add',
+          '/my-submissions',
+          '/submission-status',
+          '/profile',
+        ].contains(uri.path)) {
+      return null;
+    }
+    return uri.toString();
+  }
+
   @override
   void dispose() {
     for (final field in [_name, _email, _password, _confirmation]) {
@@ -226,6 +243,12 @@ class _ConnectedAccountScreenState
                 style: const TextStyle(fontSize: 12),
               ),
               const SizedBox(height: 16),
+              if (_returnRoute() != null)
+                WorkspaceButton(
+                  'Continue',
+                  primary: true,
+                  onPressed: () => context.go(_returnRoute()!),
+                ),
               WorkspaceButton(
                 'Sign Out',
                 icon: 'user',

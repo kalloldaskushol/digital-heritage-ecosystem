@@ -9619,6 +9619,456 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Check your email'**
   String get mfab9f40578d8;
+
+  /// No description provided for @m123f6c26de6b.
+  ///
+  /// In en, this message translates to:
+  /// **'Submit for Review'**
+  String get m123f6c26de6b;
+
+  /// No description provided for @m3e92303dcf8a.
+  ///
+  /// In en, this message translates to:
+  /// **'Resubmit for Review'**
+  String get m3e92303dcf8a;
+
+  /// No description provided for @m99aa0b5012d5.
+  ///
+  /// In en, this message translates to:
+  /// **'Account pilot location'**
+  String get m99aa0b5012d5;
+
+  /// No description provided for @m124b82e81bc9.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose an enabled pilot location'**
+  String get m124b82e81bc9;
+
+  /// No description provided for @m25aa84caa549.
+  ///
+  /// In en, this message translates to:
+  /// **'Historical context (optional)'**
+  String get m25aa84caa549;
+
+  /// No description provided for @ma481784aab3f.
+  ///
+  /// In en, this message translates to:
+  /// **'Save account draft'**
+  String get ma481784aab3f;
+
+  /// No description provided for @m59a64148c070.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry account connection'**
+  String get m59a64148c070;
+
+  /// No description provided for @m76571c7cc9ca.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry pending request'**
+  String get m76571c7cc9ca;
+
+  /// No description provided for @me1323d517806.
+  ///
+  /// In en, this message translates to:
+  /// **'Submit contribution for review?'**
+  String get me1323d517806;
+
+  /// No description provided for @m54cc0a082700.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the saved text and explicitly uploaded private evidence will be sent for review. This does not verify or publish a heritage record.'**
+  String get m54cc0a082700;
+
+  /// No description provided for @m94c263c16578.
+  ///
+  /// In en, this message translates to:
+  /// **'Account changed'**
+  String get m94c263c16578;
+
+  /// No description provided for @mf4cc8b28a1ad.
+  ///
+  /// In en, this message translates to:
+  /// **'Account contribution content is hidden. Sign in to the original account or reopen Add Heritage.'**
+  String get mf4cc8b28a1ad;
+
+  /// No description provided for @m02118339680d.
+  ///
+  /// In en, this message translates to:
+  /// **'Account draft'**
+  String get m02118339680d;
+
+  /// No description provided for @mafd8b23de95c.
+  ///
+  /// In en, this message translates to:
+  /// **'Play private audio'**
+  String get mafd8b23de95c;
+
+  /// No description provided for @m79d7d747c0e1.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause private audio'**
+  String get m79d7d747c0e1;
+
+  /// No description provided for @m75e26343858a.
+  ///
+  /// In en, this message translates to:
+  /// **'The private audio could not be played on this device.'**
+  String get m75e26343858a;
+
+  /// No description provided for @me7289c036e4e.
+  ///
+  /// In en, this message translates to:
+  /// **'The private file could not be displayed.'**
+  String get me7289c036e4e;
+
+  /// No description provided for @m7a7e76b6d6e9.
+  ///
+  /// In en, this message translates to:
+  /// **'Contribution submitted for review with its explicitly uploaded private evidence, if any. It is not verified or published.'**
+  String get m7a7e76b6d6e9;
+
+  /// No description provided for @mae3e8ff76764.
+  ///
+  /// In en, this message translates to:
+  /// **'Text draft saved to your account. Your offline draft and attachments were not removed.'**
+  String get mae3e8ff76764;
+
+  /// No description provided for @m5e3c8f614b66.
+  ///
+  /// In en, this message translates to:
+  /// **'Private evidence saved to this account draft. It is unverified and not published.'**
+  String get m5e3c8f614b66;
+
+  /// No description provided for @m3e81820da0ae.
+  ///
+  /// In en, this message translates to:
+  /// **'Account Contributions'**
+  String get m3e81820da0ae;
+
+  /// No description provided for @m645608f34007.
+  ///
+  /// In en, this message translates to:
+  /// **'Your offline draft stays on this device. Signing in does not upload it.'**
+  String get m645608f34007;
+
+  /// No description provided for @m50fa0af29ec6.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading contribution…'**
+  String get m50fa0af29ec6;
+
+  /// No description provided for @mb59f9dd135c9.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload selected file privately'**
+  String get mb59f9dd135c9;
+
+  /// No description provided for @ma17075d48eac.
+  ///
+  /// In en, this message translates to:
+  /// **'JPEG, PNG, WebP, MP3, WAV, OGG or M4A · Maximum 5 MiB. Basic file checks are not malware scanning or heritage verification.'**
+  String get ma17075d48eac;
+
+  /// No description provided for @m6410ab0014b8.
+  ///
+  /// In en, this message translates to:
+  /// **'Evidence description'**
+  String get m6410ab0014b8;
+
+  /// No description provided for @me01a483c86c5.
+  ///
+  /// In en, this message translates to:
+  /// **'Photographer or recorder (optional)'**
+  String get me01a483c86c5;
+
+  /// No description provided for @m6222dbecd632.
+  ///
+  /// In en, this message translates to:
+  /// **'I have permission to share this file privately with the pilot and its assigned Admins. This is not public publication or a verified license.'**
+  String get m6222dbecd632;
+
+  /// No description provided for @m9678457735bc.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload privately'**
+  String get m9678457735bc;
+
+  /// No description provided for @m09eece7e571a.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to save or submit to your account. Your offline draft stays on this device.'**
+  String get m09eece7e571a;
+
+  /// No description provided for @m0f6a0a9c235f.
+  ///
+  /// In en, this message translates to:
+  /// **'Account access could not be confirmed. Please sign in again or contact the pilot administrator.'**
+  String get m0f6a0a9c235f;
+
+  /// No description provided for @m817e872a27d8.
+  ///
+  /// In en, this message translates to:
+  /// **'This contribution is unavailable or does not belong to your account.'**
+  String get m817e872a27d8;
+
+  /// No description provided for @mf5f36158909a.
+  ///
+  /// In en, this message translates to:
+  /// **'This contribution changed elsewhere. Reopen it from My Submissions before saving again. Your edits remain here.'**
+  String get mf5f36158909a;
+
+  /// No description provided for @m4a8250c4322e.
+  ///
+  /// In en, this message translates to:
+  /// **'This contribution cannot be edited or submitted in its current state.'**
+  String get m4a8250c4322e;
+
+  /// No description provided for @m20f719b22bd8.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a title, description, place type and enabled pilot location before submitting.'**
+  String get m20f719b22bd8;
+
+  /// No description provided for @mea1550d7c1f4.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose an enabled pilot location before submitting. Other locations can be saved offline.'**
+  String get mea1550d7c1f4;
+
+  /// No description provided for @md16f5511d467.
+  ///
+  /// In en, this message translates to:
+  /// **'A maximum of three private evidence items can be attached to a draft.'**
+  String get md16f5511d467;
+
+  /// No description provided for @m041d5f160ee4.
+  ///
+  /// In en, this message translates to:
+  /// **'This account reached the pilot upload allocation limit. Contact the pilot administrator.'**
+  String get m041d5f160ee4;
+
+  /// No description provided for @m557fad55daa2.
+  ///
+  /// In en, this message translates to:
+  /// **'This upload reservation expired or the draft changed. Reopen the account draft and choose the file again.'**
+  String get m557fad55daa2;
+
+  /// No description provided for @m2fae797175a2.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a supported photo or audio file, up to 5 MiB, and complete its description and consent.'**
+  String get m2fae797175a2;
+
+  /// No description provided for @m04c4be3c8f7a.
+  ///
+  /// In en, this message translates to:
+  /// **'The save result could not be confirmed. Retry the pending request before editing; it will use the same request key.'**
+  String get m04c4be3c8f7a;
+
+  /// No description provided for @m87ccdcc7254e.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the contribution fields and try again.'**
+  String get m87ccdcc7254e;
+
+  /// No description provided for @mf41972d1289c.
+  ///
+  /// In en, this message translates to:
+  /// **'The contribution service is unavailable. Your local draft has not been removed.'**
+  String get mf41972d1289c;
+
+  /// No description provided for @md9ef381a1cff.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to view account contributions'**
+  String get md9ef381a1cff;
+
+  /// No description provided for @mc144b895b919.
+  ///
+  /// In en, this message translates to:
+  /// **'Account Submission Status'**
+  String get mc144b895b919;
+
+  /// No description provided for @m3fb2220cdb72.
+  ///
+  /// In en, this message translates to:
+  /// **'Account drafts and submissions are private to your signed-in account. Offline drafts remain separate.'**
+  String get m3fb2220cdb72;
+
+  /// No description provided for @ma998b8641dfa.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh contributions'**
+  String get ma998b8641dfa;
+
+  /// No description provided for @ma37fe4ad97e7.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading account contributions…'**
+  String get ma37fe4ad97e7;
+
+  /// No description provided for @m3ced09c34aac.
+  ///
+  /// In en, this message translates to:
+  /// **'No account contributions yet. Open Add Heritage to save your first text draft.'**
+  String get m3ced09c34aac;
+
+  /// No description provided for @me4ea1eff7bbd.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit account draft'**
+  String get me4ea1eff7bbd;
+
+  /// No description provided for @m533205d68a61.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous contributions'**
+  String get m533205d68a61;
+
+  /// No description provided for @m9f16d87930c1.
+  ///
+  /// In en, this message translates to:
+  /// **'Next contributions'**
+  String get m9f16d87930c1;
+
+  /// No description provided for @made15a52e213.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh status'**
+  String get made15a52e213;
+
+  /// No description provided for @maf5713db8c8e.
+  ///
+  /// In en, this message translates to:
+  /// **'This account draft has not been submitted for review.'**
+  String get maf5713db8c8e;
+
+  /// No description provided for @ma1a75aea50ee.
+  ///
+  /// In en, this message translates to:
+  /// **'Changes were requested. Edit your account draft and explicitly resubmit it for review.'**
+  String get ma1a75aea50ee;
+
+  /// No description provided for @mb93032ab4780.
+  ///
+  /// In en, this message translates to:
+  /// **'Approved by an Admin. This does not verify or publish a heritage record.'**
+  String get mb93032ab4780;
+
+  /// No description provided for @mbe6a7ad57faf.
+  ///
+  /// In en, this message translates to:
+  /// **'This contribution was not approved. Read any citizen-visible feedback below.'**
+  String get mbe6a7ad57faf;
+
+  /// No description provided for @md77a82103b8d.
+  ///
+  /// In en, this message translates to:
+  /// **'This contribution is waiting for or undergoing review. It is not verified or published.'**
+  String get md77a82103b8d;
+
+  /// No description provided for @m900da765aee5.
+  ///
+  /// In en, this message translates to:
+  /// **'Admin Feedback'**
+  String get m900da765aee5;
+
+  /// No description provided for @mba04cc864ad6.
+  ///
+  /// In en, this message translates to:
+  /// **'No citizen-visible Admin feedback yet.'**
+  String get mba04cc864ad6;
+
+  /// No description provided for @m788b50a4a2f4.
+  ///
+  /// In en, this message translates to:
+  /// **'Private account evidence'**
+  String get m788b50a4a2f4;
+
+  /// No description provided for @mc35d8cdf3e30.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading private evidence…'**
+  String get mc35d8cdf3e30;
+
+  /// No description provided for @ma56a72a3c713.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry evidence details'**
+  String get ma56a72a3c713;
+
+  /// No description provided for @m0a870a1de1a1.
+  ///
+  /// In en, this message translates to:
+  /// **'No uploaded evidence is attached to this account contribution.'**
+  String get m0a870a1de1a1;
+
+  /// No description provided for @m85410b2bb752.
+  ///
+  /// In en, this message translates to:
+  /// **'Private prototype evidence · Unverified · Rights review pending'**
+  String get m85410b2bb752;
+
+  /// No description provided for @m41b7b8e5e3e6.
+  ///
+  /// In en, this message translates to:
+  /// **'Unfinished upload. The selected file is not restored after reload. Remove this reservation before choosing a replacement.'**
+  String get m41b7b8e5e3e6;
+
+  /// No description provided for @maa12c1ad30be.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading private file…'**
+  String get maa12c1ad30be;
+
+  /// No description provided for @mad60693d353a.
+  ///
+  /// In en, this message translates to:
+  /// **'Open private evidence'**
+  String get mad60693d353a;
+
+  /// No description provided for @mfbd492060e61.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from account draft'**
+  String get mfbd492060e61;
+
+  /// No description provided for @m0ccdc37f3ea6.
+  ///
+  /// In en, this message translates to:
+  /// **'Community contributions remain unverified. Saving, submitting or Admin approval does not automatically verify or publish a heritage record.'**
+  String get m0ccdc37f3ea6;
+
+  /// No description provided for @m1cccacd3bad5.
+  ///
+  /// In en, this message translates to:
+  /// **'GPS is not enabled'**
+  String get m1cccacd3bad5;
+
+  /// No description provided for @m0831e639f555.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose an account pilot location below'**
+  String get m0831e639f555;
+
+  /// No description provided for @m44ef7e40fe47.
+  ///
+  /// In en, this message translates to:
+  /// **'View account contributions and continue your drafts.'**
+  String get m44ef7e40fe47;
+
+  /// No description provided for @md37fd078d5da.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow account submissions and citizen-visible Admin feedback.'**
+  String get md37fd078d5da;
+
+  /// No description provided for @m9f402d8072de.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline drafts and saved heritage stay on this device. Account contributions sync only through explicit account actions.'**
+  String get m9f402d8072de;
 }
 
 class _AppLocalizationsDelegate
