@@ -23,6 +23,8 @@ import 'features/admin/submission_review_screen.dart';
 import 'features/admin/connected_review_queue_screen.dart';
 import 'features/admin/connected_submission_review_screen.dart';
 import 'features/admin/connected_review_widgets.dart';
+import 'features/admin/connected_records_screen.dart';
+import 'features/admin/connected_record_screen.dart';
 import 'features/admin/heritage_records_screen.dart';
 import 'features/admin/edit_heritage_record_screen.dart';
 import 'features/admin/media_library_screen.dart';
@@ -146,13 +148,52 @@ GoRouter _createRouter() {
       ),
       GoRoute(
         path: '/admin/heritage-records',
-        builder: (context, state) => const HeritageRecordsScreen(),
+        builder: (context, state) => Consumer(
+          builder: (context, ref, _) =>
+              ref.watch(contributionGatewayProvider) != null &&
+                  state.uri.queryParameters['source'] == 'account'
+              ? const ConnectedRecordsScreen()
+              : const HeritageRecordsScreen(),
+        ),
       ),
       GoRoute(
         path: '/admin/heritage-records/:recordId/edit',
-        builder: (context, state) => EditHeritageRecordScreen(
-          key: ValueKey(state.pathParameters['recordId']),
-          recordId: state.pathParameters['recordId']!,
+        builder: (context, state) => Consumer(
+          builder: (context, ref, _) =>
+              ref.watch(contributionGatewayProvider) != null &&
+                  validContributionId(state.pathParameters['recordId'])
+              ? ConnectedRecordScreen(
+                  key: ValueKey(state.pathParameters['recordId']),
+                  id: state.pathParameters['recordId']!,
+                  editing: true,
+                )
+              : EditHeritageRecordScreen(
+                  key: ValueKey(state.pathParameters['recordId']),
+                  recordId: state.pathParameters['recordId']!,
+                ),
+        ),
+      ),
+      GoRoute(
+        path: '/admin/heritage-records/:recordId',
+        builder: (context, state) => Consumer(
+          builder: (context, ref, _) {
+            final raw = state.uri.queryParameters['version'];
+            final version = raw == null ? null : int.tryParse(raw);
+            return ref.watch(contributionGatewayProvider) != null
+                ? ConnectedRecordScreen(
+                    key: ValueKey('${state.pathParameters['recordId']}:$raw'),
+                    id: state.pathParameters['recordId']!,
+                    version: version,
+                    invalidVersion:
+                        raw != null &&
+                        (version == null ||
+                            version < 1 ||
+                            !RegExp(r'^[1-9][0-9]{0,8}$').hasMatch(raw)),
+                  )
+                : EditHeritageRecordScreen(
+                    recordId: state.pathParameters['recordId']!,
+                  );
+          },
         ),
       ),
       GoRoute(

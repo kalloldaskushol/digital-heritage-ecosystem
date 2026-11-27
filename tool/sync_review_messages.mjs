@@ -5,6 +5,11 @@ import crypto from 'node:crypto';
 const referencePath=['../digital-heritage-app-bilingual/src/lib/i18n/bn.json','../digital-heritage-app/src/lib/i18n/bn.json'].find(fs.existsSync);
 const reference=referencePath?JSON.parse(fs.readFileSync(referencePath,'utf8')):{};
 const own={
+  'Open Account Records':'অ্যাকাউন্ট রেকর্ড খুলুন',
+  'Account records':'অ্যাকাউন্ট রেকর্ড',
+  'Record changes are sent only after explicit confirmation. Verification and publication remain separate.':'স্পষ্ট নিশ্চিতকরণের পরই শুধু রেকর্ডের পরিবর্তন পাঠানো হয়। যাচাই ও প্রকাশ আলাদা বিষয়।',
+  'Access is checked on the server. Record maintenance requires separate permission; some tools remain previews.':'সার্ভারে প্রবেশাধিকার পরীক্ষা করা হয়। রেকর্ড রক্ষণাবেক্ষণে আলাদা অনুমতি লাগে; কিছু সরঞ্জাম এখনো নমুনা প্রদর্শন।',
+  'Review and record maintenance use separate server-assigned permissions. Super Admin tools and dashboard totals remain previews.':'পর্যালোচনা ও রেকর্ড রক্ষণাবেক্ষণে সার্ভারে নির্ধারিত আলাদা অনুমতি ব্যবহার করা হয়। সুপার অ্যাডমিন সরঞ্জাম ও ড্যাশবোর্ডের মোট সংখ্যা এখনো নমুনা প্রদর্শন।',
   'Account review':'অ্যাকাউন্ট পর্যালোচনা',
   'Previous':'আগের পৃষ্ঠা',
   'Next':'পরের পৃষ্ঠা',
@@ -22,8 +27,10 @@ const own={
   'Admin Workspace':'অ্যাডমিন কর্মক্ষেত্র',
   'Open the account review workspace. The server checks your assigned permissions.':'অ্যাকাউন্টের পর্যালোচনা কর্মক্ষেত্র খুলুন। সার্ভার আপনার নির্ধারিত অনুমতি পরীক্ষা করে।',
 };
-const sources=new Set([...Object.keys(own),'Begin Review','Approve Contribution','Request Changes','Reject Contribution']);
-for(const path of ['lib/features/admin/connected_review_widgets.dart','lib/features/admin/connected_review_queue_screen.dart','lib/features/admin/connected_submission_review_screen.dart']){
+const sources=new Set([...Object.keys(own),'Begin Review','Approve Contribution','Request Changes','Reject Contribution',
+  'Revision','Description','Record title','Bangla title','Historical context','Visiting hours','Site conditions','Visitor etiquette','View revision']);
+for(const path of ['lib/features/admin/connected_review_widgets.dart','lib/features/admin/connected_review_queue_screen.dart','lib/features/admin/connected_submission_review_screen.dart',
+  'lib/features/admin/connected_record_widgets.dart','lib/features/admin/connected_records_screen.dart','lib/features/admin/connected_record_screen.dart']){
   for(const match of fs.readFileSync(path,'utf8').matchAll(/'((?:\\.|[^'\n\\])*)'/g)){
     const text=match[1].replace(/\\'/g,"'").replace(/\\\\/g,'\\');
     if(/^[A-Z]/.test(text)&&(/\s[A-Za-z]/.test(text)||text.includes('…')))sources.add(text);

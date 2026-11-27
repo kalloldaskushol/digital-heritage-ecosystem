@@ -1,19 +1,23 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../core/heritage_theme.dart';
 import '../../data/admin_records.dart';
+import '../../data/contribution_repository.dart';
 import '../../l10n/heritage_localizations.dart';
 import '../shared/reference_icon.dart';
 import 'admin_widgets.dart';
 import 'records_widgets.dart';
+import 'connected_record_widgets.dart';
 
-class HeritageRecordsScreen extends StatefulWidget {
+class HeritageRecordsScreen extends ConsumerStatefulWidget {
   const HeritageRecordsScreen({super.key});
   @override
-  State<HeritageRecordsScreen> createState() => _HeritageRecordsScreenState();
+  ConsumerState<HeritageRecordsScreen> createState() =>
+      _HeritageRecordsScreenState();
 }
 
-class _HeritageRecordsScreenState extends State<HeritageRecordsScreen> {
+class _HeritageRecordsScreenState extends ConsumerState<HeritageRecordsScreen> {
   final _search = TextEditingController();
   final _scroll = ScrollController();
   RecordPillar? _pillar;
@@ -57,6 +61,8 @@ class _HeritageRecordsScreenState extends State<HeritageRecordsScreen> {
         scrollController: _scroll,
         onDeferred: (label) => _notice(adminDeferredMessage(label)),
         children: [
+          if (ref.watch(contributionGatewayProvider) != null)
+            const RecordSourceNavigation(account: false),
           if (_feedback.isNotEmpty) AdminFeedback(_feedback),
           const RecordTitlePanel(
             title: 'Heritage Records',

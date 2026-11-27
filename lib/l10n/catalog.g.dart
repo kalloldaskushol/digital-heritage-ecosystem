@@ -2079,6 +2079,101 @@ final catalogMessages = <String, String Function(AppLocalizations)>{
   "Version": (l) => l.m2da600bf9404,
   "Review access is checked on the server. Other workspace tools remain previews.":
       (l) => l.m25057758d362,
+  "Open Account Records": (l) => l.m0751309fa3ac,
+  "Account records": (l) => l.m45ac6ca01a65,
+  "Record changes are sent only after explicit confirmation. Verification and publication remain separate.":
+      (l) => l.m63d37447f314,
+  "Access is checked on the server. Record maintenance requires separate permission; some tools remain previews.":
+      (l) => l.mda7c3533584f,
+  "Review and record maintenance use separate server-assigned permissions. Super Admin tools and dashboard totals remain previews.":
+      (l) => l.me5e319b476e2,
+  "Revision": (l) => l.m3beb9ad4036d,
+  "Bangla title": (l) => l.m73666b8c5fc1,
+  "Visiting hours": (l) => l.mf63f56df02e2,
+  "Site conditions": (l) => l.mb54306d7765f,
+  "Visitor etiquette": (l) => l.mabaeb4022403,
+  "View revision": (l) => l.m7c1ae999d322,
+  "Account Heritage Records": (l) => l.m17f5c7d6eeeb,
+  "Record maintenance requires a separate administrator account with records.maintain for the assigned area. Reviewing submissions does not grant editing access.":
+      (l) => l.mfa183e5d0905,
+  "Record changes saved. A new revision and audit entry were created. Nothing was published.":
+      (l) => l.mab4ee4f5daba,
+  "Sign in with the separate editor account to open account records.": (l) =>
+      l.m4d516955762f,
+  "Account access could not be confirmed. Please refresh your account access.":
+      (l) => l.m07669e91a698,
+  "This record or revision is unavailable, or your account does not have maintenance permission for its area.":
+      (l) => l.m6b81578ae921,
+  "This record changed since you opened it. Your proposed text is retained. Reload the latest record before comparing and saving again.":
+      (l) => l.mb2d74f7e71a3,
+  "Check the required fields, text limits and change note before trying again.":
+      (l) => l.m2bb924bd61a6,
+  "The save result could not be confirmed. Keep this page open and retry the same save before making further edits.":
+      (l) => l.m70931ea47b56,
+  "Account records could not be loaded. Try again; your proposed text has not been cleared.":
+      (l) => l.m7fcf385db445,
+  "Checking record access…": (l) => l.m0faf9035938c,
+  "Sign in to manage records": (l) => l.m06b867842478,
+  "Record maintenance access required": (l) => l.m3fecb479f409,
+  "Demo Records": (l) => l.m245efd5a9442,
+  "Account Records": (l) => l.mf135ca1d00a9,
+  "Edit Account Record": (l) => l.m3d90e9f4f84d,
+  "Private account workspace": (l) => l.mbac4e863a852,
+  "Maintain approved submission candidates within your assigned area.": (l) =>
+      l.m2ae0a3b300b1,
+  "These are unpublished, non-authoritative prototype candidates. Editing does not approve sources, verify heritage claims or publish a public dossier.":
+      (l) => l.mf7d2e1212c31,
+  "Private account records are separate from the seven demo records. Demo records are never uploaded by this directory.":
+      (l) => l.mb6c91e3c2480,
+  "Search and filters apply to this page of up to ten account records.": (l) =>
+      l.meb15f013f90f,
+  "Search this records page": (l) => l.ma518d8e0b3b7,
+  "Record pillar": (l) => l.mab1f738bd4b1,
+  "Reload account records": (l) => l.m899176798bd4,
+  "Loading account records…": (l) => l.md31374fe77b2,
+  "No account records on this page": (l) => l.m4b744f97ebf4,
+  "Only approved candidates in your maintenance area appear here. Review permission alone does not grant maintenance access. Demo records are still available separately.":
+      (l) => l.mecd97366fa12,
+  "Open Account Record": (l) => l.m28b95873befa,
+  "Latest record loaded. Your proposed fields and change note are retained. Compare them before saving.":
+      (l) => l.me0955eddb93a,
+  "Confirm Record Changes": (l) => l.m51a32a8842f5,
+  "This saves a private prototype revision and audit entry. It does not publish or verify the record.":
+      (l) => l.m0497a557090b,
+  "Previously saved:": (l) => l.m1040d8759770,
+  "Change note:": (l) => l.m1fbf6967083b,
+  "Keep editing": (l) => l.md4d9e382a983,
+  "Confirm Record Save": (l) => l.m15c84156c7dc,
+  "Private record editing": (l) => l.m3535b44941de,
+  "Category, geographic scope, evidence, verification and publication status cannot be changed here. Entered text is never automatically translated.":
+      (l) => l.mddb4cd106ac4,
+  "Compare with the latest revision": (l) => l.m29223b5fee46,
+  "Reloading updates the saved baseline only; it does not clear your proposed text.":
+      (l) => l.m18d204d21008,
+  "Reload latest record": (l) => l.mc4659c1658c6,
+  "Latest saved text:": (l) => l.m605aa0b3392c,
+  "Your proposed text:": (l) => l.m9fccdfef3611,
+  "Editable record fields": (l) => l.m6e5cfb59ba44,
+  "Required. Explain the correction and its evidence; do not include private contact details.":
+      (l) => l.m2a0f8a81348e,
+  "Change note": (l) => l.m3a792a9bcfe0,
+  "Review and Save Changes": (l) => l.m5598eb44fee8,
+  "Back to Account Records": (l) => l.me5981441d24c,
+  "Retry same record save": (l) => l.mc8c30ccdfead,
+  "Loading account record…": (l) => l.md75dea895c6b,
+  "View saved record": (l) => l.m386545aaa7a0,
+  "Open latest revision": (l) => l.m2b2c4b21f69d,
+  "Original approved submission snapshot": (l) => l.m0e1bbb1379c5,
+  "Record edits do not change the citizen’s submitted evidence or the original approval.":
+      (l) => l.mbf9df96d47bb,
+  "Record revision history": (l) => l.m7c756d07cc96,
+  "Every saved correction creates an immutable revision and an audit entry. Earlier versions remain available.":
+      (l) => l.m9e16336609c6,
+  "Loading revision history…": (l) => l.md202d96ca664,
+  "Candidate created": (l) => l.m0771334104eb,
+  "Record updated": (l) => l.m1c5107f807b9,
+  "Latest revisions": (l) => l.m8de266cb016d,
+  "Earlier revisions": (l) => l.m36f17badf27f,
 };
 final catalogPatterns = <CatalogPattern>[
   CatalogPattern("{0} — edit preview", (l, a) => l.m3c3df392349a(a[0])),

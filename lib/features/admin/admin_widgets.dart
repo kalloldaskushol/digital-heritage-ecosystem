@@ -72,6 +72,7 @@ class AdminScaffold extends StatefulWidget {
     this.horizontalPadding,
     this.topPadding,
     this.connected = false,
+    this.connectedLabel = 'Account review',
     super.key,
   });
   final String active;
@@ -82,6 +83,7 @@ class AdminScaffold extends StatefulWidget {
   final Widget? footer, footerNotice;
   final double? contentWidth, sectionGap, horizontalPadding, topPadding;
   final bool connected;
+  final String connectedLabel;
   @override
   State<AdminScaffold> createState() => _AdminScaffoldState();
 }
@@ -157,7 +159,10 @@ class _AdminScaffoldState extends State<AdminScaffold> {
                           const SizedBox(height: 8),
                           const AdminCopy('Administrative Workspace'),
                           const SizedBox(height: 8),
-                          _PilotBadges(connected: widget.connected),
+                          _PilotBadges(
+                            connected: widget.connected,
+                            label: widget.connectedLabel,
+                          ),
                           const SizedBox(height: 20),
                           AdminButton(
                             'Back to Citizen App',
@@ -169,7 +174,7 @@ class _AdminScaffoldState extends State<AdminScaffold> {
                           const SizedBox(height: 32),
                           AdminCopy(
                             widget.connected
-                                ? 'Review access is checked on the server. Other workspace tools remain previews.'
+                                ? 'Access is checked on the server. Record maintenance requires separate permission; some tools remain previews.'
                                 : 'Local prototype — no administrative access granted.',
                           ),
                         ],
@@ -317,7 +322,10 @@ class _AdminScaffoldState extends State<AdminScaffold> {
                                         style: TextStyle(fontSize: 11),
                                       ),
                                     ),
-                                    _PilotBadges(connected: widget.connected),
+                                    _PilotBadges(
+                                      connected: widget.connected,
+                                      label: widget.connectedLabel,
+                                    ),
                                   ],
                                 ),
                                 if (_menu)
@@ -467,15 +475,16 @@ class _AdminScaffoldState extends State<AdminScaffold> {
 }
 
 class _PilotBadges extends StatelessWidget {
-  const _PilotBadges({this.connected = false});
+  const _PilotBadges({this.connected = false, this.label = 'Account review'});
   final bool connected;
+  final String label;
   @override
   Widget build(BuildContext context) => Wrap(
     spacing: 4,
     runSpacing: 4,
     children: [
       const AdminBadge('Sylhet Pilot', dark: true),
-      AdminBadge(connected ? 'Account review' : 'Prototype preview'),
+      AdminBadge(connected ? label : 'Prototype preview'),
     ],
   );
 }

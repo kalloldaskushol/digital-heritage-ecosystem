@@ -338,7 +338,7 @@ class ConnectedAdminHome extends StatelessWidget {
       ),
       const AdminNotice(
         'Account review is connected',
-        'The Review Queue uses your account and server-assigned permissions. Other administrative tools and dashboard totals remain previews.',
+        'Review and record maintenance use separate server-assigned permissions. Super Admin tools and dashboard totals remain previews.',
       ),
       ReviewAccess(
         next: '/admin',
@@ -363,6 +363,21 @@ class ConnectedAdminHome extends StatelessWidget {
         children: [
           AdminCopy(
             'Scope and review access are checked by the server for each request. No area or total is inferred from your role label.',
+          ),
+        ],
+      ),
+      AdminPanel(
+        title: 'Account Heritage Records',
+        children: [
+          const AdminCopy(
+            'Record maintenance requires a separate administrator account with records.maintain for the assigned area. Reviewing submissions does not grant editing access.',
+          ),
+          const SizedBox(height: 12),
+          AdminButton(
+            'Open Account Records',
+            primary: true,
+            onPressed: () =>
+                context.push('/admin/heritage-records?source=account'),
           ),
         ],
       ),

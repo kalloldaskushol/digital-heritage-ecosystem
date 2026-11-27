@@ -43,11 +43,16 @@ class _ConnectedAccountScreenState
               '/profile',
               '/admin',
               '/admin/review-queue',
+              '/admin/heritage-records',
             ].contains(uri.path) &&
             !(uri.path.startsWith('/admin/review-queue/') &&
                 validContributionId(
                   uri.path.substring('/admin/review-queue/'.length),
-                )))) {
+                )) &&
+            !(RegExp(
+                  r'^/admin/heritage-records/[0-9a-fA-F-]{36}(/edit)?$',
+                ).hasMatch(uri.path) &&
+                validContributionId(uri.path.split('/')[3])))) {
       return null;
     }
     return uri.toString();

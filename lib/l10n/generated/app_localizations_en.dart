@@ -5758,4 +5758,241 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get m25057758d362 =>
       'Review access is checked on the server. Other workspace tools remain previews.';
+
+  @override
+  String get m0751309fa3ac => 'Open Account Records';
+
+  @override
+  String get m45ac6ca01a65 => 'Account records';
+
+  @override
+  String get m63d37447f314 =>
+      'Record changes are sent only after explicit confirmation. Verification and publication remain separate.';
+
+  @override
+  String get mda7c3533584f =>
+      'Access is checked on the server. Record maintenance requires separate permission; some tools remain previews.';
+
+  @override
+  String get me5e319b476e2 =>
+      'Review and record maintenance use separate server-assigned permissions. Super Admin tools and dashboard totals remain previews.';
+
+  @override
+  String get m3beb9ad4036d => 'Revision';
+
+  @override
+  String get m73666b8c5fc1 => 'Bangla title';
+
+  @override
+  String get mf63f56df02e2 => 'Visiting hours';
+
+  @override
+  String get mb54306d7765f => 'Site conditions';
+
+  @override
+  String get mabaeb4022403 => 'Visitor etiquette';
+
+  @override
+  String get m7c1ae999d322 => 'View revision';
+
+  @override
+  String get m17f5c7d6eeeb => 'Account Heritage Records';
+
+  @override
+  String get mfa183e5d0905 =>
+      'Record maintenance requires a separate administrator account with records.maintain for the assigned area. Reviewing submissions does not grant editing access.';
+
+  @override
+  String get mab4ee4f5daba =>
+      'Record changes saved. A new revision and audit entry were created. Nothing was published.';
+
+  @override
+  String get m4d516955762f =>
+      'Sign in with the separate editor account to open account records.';
+
+  @override
+  String get m07669e91a698 =>
+      'Account access could not be confirmed. Please refresh your account access.';
+
+  @override
+  String get m6b81578ae921 =>
+      'This record or revision is unavailable, or your account does not have maintenance permission for its area.';
+
+  @override
+  String get mb2d74f7e71a3 =>
+      'This record changed since you opened it. Your proposed text is retained. Reload the latest record before comparing and saving again.';
+
+  @override
+  String get m2bb924bd61a6 =>
+      'Check the required fields, text limits and change note before trying again.';
+
+  @override
+  String get m70931ea47b56 =>
+      'The save result could not be confirmed. Keep this page open and retry the same save before making further edits.';
+
+  @override
+  String get m7fcf385db445 =>
+      'Account records could not be loaded. Try again; your proposed text has not been cleared.';
+
+  @override
+  String get m0faf9035938c => 'Checking record access…';
+
+  @override
+  String get m06b867842478 => 'Sign in to manage records';
+
+  @override
+  String get m3fecb479f409 => 'Record maintenance access required';
+
+  @override
+  String get m245efd5a9442 => 'Demo Records';
+
+  @override
+  String get mf135ca1d00a9 => 'Account Records';
+
+  @override
+  String get m3d90e9f4f84d => 'Edit Account Record';
+
+  @override
+  String get mbac4e863a852 => 'Private account workspace';
+
+  @override
+  String get m2ae0a3b300b1 =>
+      'Maintain approved submission candidates within your assigned area.';
+
+  @override
+  String get mf7d2e1212c31 =>
+      'These are unpublished, non-authoritative prototype candidates. Editing does not approve sources, verify heritage claims or publish a public dossier.';
+
+  @override
+  String get mb6c91e3c2480 =>
+      'Private account records are separate from the seven demo records. Demo records are never uploaded by this directory.';
+
+  @override
+  String get meb15f013f90f =>
+      'Search and filters apply to this page of up to ten account records.';
+
+  @override
+  String get ma518d8e0b3b7 => 'Search this records page';
+
+  @override
+  String get mab1f738bd4b1 => 'Record pillar';
+
+  @override
+  String get m899176798bd4 => 'Reload account records';
+
+  @override
+  String get md31374fe77b2 => 'Loading account records…';
+
+  @override
+  String get m4b744f97ebf4 => 'No account records on this page';
+
+  @override
+  String get mecd97366fa12 =>
+      'Only approved candidates in your maintenance area appear here. Review permission alone does not grant maintenance access. Demo records are still available separately.';
+
+  @override
+  String get m28b95873befa => 'Open Account Record';
+
+  @override
+  String get me0955eddb93a =>
+      'Latest record loaded. Your proposed fields and change note are retained. Compare them before saving.';
+
+  @override
+  String get m51a32a8842f5 => 'Confirm Record Changes';
+
+  @override
+  String get m0497a557090b =>
+      'This saves a private prototype revision and audit entry. It does not publish or verify the record.';
+
+  @override
+  String get m1040d8759770 => 'Previously saved:';
+
+  @override
+  String get m1fbf6967083b => 'Change note:';
+
+  @override
+  String get md4d9e382a983 => 'Keep editing';
+
+  @override
+  String get m15c84156c7dc => 'Confirm Record Save';
+
+  @override
+  String get m3535b44941de => 'Private record editing';
+
+  @override
+  String get mddb4cd106ac4 =>
+      'Category, geographic scope, evidence, verification and publication status cannot be changed here. Entered text is never automatically translated.';
+
+  @override
+  String get m29223b5fee46 => 'Compare with the latest revision';
+
+  @override
+  String get m18d204d21008 =>
+      'Reloading updates the saved baseline only; it does not clear your proposed text.';
+
+  @override
+  String get mc4659c1658c6 => 'Reload latest record';
+
+  @override
+  String get m605aa0b3392c => 'Latest saved text:';
+
+  @override
+  String get m9fccdfef3611 => 'Your proposed text:';
+
+  @override
+  String get m6e5cfb59ba44 => 'Editable record fields';
+
+  @override
+  String get m2a0f8a81348e =>
+      'Required. Explain the correction and its evidence; do not include private contact details.';
+
+  @override
+  String get m3a792a9bcfe0 => 'Change note';
+
+  @override
+  String get m5598eb44fee8 => 'Review and Save Changes';
+
+  @override
+  String get me5981441d24c => 'Back to Account Records';
+
+  @override
+  String get mc8c30ccdfead => 'Retry same record save';
+
+  @override
+  String get md75dea895c6b => 'Loading account record…';
+
+  @override
+  String get m386545aaa7a0 => 'View saved record';
+
+  @override
+  String get m2b2c4b21f69d => 'Open latest revision';
+
+  @override
+  String get m0e1bbb1379c5 => 'Original approved submission snapshot';
+
+  @override
+  String get mbf9df96d47bb =>
+      'Record edits do not change the citizen’s submitted evidence or the original approval.';
+
+  @override
+  String get m7c756d07cc96 => 'Record revision history';
+
+  @override
+  String get m9e16336609c6 =>
+      'Every saved correction creates an immutable revision and an audit entry. Earlier versions remain available.';
+
+  @override
+  String get md202d96ca664 => 'Loading revision history…';
+
+  @override
+  String get m0771334104eb => 'Candidate created';
+
+  @override
+  String get m1c5107f807b9 => 'Record updated';
+
+  @override
+  String get m8de266cb016d => 'Latest revisions';
+
+  @override
+  String get m36f17badf27f => 'Earlier revisions';
 }

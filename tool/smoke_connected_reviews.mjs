@@ -18,9 +18,11 @@ try {
     const page = await browser.newPage({viewport: {width: 390, height: 844}});
     page.on('pageerror', error => errors.push(error.message));
     page.on('request', request => {
-      if (request.method() === 'POST' && /rpc\/(transition_submission|create_submission_draft|update_submission_draft|reserve_evidence_upload)|storage\/v1\/object/.test(request.url())) writes.push(request.url());
+      if (request.method() === 'POST' && /rpc\/(transition_submission|update_heritage_record|create_submission_draft|update_submission_draft|reserve_evidence_upload)|storage\/v1\/object/.test(request.url())) writes.push(request.url());
     });
-    for (const route of ['/admin/review-queue?review=live', '/admin/review-queue/20000000-0000-4000-8000-000000000001?review=live']) {
+    for (const route of ['/admin/review-queue?review=live', '/admin/review-queue/20000000-0000-4000-8000-000000000001?review=live',
+      '/admin/heritage-records?source=account', '/admin/heritage-records/40000000-0000-4000-8000-000000000001?version=1',
+      '/admin/heritage-records/40000000-0000-4000-8000-000000000001/edit']) {
       await page.goto(base + route);
       await page.locator('flutter-view').waitFor({timeout: 60000});
       const placeholder = page.locator('flt-semantics-placeholder');
@@ -33,13 +35,14 @@ try {
       await button.click();
       await page.waitForURL(url => url.pathname === '/auth');
       assert.equal(new URL(page.url()).searchParams.get('next'), route);
-      await page.screenshot({path: `build/review-browser/${language}-${route.includes('0000-') ? 'detail' : 'queue'}-signin.png`});
+      const capture = route.includes('heritage-records') ? `record-${route.endsWith('/edit') ? 'edit' : route.includes('0000-') ? 'detail' : 'directory'}` : route.includes('0000-') ? 'detail' : 'queue';
+      await page.screenshot({path: `build/review-browser/${language}-${capture}-signin.png`});
     }
     await page.close();
   }
   assert.deepEqual(errors, []);
   assert.deepEqual(writes, []);
-  console.log('PASS: signed-out Admin queue/detail in both languages, language selection, preserved next/query routes; no automatic private writes or browser errors.');
+  console.log('PASS: signed-out Admin queue/detail and account record directory/revision/editor in both languages; preserved next/query routes, no automatic private writes or browser errors.');
 } finally {
   await browser.close();
 }

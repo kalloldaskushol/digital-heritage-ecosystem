@@ -10435,6 +10435,432 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Review access is checked on the server. Other workspace tools remain previews.'**
   String get m25057758d362;
+
+  /// No description provided for @m0751309fa3ac.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Account Records'**
+  String get m0751309fa3ac;
+
+  /// No description provided for @m45ac6ca01a65.
+  ///
+  /// In en, this message translates to:
+  /// **'Account records'**
+  String get m45ac6ca01a65;
+
+  /// No description provided for @m63d37447f314.
+  ///
+  /// In en, this message translates to:
+  /// **'Record changes are sent only after explicit confirmation. Verification and publication remain separate.'**
+  String get m63d37447f314;
+
+  /// No description provided for @mda7c3533584f.
+  ///
+  /// In en, this message translates to:
+  /// **'Access is checked on the server. Record maintenance requires separate permission; some tools remain previews.'**
+  String get mda7c3533584f;
+
+  /// No description provided for @me5e319b476e2.
+  ///
+  /// In en, this message translates to:
+  /// **'Review and record maintenance use separate server-assigned permissions. Super Admin tools and dashboard totals remain previews.'**
+  String get me5e319b476e2;
+
+  /// No description provided for @m3beb9ad4036d.
+  ///
+  /// In en, this message translates to:
+  /// **'Revision'**
+  String get m3beb9ad4036d;
+
+  /// No description provided for @m73666b8c5fc1.
+  ///
+  /// In en, this message translates to:
+  /// **'Bangla title'**
+  String get m73666b8c5fc1;
+
+  /// No description provided for @mf63f56df02e2.
+  ///
+  /// In en, this message translates to:
+  /// **'Visiting hours'**
+  String get mf63f56df02e2;
+
+  /// No description provided for @mb54306d7765f.
+  ///
+  /// In en, this message translates to:
+  /// **'Site conditions'**
+  String get mb54306d7765f;
+
+  /// No description provided for @mabaeb4022403.
+  ///
+  /// In en, this message translates to:
+  /// **'Visitor etiquette'**
+  String get mabaeb4022403;
+
+  /// No description provided for @m7c1ae999d322.
+  ///
+  /// In en, this message translates to:
+  /// **'View revision'**
+  String get m7c1ae999d322;
+
+  /// No description provided for @m17f5c7d6eeeb.
+  ///
+  /// In en, this message translates to:
+  /// **'Account Heritage Records'**
+  String get m17f5c7d6eeeb;
+
+  /// No description provided for @mfa183e5d0905.
+  ///
+  /// In en, this message translates to:
+  /// **'Record maintenance requires a separate administrator account with records.maintain for the assigned area. Reviewing submissions does not grant editing access.'**
+  String get mfa183e5d0905;
+
+  /// No description provided for @mab4ee4f5daba.
+  ///
+  /// In en, this message translates to:
+  /// **'Record changes saved. A new revision and audit entry were created. Nothing was published.'**
+  String get mab4ee4f5daba;
+
+  /// No description provided for @m4d516955762f.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in with the separate editor account to open account records.'**
+  String get m4d516955762f;
+
+  /// No description provided for @m07669e91a698.
+  ///
+  /// In en, this message translates to:
+  /// **'Account access could not be confirmed. Please refresh your account access.'**
+  String get m07669e91a698;
+
+  /// No description provided for @m6b81578ae921.
+  ///
+  /// In en, this message translates to:
+  /// **'This record or revision is unavailable, or your account does not have maintenance permission for its area.'**
+  String get m6b81578ae921;
+
+  /// No description provided for @mb2d74f7e71a3.
+  ///
+  /// In en, this message translates to:
+  /// **'This record changed since you opened it. Your proposed text is retained. Reload the latest record before comparing and saving again.'**
+  String get mb2d74f7e71a3;
+
+  /// No description provided for @m2bb924bd61a6.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the required fields, text limits and change note before trying again.'**
+  String get m2bb924bd61a6;
+
+  /// No description provided for @m70931ea47b56.
+  ///
+  /// In en, this message translates to:
+  /// **'The save result could not be confirmed. Keep this page open and retry the same save before making further edits.'**
+  String get m70931ea47b56;
+
+  /// No description provided for @m7fcf385db445.
+  ///
+  /// In en, this message translates to:
+  /// **'Account records could not be loaded. Try again; your proposed text has not been cleared.'**
+  String get m7fcf385db445;
+
+  /// No description provided for @m0faf9035938c.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking record access…'**
+  String get m0faf9035938c;
+
+  /// No description provided for @m06b867842478.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to manage records'**
+  String get m06b867842478;
+
+  /// No description provided for @m3fecb479f409.
+  ///
+  /// In en, this message translates to:
+  /// **'Record maintenance access required'**
+  String get m3fecb479f409;
+
+  /// No description provided for @m245efd5a9442.
+  ///
+  /// In en, this message translates to:
+  /// **'Demo Records'**
+  String get m245efd5a9442;
+
+  /// No description provided for @mf135ca1d00a9.
+  ///
+  /// In en, this message translates to:
+  /// **'Account Records'**
+  String get mf135ca1d00a9;
+
+  /// No description provided for @m3d90e9f4f84d.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Account Record'**
+  String get m3d90e9f4f84d;
+
+  /// No description provided for @mbac4e863a852.
+  ///
+  /// In en, this message translates to:
+  /// **'Private account workspace'**
+  String get mbac4e863a852;
+
+  /// No description provided for @m2ae0a3b300b1.
+  ///
+  /// In en, this message translates to:
+  /// **'Maintain approved submission candidates within your assigned area.'**
+  String get m2ae0a3b300b1;
+
+  /// No description provided for @mf7d2e1212c31.
+  ///
+  /// In en, this message translates to:
+  /// **'These are unpublished, non-authoritative prototype candidates. Editing does not approve sources, verify heritage claims or publish a public dossier.'**
+  String get mf7d2e1212c31;
+
+  /// No description provided for @mb6c91e3c2480.
+  ///
+  /// In en, this message translates to:
+  /// **'Private account records are separate from the seven demo records. Demo records are never uploaded by this directory.'**
+  String get mb6c91e3c2480;
+
+  /// No description provided for @meb15f013f90f.
+  ///
+  /// In en, this message translates to:
+  /// **'Search and filters apply to this page of up to ten account records.'**
+  String get meb15f013f90f;
+
+  /// No description provided for @ma518d8e0b3b7.
+  ///
+  /// In en, this message translates to:
+  /// **'Search this records page'**
+  String get ma518d8e0b3b7;
+
+  /// No description provided for @mab1f738bd4b1.
+  ///
+  /// In en, this message translates to:
+  /// **'Record pillar'**
+  String get mab1f738bd4b1;
+
+  /// No description provided for @m899176798bd4.
+  ///
+  /// In en, this message translates to:
+  /// **'Reload account records'**
+  String get m899176798bd4;
+
+  /// No description provided for @md31374fe77b2.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading account records…'**
+  String get md31374fe77b2;
+
+  /// No description provided for @m4b744f97ebf4.
+  ///
+  /// In en, this message translates to:
+  /// **'No account records on this page'**
+  String get m4b744f97ebf4;
+
+  /// No description provided for @mecd97366fa12.
+  ///
+  /// In en, this message translates to:
+  /// **'Only approved candidates in your maintenance area appear here. Review permission alone does not grant maintenance access. Demo records are still available separately.'**
+  String get mecd97366fa12;
+
+  /// No description provided for @m28b95873befa.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Account Record'**
+  String get m28b95873befa;
+
+  /// No description provided for @me0955eddb93a.
+  ///
+  /// In en, this message translates to:
+  /// **'Latest record loaded. Your proposed fields and change note are retained. Compare them before saving.'**
+  String get me0955eddb93a;
+
+  /// No description provided for @m51a32a8842f5.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm Record Changes'**
+  String get m51a32a8842f5;
+
+  /// No description provided for @m0497a557090b.
+  ///
+  /// In en, this message translates to:
+  /// **'This saves a private prototype revision and audit entry. It does not publish or verify the record.'**
+  String get m0497a557090b;
+
+  /// No description provided for @m1040d8759770.
+  ///
+  /// In en, this message translates to:
+  /// **'Previously saved:'**
+  String get m1040d8759770;
+
+  /// No description provided for @m1fbf6967083b.
+  ///
+  /// In en, this message translates to:
+  /// **'Change note:'**
+  String get m1fbf6967083b;
+
+  /// No description provided for @md4d9e382a983.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep editing'**
+  String get md4d9e382a983;
+
+  /// No description provided for @m15c84156c7dc.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm Record Save'**
+  String get m15c84156c7dc;
+
+  /// No description provided for @m3535b44941de.
+  ///
+  /// In en, this message translates to:
+  /// **'Private record editing'**
+  String get m3535b44941de;
+
+  /// No description provided for @mddb4cd106ac4.
+  ///
+  /// In en, this message translates to:
+  /// **'Category, geographic scope, evidence, verification and publication status cannot be changed here. Entered text is never automatically translated.'**
+  String get mddb4cd106ac4;
+
+  /// No description provided for @m29223b5fee46.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare with the latest revision'**
+  String get m29223b5fee46;
+
+  /// No description provided for @m18d204d21008.
+  ///
+  /// In en, this message translates to:
+  /// **'Reloading updates the saved baseline only; it does not clear your proposed text.'**
+  String get m18d204d21008;
+
+  /// No description provided for @mc4659c1658c6.
+  ///
+  /// In en, this message translates to:
+  /// **'Reload latest record'**
+  String get mc4659c1658c6;
+
+  /// No description provided for @m605aa0b3392c.
+  ///
+  /// In en, this message translates to:
+  /// **'Latest saved text:'**
+  String get m605aa0b3392c;
+
+  /// No description provided for @m9fccdfef3611.
+  ///
+  /// In en, this message translates to:
+  /// **'Your proposed text:'**
+  String get m9fccdfef3611;
+
+  /// No description provided for @m6e5cfb59ba44.
+  ///
+  /// In en, this message translates to:
+  /// **'Editable record fields'**
+  String get m6e5cfb59ba44;
+
+  /// No description provided for @m2a0f8a81348e.
+  ///
+  /// In en, this message translates to:
+  /// **'Required. Explain the correction and its evidence; do not include private contact details.'**
+  String get m2a0f8a81348e;
+
+  /// No description provided for @m3a792a9bcfe0.
+  ///
+  /// In en, this message translates to:
+  /// **'Change note'**
+  String get m3a792a9bcfe0;
+
+  /// No description provided for @m5598eb44fee8.
+  ///
+  /// In en, this message translates to:
+  /// **'Review and Save Changes'**
+  String get m5598eb44fee8;
+
+  /// No description provided for @me5981441d24c.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to Account Records'**
+  String get me5981441d24c;
+
+  /// No description provided for @mc8c30ccdfead.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry same record save'**
+  String get mc8c30ccdfead;
+
+  /// No description provided for @md75dea895c6b.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading account record…'**
+  String get md75dea895c6b;
+
+  /// No description provided for @m386545aaa7a0.
+  ///
+  /// In en, this message translates to:
+  /// **'View saved record'**
+  String get m386545aaa7a0;
+
+  /// No description provided for @m2b2c4b21f69d.
+  ///
+  /// In en, this message translates to:
+  /// **'Open latest revision'**
+  String get m2b2c4b21f69d;
+
+  /// No description provided for @m0e1bbb1379c5.
+  ///
+  /// In en, this message translates to:
+  /// **'Original approved submission snapshot'**
+  String get m0e1bbb1379c5;
+
+  /// No description provided for @mbf9df96d47bb.
+  ///
+  /// In en, this message translates to:
+  /// **'Record edits do not change the citizen’s submitted evidence or the original approval.'**
+  String get mbf9df96d47bb;
+
+  /// No description provided for @m7c756d07cc96.
+  ///
+  /// In en, this message translates to:
+  /// **'Record revision history'**
+  String get m7c756d07cc96;
+
+  /// No description provided for @m9e16336609c6.
+  ///
+  /// In en, this message translates to:
+  /// **'Every saved correction creates an immutable revision and an audit entry. Earlier versions remain available.'**
+  String get m9e16336609c6;
+
+  /// No description provided for @md202d96ca664.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading revision history…'**
+  String get md202d96ca664;
+
+  /// No description provided for @m0771334104eb.
+  ///
+  /// In en, this message translates to:
+  /// **'Candidate created'**
+  String get m0771334104eb;
+
+  /// No description provided for @m1c5107f807b9.
+  ///
+  /// In en, this message translates to:
+  /// **'Record updated'**
+  String get m1c5107f807b9;
+
+  /// No description provided for @m8de266cb016d.
+  ///
+  /// In en, this message translates to:
+  /// **'Latest revisions'**
+  String get m8de266cb016d;
+
+  /// No description provided for @m36f17badf27f.
+  ///
+  /// In en, this message translates to:
+  /// **'Earlier revisions'**
+  String get m36f17badf27f;
 }
 
 class _AppLocalizationsDelegate
