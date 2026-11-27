@@ -341,6 +341,31 @@ void main() {
     },
   );
   test(
+    'video stays deferred while photo and audio evidence remain supported',
+    () {
+      for (final name in ['recording.mp4', 'recording.MOV', 'recording.webm']) {
+        expect(
+          () => evidenceMimeForName(name),
+          throwsA(failure('INVALID_FILE')),
+        );
+      }
+      for (final mime in ['video/mp4', 'video/quicktime', 'video/webm']) {
+        expect(evidenceMimeTypes, isNot(contains(mime)));
+        expect(
+          () => PrivateEvidence.fromJson({
+            ...evidenceJson(),
+            'declaredMimeType': mime,
+          }),
+          throwsFormatException,
+        );
+      }
+      expect(evidenceMimeForName('photograph.jpg'), 'image/jpeg');
+      expect(evidenceMimeForName('recording.mp3'), 'audio/mpeg');
+      // M4A audio uses an MP4 container; it is not a video upload option.
+      expect(evidenceMimeForName('recording.m4a'), 'audio/mp4');
+    },
+  );
+  test(
     'client container checks cover every supported format without claiming validation',
     () {
       expect(matchesEvidenceHeader(jpegBytes(), 'image/jpeg'), isTrue);

@@ -86,6 +86,7 @@ Verification for this delivery: static analysis, 940 unit/widget/golden checks, 
 ## Prototype boundaries
 
 - All heritage descriptions are non-authoritative fixture data.
+- Video uploads, playback and video review are deferred to a future update. Current evidence supports photographs and audio only.
 - Unconfigured builds use local previews. Configured builds support the Supabase citizen flows above; maps, real GPS and public publication remain unavailable.
 - Contribution drafts are stored locally under `digital-heritage-contribution-draft-v1`; attachments remain in memory only.
 - Six photographs are prototype-only and block a public production release.
