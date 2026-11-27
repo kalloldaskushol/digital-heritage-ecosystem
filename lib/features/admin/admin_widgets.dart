@@ -71,6 +71,7 @@ class AdminScaffold extends StatefulWidget {
     this.sectionGap,
     this.horizontalPadding,
     this.topPadding,
+    this.connected = false,
     super.key,
   });
   final String active;
@@ -80,6 +81,7 @@ class AdminScaffold extends StatefulWidget {
   final Widget? bottomActions;
   final Widget? footer, footerNotice;
   final double? contentWidth, sectionGap, horizontalPadding, topPadding;
+  final bool connected;
   @override
   State<AdminScaffold> createState() => _AdminScaffoldState();
 }
@@ -155,7 +157,7 @@ class _AdminScaffoldState extends State<AdminScaffold> {
                           const SizedBox(height: 8),
                           const AdminCopy('Administrative Workspace'),
                           const SizedBox(height: 8),
-                          const _PilotBadges(),
+                          _PilotBadges(connected: widget.connected),
                           const SizedBox(height: 20),
                           AdminButton(
                             'Back to Citizen App',
@@ -165,8 +167,10 @@ class _AdminScaffoldState extends State<AdminScaffold> {
                           const SizedBox(height: 20),
                           _navigation(),
                           const SizedBox(height: 32),
-                          const AdminCopy(
-                            'Local prototype — no administrative access granted.',
+                          AdminCopy(
+                            widget.connected
+                                ? 'Review access is checked on the server. Other workspace tools remain previews.'
+                                : 'Local prototype — no administrative access granted.',
                           ),
                         ],
                       ),
@@ -313,7 +317,7 @@ class _AdminScaffoldState extends State<AdminScaffold> {
                                         style: TextStyle(fontSize: 11),
                                       ),
                                     ),
-                                    const _PilotBadges(),
+                                    _PilotBadges(connected: widget.connected),
                                   ],
                                 ),
                                 if (_menu)
@@ -378,8 +382,10 @@ class _AdminScaffoldState extends State<AdminScaffold> {
                                   ),
                                 ],
                                 widget.footerNotice ??
-                                    const AdminCopy(
-                                      'Local prototype — no administrative changes are sent to a server.',
+                                    AdminCopy(
+                                      widget.connected
+                                          ? 'Review actions are sent only after your explicit confirmation. Verification and publication remain separate.'
+                                          : 'Local prototype — no administrative changes are sent to a server.',
                                       center: true,
                                     ),
                                 const SizedBox(height: 12),
@@ -461,14 +467,15 @@ class _AdminScaffoldState extends State<AdminScaffold> {
 }
 
 class _PilotBadges extends StatelessWidget {
-  const _PilotBadges();
+  const _PilotBadges({this.connected = false});
+  final bool connected;
   @override
-  Widget build(BuildContext context) => const Wrap(
+  Widget build(BuildContext context) => Wrap(
     spacing: 4,
     runSpacing: 4,
     children: [
-      AdminBadge('Sylhet Pilot', dark: true),
-      AdminBadge('Prototype preview'),
+      const AdminBadge('Sylhet Pilot', dark: true),
+      AdminBadge(connected ? 'Account review' : 'Prototype preview'),
     ],
   );
 }
@@ -665,7 +672,7 @@ class AdminButton extends StatelessWidget {
   });
   final String label;
   final String? icon;
-  final VoidCallback onPressed;
+  final VoidCallback? onPressed;
   final bool primary;
   final Color? color;
   final Key? buttonKey;
@@ -678,6 +685,8 @@ class AdminButton extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
       backgroundColor: color ?? (primary ? adminCoral : adminBlueStrong),
       foregroundColor: primary ? Colors.white : context.heritage.heritage,
+      disabledBackgroundColor: adminBlue,
+      disabledForegroundColor: const Color(0xFF59665F),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
     ),
     child: Row(

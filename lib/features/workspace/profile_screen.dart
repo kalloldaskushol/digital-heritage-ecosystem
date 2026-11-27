@@ -162,23 +162,27 @@ class UserProfileScreen extends ConsumerWidget {
           ),
           const SizedBox(height: 8),
           const WorkspaceCopy('Prototype preview — requests are not sent.'),
-          for (final (label, description) in const [
+          for (final (label, description, path) in [
             (
-              'Admin Workspace Preview',
-              'View the disconnected dashboard. This does not grant admin access.',
+              ref.watch(contributionGatewayProvider) == null
+                  ? 'Admin Workspace Preview'
+                  : 'Admin Workspace',
+              ref.watch(contributionGatewayProvider) == null
+                  ? 'View the disconnected dashboard. This does not grant admin access.'
+                  : 'Open the account review workspace. The server checks your assigned permissions.',
+              '/admin',
             ),
             (
               'Super Admin Workspace Preview',
               'View illustrative access-management screens. This does not grant Super Admin access.',
+              '/super-admin',
             ),
           ]) ...[
             const SizedBox(height: 12),
             WorkspaceButton(
               label,
               icon: 'shield',
-              onPressed: () => label == 'Admin Workspace Preview'
-                  ? context.push('/admin')
-                  : context.push('/super-admin'),
+              onPressed: () => context.push(path),
             ),
             const SizedBox(height: 8),
             WorkspaceCopy(description),

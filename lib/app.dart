@@ -20,6 +20,9 @@ import 'features/workspace/preview_forms.dart';
 import 'features/admin/admin_dashboard_screen.dart';
 import 'features/admin/review_queue_screen.dart';
 import 'features/admin/submission_review_screen.dart';
+import 'features/admin/connected_review_queue_screen.dart';
+import 'features/admin/connected_submission_review_screen.dart';
+import 'features/admin/connected_review_widgets.dart';
 import 'features/admin/heritage_records_screen.dart';
 import 'features/admin/edit_heritage_record_screen.dart';
 import 'features/admin/media_library_screen.dart';
@@ -122,7 +125,13 @@ GoRouter _createRouter() {
       ),
       GoRoute(
         path: '/admin',
-        builder: (context, state) => const AdminDashboardScreen(),
+        builder: (context, state) => Consumer(
+          builder: (context, ref, _) =>
+              ref.watch(contributionGatewayProvider) == null ||
+                  state.uri.queryParameters['preview'] == 'samples'
+              ? const AdminDashboardScreen()
+              : const ConnectedAdminHome(),
+        ),
       ),
       GoRoute(
         path: '/admin/media-library',
@@ -148,16 +157,38 @@ GoRouter _createRouter() {
       ),
       GoRoute(
         path: '/admin/review-queue',
-        builder: (context, state) => ReviewQueueScreen(
-          key: ValueKey(state.uri.queryParameters['preview'] == 'samples'),
-          samplePreview: state.uri.queryParameters['preview'] == 'samples',
+        builder: (context, state) => Consumer(
+          builder: (context, ref, _) =>
+              ref.watch(contributionGatewayProvider) != null &&
+                  state.uri.queryParameters['preview'] != 'samples'
+              ? const ConnectedReviewQueueScreen()
+              : ReviewQueueScreen(
+                  key: ValueKey(
+                    state.uri.queryParameters['preview'] == 'samples',
+                  ),
+                  samplePreview:
+                      state.uri.queryParameters['preview'] == 'samples',
+                ),
         ),
       ),
       GoRoute(
         path: '/admin/review-queue/:sampleKey',
-        builder: (context, state) => SubmissionReviewScreen(
-          key: ValueKey(state.pathParameters['sampleKey']),
-          sampleKey: state.pathParameters['sampleKey']!,
+        builder: (context, state) => Consumer(
+          builder: (context, ref, _) =>
+              ref.watch(contributionGatewayProvider) != null &&
+                  !const [
+                    'example-place',
+                    'example-food',
+                    'example-culture',
+                  ].contains(state.pathParameters['sampleKey'])
+              ? ConnectedSubmissionReviewScreen(
+                  key: ValueKey(state.pathParameters['sampleKey']),
+                  id: state.pathParameters['sampleKey']!,
+                )
+              : SubmissionReviewScreen(
+                  key: ValueKey(state.pathParameters['sampleKey']),
+                  sampleKey: state.pathParameters['sampleKey']!,
+                ),
         ),
       ),
       GoRoute(

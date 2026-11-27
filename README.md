@@ -3,7 +3,7 @@
 ## Repository and development status
 
 - Canonical Flutter repository: `kalloldaskushol/digital-heritage-ecosystem`, branch `main`. The current Flutter project is now the repository root; the former combined Next.js/Flutter cloud layout remains in Git history, not in the current source tree.
-- Flutter development resumed on 22 November 2026. The current Next.js app is the behavioral reference. Configured builds now connect citizen accounts, contribution drafts, private evidence and submission tracking to the existing Supabase API. Administrative management remains a disconnected preview.
+- Flutter development resumed on 22 November 2026. The current Next.js app is the behavioral reference. Configured builds connect citizen accounts, contribution drafts, private evidence, submission tracking and scoped Admin review to the existing Supabase API. Record maintenance and Super Admin management remain disconnected previews.
 - Clone as `digital-heritage-flutter` to retain existing tool-folder guards. `flutter pub get`, normal analysis/tests and app builds use this project. Historical comparison/import scripts still require the local sibling Next.js reference; older evidence-audit scripts may require backups or build reports that were intentionally not uploaded. They are not standalone CI checks.
 - Dependencies, build output, local environment files, Android signing keys and generated reports are not source deliverables. No cloud workflow or emulator job is launched by this repository move. Existing prototype-media release blocking remains in force.
 
@@ -33,12 +33,31 @@ Android-first bilingual Flutter migration of the Sylhet pilot. Parts 1–3 cover
 - Read-only live connectivity check: `node tool/check_connected_contributions.mjs`. On 26 November it resolved all five pilot areas and confirmed anonymous session access is denied. It sends no authenticated writes. Contract/widget tests use injected accounts; a real-account device check is still required. Recovery/native confirmation callbacks, live Admin review, record maintenance and Super Admin assignment remain subsequent deliveries.
 - Verification: formatting/static analysis, all 1,004 tests (including unchanged legacy goldens), 1,662 matched localization messages, 72 connected visual captures and Chromium startup/direct-route checks passed. Prototype media validation passes; release validation intentionally fails for the six prototype-only photographs. Connected web release and debug APK builds succeed. Existing Gradle/AGP/Kotlin future-support warnings are not build failures and are left for a separate toolchain update. Android real-account login/restart, device file-picker behavior and signed-in end-to-end hosted writes still need the device acceptance checklist below; no Android emulator integration result is claimed for this delivery.
 
-### Device acceptance checklist
+## Connected Admin review - 27 November 2026
+
+- Configured `/admin` opens an account-checked review entry point without invented totals or assigned areas. `/admin/review-queue` loads up to ten authorized pending submissions per cursor page, with title search and pillar/status/area filters explicitly limited to that page. `/admin/review-queue/UUID` reads the last explicitly submitted snapshot, not unfinished citizen corrections. Native/browser back and language changes retain queue filters and literal notes.
+- Review uses the existing `api.list_review_queue`, `api.read_review_submission` and `api.transition_submission` functions. SQL remains responsible for active accounts, review grants, area scope, no self-review, version checks and auditing. The role label alone grants no permission. No database migration, service key, role assignment, authenticator requirement, direct private-table access or Next.js change is introduced.
+- Begin Review is available for Submitted items. Under Review items allow Approve Contribution, Request Changes or Reject Contribution. Corrections/rejection need citizen-visible feedback. Each decision requires explicit confirmation; internal notes remain private. Approval creates an internal candidate, not a verified/public heritage record. Conflicts preserve notes and require reload; uncertain responses retry the same frozen payload/version/request key instead of issuing a new decision.
+- Evidence is read-only and limited to IDs in the submitted snapshot. Opening a file rechecks snapshot/media authorization and uses authenticated private Storage reads; there are no public/signed links, upload or removal controls. Citizen-owner path checks are unchanged. Account changes hide cached private content, close pending confirmations and discard late responses.
+- Dummy examples remain available only through the explicit illustrative-samples action or the existing `example-place`, `example-food` and `example-culture` routes. Empty/denied live data never becomes a fictional submission. Unconfigured builds retain the existing preview screens and visual baselines. Other Admin tools remain labelled previews.
+- `node tool/check_connected_reviews.mjs` performs anonymous read-only checks. Both review RPCs denied anonymous access on 27 November. Existing Next.js SQL tests ran in a disposable in-memory database: 69 passed, including scope, self-review, revoked access and private evidence rules. No hosted account or submission was changed. This is not a real signed-in hosted review/Storage acceptance result.
+- Current connected captures are under ignored `build/review-ui/` at 390/540/820/1280 pixels in both languages, top/middle/bottom. They are review artifacts, not replacements for approved legacy goldens. Browser checks and the acceptance steps below distinguish signed-out route checks from real-account behavior.
+- Verification: formatting and analysis passed; all 1,097 unit/widget/golden tests passed without regenerating legacy goldens. After the last wording fixes, all 93 new review tests/capture checks passed again. There are 1,723 matched English/Bangla messages and 72 connected review captures. Checks include 320px layouts, 130%/200% text, keyboard-aware notes/confirmation, safe retries, sign-out during confirmation, private evidence, filters and retained literal inputs. Chromium checks cover signed-out queue/detail routes and preserved sign-in return URLs in both languages. Connected web release and debug APK builds pass with the existing toolchain warnings. Prototype media validation passes; public release remains intentionally blocked by six prototype-only photographs. No real-account Android integration result is claimed.
+
+### Admin device acceptance
+
+1. With a normal citizen account, explicitly submit a Jaintiapur contribution and your own small private evidence file. Do not use another person's credentials.
+2. Sign out, then sign in as the separately authorized Jaintiapur Admin (`nirjhasbirthday@gmail.com`). Open Profile > Admin Workspace > Open Review Queue. The Admin's own submissions and submissions outside the assigned area must not be reviewable. An editing-only account does not automatically have review permission.
+3. Open the citizen submission, inspect its snapshot/private evidence, enter an internal note, and confirm Begin Review. Test Request Changes with a clear citizen message. The citizen should see the new status/message but never the internal note; edit and explicitly resubmit from the citizen account.
+4. Review the resubmitted snapshot. Confirm an approval or rejection only when intended: these are real account writes. Approval must not claim verification or public publication. Switch languages while entering notes, and sign out to confirm private details disappear.
+5. Android live account login/restart, file-picker behavior and authenticated end-to-end hosted writes still require device acceptance. Real Auth/Storage behavior is not emulated by injected test accounts or the in-memory SQL suite. Record maintenance, Super Admin assignment and native account recovery/callback migration remain later deliveries.
+
+### Citizen device acceptance checklist
 
 1. Build/install the connected debug APK using `powershell -File tool/run_connected.ps1 -Action apk` (or review the connected web build). Sign in with your own confirmed citizen account; restart and confirm session restoration. Never share a password or authentication code.
 2. In Add, enter your own title/description and choose an account pilot location. Save the account draft. Check My Submissions, reopen and edit it. Your offline draft must remain separate.
 3. Select your own small photo/audio file, add its description, confirm private-sharing permission and upload. Open the private evidence. Test removal before submission if desired.
-4. Explicitly submit. Reopen status and refresh it. No verification/publication should be claimed. Admin review in Flutter is not connected yet; an authorized Admin may use the existing Next.js app to request corrections, then you can edit/resubmit in Flutter.
+4. Explicitly submit. Reopen status and refresh it. No verification/publication should be claimed. A separately authorized Admin can now use the Flutter Review Queue to request corrections; edit and explicitly resubmit from the citizen account.
 5. Switch English/Bangla while editing and check that your text/files stay unchanged. Sign out and confirm account content is hidden. Repeat with another account without exposing the first account's submissions.
 
 ## Language and local state
@@ -51,7 +70,7 @@ Use `powershell -File tool/run_connected.ps1 -Action apk` for a connected debug 
 
 If Flutter cannot launch Edge/Chrome, run `powershell -ExecutionPolicy Bypass -File tool/run_connected.ps1` from this folder. The default now uses Flutter's `web-server` target on `http://127.0.0.1:5003`; open that address manually in your browser and keep the terminal running. Use `-Port 5004` if the port is occupied. This keeps the Supabase configuration while avoiding browser-launch failures. Browser debugging is limited in this mode; `-Device chrome` or `-Device edge` remains available for full browser debugging when supported by the machine.
 
-The connected contribution/private-evidence delivery is described above. Admin review, record maintenance and Super Admin assignment remain pending migration. Existing fixture data and local drafts remain in place. The prototype-era boundaries below describe unconfigured preview builds, not configured account flows.
+The connected contribution/private-evidence and Admin review deliveries are described above. Record maintenance and Super Admin assignment remain pending migration. Existing fixture data and local drafts remain in place. The prototype-era boundaries below describe unconfigured preview builds, not configured account flows.
 
 Verification for this delivery: static analysis, 940 unit/widget/golden checks, focused connected-account tests, localization and prototype-media checks, connected web release build and connected debug APK build passed. A real Chromium check covers language selection, direct URL query preservation, form switching and retained email. Test accounts are injected in widget tests; no real user was registered or signed in by these tests. Android installation/live-login acceptance and recovery migration remain pending. The current screenshots are under ignored `build/account-review/`; existing goldens were not regenerated.
 
@@ -81,16 +100,17 @@ Verification for this delivery: static analysis, 940 unit/widget/golden checks, 
 - `/places/irabati-panthashala` (no coordinate-copy control: coordinates remain unconfirmed)
 - `/food` and `/food/gopal-mishty-ghor-sylhet` (Under Review candidate)
 - `/culture` and `/culture/sylheti-dhamail` (Source Review Pending)
-- `/add` and `/add?mode=report` local contribution flow
+- `/add` and `/add?mode=report` local contribution flow plus explicit account saving/submission when configured; `?submission=UUID` edits an account draft/correction
 - `/image-credits` media register
 - `/registry` Saved Heritage: shared device bookmarks, bilingual search, category filters and removal
-- `/my-submissions` the actual local draft, read-only summary and editing handoff (no fabricated submissions)
-- `/submission-status` disconnected tracking and a separately labelled illustrative review/publication journey
+- `/my-submissions` actual local draft plus bounded account submissions when configured (no fabricated submissions)
+- `/submission-status?id=UUID` connected citizen status/feedback when configured; otherwise disconnected tracking and a separately labelled illustrative journey
 - `/profile` citizen workspace links, with no invented identity or account statistics
-- `/auth` in-memory Sign In/Register validation previews; no authentication occurs
+- `/auth` Supabase Sign In/Register when configured; in-memory validation preview otherwise
 - `/request-admin` in-memory request/summary preview; no request is sent and no permissions change
-- `/admin` disconnected Admin Dashboard, with unavailable counts and no assigned scope
-- `/admin/review-queue` disconnected queue; `?preview=samples` explicitly opens three illustrative examples
+- `/admin` account-checked review entry point when configured; `?preview=samples` retains the disconnected dashboard
+- `/admin/review-queue` connected scoped queue when configured; `?preview=samples` explicitly opens three illustrative examples
+- `/admin/review-queue/UUID` connected submitted snapshot, private evidence and confirmed review decisions
 - `/admin/review-queue/example-place`, `/example-food` and `/example-culture` fictional review examples, not citizen submissions
 - `/admin/heritage-records` seven non-authoritative pilot records with bilingual search and pillar/area/content-status filters
 - `/admin/heritage-records/:recordId/edit` in-memory editing preview; no record is saved or published

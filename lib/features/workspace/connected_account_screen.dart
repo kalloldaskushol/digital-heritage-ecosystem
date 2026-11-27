@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../core/heritage_theme.dart';
 import '../../data/account_repository.dart';
+import '../../data/contribution_repository.dart';
 import '../../l10n/heritage_localizations.dart';
 import '../shared/app_chrome.dart';
 import '../shared/reference_icon.dart';
@@ -35,12 +36,18 @@ class _ConnectedAccountScreenState
     if (uri == null ||
         uri.hasScheme ||
         uri.hasAuthority ||
-        ![
-          '/add',
-          '/my-submissions',
-          '/submission-status',
-          '/profile',
-        ].contains(uri.path)) {
+        (![
+              '/add',
+              '/my-submissions',
+              '/submission-status',
+              '/profile',
+              '/admin',
+              '/admin/review-queue',
+            ].contains(uri.path) &&
+            !(uri.path.startsWith('/admin/review-queue/') &&
+                validContributionId(
+                  uri.path.substring('/admin/review-queue/'.length),
+                )))) {
       return null;
     }
     return uri.toString();

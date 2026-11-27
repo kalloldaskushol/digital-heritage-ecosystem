@@ -1991,6 +1991,94 @@ final catalogMessages = <String, String Function(AppLocalizations)>{
       l.md37fd078d5da,
   "Offline drafts and saved heritage stay on this device. Account contributions sync only through explicit account actions.":
       (l) => l.m9f402d8072de,
+  "Review actions are sent only after your explicit confirmation. Verification and publication remain separate.":
+      (l) => l.me0d11bfea4fa,
+  "Account review is connected": (l) => l.m5aa8c55af83b,
+  "The Review Queue uses your account and server-assigned permissions. Other administrative tools and dashboard totals remain previews.":
+      (l) => l.m9c0e304140f8,
+  "Scope and review access are checked by the server for each request. No area or total is inferred from your role label.":
+      (l) => l.mfdf48e05915e,
+  "View dashboard preview": (l) => l.mec0526e42e9d,
+  "Pilot location names are unavailable. Area identifiers are shown instead.":
+      (l) => l.m6c6d69ae8fa8,
+  "The private evidence did not pass file checks. No file was opened.": (l) =>
+      l.mfa484e7bfd18,
+  "You are reviewing the last explicitly submitted snapshot.": (l) =>
+      l.m70af37fc4a93,
+  "Unfinished citizen corrections are private until resubmitted.": (l) =>
+      l.m55c3041dd1bd,
+  "Admin Workspace": (l) => l.m519a1a18a493,
+  "Open the account review workspace. The server checks your assigned permissions.":
+      (l) => l.me522a601fb30,
+  "Begin Review": (l) => l.m5ec1e1ca1bb0,
+  "Sign in to open the live review queue.": (l) => l.m7f6ce73f3125,
+  "Review access requires an active Admin or Super Admin account. Opening this page does not grant access.":
+      (l) => l.mfd380ab88bd2,
+  "This submission is unavailable, outside your review area, or belongs to your own account.":
+      (l) => l.m64ba97be3bac,
+  "Account access could not be confirmed. Refresh account access or contact the pilot administrator.":
+      (l) => l.m0b9242c4e984,
+  "This submission changed elsewhere. Reload the submission and review its latest version before deciding again. Your notes remain here.":
+      (l) => l.m81b0e6b7d7c6,
+  "This decision is not available in the submission's current state. Reload before continuing.":
+      (l) => l.m7267e2daea60,
+  "Check the decision and feedback fields. Corrections and rejection require an explanation for the citizen.":
+      (l) => l.m66fb68f2e398,
+  "The review result could not be confirmed. Retry the pending decision with the same request key before making another decision.":
+      (l) => l.m105a570e94e1,
+  "The review service is temporarily unavailable. No successful decision has been confirmed.":
+      (l) => l.mf343e6e9bc0c,
+  "Checking Admin access…": (l) => l.m5572db50132f,
+  "Refresh account access": (l) => l.ma1c966a66817,
+  "Sign in to review": (l) => l.m60d6433a0c22,
+  "Admin access required": (l) => l.m737b16b6a8b5,
+  "Server-enforced review access": (l) => l.m16fd200645bf,
+  "Only submissions in your assigned review area are available. You cannot review your own submissions.":
+      (l) => l.m3055f6efddc3,
+  "Approval creates an internal candidate. Verification and publication remain separate, deferred decisions.":
+      (l) => l.m3b271a1ef541,
+  "Admin Guidelines & Protocol": (l) => l.md7d8309d910f,
+  "Search this queue page": (l) => l.m787a135c75bb,
+  "Search contribution titles…": (l) => l.mc64654ccb43e,
+  "Filters apply to the current page of up to ten authorized submissions, not the entire queue. Use Next for more submissions.":
+      (l) => l.m2995c0a5d6f5,
+  "Refresh queue": (l) => l.m50c3cf3e0732,
+  "Loading authorized submissions…": (l) => l.mf378a57da6db,
+  "No submissions on this queue page": (l) => l.ma2d198e65209,
+  "There may be no pending submissions in your assigned area, no review permission assigned, or no matches for these page filters. Your own submissions never appear here.":
+      (l) => l.m6d0c9dfceb28,
+  "This writes a real review decision. Approval does not verify or publish this contribution.":
+      (l) => l.m3726dbc53deb,
+  "Citizen-visible feedback": (l) => l.mccec04868977,
+  "No feedback entered.": (l) => l.mf084e1956280,
+  "Internal Admin note": (l) => l.mdc7d2b921a95,
+  "Keep reviewing": (l) => l.m140dafb43d95,
+  "Confirm Review Decision": (l) => l.m9307ceeb353a,
+  "Review saved. The citizen can see the new status and citizen feedback. Internal notes remain private to authorized Admins.":
+      (l) => l.ma73e34b89197,
+  "Contribution Details": (l) => l.m71b8fe36467a,
+  "Local area": (l) => l.mf008c8c96f5e,
+  "Historical context": (l) => l.me0f63302fcb3,
+  "No uploaded photo or audio evidence was included in this submitted snapshot. Local example previews are not evidence.":
+      (l) => l.m57a7a9e905d5,
+  "Private evidence from the last submitted snapshot. Files are unverified and not publicly published.":
+      (l) => l.me09125ef5dc3,
+  "Review History": (l) => l.mf015ed3cb086,
+  "No review decisions have been recorded yet.": (l) => l.m13381a45742a,
+  "Review Decision": (l) => l.mf6e17f294305,
+  "Citizen feedback is visible to the contributor. Internal notes are visible only to authorized Admins. No verification or publication is performed here.":
+      (l) => l.m7c1e5004f702,
+  "No further review action is available in this state. Requested corrections must be explicitly resubmitted by the citizen.":
+      (l) => l.m3b0ba061c4cd,
+  "Reload submission": (l) => l.m8e22401b1a62,
+  "Retry pending decision": (l) => l.m669f8ae85a5b,
+  "Loading submitted snapshot…": (l) => l.m37e338a8247d,
+  "Account review": (l) => l.m1b235ae014bc,
+  "Previous": (l) => l.m50f94286ba30,
+  "Next": (l) => l.mbc981983e7f5,
+  "Version": (l) => l.m2da600bf9404,
+  "Review access is checked on the server. Other workspace tools remain previews.":
+      (l) => l.m25057758d362,
 };
 final catalogPatterns = <CatalogPattern>[
   CatalogPattern("{0} — edit preview", (l, a) => l.m3c3df392349a(a[0])),

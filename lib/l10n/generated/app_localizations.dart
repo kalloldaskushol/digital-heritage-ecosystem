@@ -10069,6 +10069,372 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Offline drafts and saved heritage stay on this device. Account contributions sync only through explicit account actions.'**
   String get m9f402d8072de;
+
+  /// No description provided for @me0d11bfea4fa.
+  ///
+  /// In en, this message translates to:
+  /// **'Review actions are sent only after your explicit confirmation. Verification and publication remain separate.'**
+  String get me0d11bfea4fa;
+
+  /// No description provided for @m5aa8c55af83b.
+  ///
+  /// In en, this message translates to:
+  /// **'Account review is connected'**
+  String get m5aa8c55af83b;
+
+  /// No description provided for @m9c0e304140f8.
+  ///
+  /// In en, this message translates to:
+  /// **'The Review Queue uses your account and server-assigned permissions. Other administrative tools and dashboard totals remain previews.'**
+  String get m9c0e304140f8;
+
+  /// No description provided for @mfdf48e05915e.
+  ///
+  /// In en, this message translates to:
+  /// **'Scope and review access are checked by the server for each request. No area or total is inferred from your role label.'**
+  String get mfdf48e05915e;
+
+  /// No description provided for @mec0526e42e9d.
+  ///
+  /// In en, this message translates to:
+  /// **'View dashboard preview'**
+  String get mec0526e42e9d;
+
+  /// No description provided for @m6c6d69ae8fa8.
+  ///
+  /// In en, this message translates to:
+  /// **'Pilot location names are unavailable. Area identifiers are shown instead.'**
+  String get m6c6d69ae8fa8;
+
+  /// No description provided for @mfa484e7bfd18.
+  ///
+  /// In en, this message translates to:
+  /// **'The private evidence did not pass file checks. No file was opened.'**
+  String get mfa484e7bfd18;
+
+  /// No description provided for @m70af37fc4a93.
+  ///
+  /// In en, this message translates to:
+  /// **'You are reviewing the last explicitly submitted snapshot.'**
+  String get m70af37fc4a93;
+
+  /// No description provided for @m55c3041dd1bd.
+  ///
+  /// In en, this message translates to:
+  /// **'Unfinished citizen corrections are private until resubmitted.'**
+  String get m55c3041dd1bd;
+
+  /// No description provided for @m519a1a18a493.
+  ///
+  /// In en, this message translates to:
+  /// **'Admin Workspace'**
+  String get m519a1a18a493;
+
+  /// No description provided for @me522a601fb30.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the account review workspace. The server checks your assigned permissions.'**
+  String get me522a601fb30;
+
+  /// No description provided for @m5ec1e1ca1bb0.
+  ///
+  /// In en, this message translates to:
+  /// **'Begin Review'**
+  String get m5ec1e1ca1bb0;
+
+  /// No description provided for @m7f6ce73f3125.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to open the live review queue.'**
+  String get m7f6ce73f3125;
+
+  /// No description provided for @mfd380ab88bd2.
+  ///
+  /// In en, this message translates to:
+  /// **'Review access requires an active Admin or Super Admin account. Opening this page does not grant access.'**
+  String get mfd380ab88bd2;
+
+  /// No description provided for @m64ba97be3bac.
+  ///
+  /// In en, this message translates to:
+  /// **'This submission is unavailable, outside your review area, or belongs to your own account.'**
+  String get m64ba97be3bac;
+
+  /// No description provided for @m0b9242c4e984.
+  ///
+  /// In en, this message translates to:
+  /// **'Account access could not be confirmed. Refresh account access or contact the pilot administrator.'**
+  String get m0b9242c4e984;
+
+  /// No description provided for @m81b0e6b7d7c6.
+  ///
+  /// In en, this message translates to:
+  /// **'This submission changed elsewhere. Reload the submission and review its latest version before deciding again. Your notes remain here.'**
+  String get m81b0e6b7d7c6;
+
+  /// No description provided for @m7267e2daea60.
+  ///
+  /// In en, this message translates to:
+  /// **'This decision is not available in the submission\'s current state. Reload before continuing.'**
+  String get m7267e2daea60;
+
+  /// No description provided for @m66fb68f2e398.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the decision and feedback fields. Corrections and rejection require an explanation for the citizen.'**
+  String get m66fb68f2e398;
+
+  /// No description provided for @m105a570e94e1.
+  ///
+  /// In en, this message translates to:
+  /// **'The review result could not be confirmed. Retry the pending decision with the same request key before making another decision.'**
+  String get m105a570e94e1;
+
+  /// No description provided for @mf343e6e9bc0c.
+  ///
+  /// In en, this message translates to:
+  /// **'The review service is temporarily unavailable. No successful decision has been confirmed.'**
+  String get mf343e6e9bc0c;
+
+  /// No description provided for @m5572db50132f.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking Admin access…'**
+  String get m5572db50132f;
+
+  /// No description provided for @ma1c966a66817.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh account access'**
+  String get ma1c966a66817;
+
+  /// No description provided for @m60d6433a0c22.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to review'**
+  String get m60d6433a0c22;
+
+  /// No description provided for @m737b16b6a8b5.
+  ///
+  /// In en, this message translates to:
+  /// **'Admin access required'**
+  String get m737b16b6a8b5;
+
+  /// No description provided for @m16fd200645bf.
+  ///
+  /// In en, this message translates to:
+  /// **'Server-enforced review access'**
+  String get m16fd200645bf;
+
+  /// No description provided for @m3055f6efddc3.
+  ///
+  /// In en, this message translates to:
+  /// **'Only submissions in your assigned review area are available. You cannot review your own submissions.'**
+  String get m3055f6efddc3;
+
+  /// No description provided for @m3b271a1ef541.
+  ///
+  /// In en, this message translates to:
+  /// **'Approval creates an internal candidate. Verification and publication remain separate, deferred decisions.'**
+  String get m3b271a1ef541;
+
+  /// No description provided for @md7d8309d910f.
+  ///
+  /// In en, this message translates to:
+  /// **'Admin Guidelines & Protocol'**
+  String get md7d8309d910f;
+
+  /// No description provided for @m787a135c75bb.
+  ///
+  /// In en, this message translates to:
+  /// **'Search this queue page'**
+  String get m787a135c75bb;
+
+  /// No description provided for @mc64654ccb43e.
+  ///
+  /// In en, this message translates to:
+  /// **'Search contribution titles…'**
+  String get mc64654ccb43e;
+
+  /// No description provided for @m2995c0a5d6f5.
+  ///
+  /// In en, this message translates to:
+  /// **'Filters apply to the current page of up to ten authorized submissions, not the entire queue. Use Next for more submissions.'**
+  String get m2995c0a5d6f5;
+
+  /// No description provided for @m50c3cf3e0732.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh queue'**
+  String get m50c3cf3e0732;
+
+  /// No description provided for @mf378a57da6db.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading authorized submissions…'**
+  String get mf378a57da6db;
+
+  /// No description provided for @ma2d198e65209.
+  ///
+  /// In en, this message translates to:
+  /// **'No submissions on this queue page'**
+  String get ma2d198e65209;
+
+  /// No description provided for @m6d0c9dfceb28.
+  ///
+  /// In en, this message translates to:
+  /// **'There may be no pending submissions in your assigned area, no review permission assigned, or no matches for these page filters. Your own submissions never appear here.'**
+  String get m6d0c9dfceb28;
+
+  /// No description provided for @m3726dbc53deb.
+  ///
+  /// In en, this message translates to:
+  /// **'This writes a real review decision. Approval does not verify or publish this contribution.'**
+  String get m3726dbc53deb;
+
+  /// No description provided for @mccec04868977.
+  ///
+  /// In en, this message translates to:
+  /// **'Citizen-visible feedback'**
+  String get mccec04868977;
+
+  /// No description provided for @mf084e1956280.
+  ///
+  /// In en, this message translates to:
+  /// **'No feedback entered.'**
+  String get mf084e1956280;
+
+  /// No description provided for @mdc7d2b921a95.
+  ///
+  /// In en, this message translates to:
+  /// **'Internal Admin note'**
+  String get mdc7d2b921a95;
+
+  /// No description provided for @m140dafb43d95.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep reviewing'**
+  String get m140dafb43d95;
+
+  /// No description provided for @m9307ceeb353a.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm Review Decision'**
+  String get m9307ceeb353a;
+
+  /// No description provided for @ma73e34b89197.
+  ///
+  /// In en, this message translates to:
+  /// **'Review saved. The citizen can see the new status and citizen feedback. Internal notes remain private to authorized Admins.'**
+  String get ma73e34b89197;
+
+  /// No description provided for @m71b8fe36467a.
+  ///
+  /// In en, this message translates to:
+  /// **'Contribution Details'**
+  String get m71b8fe36467a;
+
+  /// No description provided for @mf008c8c96f5e.
+  ///
+  /// In en, this message translates to:
+  /// **'Local area'**
+  String get mf008c8c96f5e;
+
+  /// No description provided for @me0f63302fcb3.
+  ///
+  /// In en, this message translates to:
+  /// **'Historical context'**
+  String get me0f63302fcb3;
+
+  /// No description provided for @m57a7a9e905d5.
+  ///
+  /// In en, this message translates to:
+  /// **'No uploaded photo or audio evidence was included in this submitted snapshot. Local example previews are not evidence.'**
+  String get m57a7a9e905d5;
+
+  /// No description provided for @me09125ef5dc3.
+  ///
+  /// In en, this message translates to:
+  /// **'Private evidence from the last submitted snapshot. Files are unverified and not publicly published.'**
+  String get me09125ef5dc3;
+
+  /// No description provided for @mf015ed3cb086.
+  ///
+  /// In en, this message translates to:
+  /// **'Review History'**
+  String get mf015ed3cb086;
+
+  /// No description provided for @m13381a45742a.
+  ///
+  /// In en, this message translates to:
+  /// **'No review decisions have been recorded yet.'**
+  String get m13381a45742a;
+
+  /// No description provided for @mf6e17f294305.
+  ///
+  /// In en, this message translates to:
+  /// **'Review Decision'**
+  String get mf6e17f294305;
+
+  /// No description provided for @m7c1e5004f702.
+  ///
+  /// In en, this message translates to:
+  /// **'Citizen feedback is visible to the contributor. Internal notes are visible only to authorized Admins. No verification or publication is performed here.'**
+  String get m7c1e5004f702;
+
+  /// No description provided for @m3b0ba061c4cd.
+  ///
+  /// In en, this message translates to:
+  /// **'No further review action is available in this state. Requested corrections must be explicitly resubmitted by the citizen.'**
+  String get m3b0ba061c4cd;
+
+  /// No description provided for @m8e22401b1a62.
+  ///
+  /// In en, this message translates to:
+  /// **'Reload submission'**
+  String get m8e22401b1a62;
+
+  /// No description provided for @m669f8ae85a5b.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry pending decision'**
+  String get m669f8ae85a5b;
+
+  /// No description provided for @m37e338a8247d.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading submitted snapshot…'**
+  String get m37e338a8247d;
+
+  /// No description provided for @m1b235ae014bc.
+  ///
+  /// In en, this message translates to:
+  /// **'Account review'**
+  String get m1b235ae014bc;
+
+  /// No description provided for @m50f94286ba30.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous'**
+  String get m50f94286ba30;
+
+  /// No description provided for @mbc981983e7f5.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get mbc981983e7f5;
+
+  /// No description provided for @m2da600bf9404.
+  ///
+  /// In en, this message translates to:
+  /// **'Version'**
+  String get m2da600bf9404;
+
+  /// No description provided for @m25057758d362.
+  ///
+  /// In en, this message translates to:
+  /// **'Review access is checked on the server. Other workspace tools remain previews.'**
+  String get m25057758d362;
 }
 
 class _AppLocalizationsDelegate

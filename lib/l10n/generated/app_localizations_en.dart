@@ -5548,4 +5548,214 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get m9f402d8072de =>
       'Offline drafts and saved heritage stay on this device. Account contributions sync only through explicit account actions.';
+
+  @override
+  String get me0d11bfea4fa =>
+      'Review actions are sent only after your explicit confirmation. Verification and publication remain separate.';
+
+  @override
+  String get m5aa8c55af83b => 'Account review is connected';
+
+  @override
+  String get m9c0e304140f8 =>
+      'The Review Queue uses your account and server-assigned permissions. Other administrative tools and dashboard totals remain previews.';
+
+  @override
+  String get mfdf48e05915e =>
+      'Scope and review access are checked by the server for each request. No area or total is inferred from your role label.';
+
+  @override
+  String get mec0526e42e9d => 'View dashboard preview';
+
+  @override
+  String get m6c6d69ae8fa8 =>
+      'Pilot location names are unavailable. Area identifiers are shown instead.';
+
+  @override
+  String get mfa484e7bfd18 =>
+      'The private evidence did not pass file checks. No file was opened.';
+
+  @override
+  String get m70af37fc4a93 =>
+      'You are reviewing the last explicitly submitted snapshot.';
+
+  @override
+  String get m55c3041dd1bd =>
+      'Unfinished citizen corrections are private until resubmitted.';
+
+  @override
+  String get m519a1a18a493 => 'Admin Workspace';
+
+  @override
+  String get me522a601fb30 =>
+      'Open the account review workspace. The server checks your assigned permissions.';
+
+  @override
+  String get m5ec1e1ca1bb0 => 'Begin Review';
+
+  @override
+  String get m7f6ce73f3125 => 'Sign in to open the live review queue.';
+
+  @override
+  String get mfd380ab88bd2 =>
+      'Review access requires an active Admin or Super Admin account. Opening this page does not grant access.';
+
+  @override
+  String get m64ba97be3bac =>
+      'This submission is unavailable, outside your review area, or belongs to your own account.';
+
+  @override
+  String get m0b9242c4e984 =>
+      'Account access could not be confirmed. Refresh account access or contact the pilot administrator.';
+
+  @override
+  String get m81b0e6b7d7c6 =>
+      'This submission changed elsewhere. Reload the submission and review its latest version before deciding again. Your notes remain here.';
+
+  @override
+  String get m7267e2daea60 =>
+      'This decision is not available in the submission\'s current state. Reload before continuing.';
+
+  @override
+  String get m66fb68f2e398 =>
+      'Check the decision and feedback fields. Corrections and rejection require an explanation for the citizen.';
+
+  @override
+  String get m105a570e94e1 =>
+      'The review result could not be confirmed. Retry the pending decision with the same request key before making another decision.';
+
+  @override
+  String get mf343e6e9bc0c =>
+      'The review service is temporarily unavailable. No successful decision has been confirmed.';
+
+  @override
+  String get m5572db50132f => 'Checking Admin access…';
+
+  @override
+  String get ma1c966a66817 => 'Refresh account access';
+
+  @override
+  String get m60d6433a0c22 => 'Sign in to review';
+
+  @override
+  String get m737b16b6a8b5 => 'Admin access required';
+
+  @override
+  String get m16fd200645bf => 'Server-enforced review access';
+
+  @override
+  String get m3055f6efddc3 =>
+      'Only submissions in your assigned review area are available. You cannot review your own submissions.';
+
+  @override
+  String get m3b271a1ef541 =>
+      'Approval creates an internal candidate. Verification and publication remain separate, deferred decisions.';
+
+  @override
+  String get md7d8309d910f => 'Admin Guidelines & Protocol';
+
+  @override
+  String get m787a135c75bb => 'Search this queue page';
+
+  @override
+  String get mc64654ccb43e => 'Search contribution titles…';
+
+  @override
+  String get m2995c0a5d6f5 =>
+      'Filters apply to the current page of up to ten authorized submissions, not the entire queue. Use Next for more submissions.';
+
+  @override
+  String get m50c3cf3e0732 => 'Refresh queue';
+
+  @override
+  String get mf378a57da6db => 'Loading authorized submissions…';
+
+  @override
+  String get ma2d198e65209 => 'No submissions on this queue page';
+
+  @override
+  String get m6d0c9dfceb28 =>
+      'There may be no pending submissions in your assigned area, no review permission assigned, or no matches for these page filters. Your own submissions never appear here.';
+
+  @override
+  String get m3726dbc53deb =>
+      'This writes a real review decision. Approval does not verify or publish this contribution.';
+
+  @override
+  String get mccec04868977 => 'Citizen-visible feedback';
+
+  @override
+  String get mf084e1956280 => 'No feedback entered.';
+
+  @override
+  String get mdc7d2b921a95 => 'Internal Admin note';
+
+  @override
+  String get m140dafb43d95 => 'Keep reviewing';
+
+  @override
+  String get m9307ceeb353a => 'Confirm Review Decision';
+
+  @override
+  String get ma73e34b89197 =>
+      'Review saved. The citizen can see the new status and citizen feedback. Internal notes remain private to authorized Admins.';
+
+  @override
+  String get m71b8fe36467a => 'Contribution Details';
+
+  @override
+  String get mf008c8c96f5e => 'Local area';
+
+  @override
+  String get me0f63302fcb3 => 'Historical context';
+
+  @override
+  String get m57a7a9e905d5 =>
+      'No uploaded photo or audio evidence was included in this submitted snapshot. Local example previews are not evidence.';
+
+  @override
+  String get me09125ef5dc3 =>
+      'Private evidence from the last submitted snapshot. Files are unverified and not publicly published.';
+
+  @override
+  String get mf015ed3cb086 => 'Review History';
+
+  @override
+  String get m13381a45742a => 'No review decisions have been recorded yet.';
+
+  @override
+  String get mf6e17f294305 => 'Review Decision';
+
+  @override
+  String get m7c1e5004f702 =>
+      'Citizen feedback is visible to the contributor. Internal notes are visible only to authorized Admins. No verification or publication is performed here.';
+
+  @override
+  String get m3b0ba061c4cd =>
+      'No further review action is available in this state. Requested corrections must be explicitly resubmitted by the citizen.';
+
+  @override
+  String get m8e22401b1a62 => 'Reload submission';
+
+  @override
+  String get m669f8ae85a5b => 'Retry pending decision';
+
+  @override
+  String get m37e338a8247d => 'Loading submitted snapshot…';
+
+  @override
+  String get m1b235ae014bc => 'Account review';
+
+  @override
+  String get m50f94286ba30 => 'Previous';
+
+  @override
+  String get mbc981983e7f5 => 'Next';
+
+  @override
+  String get m2da600bf9404 => 'Version';
+
+  @override
+  String get m25057758d362 =>
+      'Review access is checked on the server. Other workspace tools remain previews.';
 }
