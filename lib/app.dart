@@ -6,6 +6,7 @@ import 'l10n/generated/app_localizations.dart';
 import 'l10n/heritage_localizations.dart';
 
 import 'core/heritage_theme.dart';
+import 'core/app_route_observer.dart';
 import 'features/add/add_screen.dart';
 import 'features/credits/image_credits_screen.dart';
 import 'features/explore/explore_screen.dart';
@@ -45,6 +46,7 @@ GoRouter _createRouter() {
   // Detail pushes retain native back history and publish the real web URL.
   GoRouter.optionURLReflectsImperativeAPIs = true;
   return GoRouter(
+    observers: [appRouteObserver],
     routes: <RouteBase>[
       GoRoute(path: '/', builder: (context, state) => const ExploreScreen()),
       GoRoute(

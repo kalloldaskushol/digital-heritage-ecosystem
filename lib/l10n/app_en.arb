@@ -2313,5 +2313,14 @@
   "m0771334104eb": "Candidate created",
   "m1c5107f807b9": "Record updated",
   "m8de266cb016d": "Latest revisions",
-  "m36f17badf27f": "Earlier revisions"
+  "m36f17badf27f": "Earlier revisions",
+  "m1c9218429d2a": "Registered heritage records",
+  "m2f725ee955d4": "Pending submissions",
+  "m04c88275739c": "Live dashboard totals",
+  "mae89dd961e80": "Totals cover your authorized areas, not just the current queue page. Registered records include unpublished candidates.",
+  "m404324dc623c": "Loading dashboard totals…",
+  "mbad1cdea58b8": "Dashboard totals could not be confirmed. Refresh totals or check account access. No zero has been assumed.",
+  "m72a95a74a97f": "No permission assigned for this total.",
+  "m2c9f3ab5b84c": "Refresh totals",
+  "me9004207afcf": "Review, record maintenance and live totals use server-assigned permissions. Other Super Admin tools remain previews."
 }

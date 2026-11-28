@@ -2174,6 +2174,18 @@ final catalogMessages = <String, String Function(AppLocalizations)>{
   "Record updated": (l) => l.m1c5107f807b9,
   "Latest revisions": (l) => l.m8de266cb016d,
   "Earlier revisions": (l) => l.m36f17badf27f,
+  "Registered heritage records": (l) => l.m1c9218429d2a,
+  "Pending submissions": (l) => l.m2f725ee955d4,
+  "Live dashboard totals": (l) => l.m04c88275739c,
+  "Totals cover your authorized areas, not just the current queue page. Registered records include unpublished candidates.":
+      (l) => l.mae89dd961e80,
+  "Loading dashboard totals…": (l) => l.m404324dc623c,
+  "Dashboard totals could not be confirmed. Refresh totals or check account access. No zero has been assumed.":
+      (l) => l.mbad1cdea58b8,
+  "No permission assigned for this total.": (l) => l.m72a95a74a97f,
+  "Refresh totals": (l) => l.m2c9f3ab5b84c,
+  "Review, record maintenance and live totals use server-assigned permissions. Other Super Admin tools remain previews.":
+      (l) => l.me9004207afcf,
 };
 final catalogPatterns = <CatalogPattern>[
   CatalogPattern("{0} — edit preview", (l, a) => l.m3c3df392349a(a[0])),

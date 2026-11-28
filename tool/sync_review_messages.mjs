@@ -5,6 +5,15 @@ import crypto from 'node:crypto';
 const referencePath=['../digital-heritage-app-bilingual/src/lib/i18n/bn.json','../digital-heritage-app/src/lib/i18n/bn.json'].find(fs.existsSync);
 const reference=referencePath?JSON.parse(fs.readFileSync(referencePath,'utf8')):{};
 const own={
+  'Registered heritage records':'নিবন্ধিত ঐতিহ্য রেকর্ড',
+  'Pending submissions':'সিদ্ধান্তের অপেক্ষায় থাকা জমা',
+  'Live dashboard totals':'ড্যাশবোর্ডের বর্তমান মোট সংখ্যা',
+  'Totals cover your authorized areas, not just the current queue page. Registered records include unpublished candidates.':'মোট সংখ্যায় আপনার অনুমোদিত এলাকার সব তথ্য ধরা হয়, শুধু তালিকার বর্তমান পৃষ্ঠা নয়। নিবন্ধিত রেকর্ডের মধ্যে অপ্রকাশিত প্রার্থী রেকর্ডও রয়েছে।',
+  'Loading dashboard totals…':'ড্যাশবোর্ডের মোট সংখ্যা লোড হচ্ছে…',
+  'Dashboard totals could not be confirmed. Refresh totals or check account access. No zero has been assumed.':'ড্যাশবোর্ডের মোট সংখ্যা নিশ্চিত করা যায়নি। সংখ্যা আবার লোড করুন অথবা অ্যাকাউন্টের প্রবেশাধিকার পরীক্ষা করুন। কোনো সংখ্যা শূন্য ধরে নেওয়া হয়নি।',
+  'No permission assigned for this total.':'এই মোট সংখ্যা দেখার অনুমতি দেওয়া হয়নি।',
+  'Refresh totals':'মোট সংখ্যা আবার লোড করুন',
+  'Review, record maintenance and live totals use server-assigned permissions. Other Super Admin tools remain previews.':'পর্যালোচনা, রেকর্ড রক্ষণাবেক্ষণ ও বর্তমান মোট সংখ্যায় সার্ভারের নির্ধারিত অনুমতি ব্যবহার করা হয়। সুপার অ্যাডমিনের অন্য সরঞ্জাম এখনো নমুনা প্রদর্শন।',
   'Open Account Records':'অ্যাকাউন্ট রেকর্ড খুলুন',
   'Account records':'অ্যাকাউন্ট রেকর্ড',
   'Record changes are sent only after explicit confirmation. Verification and publication remain separate.':'স্পষ্ট নিশ্চিতকরণের পরই শুধু রেকর্ডের পরিবর্তন পাঠানো হয়। যাচাই ও প্রকাশ আলাদা বিষয়।',
@@ -30,7 +39,8 @@ const own={
 const sources=new Set([...Object.keys(own),'Begin Review','Approve Contribution','Request Changes','Reject Contribution',
   'Revision','Description','Record title','Bangla title','Historical context','Visiting hours','Site conditions','Visitor etiquette','View revision']);
 for(const path of ['lib/features/admin/connected_review_widgets.dart','lib/features/admin/connected_review_queue_screen.dart','lib/features/admin/connected_submission_review_screen.dart',
-  'lib/features/admin/connected_record_widgets.dart','lib/features/admin/connected_records_screen.dart','lib/features/admin/connected_record_screen.dart']){
+  'lib/features/admin/connected_record_widgets.dart','lib/features/admin/connected_records_screen.dart','lib/features/admin/connected_record_screen.dart',
+  'lib/features/admin/connected_admin_counts.dart']){
   for(const match of fs.readFileSync(path,'utf8').matchAll(/'((?:\\.|[^'\n\\])*)'/g)){
     const text=match[1].replace(/\\'/g,"'").replace(/\\\\/g,'\\');
     if(/^[A-Z]/.test(text)&&(/\s[A-Za-z]/.test(text)||text.includes('…')))sources.add(text);

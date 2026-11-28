@@ -10,6 +10,7 @@ import '../../data/contribution_repository.dart';
 import '../../l10n/heritage_localizations.dart';
 import '../workspace/private_audio_controls.dart';
 import 'admin_widgets.dart';
+import 'connected_admin_counts.dart';
 
 String reviewFeedback(Object error) => switch (error is ContributionFailure
     ? error.code
@@ -338,21 +339,28 @@ class ConnectedAdminHome extends StatelessWidget {
       ),
       const AdminNotice(
         'Account review is connected',
-        'Review and record maintenance use separate server-assigned permissions. Super Admin tools and dashboard totals remain previews.',
+        'Review, record maintenance and live totals use server-assigned permissions. Other Super Admin tools remain previews.',
       ),
       ReviewAccess(
         next: '/admin',
-        builder: (actor) => AdminPanel(
-          title: 'Review Queue',
+        builder: (actor) => Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            const AdminCopy(
-              'Only submissions in your assigned review area are available. You cannot review your own submissions.',
-            ),
+            ConnectedAdminCounts(actor: actor),
             const SizedBox(height: 16),
-            AdminButton(
-              'Open Review Queue',
-              primary: true,
-              onPressed: () => context.push('/admin/review-queue'),
+            AdminPanel(
+              title: 'Review Queue',
+              children: [
+                const AdminCopy(
+                  'Only submissions in your assigned review area are available. You cannot review your own submissions.',
+                ),
+                const SizedBox(height: 16),
+                AdminButton(
+                  'Open Review Queue',
+                  primary: true,
+                  onPressed: () => context.push('/admin/review-queue'),
+                ),
+              ],
             ),
           ],
         ),

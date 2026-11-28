@@ -5995,4 +5995,34 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get m36f17badf27f => 'Earlier revisions';
+
+  @override
+  String get m1c9218429d2a => 'Registered heritage records';
+
+  @override
+  String get m2f725ee955d4 => 'Pending submissions';
+
+  @override
+  String get m04c88275739c => 'Live dashboard totals';
+
+  @override
+  String get mae89dd961e80 =>
+      'Totals cover your authorized areas, not just the current queue page. Registered records include unpublished candidates.';
+
+  @override
+  String get m404324dc623c => 'Loading dashboard totals…';
+
+  @override
+  String get mbad1cdea58b8 =>
+      'Dashboard totals could not be confirmed. Refresh totals or check account access. No zero has been assumed.';
+
+  @override
+  String get m72a95a74a97f => 'No permission assigned for this total.';
+
+  @override
+  String get m2c9f3ab5b84c => 'Refresh totals';
+
+  @override
+  String get me9004207afcf =>
+      'Review, record maintenance and live totals use server-assigned permissions. Other Super Admin tools remain previews.';
 }

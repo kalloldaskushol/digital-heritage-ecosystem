@@ -10861,6 +10861,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Earlier revisions'**
   String get m36f17badf27f;
+
+  /// No description provided for @m1c9218429d2a.
+  ///
+  /// In en, this message translates to:
+  /// **'Registered heritage records'**
+  String get m1c9218429d2a;
+
+  /// No description provided for @m2f725ee955d4.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending submissions'**
+  String get m2f725ee955d4;
+
+  /// No description provided for @m04c88275739c.
+  ///
+  /// In en, this message translates to:
+  /// **'Live dashboard totals'**
+  String get m04c88275739c;
+
+  /// No description provided for @mae89dd961e80.
+  ///
+  /// In en, this message translates to:
+  /// **'Totals cover your authorized areas, not just the current queue page. Registered records include unpublished candidates.'**
+  String get mae89dd961e80;
+
+  /// No description provided for @m404324dc623c.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading dashboard totals…'**
+  String get m404324dc623c;
+
+  /// No description provided for @mbad1cdea58b8.
+  ///
+  /// In en, this message translates to:
+  /// **'Dashboard totals could not be confirmed. Refresh totals or check account access. No zero has been assumed.'**
+  String get mbad1cdea58b8;
+
+  /// No description provided for @m72a95a74a97f.
+  ///
+  /// In en, this message translates to:
+  /// **'No permission assigned for this total.'**
+  String get m72a95a74a97f;
+
+  /// No description provided for @m2c9f3ab5b84c.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh totals'**
+  String get m2c9f3ab5b84c;
+
+  /// No description provided for @me9004207afcf.
+  ///
+  /// In en, this message translates to:
+  /// **'Review, record maintenance and live totals use server-assigned permissions. Other Super Admin tools remain previews.'**
+  String get me9004207afcf;
 }
 
 class _AppLocalizationsDelegate

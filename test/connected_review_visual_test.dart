@@ -17,6 +17,7 @@ import 'package:shared_preferences_platform_interface/in_memory_shared_preferenc
 import 'package:shared_preferences_platform_interface/shared_preferences_async_platform_interface.dart';
 
 import 'connected_review_test_support.dart';
+import 'admin_dashboard_test_support.dart';
 import 'contribution_test_support.dart';
 
 class _CaptureLocale extends LocaleController {
@@ -62,7 +63,7 @@ void main() {
         ) async {
           SharedPreferencesAsyncPlatform.instance =
               InMemorySharedPreferencesAsync.empty();
-          final gateway = ReviewTestGateway()..state = 'UNDER_REVIEW';
+          final gateway = DashboardTestGateway()..state = 'UNDER_REVIEW';
           gateway.content = {
             ...gateway.content,
             'title': 'Bhobanipur Ancient Menhir / প্রাচীন মেনহির',
