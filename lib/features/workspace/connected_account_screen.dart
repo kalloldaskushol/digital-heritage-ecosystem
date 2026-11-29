@@ -8,10 +8,13 @@ import '../../l10n/heritage_localizations.dart';
 import '../shared/app_chrome.dart';
 import '../shared/reference_icon.dart';
 import 'workspace_widgets.dart';
+import 'home_area_picker.dart';
+import '../../l10n/generated/app_localizations.dart';
 
 /// Controllers and session providers survive display-language changes.
 class ConnectedAccountScreen extends ConsumerStatefulWidget {
-  const ConnectedAccountScreen({super.key});
+  const ConnectedAccountScreen({this.next, super.key});
+  final String? next;
   @override
   ConsumerState<ConnectedAccountScreen> createState() =>
       _ConnectedAccountScreenState();
@@ -27,11 +30,12 @@ class _ConnectedAccountScreenState
   bool _register = false, _busy = false;
   final _visible = <String, bool>{};
   String? _notice;
+  String? _homeUpazilaId;
   String word(String en, String bn) =>
       ref.read(localeProvider)?.languageCode == 'bn' ? bn : en;
 
   String? _returnRoute() {
-    final value = GoRouterState.of(context).uri.queryParameters['next'];
+    final value = widget.next;
     final uri = value == null ? null : Uri.tryParse(value);
     if (uri == null ||
         uri.hasScheme ||
@@ -44,6 +48,8 @@ class _ConnectedAccountScreenState
               '/admin',
               '/admin/review-queue',
               '/admin/heritage-records',
+              '/super-admin',
+              '/super-admin/people',
             ].contains(uri.path) &&
             !(uri.path.startsWith('/admin/review-queue/') &&
                 validContributionId(
@@ -88,7 +94,12 @@ class _ConnectedAccountScreenState
     });
     try {
       if (_register) {
-        await repository.register(_name.text, _email.text, _password.text);
+        await repository.register(
+          _name.text,
+          _email.text,
+          _password.text,
+          homeUpazilaId: _homeUpazilaId,
+        );
       } else {
         await repository.signIn(_email.text, _password.text);
       }
@@ -358,6 +369,18 @@ class _ConnectedAccountScreenState
                                   'পাসওয়ার্ড মেলেনি।',
                                 )
                               : null,
+                        ),
+                        const SizedBox(height: 16),
+                        Text(
+                          AppLocalizations.of(context).homeUpazila,
+                          style: const TextStyle(fontWeight: FontWeight.w600),
+                        ),
+                        const SizedBox(height: 8),
+                        HomeAreaPicker(
+                          value: _homeUpazilaId,
+                          enabled: !_busy,
+                          onChanged: (value) =>
+                              setState(() => _homeUpazilaId = value),
                         ),
                       ],
                       const SizedBox(height: 20),

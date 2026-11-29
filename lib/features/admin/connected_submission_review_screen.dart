@@ -415,7 +415,8 @@ class _ReviewDetailState extends ConsumerState<_ReviewDetail> {
         AdminButton(
           'Back to Review Queue',
           icon: 'arrow-left',
-          onPressed: () => context.go('/admin/review-queue'),
+          onPressed: () =>
+              context.canPop() ? context.pop() : context.go('/admin'),
         ),
         const SizedBox(height: 16),
         if (_feedback != null) ...[

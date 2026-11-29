@@ -81,7 +81,12 @@ class TestCitizenAccounts implements AccountRepository {
   }
 
   @override
-  Future<void> register(String name, String email, String password) async {}
+  Future<void> register(
+    String name,
+    String email,
+    String password, {
+    String? homeUpazilaId,
+  }) async {}
   @override
   Future<void> signOut() async {
     gateway.userId = null;

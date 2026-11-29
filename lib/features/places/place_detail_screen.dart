@@ -351,16 +351,18 @@ class _RecordFigure extends StatelessWidget {
         fit: StackFit.expand,
         children: <Widget>[
           HeritageAssetImage(image: image, fit: BoxFit.cover),
-          DecoratedBox(
-            decoration: BoxDecoration(
-              gradient: LinearGradient(
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-                colors: <Color>[
-                  Colors.transparent,
-                  Colors.transparent,
-                  Color(0xE6083320),
-                ],
+          IgnorePointer(
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: <Color>[
+                    Colors.transparent,
+                    Colors.transparent,
+                    Color(0xE6083320),
+                  ],
+                ),
               ),
             ),
           ),
@@ -699,6 +701,7 @@ class _RelatedList extends StatelessWidget {
                       height: 48,
                       child: HeritageAssetImage(
                         image: images[record.imageId]!,
+                        showAttributionButton: false,
                         fit: BoxFit.cover,
                       ),
                     ),

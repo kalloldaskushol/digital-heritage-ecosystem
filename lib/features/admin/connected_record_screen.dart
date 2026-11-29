@@ -15,16 +15,28 @@ class ConnectedRecordScreen extends StatelessWidget {
     this.editing = false,
     this.version,
     this.invalidVersion = false,
+    this.embedded = false,
+    this.onSaved,
+    this.onClose,
+    this.onNavigationLockChanged,
+    this.onActionsChanged,
     super.key,
   });
   final String id;
   final bool editing, invalidVersion;
+  final bool embedded;
+  final VoidCallback? onSaved, onClose;
+  final ValueChanged<bool>? onNavigationLockChanged;
+  final ValueChanged<Widget?>? onActionsChanged;
   final int? version;
   @override
   Widget build(BuildContext context) => AccountRecordAccess(
     next: GoRouterState.of(context).uri.toString(),
-    fallbackFrame: (child) =>
-        ConnectedRecordLayout(editing: editing, children: [child]),
+    fallbackFrame: (child) => ConnectedRecordLayout(
+      editing: editing,
+      embedded: embedded,
+      children: [child],
+    ),
     builder: (actor) => _RecordBody(
       key: ValueKey('$id:$editing:$version:$invalidVersion'),
       actor: actor,
@@ -32,6 +44,11 @@ class ConnectedRecordScreen extends StatelessWidget {
       editing: editing,
       version: version,
       invalidVersion: invalidVersion,
+      embedded: embedded,
+      onSaved: onSaved,
+      onClose: onClose,
+      onNavigationLockChanged: onNavigationLockChanged,
+      onActionsChanged: onActionsChanged,
     ),
   );
 }
@@ -43,11 +60,20 @@ class _RecordBody extends ConsumerStatefulWidget {
     required this.editing,
     required this.version,
     required this.invalidVersion,
+    required this.embedded,
+    this.onSaved,
+    this.onClose,
+    this.onNavigationLockChanged,
+    this.onActionsChanged,
     super.key,
   });
   final AccountIdentity actor;
   final String id;
   final bool editing, invalidVersion;
+  final bool embedded;
+  final VoidCallback? onSaved, onClose;
+  final ValueChanged<bool>? onNavigationLockChanged;
+  final ValueChanged<Widget?>? onActionsChanged;
   final int? version;
   @override
   ConsumerState<_RecordBody> createState() => _RecordBodyState();
@@ -67,6 +93,8 @@ class _RecordBodyState extends ConsumerState<_RecordBody> {
   };
   final _noteFocus = FocusNode();
   bool _showValidation = false;
+  bool _navigationLocked = false;
+  String? _lastActionsState;
   AccountHeritageRecord? _record;
   bool _loading = true,
       _busy = false,
@@ -194,38 +222,47 @@ class _RecordBodyState extends ConsumerState<_RecordBody> {
               return const SizedBox.shrink();
             }
             return AlertDialog(
-              scrollable: true,
-              title: const HeritageText('Confirm Record Changes'),
-              content: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  const AdminCopy(
-                    'This saves a private prototype revision and audit entry. It does not publish or verify the record.',
-                  ),
-                  const SizedBox(height: 12),
-                  for (final f in changes) ...[
-                    AdminCopy(f.label, bold: true),
-                    const AdminCopy('Previously saved:'),
-                    ReviewLiteral(baseline.fields[f]),
-                    const AdminCopy('Proposed:'),
-                    ReviewLiteral(command.fields[f]),
+              // Keep the title and actions scrollable too at 200% text with a
+              // phone keyboard open; fixed AlertDialog actions can overflow.
+              content: SingleChildScrollView(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const AdminHeading('Confirm Record Changes'),
+                    const SizedBox(height: 16),
+                    const AdminCopy(
+                      'This saves a private prototype revision and audit entry. It does not publish or verify the record.',
+                    ),
                     const SizedBox(height: 12),
+                    for (final f in changes) ...[
+                      AdminCopy(f.label, bold: true),
+                      const AdminCopy('Previously saved:'),
+                      ReviewLiteral(baseline.fields[f]),
+                      const AdminCopy('Proposed:'),
+                      ReviewLiteral(command.fields[f]),
+                      const SizedBox(height: 12),
+                    ],
+                    const AdminCopy('Change note:', bold: true),
+                    ReviewLiteral(command.note),
+                    const SizedBox(height: 16),
+                    Wrap(
+                      spacing: 8,
+                      runSpacing: 8,
+                      children: [
+                        TextButton(
+                          onPressed: () => Navigator.pop(context, false),
+                          child: const HeritageText('Keep editing'),
+                        ),
+                        FilledButton(
+                          onPressed: () => Navigator.pop(context, true),
+                          child: const HeritageText('Confirm Record Save'),
+                        ),
+                      ],
+                    ),
                   ],
-                  const AdminCopy('Change note:', bold: true),
-                  ReviewLiteral(command.note),
-                ],
+                ),
               ),
-              actions: [
-                TextButton(
-                  onPressed: () => Navigator.pop(context, false),
-                  child: const HeritageText('Keep editing'),
-                ),
-                FilledButton(
-                  onPressed: () => Navigator.pop(context, true),
-                  child: const HeritageText('Confirm Record Save'),
-                ),
-              ],
             );
           },
         );
@@ -259,6 +296,7 @@ class _RecordBodyState extends ConsumerState<_RecordBody> {
         _compare = false;
       });
       await _load(resetProposal: true);
+      widget.onSaved?.call();
     } on Object catch (error) {
       if (mounted) {
         setState(() {
@@ -386,51 +424,69 @@ class _RecordBodyState extends ConsumerState<_RecordBody> {
   ]);
   @override
   Widget build(BuildContext context) {
+    final locked = _busy || _mutation.uncertain || _dialogOpen;
+    if (locked != _navigationLocked) {
+      _navigationLocked = locked;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) widget.onNavigationLockChanged?.call(locked);
+      });
+    }
     final record = _record;
-    return ConnectedRecordLayout(
-      editing: widget.editing,
-      bottomActions:
-          widget.editing && record != null && !_loading && _error == null
-          ? Material(
-              color: Colors.white,
-              shape: const Border(top: BorderSide(color: Color(0xFFE5E8EE))),
-              child: SafeArea(
-                top: false,
-                child: Padding(
-                  padding: const EdgeInsets.all(12),
-                  child: Wrap(
-                    spacing: 8,
-                    runSpacing: 8,
-                    alignment: WrapAlignment.center,
-                    children: [
-                      AdminButton(
-                        'Review and Save Changes',
-                        primary: true,
-                        buttonKey: const Key('account-record-save'),
-                        onPressed:
-                            _frozen ||
-                                _conflict ||
-                                record.fields.differences(_fields).isEmpty
-                            ? null
-                            : _confirm,
-                      ),
-                      AdminButton(
-                        'Reload latest record',
-                        onPressed: _frozen ? null : () => _load(),
-                      ),
-                    ],
-                  ),
+    final actions =
+        widget.editing && record != null && !_loading && _error == null
+        ? Material(
+            color: Colors.white,
+            shape: const Border(top: BorderSide(color: Color(0xFFE5E8EE))),
+            child: SafeArea(
+              top: false,
+              child: Padding(
+                padding: const EdgeInsets.all(12),
+                child: Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  alignment: WrapAlignment.center,
+                  children: [
+                    AdminButton(
+                      'Review and Save Changes',
+                      primary: true,
+                      buttonKey: const Key('account-record-save'),
+                      onPressed:
+                          _frozen ||
+                              _conflict ||
+                              record.fields.differences(_fields).isEmpty
+                          ? null
+                          : _confirm,
+                    ),
+                    AdminButton(
+                      'Reload latest record',
+                      onPressed: _frozen ? null : () => _load(),
+                    ),
+                  ],
                 ),
               ),
-            )
-          : null,
+            ),
+          )
+        : null;
+    final actionState =
+        '${widget.editing}:${record != null}:$_loading:$_error:$_frozen:$_conflict:${record?.fields.differences(_fields).isEmpty}:${Localizations.localeOf(context)}';
+    if (widget.embedded && actionState != _lastActionsState) {
+      _lastActionsState = actionState;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) widget.onActionsChanged?.call(actions);
+      });
+    }
+    return ConnectedRecordLayout(
+      editing: widget.editing,
+      embedded: widget.embedded,
+      bottomActions: widget.embedded ? null : actions,
       children: [
-        AdminButton(
-          'Back to Account Records',
-          onPressed: _busy || _mutation.uncertain
-              ? null
-              : () => context.go(accountRecordsPath),
-        ),
+        if (!widget.embedded)
+          AdminButton(
+            'Back to Account Records',
+            onPressed: _busy || _mutation.uncertain
+                ? null
+                : widget.onClose ?? () => context.go(accountRecordsPath),
+          ),
         if (_feedback != null) AdminFeedback(_feedback!),
         if (_mutation.uncertain)
           AdminPanel(
@@ -481,7 +537,7 @@ class _RecordBodyState extends ConsumerState<_RecordBody> {
                 widget.editing ? 'View saved record' : 'Edit Account Record',
                 onPressed: _frozen
                     ? null
-                    : () => context.push(
+                    : () => context.go(
                         accountRecordPath(widget.id, editing: !widget.editing),
                       ),
               ),
@@ -524,12 +580,13 @@ class _RecordBodyState extends ConsumerState<_RecordBody> {
                 ),
               ],
             ),
-            _RecordHistory(
-              key: ValueKey('${record.revision.id}:${record.currentVersion}'),
-              actor: widget.actor,
-              id: widget.id,
-            ),
           ],
+          _RecordHistory(
+            key: ValueKey('${record.revision.id}:${record.currentVersion}'),
+            actor: widget.actor,
+            id: widget.id,
+            enabled: !_frozen,
+          ),
         ],
       ],
     );
@@ -537,9 +594,15 @@ class _RecordBodyState extends ConsumerState<_RecordBody> {
 }
 
 class _RecordHistory extends ConsumerStatefulWidget {
-  const _RecordHistory({required this.actor, required this.id, super.key});
+  const _RecordHistory({
+    required this.actor,
+    required this.id,
+    required this.enabled,
+    super.key,
+  });
   final AccountIdentity actor;
   final String id;
+  final bool enabled;
   @override
   ConsumerState<_RecordHistory> createState() => _RecordHistoryState();
 }
@@ -596,9 +659,11 @@ class _RecordHistoryState extends ConsumerState<_RecordHistory> {
                   AdminButton(
                     '${localize(context, 'View revision')} ${item.version}',
                     buttonKey: Key('view-record-revision-${item.version}'),
-                    onPressed: () => context.push(
-                      accountRecordPath(widget.id, version: item.version),
-                    ),
+                    onPressed: !widget.enabled
+                        ? null
+                        : () => context.go(
+                            accountRecordPath(widget.id, version: item.version),
+                          ),
                   ),
                 ],
               ),

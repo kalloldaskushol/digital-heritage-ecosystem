@@ -5,29 +5,34 @@ import 'package:go_router/go_router.dart';
 import '../../data/account_repository.dart';
 import '../../data/connected_review_repository.dart';
 import '../../data/contribution_repository.dart';
+import '../../core/app_route_observer.dart';
 import '../../l10n/heritage_localizations.dart';
 import 'admin_widgets.dart';
 import 'connected_review_widgets.dart';
 
-class ConnectedReviewQueueScreen extends StatelessWidget {
-  const ConnectedReviewQueueScreen({super.key});
-  @override
-  Widget build(BuildContext context) => ConnectedReviewLayout(
-    child: ReviewAccess(
-      next: GoRouterState.of(context).uri.toString(),
-      builder: (actor) => _Queue(actor: actor),
-    ),
-  );
-}
-
-class _Queue extends ConsumerStatefulWidget {
-  const _Queue({required this.actor});
+class ConnectedReviewQueuePanel extends ConsumerStatefulWidget {
+  const ConnectedReviewQueuePanel({required this.actor, super.key});
   final AccountIdentity actor;
   @override
-  ConsumerState<_Queue> createState() => _QueueState();
+  ConsumerState<ConnectedReviewQueuePanel> createState() => _QueueState();
 }
 
-class _QueueState extends ConsumerState<_Queue> {
+class _QueueState extends ConsumerState<ConnectedReviewQueuePanel>
+    with RouteAware {
+  PageRoute<dynamic>? _route;
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final route = ModalRoute.of(context);
+    if (route is PageRoute<dynamic> && route != _route) {
+      appRouteObserver.unsubscribe(this);
+      _route = route;
+      appRouteObserver.subscribe(this, route);
+    }
+  }
+
+  @override
+  void didPopNext() => setState(_load);
   late final _repository = ref.read(
     connectedReviewRepositoryProvider(widget.actor),
   );
@@ -47,6 +52,7 @@ class _QueueState extends ConsumerState<_Queue> {
 
   @override
   void dispose() {
+    appRouteObserver.unsubscribe(this);
     _search.dispose();
     super.dispose();
   }

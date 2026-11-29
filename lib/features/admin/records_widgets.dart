@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 import '../../core/heritage_theme.dart';
 import '../../data/admin_records.dart';
 import '../../l10n/heritage_localizations.dart';
@@ -81,28 +80,6 @@ class RecordsFooter extends StatelessWidget {
     child: Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        TextButton(
-          onPressed: () => context.push('/image-credits'),
-          style: TextButton.styleFrom(
-            minimumSize: const Size(48, 48),
-            foregroundColor: const Color(0xFF536059),
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(12),
-            ),
-          ),
-          child: const HeritageText(
-            'Image credits & media rights',
-            style: TextStyle(
-              fontSize: 12,
-              height: 2,
-              fontWeight: FontWeight.w600,
-              decoration: TextDecoration.underline,
-              decorationColor: Color(0xFF8FB39F),
-            ),
-          ),
-        ),
-        const SizedBox(height: 8),
         LanguageControl(
           style: OutlinedButton.styleFrom(
             foregroundColor: const Color(0xFF536059),

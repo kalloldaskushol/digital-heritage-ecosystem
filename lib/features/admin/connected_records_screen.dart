@@ -8,28 +8,191 @@ import '../../l10n/heritage_localizations.dart';
 import 'admin_widgets.dart';
 import 'connected_record_widgets.dart';
 import 'connected_review_widgets.dart' show ReviewLiteral;
+import 'connected_record_screen.dart';
+import 'admin_routes.dart';
 
 class ConnectedRecordsScreen extends StatelessWidget {
   const ConnectedRecordsScreen({super.key});
   @override
-  Widget build(BuildContext context) => ConnectedRecordLayout(
-    children: [
-      AccountRecordAccess(
-        next: GoRouterState.of(context).uri.toString(),
-        builder: (actor) => _Directory(actor: actor),
-      ),
-    ],
+  Widget build(BuildContext context) => AccountRecordAccess(
+    next: GoRouterState.of(context).uri.toString(),
+    fallbackFrame: (child) => ConnectedRecordLayout(children: [child]),
+    builder: (actor) => _RecordsWorkspace(
+      actor: actor,
+      selection: RecordSelection.fromUri(GoRouterState.of(context).uri),
+    ),
   );
 }
 
-class _Directory extends ConsumerStatefulWidget {
-  const _Directory({required this.actor});
+class _RecordsWorkspace extends StatefulWidget {
+  const _RecordsWorkspace({required this.actor, required this.selection});
   final AccountIdentity actor;
+  final RecordSelection selection;
+  @override
+  State<_RecordsWorkspace> createState() => _RecordsWorkspaceState();
+}
+
+class _RecordsWorkspaceState extends State<_RecordsWorkspace> {
+  final _scroll = ScrollController();
+  final _directoryKey = GlobalKey();
+  final _paneKey = GlobalKey();
+  int _refreshToken = 0;
+  bool _locked = false;
+  Widget? _bottomActions;
+  @override
+  void dispose() {
+    _scroll.dispose();
+    super.dispose();
+  }
+
+  @override
+  void didUpdateWidget(covariant _RecordsWorkspace oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    final old = oldWidget.selection, next = widget.selection;
+    if (old.id != next.id ||
+        old.editing != next.editing ||
+        old.rawVersion != next.rawVersion) {
+      _locked = false;
+      _bottomActions = null;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted && _scroll.hasClients) _scroll.jumpTo(0);
+      });
+    }
+  }
+
+  void _directory() {
+    if (_locked) return;
+    context.go(recordsDirectoryPath(GoRouterState.of(context).uri));
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final selected = widget.selection;
+    return PopScope(
+      canPop: selected.id == null,
+      onPopInvokedWithResult: (didPop, _) {
+        if (didPop || _locked) return;
+        if (selected.editing) {
+          context.go(accountRecordPath(selected.id!));
+        } else {
+          _directory();
+        }
+      },
+      child: ConnectedRecordLayout(
+        bottomActions: _bottomActions == null
+            ? null
+            : Padding(
+                padding: EdgeInsets.only(
+                  bottom: MediaQuery.viewInsetsOf(context).bottom,
+                ),
+                child: ConstrainedBox(
+                  constraints: BoxConstraints(
+                    maxHeight:
+                        ((MediaQuery.sizeOf(context).height -
+                                    MediaQuery.viewInsetsOf(context).bottom) *
+                                .5)
+                            .clamp(96, 280),
+                  ),
+                  child: SingleChildScrollView(child: _bottomActions),
+                ),
+              ),
+        scrollController: _scroll,
+        children: [
+          if (selected.id != null)
+            AdminButton(
+              'Back to Account Records',
+              buttonKey: const Key('records-directory'),
+              onPressed: _locked ? null : _directory,
+            ),
+          LayoutBuilder(
+            builder: (context, constraints) {
+              final wide =
+                  constraints.maxWidth >= 900 &&
+                  MediaQuery.textScalerOf(context).scale(1) <= 1.3;
+              final directory = _Directory(
+                key: _directoryKey,
+                actor: widget.actor,
+                refreshToken: _refreshToken,
+                onSelect: (id) {
+                  if (!_locked) {
+                    context.go(accountRecordPath(id));
+                  }
+                },
+              );
+              final pane = selected.id == null
+                  ? null
+                  : ConnectedRecordScreen(
+                      key: _paneKey,
+                      id: selected.id!,
+                      version: selected.version,
+                      invalidVersion: selected.invalidVersion,
+                      editing: selected.editing,
+                      embedded: true,
+                      onClose: _directory,
+                      onSaved: () => setState(() => _refreshToken++),
+                      onActionsChanged: (value) {
+                        if (mounted) setState(() => _bottomActions = value);
+                      },
+                      onNavigationLockChanged: (value) {
+                        if (mounted && _locked != value) {
+                          setState(() => _locked = value);
+                        }
+                      },
+                    );
+              if (wide) {
+                return Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Expanded(
+                      flex: 2,
+                      child: AbsorbPointer(
+                        absorbing: _locked,
+                        child: directory,
+                      ),
+                    ),
+                    if (pane != null) ...[
+                      const SizedBox(width: 20),
+                      Expanded(flex: 3, child: pane),
+                    ],
+                  ],
+                );
+              }
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Offstage(offstage: pane != null, child: directory),
+                  ?pane,
+                ],
+              );
+            },
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _Directory extends ConsumerStatefulWidget {
+  const _Directory({
+    required this.actor,
+    required this.onSelect,
+    required this.refreshToken,
+    super.key,
+  });
+  final AccountIdentity actor;
+  final ValueChanged<String> onSelect;
+  final int refreshToken;
   @override
   ConsumerState<_Directory> createState() => _DirectoryState();
 }
 
 class _DirectoryState extends ConsumerState<_Directory> {
+  @override
+  void didUpdateWidget(covariant _Directory oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.refreshToken != widget.refreshToken) _load();
+  }
+
   late final _repository = ref.read(
     connectedRecordRepositoryProvider(widget.actor),
   );
@@ -204,8 +367,7 @@ class _DirectoryState extends ConsumerState<_Directory> {
                     'Open Account Record',
                     primary: true,
                     buttonKey: Key('open-account-record-${row.revision.id}'),
-                    onPressed: () =>
-                        context.push(accountRecordPath(row.revision.id)),
+                    onPressed: () => widget.onSelect(row.revision.id),
                   ),
                 ],
               ),

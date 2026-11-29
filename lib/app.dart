@@ -8,7 +8,6 @@ import 'l10n/heritage_localizations.dart';
 import 'core/heritage_theme.dart';
 import 'core/app_route_observer.dart';
 import 'features/add/add_screen.dart';
-import 'features/credits/image_credits_screen.dart';
 import 'features/explore/explore_screen.dart';
 import 'features/places/place_detail_screen.dart';
 import 'features/places/places_screen.dart';
@@ -19,21 +18,17 @@ import 'features/workspace/submissions_screen.dart';
 import 'features/workspace/profile_screen.dart';
 import 'features/workspace/preview_forms.dart';
 import 'features/admin/admin_dashboard_screen.dart';
-import 'features/admin/review_queue_screen.dart';
 import 'features/admin/submission_review_screen.dart';
-import 'features/admin/connected_review_queue_screen.dart';
 import 'features/admin/connected_submission_review_screen.dart';
 import 'features/admin/connected_review_widgets.dart';
-import 'features/admin/connected_records_screen.dart';
-import 'features/admin/connected_record_screen.dart';
-import 'features/admin/heritage_records_screen.dart';
-import 'features/admin/edit_heritage_record_screen.dart';
-import 'features/admin/media_library_screen.dart';
-import 'features/admin/media_detail_screen.dart';
+import 'features/admin/heritage_records_workspace.dart';
+import 'features/admin/admin_routes.dart';
 import 'features/admin/workflow_screens.dart';
 import 'features/admin/tag_screens.dart';
 import 'features/admin/activity_screens.dart';
-import 'features/admin/super_admin_screens.dart';
+import 'features/admin/super_overview_screen.dart';
+import 'features/admin/super_people_screen.dart';
+import 'features/admin/super_admin_routes.dart';
 import 'data/administration.dart';
 import 'data/account_repository.dart';
 import 'data/contribution_repository.dart';
@@ -99,32 +94,32 @@ GoRouter _createRouter() {
       ),
       GoRoute(
         path: '/super-admin',
-        builder: (context, state) => const SuperDashboardScreen(),
+        builder: (context, state) => const SuperOverviewScreen(),
+      ),
+      GoRoute(
+        path: '/super-admin/people',
+        builder: (context, state) => const SuperPeopleScreen(),
       ),
       GoRoute(
         path: '/super-admin/requests',
-        builder: (context, state) =>
-            const AccessDirectoryScreen(administrator: false),
+        redirect: (context, state) => retiredSuperPeoplePath(state.uri),
       ),
       GoRoute(
         path: '/super-admin/requests/:exampleId',
-        builder: (context, state) => SuperDetailScreen(
-          key: ValueKey(state.path),
-          administrator: false,
-          exampleId: state.pathParameters['exampleId']!,
+        redirect: (context, state) => retiredSuperPeoplePath(
+          state.uri,
+          state.pathParameters['exampleId'],
         ),
       ),
       GoRoute(
         path: '/super-admin/administrators',
-        builder: (context, state) =>
-            const AccessDirectoryScreen(administrator: true),
+        redirect: (context, state) => retiredSuperPeoplePath(state.uri),
       ),
       GoRoute(
         path: '/super-admin/administrators/:exampleId',
-        builder: (context, state) => SuperDetailScreen(
-          key: ValueKey(state.path),
-          administrator: true,
-          exampleId: state.pathParameters['exampleId']!,
+        redirect: (context, state) => retiredSuperPeoplePath(
+          state.uri,
+          state.pathParameters['exampleId'],
         ),
       ),
       GoRoute(
@@ -139,80 +134,34 @@ GoRouter _createRouter() {
       ),
       GoRoute(
         path: '/admin/media-library',
-        builder: (context, state) => const MediaLibraryScreen(),
+        redirect: (context, state) => adminWorkspacePath,
       ),
       GoRoute(
         path: '/admin/media-library/:mediaKey',
-        builder: (context, state) => MediaDetailScreen(
-          key: ValueKey(state.pathParameters['mediaKey']),
-          mediaKey: state.pathParameters['mediaKey']!,
-        ),
+        redirect: (context, state) => adminWorkspacePath,
       ),
       GoRoute(
         path: '/admin/heritage-records',
-        builder: (context, state) => Consumer(
-          builder: (context, ref, _) =>
-              ref.watch(contributionGatewayProvider) != null &&
-                  state.uri.queryParameters['source'] == 'account'
-              ? const ConnectedRecordsScreen()
-              : const HeritageRecordsScreen(),
-        ),
+        builder: (context, state) => const HeritageRecordsWorkspace(),
       ),
       GoRoute(
         path: '/admin/heritage-records/:recordId/edit',
-        builder: (context, state) => Consumer(
-          builder: (context, ref, _) =>
-              ref.watch(contributionGatewayProvider) != null &&
-                  validContributionId(state.pathParameters['recordId'])
-              ? ConnectedRecordScreen(
-                  key: ValueKey(state.pathParameters['recordId']),
-                  id: state.pathParameters['recordId']!,
-                  editing: true,
-                )
-              : EditHeritageRecordScreen(
-                  key: ValueKey(state.pathParameters['recordId']),
-                  recordId: state.pathParameters['recordId']!,
-                ),
+        redirect: (context, state) => legacyRecordDestination(
+          state.uri,
+          state.pathParameters['recordId']!,
+          editing: true,
         ),
       ),
       GoRoute(
         path: '/admin/heritage-records/:recordId',
-        builder: (context, state) => Consumer(
-          builder: (context, ref, _) {
-            final raw = state.uri.queryParameters['version'];
-            final version = raw == null ? null : int.tryParse(raw);
-            return ref.watch(contributionGatewayProvider) != null
-                ? ConnectedRecordScreen(
-                    key: ValueKey('${state.pathParameters['recordId']}:$raw'),
-                    id: state.pathParameters['recordId']!,
-                    version: version,
-                    invalidVersion:
-                        raw != null &&
-                        (version == null ||
-                            version < 1 ||
-                            !RegExp(r'^[1-9][0-9]{0,8}$').hasMatch(raw)),
-                  )
-                : EditHeritageRecordScreen(
-                    recordId: state.pathParameters['recordId']!,
-                  );
-          },
+        redirect: (context, state) => legacyRecordDestination(
+          state.uri,
+          state.pathParameters['recordId']!,
         ),
       ),
       GoRoute(
         path: '/admin/review-queue',
-        builder: (context, state) => Consumer(
-          builder: (context, ref, _) =>
-              ref.watch(contributionGatewayProvider) != null &&
-                  state.uri.queryParameters['preview'] != 'samples'
-              ? const ConnectedReviewQueueScreen()
-              : ReviewQueueScreen(
-                  key: ValueKey(
-                    state.uri.queryParameters['preview'] == 'samples',
-                  ),
-                  samplePreview:
-                      state.uri.queryParameters['preview'] == 'samples',
-                ),
-        ),
+        redirect: (context, state) => legacyQueueDestination(state.uri),
       ),
       GoRoute(
         path: '/admin/review-queue/:sampleKey',
@@ -269,13 +218,10 @@ GoRouter _createRouter() {
           builder: (context, ref, _) =>
               ref.watch(accountRepositoryProvider) == null
               ? const AccountAccessScreen()
-              : const ConnectedAccountScreen(),
+              : ConnectedAccountScreen(next: state.uri.queryParameters['next']),
         ),
       ),
-      GoRoute(
-        path: '/request-admin',
-        builder: (context, state) => const AdminRequestScreen(),
-      ),
+      GoRoute(path: '/request-admin', redirect: (context, state) => '/profile'),
       GoRoute(
         path: '/places',
         builder: (context, state) => const PlacesScreen(),
@@ -331,10 +277,7 @@ GoRouter _createRouter() {
         builder: (context, state) =>
             PlaceDetailScreen(recordId: state.pathParameters['id']!),
       ),
-      GoRoute(
-        path: '/image-credits',
-        builder: (context, state) => const ImageCreditsScreen(),
-      ),
+      GoRoute(path: '/image-credits', redirect: (context, state) => '/'),
     ],
     errorBuilder: (context, state) => const _NotFoundScreen(),
   );

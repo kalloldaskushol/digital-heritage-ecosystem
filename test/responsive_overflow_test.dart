@@ -45,7 +45,6 @@ void main() {
     '/places',
     '/places/prithimpasha-zamindar-bari',
     '/add',
-    '/image-credits',
   ];
 
   for (final scale in <double>[1, 1.3, 2]) {

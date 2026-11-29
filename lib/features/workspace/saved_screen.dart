@@ -248,6 +248,7 @@ class _SavedHeritageScreenState extends ConsumerState<SavedHeritageScreen> {
                       : const Color(0xFFE7EDE8),
                   child: HeritageAssetImage(
                     image: catalog.images[record.imageId]!,
+                    attributionAlignment: Alignment.bottomRight,
                     fit: record.contain ? BoxFit.contain : BoxFit.cover,
                   ),
                 ),

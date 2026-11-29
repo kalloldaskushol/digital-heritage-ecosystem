@@ -9,19 +9,23 @@ const partThree=process.argv.includes('--part3');
 const partFour=process.argv.includes('--part4a');
 const partFourB=process.argv.includes('--part4b');
 const partFourC=process.argv.includes('--part4c');
+if (partFourC) throw new Error('Admin media screens are retired. Use smoke_part_four_c.mjs for redirects, or --part4a / --part4b for workspace captures.');
 const remaining=process.argv.includes('--remaining');
 const output=remaining?'build/parity-remaining':partFourC?'build/parity-part4c':partFourB?'build/parity-part4b':partFour?'build/parity-part4a':partThree?'build/parity-part3':partTwo?'build/parity-part2':'build/parity';fs.mkdirSync(output,{recursive:true});
 const browser=await chromium.launch();
-const routes=partFourC?['/admin/media-library','/admin/media-library/prithimpashaZamindarBari','/admin/media-library/gopalMishtyGhor','/admin/media-library/jaintapurMegaliths']:partFourB?['/admin/heritage-records','/admin/heritage-records/prithimpasha-zamindar-bari/edit','/admin/heritage-records/gopal-mishty-ghor-sylhet/edit','/admin/heritage-records/sylheti-dhamail/edit']:partFour?['/admin','/admin/review-queue','/admin/review-queue?preview=samples','/admin/review-queue/example-place','/admin/review-queue/example-food','/admin/review-queue/example-culture']:partThree?['/registry','/my-submissions','/submission-status','/profile','/auth','/request-admin']:partTwo?['/food','/culture','/food/gopal-mishty-ghor-sylhet','/culture/sylheti-dhamail',
+const routes=partFourC?['/admin/media-library','/admin/media-library/prithimpashaZamindarBari','/admin/media-library/gopalMishtyGhor','/admin/media-library/jaintapurMegaliths']:partFourB?['/admin/heritage-records','/admin/heritage-records/prithimpasha-zamindar-bari/edit','/admin/heritage-records/gopal-mishty-ghor-sylhet/edit','/admin/heritage-records/sylheti-dhamail/edit']:partFour?['/admin','/admin/review-queue','/admin/review-queue?preview=samples','/admin/review-queue/example-place','/admin/review-queue/example-food','/admin/review-queue/example-culture']:partThree?['/registry','/my-submissions','/submission-status','/profile','/auth']:partTwo?['/food','/culture','/food/gopal-mishty-ghor-sylhet','/culture/sylheti-dhamail',
   '/places/shah-jalal-dargah-complex','/places/ali-amjad-clock-keane-bridge','/places/irabati-panthashala']:
-  ['/','/places','/places/prithimpasha-zamindar-bari','/add','/image-credits'];
+  ['/','/places','/places/prithimpasha-zamindar-bari','/add'];
 const widthArgument=process.argv.find(arg=>arg.startsWith('--width='));
 const widths=widthArgument?[Number(widthArgument.split('=')[1])]:process.argv.includes('--full')?[390,540,820,1280]:[390];
 const targetArgument=process.argv.find(arg=>arg.startsWith('--target='));
 const targets=targetArgument?[targetArgument.split('=')[1]]:['next','flutter'];
 const locales=process.argv.includes('--full')?['en','bn']:['en'];
 const reports=[];
-const effectiveRoutes=remaining?['/admin/verification','/admin/verification/prithimpasha-zamindar-bari','/admin/status','/admin/status/prithimpasha-zamindar-bari/publication','/admin/tags','/admin/tags/historic-estates','/admin/activity-audit','/admin/activity-audit/record-edit','/super-admin','/super-admin/requests','/super-admin/requests/applicant-a','/super-admin/administrators','/super-admin/administrators/administrator-a']:routes;
+// Flutter's Phase 4 Super Admin screens intentionally differ from the frozen
+// Next.js previews. Their connected English/Bangla captures live in the widget
+// suite instead; retired URLs are checked by smoke_remaining.mjs.
+const effectiveRoutes=remaining?['/admin/verification','/admin/verification/prithimpasha-zamindar-bari','/admin/status','/admin/status/prithimpasha-zamindar-bari/publication','/admin/tags','/admin/tags/historic-estates','/admin/activity-audit','/admin/activity-audit/record-edit']:routes;
 const flutterBundle=fs.existsSync('build/web/main.dart.js')?createHash('sha256').update(fs.readFileSync('build/web/main.dart.js')).digest('hex'):null;
 for(const width of widths)for(const locale of locales)for(const route of effectiveRoutes)for(const target of targets) {
  const context=await browser.newContext({viewport:{width,height:width===390?844:width===540?870:width===820?1180:900}});

@@ -6009,4 +6009,261 @@ class AppLocalizationsBn extends AppLocalizations {
   @override
   String get me9004207afcf =>
       'পর্যালোচনা, রেকর্ড রক্ষণাবেক্ষণ ও বর্তমান মোট সংখ্যায় সার্ভারের নির্ধারিত অনুমতি ব্যবহার করা হয়। সুপার অ্যাডমিনের অন্য সরঞ্জাম এখনো নমুনা প্রদর্শন।';
+
+  @override
+  String get homeUpazila => 'নিজের উপজেলা';
+
+  @override
+  String get homeAreaRequired => 'আপনার নিজের উপজেলা নির্বাচন করুন।';
+
+  @override
+  String get homeLocationsLoading => 'পাইলট এলাকার তালিকা লোড হচ্ছে…';
+
+  @override
+  String get homeLocationsError =>
+      'পাইলট এলাকার তালিকা লোড করা যায়নি। সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।';
+
+  @override
+  String get homeLocationsRetry => 'এলাকার তালিকা আবার লোড করুন';
+
+  @override
+  String get homeAreaUnset => 'এলাকা নির্ধারিত নয়';
+
+  @override
+  String get homeAreaLoading => 'আপনার এলাকার তথ্য লোড হচ্ছে…';
+
+  @override
+  String get homeAreaReadError =>
+      'আপনার এলাকার তথ্য লোড করা যায়নি। প্রোফাইলের কোনো তথ্য পরিবর্তন হয়নি।';
+
+  @override
+  String get homeAreaRetry => 'এলাকার তথ্য আবার লোড করুন';
+
+  @override
+  String get homeAreaOnlyProfile =>
+      'নিজের এলাকা পরিবর্তন করলে শুধু প্রোফাইলের তথ্য বদলাবে। অ্যাডমিনের এলাকা বা অনুমতি বদলাবে না।';
+
+  @override
+  String get homeAreaDisabled =>
+      'সংরক্ষিত এলাকাটি নতুন করে নির্বাচন করা যাচ্ছে না। আপনি অন্য একটি চালু পাইলট এলাকা বেছে নিতে পারেন।';
+
+  @override
+  String get homeAreaChoose => 'নিজের এলাকা নির্ধারণ বা পরিবর্তন করুন';
+
+  @override
+  String get homeAreaSave => 'নিজের এলাকা সংরক্ষণ করুন';
+
+  @override
+  String get homeAreaSaving => 'নিজের এলাকা সংরক্ষণ হচ্ছে…';
+
+  @override
+  String get homeAreaSaved => 'নিজের এলাকা সংরক্ষণ হয়েছে।';
+
+  @override
+  String get homeAreaSaveError =>
+      'পরিবর্তন নিশ্চিত করা যায়নি। আবার সংরক্ষণ করুন অথবা প্রোফাইল খুলে সংরক্ষিত এলাকা দেখুন।';
+
+  @override
+  String get homeAreaCancel => 'এলাকা পরিবর্তন বাতিল করুন';
+
+  @override
+  String get photoAttribution => 'ছবির কৃতজ্ঞতা';
+
+  @override
+  String get photoRightsPending =>
+      'প্রোটোটাইপের ছবি—ব্যবহারের অধিকার পর্যালোচনাধীন';
+
+  @override
+  String get photoModifications => 'আকার ও ক্রপের বিবরণ';
+
+  @override
+  String get adminDashboardQueue => 'ড্যাশবোর্ড ও পর্যালোচনা তালিকা';
+
+  @override
+  String get sampleRevisionUnavailable =>
+      'নমুনা রেকর্ডের সংস্করণ ইতিহাস সংযুক্ত নয়।';
+
+  @override
+  String get superPeople => 'নাগরিক ও অ্যাডমিনের ক্ষমতা';
+
+  @override
+  String get superServerAccess =>
+      'সার্ভারে সুপার অ্যাডমিনের অনুমতি যাচাই করা হয়।';
+
+  @override
+  String get superIndependent =>
+      'নিজের উপজেলা ও অ্যাডমিনের দায়িত্বপ্রাপ্ত এলাকা আলাদা।';
+
+  @override
+  String get superConnect =>
+      'এই কর্মক্ষেত্র খুলতে ব্যাকএন্ড সংযুক্ত করুন। সরাসরি মোট সংখ্যা এখন পাওয়া যাচ্ছে না।';
+
+  @override
+  String get superAuditNotice =>
+      'ক্ষমতা পরিবর্তনে কারণ ও স্পষ্ট নিশ্চিতকরণ প্রয়োজন। সংরক্ষিত প্রতিটি পরিবর্তনের নিরীক্ষা রেকর্ড রাখা হয়।';
+
+  @override
+  String get superNoChanges => 'কোনো অ্যাকাউন্টের ক্ষমতা পরিবর্তন করা হয়নি।';
+
+  @override
+  String get superChecking => 'সুপার অ্যাডমিনের অনুমতি যাচাই করা হচ্ছে…';
+
+  @override
+  String get superSignIn => 'সুপার অ্যাডমিন কর্মক্ষেত্র খুলতে প্রবেশ করুন।';
+
+  @override
+  String get superRequired =>
+      'যাচাইকৃত ও সক্রিয় সুপার অ্যাডমিনের অনুমতি প্রয়োজন।';
+
+  @override
+  String get superInputs => 'নিশ্চিত করার আগে এলাকা, ক্ষমতা ও কারণ দিন।';
+
+  @override
+  String get superConflict =>
+      'অন্য কোথাও ক্ষমতা পরিবর্তন হয়েছে। ব্যক্তির তথ্য আবার লোড করে নির্বাচনগুলো পর্যালোচনা করুন। আপনার প্রস্তাবিত নির্বাচন রাখা হয়েছে।';
+
+  @override
+  String get superUnsupportedChange =>
+      'এই দায়িত্ব এখানে পরিবর্তন করা যাচ্ছে না। ব্যক্তির তথ্য আবার লোড করে বর্তমান ক্ষমতা দেখুন।';
+
+  @override
+  String get superPersonUnavailable =>
+      'এই ব্যক্তির তথ্য পাওয়া যাচ্ছে না অথবা তিনি এই তালিকার জন্য উপযুক্ত নন।';
+
+  @override
+  String get superUncertain =>
+      'ক্ষমতা পরিবর্তনের ফল নিশ্চিত নয়। সম্পাদনা বা এই ব্যক্তির পাতা ছাড়ার আগে একই পরিবর্তন আবার চেষ্টা করুন।';
+
+  @override
+  String get superUnavailable =>
+      'সুপার অ্যাডমিনের তথ্য নিশ্চিত করা যায়নি। আবার চেষ্টা করুন। কোনো সংখ্যা শূন্য ধরে নেওয়া হয়নি।';
+
+  @override
+  String get superScopeTotals => 'পাইলট এলাকার মোট সংখ্যা';
+
+  @override
+  String get superScopeExplanation =>
+      'নিবন্ধিত রেকর্ডে অপ্রকাশিত প্রার্থীরাও অন্তর্ভুক্ত। অপেক্ষমাণ সংখ্যায় আপনার নিজেরসহ সব জমাকৃত ও পর্যালোচনাধীন অবদান ধরা হয়। পর্যালোচনা তালিকায় নিজের অবদান পর্যালোচনা নিষিদ্ধই থাকে।';
+
+  @override
+  String get superChooseScope =>
+      'মোট সংখ্যা দেখতে জেলা বা উপজেলা নির্বাচন করুন।';
+
+  @override
+  String get superLoadingTotals => 'এলাকার মোট সংখ্যা লোড হচ্ছে…';
+
+  @override
+  String get superChartTitle => 'নিবন্ধিত ঐতিহ্য রেকর্ড ও অপেক্ষমাণ অবদান';
+
+  @override
+  String get superExactTotals => 'নির্বাচিত এলাকার সঠিক মোট সংখ্যা';
+
+  @override
+  String get superSearchLabel => 'নাম বা ইমেইল দিয়ে খুঁজুন';
+
+  @override
+  String get superHomeFilter => 'নিজের উপজেলা অনুযায়ী বাছাই';
+
+  @override
+  String get superAllHomes => 'সব নিজ এলাকা';
+
+  @override
+  String get superChooseHome => 'নিজের উপজেলা নির্বাচন করুন';
+
+  @override
+  String get superSearchPeople => 'নাগরিক খুঁজুন';
+
+  @override
+  String get superFilterHome =>
+      'এই বাছাই চালু করতে নিজের উপজেলা নির্বাচন করুন।';
+
+  @override
+  String get superLoadingPeople => 'নিবন্ধিত ব্যক্তিদের তথ্য লোড হচ্ছে…';
+
+  @override
+  String get superNoPeople =>
+      'এই বাছাইয়ের সঙ্গে কোনো নিবন্ধিত ব্যক্তি মেলেনি।';
+
+  @override
+  String get superAssignedAreas => 'অ্যাডমিনের দায়িত্বপ্রাপ্ত এলাকা';
+
+  @override
+  String get superNoAreas => 'কোনো অ্যাডমিন এলাকা বরাদ্দ নেই';
+
+  @override
+  String get superSelectPerson => 'ব্যক্তি নির্বাচন করুন';
+
+  @override
+  String get superBackPeople => 'নাগরিক তালিকায় ফিরুন';
+
+  @override
+  String get superLoadingPerson => 'নির্বাচিত ব্যক্তির তথ্য লোড হচ্ছে…';
+
+  @override
+  String get superConfirmTitle => 'অ্যাডমিনের ক্ষমতা পরিবর্তন নিশ্চিত করুন';
+
+  @override
+  String get superAssignedArea => 'অ্যাডমিনের নির্ধারিত এলাকা';
+
+  @override
+  String get superReason => 'কারণ';
+
+  @override
+  String get superHomeUnchanged =>
+      'নিজের উপজেলা পরিবর্তন হবে না। এতে অ্যাডমিনের ক্ষমতা বদলাবে ও নিরীক্ষা রেকর্ড তৈরি হবে।';
+
+  @override
+  String get superConfirmAction => 'ক্ষমতা পরিবর্তন নিশ্চিত করুন';
+
+  @override
+  String get superSaved =>
+      'অ্যাডমিনের ক্ষমতা পরিবর্তন সংরক্ষিত হয়েছে এবং নিরীক্ষা রেকর্ড তৈরি হয়েছে।';
+
+  @override
+  String get superIneligible =>
+      'এই অ্যাকাউন্ট অ্যাডমিনের দায়িত্ব পাওয়ার উপযুক্ত নয়।';
+
+  @override
+  String get superEditAssignment => 'এই দায়িত্ব সম্পাদনা করুন';
+
+  @override
+  String get superChooseAccess => 'অ্যাডমিনের ক্ষমতা স্পষ্টভাবে নির্বাচন করুন';
+
+  @override
+  String get superExplicitHelp =>
+      'দায়িত্বপ্রাপ্ত এলাকা ও ক্ষমতা নির্বাচন করুন। নিজের উপজেলা থেকে কখনো অ্যাডমিনের ক্ষমতা দেওয়া হয় না।';
+
+  @override
+  String get superChooseAssignment => 'দায়িত্বপ্রাপ্ত এলাকা নির্বাচন করুন।';
+
+  @override
+  String get superChoosePermission => 'অন্তত একটি ক্ষমতা নির্বাচন করুন।';
+
+  @override
+  String get superAssignmentStatus => 'দায়িত্বের অবস্থা';
+
+  @override
+  String get superUnsupported =>
+      'এই দায়িত্বে এমন কিছু বর্তমান ক্ষমতা আছে যা এখানে সমর্থিত নয়। সেগুলো নীরবে সরানো হবে না।';
+
+  @override
+  String get superReloadPerson => 'ব্যক্তির তথ্য আবার লোড করুন';
+
+  @override
+  String get superReviewAction => 'ক্ষমতা পরিবর্তন পর্যালোচনা করুন';
+
+  @override
+  String get superRetrySame => 'একই ক্ষমতা পরিবর্তন আবার চেষ্টা করুন';
+
+  @override
+  String get superReviewPermission => 'অবদান পর্যালোচনা';
+
+  @override
+  String get superMaintainPermission => 'ঐতিহ্য রেকর্ড রক্ষণাবেক্ষণ';
+
+  @override
+  String get superCitizenRole => 'নাগরিক';
+
+  @override
+  String get superAdminRole => 'অ্যাডমিন';
 }

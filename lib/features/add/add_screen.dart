@@ -1319,14 +1319,7 @@ class _EvidenceCard extends StatelessWidget {
                                 ),
                               )
                             : file.assetPath != null
-                            ? Image.asset(
-                                file.assetPath!,
-                                fit: BoxFit.cover,
-                                semanticLabel: localize(
-                                  context,
-                                  'Attached field evidence preview',
-                                ),
-                              )
+                            ? RegisteredAssetPreview(file.assetPath!)
                             : FutureBuilder<Uint8List>(
                                 future: file.bytes,
                                 builder: (context, snapshot) => snapshot.hasData

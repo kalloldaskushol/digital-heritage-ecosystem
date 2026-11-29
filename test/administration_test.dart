@@ -25,11 +25,6 @@ const remainingRoutes = [
   '/admin/tags/historic-estates',
   '/admin/activity-audit',
   '/admin/activity-audit/record-edit',
-  '/super-admin',
-  '/super-admin/requests',
-  '/super-admin/requests/applicant-a',
-  '/super-admin/administrators',
-  '/super-admin/administrators/administrator-a',
 ];
 
 class _Locale extends LocaleController {
@@ -187,16 +182,6 @@ void main() {
   Future<void> language(WidgetTester tester, String code) async {
     await tap(tester, find.byKey(const Key('change-language')));
     await tester.tap(find.byKey(Key('choose-$code')));
-    await tester.pumpAndSettle();
-  }
-
-  Future<void> pick(WidgetTester tester, String id, String value) async {
-    final finder = find.descendant(
-      of: find.byKey(Key(id)),
-      matching: find.byType(DropdownButtonFormField<String>),
-    );
-    await tap(tester, finder);
-    await tester.tap(find.text(value).last);
     await tester.pumpAndSettle();
   }
 
@@ -539,7 +524,7 @@ void main() {
         appRouter.routeInformationProvider.value.uri.path,
         contains(
           key == 'record-edit'
-              ? '/admin/heritage-records/'
+              ? '/admin/heritage-records'
               : '/admin/review-queue/',
         ),
       );
@@ -563,108 +548,6 @@ void main() {
       findsOneWidget,
     );
   });
-  testWidgets(
-    'request requires decision approval requires independent scope and no automatic permissions',
-    (tester) async {
-      await open(tester, '/super-admin/requests/applicant-a');
-      expect(find.byKey(const Key('access-district')), findsNothing);
-      await tap(tester, find.byKey(const Key('access-preview')));
-      expect(find.text('Choose a proposed decision.'), findsOneWidget);
-      await tap(tester, find.byKey(const Key('access-decision-approve')));
-      await tap(tester, find.byKey(const Key('access-preview')));
-      expect(find.text('Choose a pilot district.'), findsOneWidget);
-      await pick(tester, 'access-district', 'Moulvibazar');
-      await pick(tester, 'access-upazila', 'Kulaura');
-      await enter(tester, 'access-notes', '  Raw বাংলা Explore  ');
-      await tap(tester, find.byKey(const Key('access-preview')));
-      expect(find.text('Decision Preview Summary'), findsOneWidget);
-      expect(find.text('None selected'), findsOneWidget);
-      await tap(tester, find.byKey(const Key('access-confirm')));
-      expect(
-        find.text(
-          'No request was processed and no administrator access was granted or removed.',
-        ),
-        findsOneWidget,
-      );
-      expect(examples.requests.first.district, 'Sylhet');
-      await tap(tester, find.byKey(const Key('access-sheet-edit')));
-      expect(field(tester, 'access-notes'), '  Raw বাংলা Explore  ');
-    },
-  );
-  testWidgets(
-    'rejection skips hidden scope fields and native back retains proposal',
-    (tester) async {
-      await open(tester, '/super-admin/requests/applicant-b');
-      await tap(tester, find.byKey(const Key('access-decision-reject')));
-      await tap(tester, find.byKey(const Key('access-preview')));
-      expect(find.text('Proposed scope'), findsNothing);
-      await tester.binding.handlePopRoute();
-      await tester.pumpAndSettle();
-      expect(find.byKey(const Key('access-preview')), findsOneWidget);
-      await tap(tester, find.byKey(const Key('access-preview')));
-      expect(find.text('Decision Preview Summary'), findsOneWidget);
-    },
-  );
-  testWidgets(
-    'administrator no-op diffs permissions status immutable baseline and language',
-    (tester) async {
-      await open(tester, '/super-admin/administrators/administrator-a?demo=1');
-      await tap(tester, find.byKey(const Key('access-preview')));
-      expect(find.text('No changes to preview.'), findsOneWidget);
-      await tap(tester, find.byKey(const Key('access-permission-5')));
-      await tap(tester, find.byKey(const Key('access-status-Suspended')));
-      await enter(tester, 'access-notes', 'Literal raw');
-      await language(tester, 'bn');
-      expect(field(tester, 'access-notes'), 'Literal raw');
-      await tap(tester, find.byKey(const Key('access-preview')));
-      expect(
-        find.descendant(
-          of: find.byType(BottomSheet),
-          matching: find.text('Literal raw'),
-        ),
-        findsOneWidget,
-      );
-      await tap(tester, find.byKey(const Key('access-confirm')));
-      expect(examples.administrators.first.access, 'Active');
-      expect(examples.administrators.first.permissions, hasLength(2));
-      await tap(tester, find.byKey(const Key('access-sheet-edit')));
-      expect(appRouter.routeInformationProvider.value.uri.query, 'demo=1');
-      await tap(tester, find.byKey(const Key('access-cancel')));
-      expect(field(tester, 'access-notes'), '');
-    },
-  );
-  testWidgets('changing scope invalidates stale upazila in the UI', (
-    tester,
-  ) async {
-    await open(tester, '/super-admin/administrators/administrator-a');
-    await pick(tester, 'access-district', 'Moulvibazar');
-    await tap(tester, find.byKey(const Key('access-preview')));
-    expect(
-      find.text('Choose an upazila within the selected district.'),
-      findsOneWidget,
-    );
-  });
-  testWidgets(
-    'super directory search district filter menu Escape and native back',
-    (tester) async {
-      await open(tester, '/super-admin/requests');
-      await tap(tester, find.byKey(const Key('access-filter-Moulvibazar')));
-      expect(find.byKey(const Key('access-card-applicant-c')), findsOneWidget);
-      expect(find.byKey(const Key('access-card-applicant-a')), findsNothing);
-      await enter(tester, 'access-search', 'none123');
-      expect(find.text('No matching example requests.'), findsOneWidget);
-      await tap(tester, find.byKey(const Key('super-menu')));
-      await tester.sendKeyEvent(LogicalKeyboardKey.escape);
-      await tester.pumpAndSettle();
-      await tap(tester, find.byKey(const Key('super-menu')));
-      await tester.binding.handlePopRoute();
-      await tester.pumpAndSettle();
-      expect(
-        appRouter.routeInformationProvider.value.uri.path,
-        '/super-admin/requests',
-      );
-    },
-  );
   for (final route in [
     '/admin/verification/unknown',
     '/admin/status/unknown/publication',

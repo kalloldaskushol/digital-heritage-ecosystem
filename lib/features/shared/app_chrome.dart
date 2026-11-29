@@ -9,6 +9,7 @@ import '../../data/models.dart';
 import '../../data/providers.dart';
 import '../../data/external_links.dart';
 import 'reference_icon.dart';
+import '../../l10n/generated/app_localizations.dart';
 
 const double smBreakpoint = 640;
 const double mobileBreakpoint = 768;
@@ -148,40 +149,176 @@ class HeritageAssetImage extends StatelessWidget {
     required this.image,
     this.fit = BoxFit.cover,
     this.alignment = Alignment.center,
+    this.attributionOnLeft = false,
+    this.attributionAlignment = Alignment.topRight,
+    this.showAttributionButton = true,
     super.key,
   });
   final HeritageImage image;
   final BoxFit fit;
   final Alignment alignment;
+  final bool attributionOnLeft;
+  final Alignment attributionAlignment;
+  final bool showAttributionButton;
 
   @override
   Widget build(BuildContext context) => Semantics(
     image: true,
     label: localize(context, image.alt),
-    child: RepaintBoundary(
-      child: Image.asset(
-        image.assetPath,
-        width: double.infinity,
-        height: double.infinity,
-        fit: fit,
-        alignment: alignment,
-        excludeFromSemantics: true,
-        frameBuilder: (context, child, frame, synchronous) =>
-            synchronous || frame != null
-            ? child
-            : const ColoredBox(
-                color: Color(0xFFE8ECE9),
-                child: Center(child: ReferenceIcon('camera', size: 24)),
-              ),
-        errorBuilder: (context, error, stackTrace) => ColoredBox(
-          color: Color(0xFFE8ECE9),
-          child: Center(
-            child: ReferenceIcon('camera', color: context.heritage.muted),
+    child: PhotoAttributionOverlay(
+      image: image,
+      onLeft: attributionOnLeft,
+      alignment: attributionAlignment,
+      showButton: showAttributionButton,
+      child: RepaintBoundary(
+        child: Image.asset(
+          image.assetPath,
+          width: double.infinity,
+          height: double.infinity,
+          fit: fit,
+          alignment: alignment,
+          excludeFromSemantics: true,
+          frameBuilder: (context, child, frame, synchronous) =>
+              synchronous || frame != null
+              ? child
+              : const ColoredBox(
+                  color: Color(0xFFE8ECE9),
+                  child: Center(child: ReferenceIcon('camera', size: 24)),
+                ),
+          errorBuilder: (context, error, stackTrace) => ColoredBox(
+            color: Color(0xFFE8ECE9),
+            child: Center(
+              child: ReferenceIcon('camera', color: context.heritage.muted),
+            ),
           ),
         ),
       ),
     ),
   );
+}
+
+Future<void> showPhotoAttribution(BuildContext context, HeritageImage image) =>
+    showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      useSafeArea: true,
+      builder: (context) => SingleChildScrollView(
+        padding: EdgeInsets.fromLTRB(
+          24,
+          24,
+          24,
+          24 + MediaQuery.viewInsetsOf(context).bottom,
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(
+              AppLocalizations.of(context).photoAttribution,
+              style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+            ),
+            const SizedBox(height: 12),
+            HeritageText(image.alt),
+            const SizedBox(height: 12),
+            Text(image.creator),
+            Text(image.licenseName),
+            if (image.rightsStatus == RightsStatus.prototypeOnly)
+              Text(AppLocalizations.of(context).photoRightsPending),
+            const SizedBox(height: 12),
+            Text(AppLocalizations.of(context).photoModifications),
+            HeritageText(image.modifications),
+            if (image.sourceUrl case final url?)
+              TextButton(
+                onPressed: () => openReferenceLink(context, url),
+                child: const HeritageText('Source'),
+              ),
+            if (image.licenseUrl case final url?)
+              TextButton(
+                onPressed: () => openReferenceLink(context, url),
+                child: const HeritageText('License'),
+              ),
+            TextButton(
+              onPressed: () => Navigator.pop(context),
+              child: Text(MaterialLocalizations.of(context).closeButtonLabel),
+            ),
+          ],
+        ),
+      ),
+    );
+
+class PhotoAttributionOverlay extends StatelessWidget {
+  const PhotoAttributionOverlay({
+    required this.image,
+    required this.child,
+    this.onLeft = false,
+    this.alignment = Alignment.topRight,
+    this.showButton = true,
+    super.key,
+  });
+  final HeritageImage image;
+  final Widget child;
+  final bool onLeft;
+  final Alignment alignment;
+  final bool showButton;
+  @override
+  Widget build(BuildContext context) => !showButton
+      // A 48px related thumbnail is itself the attribution target. Do not
+      // cover the entire photograph with another 48px control.
+      ? Tooltip(
+          message: AppLocalizations.of(context).photoAttribution,
+          child: InkWell(
+            key: ValueKey('photo-attribution-${image.id}'),
+            onTap: () => showPhotoAttribution(context, image),
+            child: child,
+          ),
+        )
+      : Stack(
+          fit: StackFit.expand,
+          children: [
+            child,
+            Align(
+              alignment: onLeft ? Alignment.topLeft : alignment,
+              child: Padding(
+                padding: const EdgeInsets.all(4),
+                child: IconButton.filledTonal(
+                  key: ValueKey('photo-attribution-${image.id}'),
+                  tooltip: AppLocalizations.of(context).photoAttribution,
+                  constraints: const BoxConstraints(
+                    minWidth: 48,
+                    minHeight: 48,
+                  ),
+                  style: IconButton.styleFrom(
+                    backgroundColor: const Color(0xEFFFFFFF),
+                    foregroundColor: const Color(0xFF214235),
+                  ),
+                  onPressed: () => showPhotoAttribution(context, image),
+                  icon: const Icon(Icons.info_outline, size: 20),
+                ),
+              ),
+            ),
+          ],
+        );
+}
+
+/// Evidence examples retain the register's actual credits; user-picked files
+/// are not assigned invented fixture credits.
+class RegisteredAssetPreview extends ConsumerWidget {
+  const RegisteredAssetPreview(this.assetPath, {super.key});
+  final String assetPath;
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final image = ref
+        .watch(catalogProvider)
+        .asData
+        ?.value
+        .images
+        .values
+        .where((image) => image.assetPath == assetPath)
+        .firstOrNull;
+    return image == null
+        ? Image.asset(assetPath, fit: BoxFit.cover)
+        : HeritageAssetImage(image: image, attributionOnLeft: true);
+  }
 }
 
 class ArchiveHeader extends StatelessWidget implements PreferredSizeWidget {
@@ -498,7 +635,6 @@ class DesktopNavigation extends StatelessWidget {
                   );
                 } else if ([
                   '/auth',
-                  '/request-admin',
                 ].contains(GoRouterState.of(context).uri.path)) {
                   context.go(item.$2);
                 } else if (item.$2 == '/add') {
@@ -613,7 +749,6 @@ class HeritageBottomNavigation extends StatelessWidget {
                               );
                             } else if ([
                               '/auth',
-                              '/request-admin',
                             ].contains(GoRouterState.of(context).uri.path)) {
                               context.go(item.$3);
                             } else if (item.$3 == '/add') {
@@ -687,25 +822,7 @@ class MediaRightsFooter extends StatelessWidget {
       child: Center(
         child: Column(
           mainAxisSize: MainAxisSize.min,
-          children: [
-            TextButton(
-              onPressed: () => context.push('/image-credits'),
-              style: TextButton.styleFrom(
-                foregroundColor: Colors.white,
-                minimumSize: Size(48, 48),
-              ),
-              child: HeritageText(
-                'Image credits & media rights',
-                style: TextStyle(
-                  decoration: TextDecoration.underline,
-                  decorationColor: Color(0xFF8FB39F),
-                  fontSize: 12,
-                ),
-              ),
-            ),
-            const SizedBox(height: 8),
-            const LanguageControl(onDark: true),
-          ],
+          children: [const LanguageControl(onDark: true)],
         ),
       ),
     ),

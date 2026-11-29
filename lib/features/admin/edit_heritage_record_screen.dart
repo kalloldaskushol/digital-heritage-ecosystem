@@ -8,12 +8,22 @@ import '../shared/app_chrome.dart';
 import '../shared/reference_icon.dart';
 import 'admin_widgets.dart';
 import 'records_widgets.dart';
+import 'admin_routes.dart';
 
 const heritageRecordsPath = '/admin/heritage-records';
 
 class EditHeritageRecordScreen extends StatefulWidget {
-  const EditHeritageRecordScreen({required this.recordId, super.key});
+  const EditHeritageRecordScreen({
+    required this.recordId,
+    this.embedded = false,
+    this.scrollController,
+    this.onActionsChanged,
+    super.key,
+  });
   final String recordId;
+  final bool embedded;
+  final ScrollController? scrollController;
+  final ValueChanged<Widget?>? onActionsChanged;
   @override
   State<EditHeritageRecordScreen> createState() =>
       _EditHeritageRecordScreenState();
@@ -28,13 +38,14 @@ class _EditHeritageRecordScreenState extends State<EditHeritageRecordScreen> {
     for (final field in RecordField.values) field: GlobalKey(),
   };
   final _note = TextEditingController();
-  final _scroll = ScrollController();
+  late final _scroll = widget.scrollController ?? ScrollController();
   final _resultFocus = FocusNode(), _previewFocus = FocusNode();
   final _titleKey = GlobalKey();
   bool _initialized = false;
   Map<RecordField, String> _errors = const {};
   String _feedback = '';
   RecordChangesPreview? _result;
+  String? _actionsState;
   @override
   void dispose() {
     for (final controller in _controllers.values) {
@@ -44,7 +55,7 @@ class _EditHeritageRecordScreenState extends State<EditHeritageRecordScreen> {
       focus.dispose();
     }
     _note.dispose();
-    _scroll.dispose();
+    if (widget.scrollController == null) _scroll.dispose();
     _resultFocus.dispose();
     _previewFocus.dispose();
     super.dispose();
@@ -134,6 +145,7 @@ class _EditHeritageRecordScreenState extends State<EditHeritageRecordScreen> {
       final record = records.find(widget.recordId);
       if (record == null) {
         return AdminScaffold(
+          embedded: widget.embedded,
           footer: const RecordsFooter(),
           footerNotice: const RecordsFooterNotice(),
           active: 'Heritage Records',
@@ -153,7 +165,9 @@ class _EditHeritageRecordScreenState extends State<EditHeritageRecordScreen> {
             RecordButton(
               'Back to Heritage Records',
               icon: 'arrow-left',
-              onPressed: () => context.go(heritageRecordsPath),
+              onPressed: () => context.go(
+                recordsDirectoryPath(GoRouterState.of(context).uri),
+              ),
             ),
           ],
         );
@@ -181,13 +195,23 @@ class _EditHeritageRecordScreenState extends State<EditHeritageRecordScreen> {
     final content = result == null
         ? _form(context, record, heritage)
         : _resultPanel(context, result);
+    final actions = !desktop && result == null ? _stickyActions(record) : null;
+    final actionsState =
+        '$desktop|${result != null}|${Localizations.localeOf(context)}|${MediaQuery.viewInsetsOf(context).bottom}';
+    if (widget.embedded && _actionsState != actionsState) {
+      _actionsState = actionsState;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) widget.onActionsChanged?.call(actions);
+      });
+    }
     return AdminScaffold(
+      embedded: widget.embedded,
       footer: RecordsFooter(editing: !desktop && result == null),
       footerNotice: const RecordsFooterNotice(),
       active: 'Heritage Records',
       scrollController: _scroll,
       onDeferred: (label) => _notice(adminDeferredMessage(label)),
-      bottomActions: !desktop && result == null ? _stickyActions(record) : null,
+      bottomActions: widget.embedded ? null : actions,
       children: [
         if (_feedback.isNotEmpty) AdminFeedback(_feedback),
         Align(
@@ -196,7 +220,8 @@ class _EditHeritageRecordScreenState extends State<EditHeritageRecordScreen> {
             'Back to Heritage Records',
             link: true,
             icon: 'arrow-left',
-            onPressed: () => context.go(heritageRecordsPath),
+            onPressed: () =>
+                context.go(recordsDirectoryPath(GoRouterState.of(context).uri)),
           ),
         ),
         RecordTitlePanel(
@@ -495,11 +520,14 @@ class _EditHeritageRecordScreenState extends State<EditHeritageRecordScreen> {
         aspectRatio: 4 / 3,
         child: ColoredBox(
           color: adminBlueStrong,
-          child: Image.asset(
-            image.assetPath,
-            fit: record.imageFit == 'contain' ? BoxFit.contain : BoxFit.cover,
-            semanticLabel: localize(context, record.fields[RecordField.alt]),
-            key: ValueKey('record-photo-${record.id}'),
+          child: PhotoAttributionOverlay(
+            image: image,
+            child: Image.asset(
+              image.assetPath,
+              fit: record.imageFit == 'contain' ? BoxFit.contain : BoxFit.cover,
+              semanticLabel: localize(context, record.fields[RecordField.alt]),
+              key: ValueKey('record-photo-${record.id}'),
+            ),
           ),
         ),
       ),
@@ -554,7 +582,9 @@ class _EditHeritageRecordScreenState extends State<EditHeritageRecordScreen> {
     ],
   );
   Widget _stickyActions(AdminHeritageRecord record) => Padding(
-    padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
+    padding: EdgeInsets.only(
+      bottom: widget.embedded ? 0 : MediaQuery.viewInsetsOf(context).bottom,
+    ),
     child: DecoratedBox(
       decoration: BoxDecoration(
         color: context.heritage.parchment,

@@ -117,19 +117,11 @@ void main() {
   });
 
   testWidgets(
-    'Remaining Android access previews preserve language state and permissions',
+    'Retired Super Admin URLs use People without illustrative access grants',
     (tester) async {
-      final preferences = SharedPreferencesAsync();
-      final originals = <String, String?>{};
-      for (final key in [
-        PreferencesContributionDraftStore.storageKey,
-        PreferencesBookmarkStore.storageKey,
-      ]) {
-        originals[key] = await preferences.getString(key);
-      }
       final container = ProviderContainer();
       addTearDown(container.dispose);
-      appRouter.go('/super-admin/requests/applicant-a?review=remaining');
+      appRouter.go('/super-admin/requests');
       await tester.pumpWidget(
         UncontrolledProviderScope(
           container: container,
@@ -139,85 +131,28 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(const Key('choose-en')));
       await tester.pumpAndSettle();
-      Future<void> tap(Finder finder) async {
-        FocusManager.instance.primaryFocus?.unfocus();
+      for (final route in [
+        '/super-admin/requests',
+        '/super-admin/requests/applicant-a',
+        '/super-admin/administrators',
+        '/super-admin/administrators/administrator-a',
+      ]) {
+        appRouter.go(route);
         await tester.pumpAndSettle();
-        await tester.ensureVisible(finder);
-        await tester.pumpAndSettle();
-        await tester.tap(finder);
-        await tester.pumpAndSettle();
-      }
-
-      Future<void> keyed(String key) => tap(find.byKey(Key(key)));
-      Future<void> pick(String key, String value) async {
-        await tap(
-          find.descendant(
-            of: find.byKey(Key(key)),
-            matching: find.byType(DropdownButtonFormField<String>),
-          ),
+        expect(
+          appRouter.routeInformationProvider.value.uri.path,
+          '/super-admin/people',
         );
-        await tester.tap(find.text(value).last);
-        await tester.pumpAndSettle();
-      }
-
-      await keyed('access-preview');
-      expect(find.text('Choose a proposed decision.'), findsOneWidget);
-      await keyed('access-decision-approve');
-      await pick('access-district', 'Moulvibazar');
-      await pick('access-upazila', 'Kulaura');
-      await keyed('access-preview');
-      expect(find.text('None selected'), findsOneWidget);
-      await tester.binding.handlePopRoute();
-      await tester.pumpAndSettle();
-      await keyed('access-preview');
-      await keyed('access-confirm');
-      await keyed('access-sheet-edit');
-      expect(
-        appRouter.routeInformationProvider.value.uri.query,
-        'review=remaining',
-      );
-      appRouter.go('/super-admin/administrators/administrator-a');
-      await tester.pumpAndSettle();
-      await keyed('access-preview');
-      expect(find.text('No changes to preview.'), findsOneWidget);
-      await keyed('access-permission-5');
-      await keyed('access-status-Suspended');
-      final notes = find.byKey(const Key('access-notes'));
-      await tester.ensureVisible(notes);
-      await tester.enterText(notes, 'Android literal permission বাংলা');
-      await keyed('change-language');
-      await tester.tap(find.byKey(const Key('choose-bn')));
-      await tester.pumpAndSettle();
-      await keyed('access-preview');
-      expect(
-        find.descendant(
-          of: find.byType(BottomSheet),
-          matching: find.text('Android literal permission বাংলা'),
-        ),
-        findsOneWidget,
-      );
-      await keyed('access-confirm');
-      final catalog = await container.read(administrationProvider.future);
-      expect(catalog.examples.administrators.first.access, 'Active');
-      expect(catalog.examples.administrators.first.permissions, hasLength(2));
-      for (final entry in originals.entries) {
-        expect(await preferences.getString(entry.key), entry.value);
+        expect(find.byKey(const Key('access-preview')), findsNothing);
+        expect(find.byKey(const Key('super-confirm-access')), findsNothing);
       }
       expect(tester.takeException(), isNull);
     },
   );
 
-  testWidgets('Part 4C Android media browsing is bilingual and read-only', (
+  testWidgets('Retired Admin media links return to the combined workspace', (
     tester,
   ) async {
-    final preferences = SharedPreferencesAsync();
-    final originals = <String, String?>{};
-    for (final key in [
-      PreferencesContributionDraftStore.storageKey,
-      PreferencesBookmarkStore.storageKey,
-    ]) {
-      originals[key] = await preferences.getString(key);
-    }
     final container = ProviderContainer();
     addTearDown(container.dispose);
     appRouter.go('/admin/media-library?review=part4c');
@@ -230,69 +165,28 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('choose-en')));
     await tester.pumpAndSettle();
-    Future<void> tap(Finder finder) async {
-      FocusManager.instance.primaryFocus?.unfocus();
+    expect(appRouter.routeInformationProvider.value.uri.path, '/admin');
+    expect(find.byKey(const Key('media-search')), findsNothing);
+    for (final route in [
+      '/admin/media-library/gopalMishtyGhor',
+      '/admin/media-library/unknown',
+    ]) {
+      appRouter.go(route);
       await tester.pumpAndSettle();
-      await tester.ensureVisible(finder);
-      await tester.pumpAndSettle();
-      await tester.tap(finder);
-      await tester.pumpAndSettle();
+      expect(appRouter.routeInformationProvider.value.uri.path, '/admin');
+      expect(find.byKey(const Key('media-open-record')), findsNothing);
     }
-
-    await tester.enterText(find.byKey(const Key('media-search')), 'গোপাল');
+    container.read(localeProvider.notifier).choose('bn');
     await tester.pumpAndSettle();
-    await tap(find.byKey(const Key('media-filter-Food')));
-    expect(find.text('1 OF 9 PHOTOGRAPHS'), findsOneWidget);
-    await tap(find.byKey(const Key('change-language')));
-    await tester.tap(find.byKey(const Key('choose-bn')));
-    await tester.pumpAndSettle();
+    expect(appRouter.routeInformationProvider.value.uri.path, '/admin');
+    final media = await container.read(adminMediaProvider.future);
+    expect(media.records.length, 9);
     expect(
-      tester
-          .widget<TextField>(find.byKey(const Key('media-search')))
-          .controller!
-          .text,
-      'গোপাল',
-    );
-    expect(appRouter.routeInformationProvider.value.uri.query, 'review=part4c');
-    await tap(find.byKey(const Key('media-open-gopalMishtyGhor')));
-    expect(find.byType(TextField), findsNothing);
-    final image = tester.widget<Image>(
-      find.byKey(const Key('media-image-gopalMishtyGhor')),
-    );
-    expect(image.fit, BoxFit.contain);
-    await tester.binding.handlePopRoute();
-    await tester.pumpAndSettle();
-    expect(
-      tester
-          .widget<TextField>(find.byKey(const Key('media-search')))
-          .controller!
-          .text,
-      'গোপাল',
-    );
-    await tap(find.byKey(const Key('media-clear')));
-    await tap(find.byKey(const Key('media-open-prithimpashaZamindarBari')));
-    await tap(find.byKey(const Key('media-open-record')));
-    expect(
-      appRouter.routeInformationProvider.value.uri.path,
-      '/places/prithimpasha-zamindar-bari',
-    );
-    await tester.binding.handlePopRoute();
-    await tester.pumpAndSettle();
-    expect(
-      find.byKey(const Key('media-image-prithimpashaZamindarBari')),
-      findsOneWidget,
-    );
-    final catalog = await container.read(adminMediaProvider.future);
-    expect(catalog.records.length, 9);
-    expect(
-      catalog.records
+      media.records
           .where((r) => r.image.rightsStatus.name == 'prototypeOnly')
           .length,
       6,
     );
-    for (final entry in originals.entries) {
-      expect(await preferences.getString(entry.key), entry.value);
-    }
     expect(tester.takeException(), isNull);
   });
 

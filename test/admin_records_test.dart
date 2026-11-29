@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'package:digital_heritage_app/app.dart';
+import 'package:digital_heritage_app/features/admin/admin_routes.dart';
 import 'package:digital_heritage_app/data/admin_records.dart';
 import 'package:digital_heritage_app/data/bookmark_store.dart';
 import 'package:digital_heritage_app/data/draft_store.dart';
@@ -356,11 +357,11 @@ void main() {
         findsNothing,
       );
       expect(find.byKey(const Key('admin-nav-tags-manager')), findsNothing);
-      await tap(tester, find.byKey(const Key('admin-nav-review-queue')));
-      expect(
-        appRouter.routeInformationProvider.value.uri.path,
-        '/admin/review-queue',
+      await tap(
+        tester,
+        find.byKey(const Key('admin-nav-dashboard-review-queue')),
       );
+      expect(appRouter.routeInformationProvider.value.uri.path, '/admin');
     },
   );
   testWidgets('directory search, empty, pillar, area, status and clear', (
@@ -415,14 +416,16 @@ void main() {
     );
   });
   testWidgets(
-    'view opens citizen dossier; unavailable culture record provides feedback',
+    'view opens selected sample inside records; unavailable culture record provides feedback',
     (tester) async {
       await open(tester, _directory);
       await tap(tester, find.byKey(Key('record-view-$_estate')));
+      expect(appRouter.routeInformationProvider.value.uri.path, _directory);
       expect(
-        appRouter.routeInformationProvider.value.uri.path,
-        '/places/$_estate',
+        appRouter.routeInformationProvider.value.uri.queryParameters['record'],
+        _estate,
       );
+      expect(find.byKey(const Key('record-preview')), findsNothing);
       appRouter.go(_directory);
       await tester.pumpAndSettle();
       await tap(
@@ -442,7 +445,11 @@ void main() {
       await tester.pumpAndSettle();
       expect(
         appRouter.routeInformationProvider.value.uri.toString(),
-        '${_edit(_estate)}?review=4b',
+        legacyRecordDestination(
+          Uri.parse('${_edit(_estate)}?review=4b'),
+          _estate,
+          editing: true,
+        ),
       );
       expect(
         textOf(tester, _field(RecordField.title)),

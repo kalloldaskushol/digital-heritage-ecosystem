@@ -415,16 +415,18 @@ class _CultureDossier extends StatelessWidget {
                         HeritageAssetImage(
                           image: catalog.images[record.imageId]!,
                         ),
-                        const DecoratedBox(
-                          decoration: BoxDecoration(
-                            gradient: LinearGradient(
-                              begin: Alignment.topCenter,
-                              end: Alignment.bottomCenter,
-                              colors: [
-                                Colors.transparent,
-                                Colors.transparent,
-                                Color(0x8C000000),
-                              ],
+                        const IgnorePointer(
+                          child: DecoratedBox(
+                            decoration: BoxDecoration(
+                              gradient: LinearGradient(
+                                begin: Alignment.topCenter,
+                                end: Alignment.bottomCenter,
+                                colors: [
+                                  Colors.transparent,
+                                  Colors.transparent,
+                                  Color(0x8C000000),
+                                ],
+                              ),
                             ),
                           ),
                         ),

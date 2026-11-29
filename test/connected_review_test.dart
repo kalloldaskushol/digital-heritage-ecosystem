@@ -107,7 +107,7 @@ void main() {
       await open(tester, '/admin');
       expect(find.text('Account review is connected'), findsOneWidget);
       expect(find.text('No scope assigned'), findsNothing);
-      await click(tester, 'Open Review Queue');
+      expect(find.byKey(const Key('live-queue-search')), findsOneWidget);
       expect(find.text('Citizen literal title'), findsOneWidget);
     },
   );

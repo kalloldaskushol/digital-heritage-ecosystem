@@ -127,7 +127,7 @@ void main() {
   testWidgets('demo records remain separate and do not call maintenance APIs', (
     tester,
   ) async {
-    await open(tester, '/admin/heritage-records');
+    await open(tester, '/admin/heritage-records?source=demo');
     expect(find.text('Prithimpasha Zamindar Bari'), findsWidgets);
     expect(gateway.calls, isEmpty);
     await click(tester, 'Account Records');
@@ -173,7 +173,7 @@ void main() {
         ),
         findsOneWidget,
       );
-      appRouter.pop();
+      await tester.binding.handlePopRoute();
       await tester.pumpAndSettle();
       expect(value(tester, 'account-record-search'), 'Citizen');
     },
@@ -244,6 +244,35 @@ void main() {
       expect(find.text('Not Published'), findsOneWidget);
       expect(find.text('Publish Record'), findsNothing);
       expect(find.text('Verify Record'), findsNothing);
+      expect(
+        gateway.calls.where((c) => c.$1 == 'list_heritage_records'),
+        hasLength(2),
+      );
+      await tester.ensureVisible(
+        find.byKey(const Key('view-record-revision-1')),
+      );
+      await tester.tap(find.byKey(const Key('view-record-revision-1')));
+      await tester.pumpAndSettle();
+      expect(
+        appRouter.routeInformationProvider.value.uri.queryParameters['record'],
+        accountRecordId,
+      );
+      expect(
+        appRouter.routeInformationProvider.value.uri.queryParameters['version'],
+        '1',
+      );
+      expect(find.byKey(const Key('account-record-title')), findsNothing);
+      await tester.ensureVisible(find.byKey(const Key('records-directory')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('records-directory')));
+      await tester.pumpAndSettle();
+      expect(
+        appRouter.routeInformationProvider.value.uri.queryParameters['record'],
+        isNull,
+      );
+      expect(find.text('Citizen literal title'), findsNothing);
+      expect(find.textContaining('proposal'), findsOneWidget);
+      expect(gateway.recordWrites, 1);
     },
   );
   testWidgets(
@@ -406,6 +435,7 @@ void main() {
           addTearDown(tester.view.resetViewInsets);
           await proposal(tester);
           final save = find.byKey(const Key('account-record-save'));
+          expect(tester.getRect(save).bottom, lessThanOrEqualTo(844 - 290));
           await tester.tap(save);
           await tester.pumpAndSettle();
           expect(find.byType(AlertDialog), findsOneWidget);

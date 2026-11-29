@@ -4,6 +4,7 @@ import '../../data/citizen_workspace.dart';
 import '../../l10n/heritage_localizations.dart';
 import '../shared/reference_icon.dart';
 import 'workspace_widgets.dart';
+import 'home_area_picker.dart';
 
 class AccountAccessScreen extends StatefulWidget {
   const AccountAccessScreen({super.key});
@@ -23,6 +24,8 @@ class _AccountAccessScreenState extends State<AccountAccessScreen> {
   final _visible = <String, bool>{};
   Map<String, String> _errors = {};
   bool _register = false, _result = false;
+  final _homeKey = GlobalKey<FormFieldState<String>>();
+  String? _homeUpazilaId;
   @override
   void dispose() {
     for (final c in _fields.values) {
@@ -55,9 +58,10 @@ class _AccountAccessScreenState extends State<AccountAccessScreen> {
       password: _fields['password']!.text,
       confirmation: _fields['confirmation']!.text,
     );
+    final areaValid = !_register || _homeKey.currentState?.validate() == true;
     setState(() {
       _errors = errors;
-      _result = errors.isEmpty;
+      _result = errors.isEmpty && areaValid;
       if (_result) {
         for (final c in _fields.values) {
           c.clear();
@@ -138,6 +142,14 @@ class _AccountAccessScreenState extends State<AccountAccessScreen> {
             ),
             const SizedBox(height: 16),
           ],
+          if (_register) ...[
+            HomeAreaPicker(
+              fieldKey: _homeKey,
+              value: _homeUpazilaId,
+              onChanged: (value) => setState(() => _homeUpazilaId = value),
+            ),
+            const SizedBox(height: 16),
+          ],
           WorkspaceButton(
             _register ? 'Create Account' : 'Sign In',
             buttonKey: const Key('auth-submit'),
@@ -171,325 +183,6 @@ class _AccountAccessScreenState extends State<AccountAccessScreen> {
             onPressed: () => context.go('/profile'),
           ),
         ],
-      ),
-    ],
-  );
-}
-
-class AdminRequestScreen extends StatefulWidget {
-  const AdminRequestScreen({super.key});
-  @override
-  State<AdminRequestScreen> createState() => _AdminRequestScreenState();
-}
-
-class _AdminRequestScreenState extends State<AdminRequestScreen> {
-  final _name = TextEditingController(),
-      _email = TextEditingController(),
-      _background = TextEditingController();
-  final _nameFocus = FocusNode(),
-      _emailFocus = FocusNode(),
-      _upazilaFocus = FocusNode(),
-      _ackFocus = FocusNode(),
-      _resultFocus = FocusNode();
-  String _district = 'Sylhet', _upazila = '';
-  bool _acknowledged = false, _preview = false;
-  Map<String, String> _errors = {};
-  @override
-  void dispose() {
-    for (final c in [_name, _email, _background]) {
-      c.dispose();
-    }
-    for (final f in [
-      _nameFocus,
-      _emailFocus,
-      _upazilaFocus,
-      _ackFocus,
-      _resultFocus,
-    ]) {
-      f.dispose();
-    }
-    super.dispose();
-  }
-
-  void _submit() {
-    FocusScope.of(context).unfocus();
-    final errors = validateAdminPreview(
-      name: _name.text,
-      email: _email.text,
-      district: _district,
-      upazila: _upazila,
-      acknowledged: _acknowledged,
-    );
-    setState(() {
-      _errors = errors;
-      _preview = errors.isEmpty;
-    });
-    if (errors.isNotEmpty) {
-      switch (errors.keys.first) {
-        case 'name':
-          _nameFocus.requestFocus();
-        case 'email':
-          _emailFocus.requestFocus();
-        case 'upazila':
-          _upazilaFocus.requestFocus();
-        default:
-          _ackFocus.requestFocus();
-      }
-    } else {
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (mounted) {
-          _resultFocus.requestFocus();
-          Scrollable.ensureVisible(
-            _resultFocus.context!,
-            duration: const Duration(milliseconds: 200),
-          );
-        }
-      });
-    }
-  }
-
-  @override
-  Widget build(BuildContext context) => CitizenScaffold(
-    title: 'Request to Become Admin',
-    backPath: '/profile',
-    maxWidth: 600,
-    children: [
-      const WorkspaceHero(
-        title: 'Help preserve local heritage',
-        bangla: 'স্থানীয় ঐতিহ্য সংরক্ষণে অংশ নিন',
-        eyebrow: 'Citizen stewardship',
-        description:
-            'Tell us about yourself and the area you would like to support.',
-      ),
-      const WorkspaceNotice(
-        'Prototype preview',
-        'This application form is a prototype. Requests are not sent, and no admin access is granted. Use example details only.',
-      ),
-      if (_preview) ...[
-        Focus(
-          focusNode: _resultFocus,
-          child: WorkspaceCard(
-            title: 'Request not submitted',
-            center: true,
-            children: [
-              Semantics(
-                liveRegion: true,
-                child: WorkspaceCopy(
-                  'Admin applications are not connected in this prototype. No request was sent and no permissions changed.',
-                  center: true,
-                ),
-              ),
-              SizedBox(height: 12),
-              WorkspaceCopy(
-                'Only Super Admin can approve admin access and assign geographic scope and permissions.',
-                center: true,
-              ),
-            ],
-          ),
-        ),
-        WorkspaceCard(
-          title: 'Summary of Entered Request',
-          description: 'Read-only preview',
-          children: [
-            const WorkspaceCopy('Applicant Name'),
-            Text(
-              _name.text.trim(),
-              key: const Key('request-summary-name'),
-              style: const TextStyle(fontSize: 14, height: 2),
-            ),
-            const SizedBox(height: 16),
-            const WorkspaceCopy('Preferred Geographic Scope'),
-            HeritageText(
-              'Sylhet Division · $_district District · $_upazila Upazila',
-              style: const TextStyle(fontSize: 14, height: 2),
-            ),
-            const SizedBox(height: 16),
-            const WorkspaceCopy('Preview state'),
-            const WorkspaceCopy('Prototype preview — Not submitted'),
-          ],
-        ),
-        WorkspaceButton(
-          'Edit Request Details',
-          buttonKey: const Key('edit-request'),
-          primary: true,
-          icon: 'edit',
-          onPressed: () {
-            setState(() => _preview = false);
-            WidgetsBinding.instance.addPostFrameCallback((_) {
-              if (mounted) _nameFocus.requestFocus();
-            });
-          },
-        ),
-        const WorkspaceCopy(
-          'This preview is not saved. Leaving or reloading clears the entered details.',
-          center: true,
-        ),
-      ] else ...[
-        if (_errors.isNotEmpty)
-          Semantics(
-            liveRegion: true,
-            child: WorkspaceNotice(
-              'Check the highlighted fields before previewing your request.',
-              'No request was sent and no permissions changed.',
-              warning: true,
-            ),
-          ),
-        WorkspaceCard(
-          title: 'Applicant Details',
-          icon: 'user',
-          description: 'Use example contact details for this preview.',
-          children: [
-            PreviewField(
-              fieldKey: 'request-name',
-              label: 'Full Name',
-              required: true,
-              controller: _name,
-              focusNode: _nameFocus,
-              hint: 'Example name',
-              error: _errors['name'],
-              onChanged: (_) => setState(() => _errors.remove('name')),
-            ),
-            const SizedBox(height: 16),
-            PreviewField(
-              fieldKey: 'request-email',
-              label: 'Email Address',
-              required: true,
-              controller: _email,
-              focusNode: _emailFocus,
-              email: true,
-              hint: 'name@example.com',
-              error: _errors['email'],
-              onChanged: (_) => setState(() => _errors.remove('email')),
-            ),
-            const SizedBox(height: 16),
-            PreviewField(
-              fieldKey: 'request-background',
-              label: 'Background or Community Connection',
-              controller: _background,
-              hint: 'Local researcher, educator or heritage enthusiast',
-              onChanged: (_) {},
-            ),
-          ],
-        ),
-        WorkspaceCard(
-          title: 'Preferred Geographic Scope',
-          icon: 'location',
-          description: 'Selected pilot locations within Sylhet Division.',
-          children: [
-            const WorkspaceCopy('Division'),
-            const SizedBox(height: 8),
-            const WorkspaceNotice('Sylhet Division', 'Pilot scope'),
-            const SizedBox(height: 16),
-            const WorkspaceCopy('District'),
-            const SizedBox(height: 8),
-            WorkspaceTabs(
-              labels: pilotRequestUpazilas.keys.toList(),
-              selected: _district == 'Sylhet' ? 0 : 1,
-              onSelect: (i) => setState(() {
-                _district = pilotRequestUpazilas.keys.elementAt(i);
-                _upazila = '';
-                _errors.remove('upazila');
-              }),
-            ),
-            const SizedBox(height: 16),
-            HeritageText(
-              'Upazila',
-              style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 12),
-            ),
-            const SizedBox(height: 6),
-            DropdownButtonFormField<String>(
-              key: ValueKey('request-upazila-$_district'),
-              focusNode: _upazilaFocus,
-              initialValue: _upazila.isEmpty ? null : _upazila,
-              isExpanded: true,
-              decoration: InputDecoration(
-                hintText: localize(context, 'Select a pilot upazila'),
-                errorText: _errors['upazila'] == null
-                    ? null
-                    : localize(context, _errors['upazila']!),
-                errorMaxLines: 5,
-              ),
-              items: [
-                for (final place in pilotRequestUpazilas[_district]!)
-                  DropdownMenuItem(value: place, child: HeritageText(place)),
-              ],
-              onChanged: (value) => setState(() {
-                _upazila = value ?? '';
-                _errors.remove('upazila');
-              }),
-            ),
-            const SizedBox(height: 16),
-            const WorkspaceNotice(
-              'Pilot scope boundaries',
-              'These are selected pilot locations, not a complete geographic directory.',
-            ),
-            const SizedBox(height: 8),
-            const WorkspaceCopy(
-              'Your preferred area is a request, not an assigned permission.',
-            ),
-          ],
-        ),
-        WorkspaceCard(
-          title: 'Administrative Responsibilities',
-          icon: 'shield',
-          description: 'Responsible heritage stewardship.',
-          tinted: true,
-          children: [
-            for (final text in const [
-              'Review contributions carefully.',
-              'Respect community privacy and sensitive cultural information.',
-              'Work only within assigned geographic scope and permissions.',
-              'Do not publish unverified claims automatically.',
-            ])
-              Padding(
-                padding: const EdgeInsets.only(bottom: 12),
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    const ReferenceIcon('check', size: 18),
-                    const SizedBox(width: 10),
-                    Expanded(child: WorkspaceCopy(text)),
-                  ],
-                ),
-              ),
-            Material(
-              color: Colors.transparent,
-              child: CheckboxListTile(
-                key: const Key('request-acknowledgement'),
-                focusNode: _ackFocus,
-                value: _acknowledged,
-                contentPadding: EdgeInsets.zero,
-                controlAffinity: ListTileControlAffinity.leading,
-                title: const HeritageText(
-                  adminAcknowledgement,
-                  style: TextStyle(fontSize: 12, height: 2),
-                ),
-                onChanged: (value) => setState(() {
-                  _acknowledged = value ?? false;
-                  _errors.remove('acknowledgement');
-                }),
-              ),
-            ),
-            if (_errors['acknowledgement'] case final message?)
-              WorkspaceCopy(message, color: const Color(0xFF8B2718)),
-          ],
-        ),
-        WorkspaceButton(
-          'Preview Request',
-          buttonKey: const Key('request-submit'),
-          coral: true,
-          icon: 'check',
-          onPressed: _submit,
-        ),
-        const WorkspaceCopy(
-          'Prototype preview — Nothing is sent to a server.',
-          center: true,
-        ),
-      ],
-      WorkspaceButton(
-        'Back to User Profile',
-        icon: 'arrow-left',
-        onPressed: () => context.go('/profile'),
       ),
     ],
   );

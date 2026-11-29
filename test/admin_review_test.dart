@@ -291,10 +291,7 @@ void main() {
         0,
       );
       await tap(tester, find.text('Open Review Queue'));
-      expect(
-        appRouter.routeInformationProvider.value.uri.path,
-        '/admin/review-queue',
-      );
+      expect(appRouter.routeInformationProvider.value.uri.path, '/admin');
       expect(
         find.text('Queue disconnected · Count unavailable'),
         findsOneWidget,
@@ -306,14 +303,18 @@ void main() {
     (tester) async {
       await open(tester, '/admin');
       await tap(tester, find.byKey(const Key('admin-menu-toggle')));
-      expect(find.byKey(const Key('admin-nav-media-library')), findsOneWidget);
+      expect(
+        find.byKey(const Key('admin-nav-heritage-records')),
+        findsOneWidget,
+      );
+      expect(find.byKey(const Key('admin-nav-media-library')), findsNothing);
       await tester.sendKeyEvent(LogicalKeyboardKey.escape);
       await tester.pumpAndSettle();
-      expect(find.byKey(const Key('admin-nav-media-library')), findsNothing);
+      expect(find.byKey(const Key('admin-nav-heritage-records')), findsNothing);
       await tap(tester, find.byKey(const Key('admin-menu-toggle')));
       await tester.binding.handlePopRoute();
       await tester.pumpAndSettle();
-      expect(find.byKey(const Key('admin-nav-media-library')), findsNothing);
+      expect(find.byKey(const Key('admin-nav-heritage-records')), findsNothing);
       expect(appRouter.routeInformationProvider.value.uri.path, '/admin');
       await tap(tester, find.byKey(const Key('admin-menu-toggle')));
       expect(
@@ -321,10 +322,10 @@ void main() {
         findsNothing,
       );
       expect(find.byKey(const Key('admin-nav-activity-audit')), findsNothing);
-      await tap(tester, find.byKey(const Key('admin-nav-media-library')));
+      await tap(tester, find.byKey(const Key('admin-nav-heritage-records')));
       expect(
         appRouter.routeInformationProvider.value.uri.path,
-        '/admin/media-library',
+        '/admin/heritage-records',
       );
     },
   );
@@ -664,7 +665,12 @@ void main() {
       expect(find.byKey(const Key('choose-bn')), findsOneWidget);
       await tester.tap(find.byKey(const Key('choose-bn')));
       await tester.pumpAndSettle();
-      expect(appRouter.routeInformationProvider.value.uri.toString(), route);
+      expect(
+        appRouter.routeInformationProvider.value.uri.toString(),
+        Uri.parse(route).path == '/admin/review-queue'
+            ? Uri.parse(route).replace(path: '/admin').toString()
+            : route,
+      );
     });
     for (final locale in ['en', 'bn']) {
       for (final scale in [1.0, 1.3, 2.0]) {

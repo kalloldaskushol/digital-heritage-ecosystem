@@ -8,6 +8,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../data/account_repository.dart';
 import '../../data/contribution_repository.dart';
 import 'connected_account_screen.dart';
+import 'profile_home_area.dart';
 
 /// Navigation only: never fabricates identity, account details or contribution counts.
 class UserProfileScreen extends ConsumerWidget {
@@ -48,6 +49,9 @@ class UserProfileScreen extends ConsumerWidget {
             ),
           ],
         ),
+      if (ref.watch(accountIdentityProvider).asData?.value case final account?)
+        if (ref.watch(contributionGatewayProvider)?.userId == account.id)
+          ProfileHomeArea(key: ValueKey(account.id), owner: account.id),
       Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -152,16 +156,9 @@ class UserProfileScreen extends ConsumerWidget {
       WorkspaceCard(
         title: 'Support local heritage',
         description:
-            'Explore the admin request form. Only Super Admin can approve access and assign permissions.',
+            'Only Super Admin can approve admin access and assign geographic scope and permissions.',
         tinted: true,
         children: [
-          WorkspaceButton(
-            'Request to Become Admin',
-            icon: 'shield',
-            onPressed: () => context.push('/request-admin'),
-          ),
-          const SizedBox(height: 8),
-          const WorkspaceCopy('Prototype preview — requests are not sent.'),
           for (final (label, description, path) in [
             (
               ref.watch(contributionGatewayProvider) == null

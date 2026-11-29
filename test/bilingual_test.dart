@@ -290,19 +290,19 @@ void main() {
       (tester) async {
         await open(
           tester,
-          '/image-credits',
+          '/places/irabati-panthashala',
           language: 'bn',
           launcher: (_) async {
             if (throws) throw UnsupportedError('No browser');
             return false;
           },
         );
+        await tester.ensureVisible(find.byTooltip('ছবির কৃতজ্ঞতা').first);
+        await tester.tap(find.byTooltip('ছবির কৃতজ্ঞতা').first);
+        await tester.pumpAndSettle();
         final source = find
             .text(
-              translated(
-                'Open original source ↗',
-                lookupAppLocalizations(const Locale('bn')),
-              ),
+              translated('Source', lookupAppLocalizations(const Locale('bn'))),
             )
             .first;
         await tester.ensureVisible(source);
@@ -378,7 +378,6 @@ void main() {
     '/places',
     '/places/prithimpasha-zamindar-bari',
     '/add',
-    '/image-credits',
   ]) {
     for (final scale in [1.0, 1.3, 2.0]) {
       testWidgets('Bangla $route at 320px/${scale}x wraps without exceptions', (

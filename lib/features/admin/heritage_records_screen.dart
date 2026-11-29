@@ -9,9 +9,11 @@ import '../shared/reference_icon.dart';
 import 'admin_widgets.dart';
 import 'records_widgets.dart';
 import 'connected_record_widgets.dart';
+import 'admin_routes.dart';
 
 class HeritageRecordsScreen extends ConsumerStatefulWidget {
-  const HeritageRecordsScreen({super.key});
+  const HeritageRecordsScreen({this.embedded = false, super.key});
+  final bool embedded;
   @override
   ConsumerState<HeritageRecordsScreen> createState() =>
       _HeritageRecordsScreenState();
@@ -55,13 +57,15 @@ class _HeritageRecordsScreenState extends ConsumerState<HeritageRecordsScreen> {
         ),
       );
       return AdminScaffold(
+        embedded: widget.embedded,
         footer: const RecordsFooter(),
         footerNotice: const RecordsFooterNotice(),
         active: 'Heritage Records',
         scrollController: _scroll,
         onDeferred: (label) => _notice(adminDeferredMessage(label)),
         children: [
-          if (ref.watch(contributionGatewayProvider) != null)
+          if (!widget.embedded &&
+              ref.watch(contributionGatewayProvider) != null)
             const RecordSourceNavigation(account: false),
           if (_feedback.isNotEmpty) AdminFeedback(_feedback),
           const RecordTitlePanel(
@@ -371,7 +375,7 @@ class _HeritageRecordsScreenState extends ConsumerState<HeritageRecordsScreen> {
               ? _notice(
                   '${record.fields[RecordField.title]} detail will be available in a later build step. No record was changed.',
                 )
-              : context.push(record.href!),
+              : context.go(recordWorkspacePath(record.id, demo: true)),
         ),
       ),
       Semantics(
@@ -385,7 +389,9 @@ class _HeritageRecordsScreenState extends ConsumerState<HeritageRecordsScreen> {
           key: ValueKey('record-edit-${record.id}'),
           icon: 'edit',
           primary: true,
-          onPressed: () => context.push(record.editRoute),
+          onPressed: () => context.go(
+            recordWorkspacePath(record.id, demo: true, editing: true),
+          ),
         ),
       ),
     ];

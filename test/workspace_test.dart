@@ -202,51 +202,6 @@ void main() {
       isEmpty,
     );
   });
-  test(
-    'admin request accepts only the selected pilot district and upazila',
-    () {
-      expect(
-        validateAdminPreview(
-          name: 'Demo',
-          email: 'demo@example.com',
-          district: 'Sylhet',
-          upazila: 'Kulaura',
-          acknowledged: true,
-        ),
-        contains('upazila'),
-      );
-      expect(
-        validateAdminPreview(
-          name: 'Demo',
-          email: 'demo@example.com',
-          district: 'Moulvibazar',
-          upazila: 'Kulaura',
-          acknowledged: false,
-        ),
-        contains('acknowledgement'),
-      );
-      expect(
-        validateAdminPreview(
-          name: 'Demo',
-          email: 'demo@example.com',
-          district: 'Moulvibazar',
-          upazila: 'Kulaura',
-          acknowledged: true,
-        ),
-        isEmpty,
-      );
-      expect(
-        validateAdminPreview(
-          name: '',
-          email: 'bad',
-          district: 'unknown',
-          upazila: '',
-          acknowledged: false,
-        ),
-        hasLength(4),
-      );
-    },
-  );
   test('notifying draft store refreshes only successful writes', () async {
     final inner = _DraftStore();
     var changes = 0;
@@ -435,11 +390,9 @@ void main() {
       expect(store.saves, 0);
       appRouter.go('/profile');
       await tester.pumpAndSettle();
-      await tap(tester, find.text('Request to Become Admin'));
-      expect(
-        appRouter.routeInformationProvider.value.uri.path,
-        '/request-admin',
-      );
+      appRouter.go('/request-admin');
+      await tester.pumpAndSettle();
+      expect(appRouter.routeInformationProvider.value.uri.path, '/profile');
       expect(find.text('Experience & Motivation'), findsNothing);
     },
   );
@@ -504,60 +457,14 @@ void main() {
     },
   );
   testWidgets(
-    'admin request validation, dependent scope, acknowledgement and local read-only preview',
+    'retired admin request falls back without reading or saving drafts',
     (tester) async {
       final store = _DraftStore();
       await open(tester, '/request-admin', drafts: store);
-      await tap(tester, find.byKey(const Key('request-submit')));
-      expect(find.text('Please enter your full name.'), findsOneWidget);
-      await tester.enterText(
-        find.byKey(const Key('request-name')),
-        'Literal applicant বাংলা',
-      );
-      await tester.enterText(
-        find.byKey(const Key('request-email')),
-        'demo@example.com',
-      );
-      await tap(tester, find.byKey(const Key('workspace-tab-1')));
-      await tap(
-        tester,
-        find.byKey(const ValueKey('request-upazila-Moulvibazar')),
-      );
-      await tester.tap(find.text('Kulaura').last);
-      await tester.pumpAndSettle();
-      await tap(tester, find.byKey(const Key('request-acknowledgement')));
-      await language(tester, 'bn');
-      expect(
-        tester
-            .widget<TextField>(find.byKey(const Key('request-name')))
-            .controller!
-            .text,
-        'Literal applicant বাংলা',
-      );
-      await language(tester, 'en');
-      await tap(tester, find.byKey(const Key('request-submit')));
-      expect(find.text('Request not submitted'), findsOneWidget);
-      expect(find.text('Literal applicant বাংলা'), findsOneWidget);
-      expect(find.text('Experience & Motivation'), findsNothing);
+      expect(appRouter.routeInformationProvider.value.uri.path, '/profile');
+      expect(find.byKey(const Key('request-submit')), findsNothing);
       expect(store.reads, 0);
       expect(store.saves, 0);
-      await tap(tester, find.byKey(const Key('edit-request')));
-      expect(
-        tester
-            .widget<TextField>(find.byKey(const Key('request-name')))
-            .controller!
-            .text,
-        'Literal applicant বাংলা',
-      );
-      await tap(tester, find.byKey(const Key('workspace-tab-0')));
-      expect(
-        tester
-            .widget<DropdownButtonFormField<String>>(
-              find.byKey(const ValueKey('request-upazila-Sylhet')),
-            )
-            .initialValue,
-        isNull,
-      );
     },
   );
 
@@ -567,7 +474,6 @@ void main() {
     '/submission-status',
     '/profile',
     '/auth',
-    '/request-admin',
   ];
   for (final route in routes) {
     testWidgets('$route opening choice preserves direct URL and query', (
@@ -658,7 +564,7 @@ void main() {
       );
     },
   );
-  for (final route in ['/auth', '/request-admin']) {
+  for (final route in ['/auth']) {
     for (final code in ['en', 'bn']) {
       testWidgets('$route $code 200 percent keyboard-aware preview', (
         tester,

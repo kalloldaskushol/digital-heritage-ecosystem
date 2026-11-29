@@ -10915,6 +10915,468 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Review, record maintenance and live totals use server-assigned permissions. Other Super Admin tools remain previews.'**
   String get me9004207afcf;
+
+  /// No description provided for @homeUpazila.
+  ///
+  /// In en, this message translates to:
+  /// **'Home Upazila'**
+  String get homeUpazila;
+
+  /// No description provided for @homeAreaRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Please select your home Upazila.'**
+  String get homeAreaRequired;
+
+  /// No description provided for @homeLocationsLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading pilot locations…'**
+  String get homeLocationsLoading;
+
+  /// No description provided for @homeLocationsError.
+  ///
+  /// In en, this message translates to:
+  /// **'Pilot locations could not be loaded. Check your connection and retry.'**
+  String get homeLocationsError;
+
+  /// No description provided for @homeLocationsRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry locations'**
+  String get homeLocationsRetry;
+
+  /// No description provided for @homeAreaUnset.
+  ///
+  /// In en, this message translates to:
+  /// **'Area not set'**
+  String get homeAreaUnset;
+
+  /// No description provided for @homeAreaLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading your home area…'**
+  String get homeAreaLoading;
+
+  /// No description provided for @homeAreaReadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Your home area could not be loaded. No profile data was changed.'**
+  String get homeAreaReadError;
+
+  /// No description provided for @homeAreaRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Reload home area'**
+  String get homeAreaRetry;
+
+  /// No description provided for @homeAreaOnlyProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Your home area updates your profile only. It does not change Admin areas or permissions.'**
+  String get homeAreaOnlyProfile;
+
+  /// No description provided for @homeAreaDisabled.
+  ///
+  /// In en, this message translates to:
+  /// **'This saved area is no longer available for new selections. You can choose another enabled pilot area.'**
+  String get homeAreaDisabled;
+
+  /// No description provided for @homeAreaChoose.
+  ///
+  /// In en, this message translates to:
+  /// **'Set or change home area'**
+  String get homeAreaChoose;
+
+  /// No description provided for @homeAreaSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save home area'**
+  String get homeAreaSave;
+
+  /// No description provided for @homeAreaSaving.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving home area…'**
+  String get homeAreaSaving;
+
+  /// No description provided for @homeAreaSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Home area saved.'**
+  String get homeAreaSaved;
+
+  /// No description provided for @homeAreaSaveError.
+  ///
+  /// In en, this message translates to:
+  /// **'The change could not be confirmed. Retry saving, or reopen Profile to check the saved area.'**
+  String get homeAreaSaveError;
+
+  /// No description provided for @homeAreaCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel area change'**
+  String get homeAreaCancel;
+
+  /// No description provided for @photoAttribution.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo attribution'**
+  String get photoAttribution;
+
+  /// No description provided for @photoRightsPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Prototype media—rights review pending'**
+  String get photoRightsPending;
+
+  /// No description provided for @photoModifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Resizing and cropping notes'**
+  String get photoModifications;
+
+  /// No description provided for @adminDashboardQueue.
+  ///
+  /// In en, this message translates to:
+  /// **'Dashboard & Review Queue'**
+  String get adminDashboardQueue;
+
+  /// No description provided for @sampleRevisionUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Sample revision history is not connected.'**
+  String get sampleRevisionUnavailable;
+
+  /// No description provided for @superPeople.
+  ///
+  /// In en, this message translates to:
+  /// **'People & Admin Access'**
+  String get superPeople;
+
+  /// No description provided for @superServerAccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Super Admin access is checked by the server.'**
+  String get superServerAccess;
+
+  /// No description provided for @superIndependent.
+  ///
+  /// In en, this message translates to:
+  /// **'Home areas and Admin assignments are independent.'**
+  String get superIndependent;
+
+  /// No description provided for @superConnect.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect the shared backend to load this workspace. No live totals are available.'**
+  String get superConnect;
+
+  /// No description provided for @superAuditNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Access changes require a reason and explicit confirmation. Every saved change is audited.'**
+  String get superAuditNotice;
+
+  /// No description provided for @superNoChanges.
+  ///
+  /// In en, this message translates to:
+  /// **'No account access has been changed.'**
+  String get superNoChanges;
+
+  /// No description provided for @superChecking.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking Super Admin access…'**
+  String get superChecking;
+
+  /// No description provided for @superSignIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to open the Super Admin workspace.'**
+  String get superSignIn;
+
+  /// No description provided for @superRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Verified, active Super Admin access is required.'**
+  String get superRequired;
+
+  /// No description provided for @superInputs.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose an area, permissions and a reason before confirming.'**
+  String get superInputs;
+
+  /// No description provided for @superConflict.
+  ///
+  /// In en, this message translates to:
+  /// **'Access changed elsewhere. Reload the person and review your choices again. Your proposed choices are retained.'**
+  String get superConflict;
+
+  /// No description provided for @superUnsupportedChange.
+  ///
+  /// In en, this message translates to:
+  /// **'This assignment cannot be changed here. Reload the person and check the existing permissions.'**
+  String get superUnsupportedChange;
+
+  /// No description provided for @superPersonUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'This person is unavailable or is not eligible for this directory.'**
+  String get superPersonUnavailable;
+
+  /// No description provided for @superUncertain.
+  ///
+  /// In en, this message translates to:
+  /// **'The access-change result is uncertain. Retry the same change before editing or leaving this person.'**
+  String get superUncertain;
+
+  /// No description provided for @superUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Super Admin data could not be confirmed. Try again. No zero has been assumed.'**
+  String get superUnavailable;
+
+  /// No description provided for @superScopeTotals.
+  ///
+  /// In en, this message translates to:
+  /// **'Pilot area totals'**
+  String get superScopeTotals;
+
+  /// No description provided for @superScopeExplanation.
+  ///
+  /// In en, this message translates to:
+  /// **'Registered records include unpublished candidates. Pending totals include all submitted and under-review contributions, including your own. Self-review remains forbidden in the Review Queue.'**
+  String get superScopeExplanation;
+
+  /// No description provided for @superChooseScope.
+  ///
+  /// In en, this message translates to:
+  /// **'Select a district or Upazila to load totals.'**
+  String get superChooseScope;
+
+  /// No description provided for @superLoadingTotals.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading area totals…'**
+  String get superLoadingTotals;
+
+  /// No description provided for @superChartTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Registered heritage records and pending submissions'**
+  String get superChartTitle;
+
+  /// No description provided for @superExactTotals.
+  ///
+  /// In en, this message translates to:
+  /// **'Exact totals for the selected area'**
+  String get superExactTotals;
+
+  /// No description provided for @superSearchLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Search by name or email'**
+  String get superSearchLabel;
+
+  /// No description provided for @superHomeFilter.
+  ///
+  /// In en, this message translates to:
+  /// **'Home-area filter'**
+  String get superHomeFilter;
+
+  /// No description provided for @superAllHomes.
+  ///
+  /// In en, this message translates to:
+  /// **'All home areas'**
+  String get superAllHomes;
+
+  /// No description provided for @superChooseHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose home Upazila'**
+  String get superChooseHome;
+
+  /// No description provided for @superSearchPeople.
+  ///
+  /// In en, this message translates to:
+  /// **'Search people'**
+  String get superSearchPeople;
+
+  /// No description provided for @superFilterHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a home Upazila to apply this filter.'**
+  String get superFilterHome;
+
+  /// No description provided for @superLoadingPeople.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading registered people…'**
+  String get superLoadingPeople;
+
+  /// No description provided for @superNoPeople.
+  ///
+  /// In en, this message translates to:
+  /// **'No registered people match these filters.'**
+  String get superNoPeople;
+
+  /// No description provided for @superAssignedAreas.
+  ///
+  /// In en, this message translates to:
+  /// **'Assigned Admin areas'**
+  String get superAssignedAreas;
+
+  /// No description provided for @superNoAreas.
+  ///
+  /// In en, this message translates to:
+  /// **'No Admin areas assigned'**
+  String get superNoAreas;
+
+  /// No description provided for @superSelectPerson.
+  ///
+  /// In en, this message translates to:
+  /// **'Select person'**
+  String get superSelectPerson;
+
+  /// No description provided for @superBackPeople.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to People'**
+  String get superBackPeople;
+
+  /// No description provided for @superLoadingPerson.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading selected person…'**
+  String get superLoadingPerson;
+
+  /// No description provided for @superConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm Admin access change'**
+  String get superConfirmTitle;
+
+  /// No description provided for @superAssignedArea.
+  ///
+  /// In en, this message translates to:
+  /// **'Assigned Admin area'**
+  String get superAssignedArea;
+
+  /// No description provided for @superReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason'**
+  String get superReason;
+
+  /// No description provided for @superHomeUnchanged.
+  ///
+  /// In en, this message translates to:
+  /// **'Home area will not change. This changes Admin access and creates an audit entry.'**
+  String get superHomeUnchanged;
+
+  /// No description provided for @superConfirmAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm access change'**
+  String get superConfirmAction;
+
+  /// No description provided for @superSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Admin access change saved and audited.'**
+  String get superSaved;
+
+  /// No description provided for @superIneligible.
+  ///
+  /// In en, this message translates to:
+  /// **'This account is not eligible for Admin assignment.'**
+  String get superIneligible;
+
+  /// No description provided for @superEditAssignment.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit this assignment'**
+  String get superEditAssignment;
+
+  /// No description provided for @superChooseAccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose Admin access explicitly'**
+  String get superChooseAccess;
+
+  /// No description provided for @superExplicitHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose an assignment area and permissions. A home Upazila never grants Admin access.'**
+  String get superExplicitHelp;
+
+  /// No description provided for @superChooseAssignment.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose an assignment area.'**
+  String get superChooseAssignment;
+
+  /// No description provided for @superChoosePermission.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose at least one permission.'**
+  String get superChoosePermission;
+
+  /// No description provided for @superAssignmentStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Assignment status'**
+  String get superAssignmentStatus;
+
+  /// No description provided for @superUnsupported.
+  ///
+  /// In en, this message translates to:
+  /// **'This assignment has unsupported existing permissions. They will not be silently removed.'**
+  String get superUnsupported;
+
+  /// No description provided for @superReloadPerson.
+  ///
+  /// In en, this message translates to:
+  /// **'Reload person'**
+  String get superReloadPerson;
+
+  /// No description provided for @superReviewAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Review access change'**
+  String get superReviewAction;
+
+  /// No description provided for @superRetrySame.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry same access change'**
+  String get superRetrySame;
+
+  /// No description provided for @superReviewPermission.
+  ///
+  /// In en, this message translates to:
+  /// **'Review submissions'**
+  String get superReviewPermission;
+
+  /// No description provided for @superMaintainPermission.
+  ///
+  /// In en, this message translates to:
+  /// **'Maintain heritage records'**
+  String get superMaintainPermission;
+
+  /// No description provided for @superCitizenRole.
+  ///
+  /// In en, this message translates to:
+  /// **'Citizen'**
+  String get superCitizenRole;
+
+  /// No description provided for @superAdminRole.
+  ///
+  /// In en, this message translates to:
+  /// **'Admin'**
+  String get superAdminRole;
 }
 
 class _AppLocalizationsDelegate

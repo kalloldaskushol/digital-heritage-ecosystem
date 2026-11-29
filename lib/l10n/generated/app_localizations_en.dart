@@ -6025,4 +6025,258 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get me9004207afcf =>
       'Review, record maintenance and live totals use server-assigned permissions. Other Super Admin tools remain previews.';
+
+  @override
+  String get homeUpazila => 'Home Upazila';
+
+  @override
+  String get homeAreaRequired => 'Please select your home Upazila.';
+
+  @override
+  String get homeLocationsLoading => 'Loading pilot locations…';
+
+  @override
+  String get homeLocationsError =>
+      'Pilot locations could not be loaded. Check your connection and retry.';
+
+  @override
+  String get homeLocationsRetry => 'Retry locations';
+
+  @override
+  String get homeAreaUnset => 'Area not set';
+
+  @override
+  String get homeAreaLoading => 'Loading your home area…';
+
+  @override
+  String get homeAreaReadError =>
+      'Your home area could not be loaded. No profile data was changed.';
+
+  @override
+  String get homeAreaRetry => 'Reload home area';
+
+  @override
+  String get homeAreaOnlyProfile =>
+      'Your home area updates your profile only. It does not change Admin areas or permissions.';
+
+  @override
+  String get homeAreaDisabled =>
+      'This saved area is no longer available for new selections. You can choose another enabled pilot area.';
+
+  @override
+  String get homeAreaChoose => 'Set or change home area';
+
+  @override
+  String get homeAreaSave => 'Save home area';
+
+  @override
+  String get homeAreaSaving => 'Saving home area…';
+
+  @override
+  String get homeAreaSaved => 'Home area saved.';
+
+  @override
+  String get homeAreaSaveError =>
+      'The change could not be confirmed. Retry saving, or reopen Profile to check the saved area.';
+
+  @override
+  String get homeAreaCancel => 'Cancel area change';
+
+  @override
+  String get photoAttribution => 'Photo attribution';
+
+  @override
+  String get photoRightsPending => 'Prototype media—rights review pending';
+
+  @override
+  String get photoModifications => 'Resizing and cropping notes';
+
+  @override
+  String get adminDashboardQueue => 'Dashboard & Review Queue';
+
+  @override
+  String get sampleRevisionUnavailable =>
+      'Sample revision history is not connected.';
+
+  @override
+  String get superPeople => 'People & Admin Access';
+
+  @override
+  String get superServerAccess =>
+      'Super Admin access is checked by the server.';
+
+  @override
+  String get superIndependent =>
+      'Home areas and Admin assignments are independent.';
+
+  @override
+  String get superConnect =>
+      'Connect the shared backend to load this workspace. No live totals are available.';
+
+  @override
+  String get superAuditNotice =>
+      'Access changes require a reason and explicit confirmation. Every saved change is audited.';
+
+  @override
+  String get superNoChanges => 'No account access has been changed.';
+
+  @override
+  String get superChecking => 'Checking Super Admin access…';
+
+  @override
+  String get superSignIn => 'Sign in to open the Super Admin workspace.';
+
+  @override
+  String get superRequired =>
+      'Verified, active Super Admin access is required.';
+
+  @override
+  String get superInputs =>
+      'Choose an area, permissions and a reason before confirming.';
+
+  @override
+  String get superConflict =>
+      'Access changed elsewhere. Reload the person and review your choices again. Your proposed choices are retained.';
+
+  @override
+  String get superUnsupportedChange =>
+      'This assignment cannot be changed here. Reload the person and check the existing permissions.';
+
+  @override
+  String get superPersonUnavailable =>
+      'This person is unavailable or is not eligible for this directory.';
+
+  @override
+  String get superUncertain =>
+      'The access-change result is uncertain. Retry the same change before editing or leaving this person.';
+
+  @override
+  String get superUnavailable =>
+      'Super Admin data could not be confirmed. Try again. No zero has been assumed.';
+
+  @override
+  String get superScopeTotals => 'Pilot area totals';
+
+  @override
+  String get superScopeExplanation =>
+      'Registered records include unpublished candidates. Pending totals include all submitted and under-review contributions, including your own. Self-review remains forbidden in the Review Queue.';
+
+  @override
+  String get superChooseScope => 'Select a district or Upazila to load totals.';
+
+  @override
+  String get superLoadingTotals => 'Loading area totals…';
+
+  @override
+  String get superChartTitle =>
+      'Registered heritage records and pending submissions';
+
+  @override
+  String get superExactTotals => 'Exact totals for the selected area';
+
+  @override
+  String get superSearchLabel => 'Search by name or email';
+
+  @override
+  String get superHomeFilter => 'Home-area filter';
+
+  @override
+  String get superAllHomes => 'All home areas';
+
+  @override
+  String get superChooseHome => 'Choose home Upazila';
+
+  @override
+  String get superSearchPeople => 'Search people';
+
+  @override
+  String get superFilterHome => 'Choose a home Upazila to apply this filter.';
+
+  @override
+  String get superLoadingPeople => 'Loading registered people…';
+
+  @override
+  String get superNoPeople => 'No registered people match these filters.';
+
+  @override
+  String get superAssignedAreas => 'Assigned Admin areas';
+
+  @override
+  String get superNoAreas => 'No Admin areas assigned';
+
+  @override
+  String get superSelectPerson => 'Select person';
+
+  @override
+  String get superBackPeople => 'Back to People';
+
+  @override
+  String get superLoadingPerson => 'Loading selected person…';
+
+  @override
+  String get superConfirmTitle => 'Confirm Admin access change';
+
+  @override
+  String get superAssignedArea => 'Assigned Admin area';
+
+  @override
+  String get superReason => 'Reason';
+
+  @override
+  String get superHomeUnchanged =>
+      'Home area will not change. This changes Admin access and creates an audit entry.';
+
+  @override
+  String get superConfirmAction => 'Confirm access change';
+
+  @override
+  String get superSaved => 'Admin access change saved and audited.';
+
+  @override
+  String get superIneligible =>
+      'This account is not eligible for Admin assignment.';
+
+  @override
+  String get superEditAssignment => 'Edit this assignment';
+
+  @override
+  String get superChooseAccess => 'Choose Admin access explicitly';
+
+  @override
+  String get superExplicitHelp =>
+      'Choose an assignment area and permissions. A home Upazila never grants Admin access.';
+
+  @override
+  String get superChooseAssignment => 'Choose an assignment area.';
+
+  @override
+  String get superChoosePermission => 'Choose at least one permission.';
+
+  @override
+  String get superAssignmentStatus => 'Assignment status';
+
+  @override
+  String get superUnsupported =>
+      'This assignment has unsupported existing permissions. They will not be silently removed.';
+
+  @override
+  String get superReloadPerson => 'Reload person';
+
+  @override
+  String get superReviewAction => 'Review access change';
+
+  @override
+  String get superRetrySame => 'Retry same access change';
+
+  @override
+  String get superReviewPermission => 'Review submissions';
+
+  @override
+  String get superMaintainPermission => 'Maintain heritage records';
+
+  @override
+  String get superCitizenRole => 'Citizen';
+
+  @override
+  String get superAdminRole => 'Admin';
 }

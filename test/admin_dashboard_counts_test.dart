@@ -104,8 +104,10 @@ void main() {
     expect(find.text('Pending submissions'), findsOneWidget);
     totals(tester, '7', '12');
     expect(gateway.countRequests, 1);
-    expect(gateway.calls.where((c) => c.$1 == 'list_review_queue'), isEmpty);
-    await click(tester, 'Open Review Queue');
+    expect(
+      gateway.calls.where((c) => c.$1 == 'list_review_queue'),
+      hasLength(1),
+    );
     expect(
       gateway.calls.lastWhere((c) => c.$1 == 'list_review_queue').$2['p_limit'],
       10,
@@ -204,19 +206,17 @@ void main() {
     (tester) async {
       await open(tester);
       totals(tester, '7', '12');
-      await click(tester, 'Open Review Queue');
       appRouter.push('/admin/review-queue/$submissionId');
       await tester.pumpAndSettle();
       await click(tester, 'Begin Review');
       await click(tester, 'Confirm Review Decision');
       expect(gateway.state, 'UNDER_REVIEW');
-      appRouter.pop();
-      await tester.pumpAndSettle();
       await tester.binding.handlePopRoute();
       await tester.pumpAndSettle();
       totals(tester, '7', '12');
       expect(gateway.countRequests, 2);
-      await click(tester, 'Open Review Queue');
+      expect(find.text('Citizen literal title'), findsOneWidget);
+      expect(find.text('Under Review'), findsOneWidget);
       appRouter.push('/admin/review-queue/$submissionId');
       await tester.pumpAndSettle();
       await click(tester, 'Approve Contribution');
@@ -224,15 +224,18 @@ void main() {
       expect(gateway.state, 'APPROVED');
       appRouter.pop();
       await tester.pumpAndSettle();
-      appRouter.pop();
-      await tester.pumpAndSettle();
       totals(tester, '8', '11');
       expect(gateway.countRequests, 3);
+      expect(find.text('Citizen literal title'), findsNothing);
+      expect(
+        gateway.calls.where((c) => c.$1 == 'list_review_queue'),
+        hasLength(3),
+      );
     },
   );
   testWidgets('replacing routes refetches on dashboard return', (tester) async {
     await open(tester);
-    appRouter.go('/admin/review-queue');
+    appRouter.go('/profile');
     await tester.pumpAndSettle();
     gateway.pending = 11;
     appRouter.go('/admin');

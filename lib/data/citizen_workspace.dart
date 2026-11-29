@@ -106,28 +106,3 @@ Map<String, String> validateAccountPreview({
       'confirmation': 'Passwords do not match.',
   };
 }
-
-const pilotRequestUpazilas = <String, List<String>>{
-  'Sylhet': ['Sylhet Sadar', 'Jaintiapur'],
-  'Moulvibazar': ['Kulaura'],
-};
-const adminAcknowledgement =
-    'I understand that only Super Admin can approve access and assign my scope and permissions.';
-Map<String, String> validateAdminPreview({
-  required String name,
-  required String email,
-  required String district,
-  required String upazila,
-  required bool acknowledged,
-}) => {
-  if (name.trim().isEmpty) 'name': 'Please enter your full name.',
-  if (email.trim().isEmpty)
-    'email': 'Please enter an email address.'
-  else if (!validPreviewEmail(email))
-    'email': 'Please enter a valid email address.',
-  if (!(pilotRequestUpazilas[district]?.contains(upazila) ?? false))
-    'upazila': 'Please select a pilot upazila.',
-  if (!acknowledged)
-    'acknowledgement':
-        'Please acknowledge the Super Admin approval and permissions requirement.',
-};

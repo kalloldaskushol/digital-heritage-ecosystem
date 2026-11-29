@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../shared/app_chrome.dart' show PhotoAttributionOverlay;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/heritage_theme.dart';
 import '../../data/admin_media.dart';
@@ -134,11 +135,14 @@ class MediaPhotograph extends StatelessWidget {
     width: double.infinity,
     child: Padding(
       padding: EdgeInsets.all(padding),
-      child: Image.asset(
-        image.assetPath,
-        fit: BoxFit.contain,
-        semanticLabel: localize(context, image.alt),
-        key: Key('media-image-${image.id}'),
+      child: PhotoAttributionOverlay(
+        image: image,
+        child: Image.asset(
+          image.assetPath,
+          fit: BoxFit.contain,
+          semanticLabel: localize(context, image.alt),
+          key: Key('media-image-${image.id}'),
+        ),
       ),
     ),
   );

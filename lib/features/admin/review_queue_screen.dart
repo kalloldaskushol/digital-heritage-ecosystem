@@ -8,8 +8,13 @@ import '../shared/reference_icon.dart';
 import 'admin_widgets.dart';
 
 class ReviewQueueScreen extends StatefulWidget {
-  const ReviewQueueScreen({this.samplePreview = false, super.key});
+  const ReviewQueueScreen({
+    this.samplePreview = false,
+    this.embedded = false,
+    super.key,
+  });
   final bool samplePreview;
+  final bool embedded;
   @override
   State<ReviewQueueScreen> createState() => _ReviewQueueScreenState();
 }
@@ -46,24 +51,27 @@ class _ReviewQueueScreenState extends State<ReviewQueueScreen> {
           ),
         );
         return AdminScaffold(
+          embedded: widget.embedded,
           active: 'Review Queue',
           onDeferred: (label) =>
               setState(() => _feedback = adminDeferredMessage(label)),
           children: [
-            const Wrap(
-              spacing: 8,
-              runSpacing: 8,
-              children: [
-                AdminBadge('Sylhet Pilot · Prototype workspace'),
-                AdminBadge('No scope assigned'),
-              ],
-            ),
-            const AdminHero(
-              title: 'Review Queue',
-              bangla: 'পর্যালোচনা তালিকা',
-              description:
-                  'Review contributions before they become heritage records.',
-            ),
+            if (!widget.embedded)
+              const Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: [
+                  AdminBadge('Sylhet Pilot · Prototype workspace'),
+                  AdminBadge('No scope assigned'),
+                ],
+              ),
+            if (!widget.embedded)
+              const AdminHero(
+                title: 'Review Queue',
+                bangla: 'পর্যালোচনা তালিকা',
+                description:
+                    'Review contributions before they become heritage records.',
+              ),
             AdminNotice(
               widget.samplePreview
                   ? 'Sample contributions — preview only'

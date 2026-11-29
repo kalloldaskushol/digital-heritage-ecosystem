@@ -35,7 +35,12 @@ class ReviewTestAccounts implements AccountRepository {
   }
 
   @override
-  Future<void> register(String name, String email, String password) async {}
+  Future<void> register(
+    String name,
+    String email,
+    String password, {
+    String? homeUpazilaId,
+  }) async {}
 }
 
 /// API contract fixture only. Real authorization is tested separately using the

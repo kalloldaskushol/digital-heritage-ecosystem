@@ -16,10 +16,8 @@ const adminBlue = Color(0xFFEEF2FF),
 String adminDeferredMessage(String label) =>
     '$label will be available in a later build step. No administrative changes were made.';
 const adminItems = <(String, String, String?)>[
-  ('Dashboard', 'dashboard', '/admin'),
-  ('Review Queue', 'check', '/admin/review-queue'),
+  ('Dashboard & Review Queue', 'dashboard', '/admin'),
   ('Heritage Records', 'building', '/admin/heritage-records'),
-  ('Media Library', 'gallery', '/admin/media-library'),
 ];
 
 class AdminCatalogGate extends ConsumerWidget {
@@ -73,6 +71,7 @@ class AdminScaffold extends StatefulWidget {
     this.topPadding,
     this.connected = false,
     this.connectedLabel = 'Account review',
+    this.embedded = false,
     super.key,
   });
   final String active;
@@ -83,12 +82,17 @@ class AdminScaffold extends StatefulWidget {
   final Widget? footer, footerNotice;
   final double? contentWidth, sectionGap, horizontalPadding, topPadding;
   final bool connected;
+  final bool embedded;
   final String connectedLabel;
   @override
   State<AdminScaffold> createState() => _AdminScaffoldState();
 }
 
 class _AdminScaffoldState extends State<AdminScaffold> {
+  String get _activeLabel =>
+      const ['Dashboard', 'Review Queue'].contains(widget.active)
+      ? 'Dashboard & Review Queue'
+      : widget.active;
   bool _menu = false;
   final _toggle = FocusNode();
   @override
@@ -104,7 +108,22 @@ class _AdminScaffoldState extends State<AdminScaffold> {
 
   @override
   Widget build(BuildContext context) {
+    if (widget.embedded) {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          for (final child in widget.children) ...[
+            child,
+            SizedBox(height: widget.sectionGap ?? 16),
+          ],
+          if (widget.bottomActions != null) widget.bottomActions!,
+        ],
+      );
+    }
     final desktop = MediaQuery.sizeOf(context).width >= 1024;
+    final compactForKeyboard =
+        widget.bottomActions != null &&
+        MediaQuery.viewInsetsOf(context).bottom > 0;
     final gutter = (desktop
         ? 28.0
         : MediaQuery.sizeOf(context).width >= 640
@@ -298,7 +317,7 @@ class _AdminScaffoldState extends State<AdminScaffold> {
                                     ),
                                 ],
                               ),
-                              if (!desktop) ...[
+                              if (!desktop && !compactForKeyboard) ...[
                                 const SizedBox(height: 4),
                                 Wrap(
                                   alignment: WrapAlignment.spaceBetween,
@@ -421,9 +440,11 @@ class _AdminScaffoldState extends State<AdminScaffold> {
         Padding(
           padding: const EdgeInsets.only(bottom: 4),
           child: Semantics(
-            selected: widget.active == label,
+            selected: _activeLabel == label,
             child: TextButton(
-              key: Key('admin-nav-${label.toLowerCase().replaceAll(' ', '-')}'),
+              key: Key(
+                'admin-nav-${label.toLowerCase().replaceAll(' & ', '-').replaceAll(' ', '-')}',
+              ),
               onPressed: () {
                 if (mobile) _close();
                 if (route != null) {
@@ -439,10 +460,10 @@ class _AdminScaffoldState extends State<AdminScaffold> {
                   horizontal: 12,
                   vertical: 8,
                 ),
-                backgroundColor: widget.active == label
+                backgroundColor: _activeLabel == label
                     ? context.heritage.heritage
                     : Colors.transparent,
-                foregroundColor: widget.active == label
+                foregroundColor: _activeLabel == label
                     ? Colors.white
                     : const Color(0xFF414844),
                 shape: RoundedRectangleBorder(
@@ -457,9 +478,9 @@ class _AdminScaffoldState extends State<AdminScaffold> {
                     child: HeritageText(
                       label,
                       style: TextStyle(
-                        fontSize: widget.active == label ? 14 : 12,
+                        fontSize: _activeLabel == label ? 14 : 12,
                         height: 2,
-                        fontWeight: widget.active == label
+                        fontWeight: _activeLabel == label
                             ? FontWeight.w600
                             : FontWeight.w500,
                       ),

@@ -8,6 +8,101 @@ class CatalogPattern {
 }
 
 final catalogMessages = <String, String Function(AppLocalizations)>{
+  "People & Admin Access": (l) => l.superPeople,
+  "Super Admin access is checked by the server.": (l) => l.superServerAccess,
+  "Home areas and Admin assignments are independent.": (l) =>
+      l.superIndependent,
+  "Connect the shared backend to load this workspace. No live totals are available.":
+      (l) => l.superConnect,
+  "Access changes require a reason and explicit confirmation. Every saved change is audited.":
+      (l) => l.superAuditNotice,
+  "No account access has been changed.": (l) => l.superNoChanges,
+  "Checking Super Admin access…": (l) => l.superChecking,
+  "Sign in to open the Super Admin workspace.": (l) => l.superSignIn,
+  "Verified, active Super Admin access is required.": (l) => l.superRequired,
+  "Choose an area, permissions and a reason before confirming.": (l) =>
+      l.superInputs,
+  "Access changed elsewhere. Reload the person and review your choices again. Your proposed choices are retained.":
+      (l) => l.superConflict,
+  "This assignment cannot be changed here. Reload the person and check the existing permissions.":
+      (l) => l.superUnsupportedChange,
+  "This person is unavailable or is not eligible for this directory.": (l) =>
+      l.superPersonUnavailable,
+  "The access-change result is uncertain. Retry the same change before editing or leaving this person.":
+      (l) => l.superUncertain,
+  "Super Admin data could not be confirmed. Try again. No zero has been assumed.":
+      (l) => l.superUnavailable,
+  "Pilot area totals": (l) => l.superScopeTotals,
+  "Registered records include unpublished candidates. Pending totals include all submitted and under-review contributions, including your own. Self-review remains forbidden in the Review Queue.":
+      (l) => l.superScopeExplanation,
+  "Select a district or Upazila to load totals.": (l) => l.superChooseScope,
+  "Loading area totals…": (l) => l.superLoadingTotals,
+  "Registered heritage records and pending submissions": (l) =>
+      l.superChartTitle,
+  "Exact totals for the selected area": (l) => l.superExactTotals,
+  "Search by name or email": (l) => l.superSearchLabel,
+  "Home-area filter": (l) => l.superHomeFilter,
+  "All home areas": (l) => l.superAllHomes,
+  "Choose home Upazila": (l) => l.superChooseHome,
+  "Search people": (l) => l.superSearchPeople,
+  "Choose a home Upazila to apply this filter.": (l) => l.superFilterHome,
+  "Loading registered people…": (l) => l.superLoadingPeople,
+  "No registered people match these filters.": (l) => l.superNoPeople,
+  "Assigned Admin areas": (l) => l.superAssignedAreas,
+  "No Admin areas assigned": (l) => l.superNoAreas,
+  "Select person": (l) => l.superSelectPerson,
+  "Back to People": (l) => l.superBackPeople,
+  "Loading selected person…": (l) => l.superLoadingPerson,
+  "Confirm Admin access change": (l) => l.superConfirmTitle,
+  "Assigned Admin area": (l) => l.superAssignedArea,
+  "Reason": (l) => l.superReason,
+  "Home area will not change. This changes Admin access and creates an audit entry.":
+      (l) => l.superHomeUnchanged,
+  "Confirm access change": (l) => l.superConfirmAction,
+  "Admin access change saved and audited.": (l) => l.superSaved,
+  "This account is not eligible for Admin assignment.": (l) =>
+      l.superIneligible,
+  "Edit this assignment": (l) => l.superEditAssignment,
+  "Choose Admin access explicitly": (l) => l.superChooseAccess,
+  "Choose an assignment area and permissions. A home Upazila never grants Admin access.":
+      (l) => l.superExplicitHelp,
+  "Choose an assignment area.": (l) => l.superChooseAssignment,
+  "Choose at least one permission.": (l) => l.superChoosePermission,
+  "Assignment status": (l) => l.superAssignmentStatus,
+  "This assignment has unsupported existing permissions. They will not be silently removed.":
+      (l) => l.superUnsupported,
+  "Reload person": (l) => l.superReloadPerson,
+  "Review access change": (l) => l.superReviewAction,
+  "Retry same access change": (l) => l.superRetrySame,
+  "Review submissions": (l) => l.superReviewPermission,
+  "Dashboard & Review Queue": (l) => l.adminDashboardQueue,
+  "Sample revision history is not connected.": (l) =>
+      l.sampleRevisionUnavailable,
+  "Home Upazila": (l) => l.homeUpazila,
+  "Please select your home Upazila.": (l) => l.homeAreaRequired,
+  "Loading pilot locations…": (l) => l.homeLocationsLoading,
+  "Pilot locations could not be loaded. Check your connection and retry.":
+      (l) => l.homeLocationsError,
+  "Retry locations": (l) => l.homeLocationsRetry,
+  "Area not set": (l) => l.homeAreaUnset,
+  "Loading your home area…": (l) => l.homeAreaLoading,
+  "Your home area could not be loaded. No profile data was changed.": (l) =>
+      l.homeAreaReadError,
+  "Reload home area": (l) => l.homeAreaRetry,
+  "Your home area updates your profile only. It does not change Admin areas or permissions.":
+      (l) => l.homeAreaOnlyProfile,
+  "This saved area is no longer available for new selections. You can choose another enabled pilot area.":
+      (l) => l.homeAreaDisabled,
+  "Set or change home area": (l) => l.homeAreaChoose,
+  "Save home area": (l) => l.homeAreaSave,
+  "Saving home area…": (l) => l.homeAreaSaving,
+  "Home area saved.": (l) => l.homeAreaSaved,
+  "The change could not be confirmed. Retry saving, or reopen Profile to check the saved area.":
+      (l) => l.homeAreaSaveError,
+  "Cancel area change": (l) => l.homeAreaCancel,
+  "Photo attribution": (l) => l.photoAttribution,
+  "Prototype media—rights review pending": (l) => l.photoRightsPending,
+  "Resizing and cropping notes": (l) => l.photoModifications,
   "— Preview": (l) => l.mdf4d4e165438,
   "; this preview does not reclassify records.": (l) => l.mec2f42039547,
   "/ 3 added": (l) => l.mc62a137fff8b,
@@ -853,7 +948,7 @@ final catalogMessages = <String, String Function(AppLocalizations)>{
   "Location information has been considered.": (l) => l.m47fd842218ac,
   "Location information is consistent.": (l) => l.m27021c96307b,
   "Location not selected": (l) => l.md4ba78b386f4,
-  "Maintain heritage records": (l) => l.m2b14f3b5cfd5,
+  "Maintain heritage records": (l) => l.superMaintainPermission,
   "Maintain Heritage Records": (l) => l.ma8787c591408,
   "Manage Food, Places and Culture within assigned scope.": (l) =>
       l.m34fbfb323c33,
@@ -1173,7 +1268,6 @@ final catalogMessages = <String, String Function(AppLocalizations)>{
   "Prototype GPS location re-detected. No device location was collected.":
       (l) => l.m1d871785c6f6,
   "Prototype media rights notice": (l) => l.m50f38f26e59f,
-  "Prototype media—rights review pending": (l) => l.m451ecc771bea,
   "Prototype only": (l) => l.md7acc91d47c5,
   "Prototype preview": (l) => l.m43b28288c36f,
   "Prototype preview — authentication not connected.": (l) => l.md4655348f31a,

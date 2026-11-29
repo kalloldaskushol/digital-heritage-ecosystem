@@ -1,5 +1,4 @@
 import 'localized_test_support.dart';
-import 'dart:io';
 
 import 'package:digital_heritage_app/app.dart';
 import 'package:digital_heritage_app/data/heritage_repository.dart';
@@ -8,7 +7,6 @@ import 'package:digital_heritage_app/data/providers.dart';
 import 'package:digital_heritage_app/l10n/heritage_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences_platform_interface/in_memory_shared_preferences_async.dart';
 import 'package:shared_preferences_platform_interface/shared_preferences_async_platform_interface.dart';
@@ -16,6 +14,7 @@ import 'package:digital_heritage_app/data/bookmark_store.dart';
 import 'package:digital_heritage_app/data/draft_store.dart';
 import 'package:digital_heritage_app/data/admin_review.dart';
 import 'package:digital_heritage_app/data/admin_records.dart';
+import 'golden_test_support.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -24,26 +23,7 @@ void main() {
   late AdminRecordsCatalog goldenRecordsCatalog;
 
   setUpAll(() async {
-    for (final entry in <String, String>{
-      'PlusJakartaSans': 'assets/fonts/PlusJakartaSans.ttf',
-      'NotoSerif': 'assets/fonts/NotoSerif.ttf',
-      'NotoSerifBengali': 'assets/fonts/NotoSerifBengali.ttf',
-      'JetBrainsMono': 'assets/fonts/JetBrainsMono.ttf',
-    }.entries) {
-      final loader = FontLoader(entry.key)
-        ..addFont(rootBundle.load(entry.value));
-      await loader.load();
-    }
-    final flutterCache = File(
-      Platform.resolvedExecutable,
-    ).parent.parent.parent.parent;
-    final materialIconBytes = await File(
-      '${flutterCache.path}${Platform.pathSeparator}artifacts${Platform.pathSeparator}material_fonts${Platform.pathSeparator}MaterialIcons-Regular.otf',
-    ).readAsBytes();
-    final materialIcons = FontLoader(
-      'MaterialIcons',
-    )..addFont(Future<ByteData>.value(ByteData.sublistView(materialIconBytes)));
-    await materialIcons.load();
+    await loadGoldenFonts();
     goldenCatalog = await FixtureHeritageRepository().loadCatalog();
     goldenAdminCatalog = await FixtureAdminReviewRepository().load();
     goldenRecordsCatalog = await FixtureAdminRecordsRepository().load();
@@ -74,6 +54,8 @@ void main() {
     }
     tester.view.physicalSize = size;
     tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
     tester.platformDispatcher.textScaleFactorTestValue = textScale;
     addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
     appRouter.go(route);
@@ -91,26 +73,18 @@ void main() {
         child: const DigitalHeritageApp(),
       ),
     );
-    await tester.pump();
-    // Decode local photography before capture instead of blessing a loading frame.
-    await tester.runAsync(() async {
-      final context = tester.element(find.byType(Scaffold).first);
-      for (final image in goldenCatalog.images.values) {
-        await precacheImage(
-          AssetImage(image.assetPath),
-          context,
-          onError: (error, stack) => Error.throwWithStackTrace(error, stack!),
-        );
-      }
-    });
-    await tester.runAsync(
-      () => Future<void>.delayed(const Duration(milliseconds: 150)),
+    final container = ProviderScope.containerOf(
+      tester.element(find.byType(DigitalHeritageApp)),
     );
-    await tester.pump(const Duration(milliseconds: 500));
-    await tester.runAsync(
-      () => Future<void>.delayed(const Duration(milliseconds: 150)),
+    await settleGoldenScreen(
+      tester,
+      goldenCatalog,
+      ready: () async {
+        await container.read(catalogProvider.future);
+        await container.read(bookmarksProvider.notifier).ready;
+        await container.read(savedDraftProvider.future);
+      },
     );
-    await tester.pump(const Duration(seconds: 1));
     if (configure != null) await configure();
     if (scrollFraction != null) {
       final verticalScrollable = find
@@ -126,6 +100,8 @@ void main() {
       );
       await tester.pumpAndSettle();
     }
+    await settleGoldenScreen(tester, goldenCatalog);
+    expect(tester.takeException(), isNull);
     await expectLater(
       find.byType(MaterialApp),
       matchesGoldenFile('goldens/$filename.png'),
@@ -156,9 +132,36 @@ void main() {
     await capture(tester, '/add', 'add_mobile');
   });
 
-  testWidgets('mobile credits golden', (tester) async {
-    await capture(tester, '/image-credits', 'credits_mobile');
-  });
+  for (final code in ['en', 'bn']) {
+    for (final (legacy, fallback) in [
+      ('/image-credits', '/'),
+      ('/request-admin', '/profile'),
+    ]) {
+      testWidgets('retired $legacy $code redirects instead of a golden', (
+        tester,
+      ) async {
+        appRouter.go('$legacy?legacy=1');
+        await tester.pumpWidget(
+          ProviderScope(
+            overrides: [
+              if (code == 'en')
+                englishLocaleOverride
+              else
+                localeProvider.overrideWith(BanglaTestLocale.new),
+              catalogProvider.overrideWith((ref) => goldenCatalog),
+            ],
+            child: const DigitalHeritageApp(),
+          ),
+        );
+        await tester.pumpAndSettle();
+        await settleGoldenScreen(tester, goldenCatalog);
+        expect(appRouter.routeInformationProvider.value.uri.path, fallback);
+        expect(find.byKey(const Key('request-submit')), findsNothing);
+        expect(find.text('Image credits & media rights'), findsNothing);
+        expect(tester.takeException(), isNull);
+      });
+    }
+  }
 
   testWidgets('tablet Places golden', (tester) async {
     await capture(
@@ -206,7 +209,6 @@ void main() {
     ('places', '/places'),
     ('dossier', '/places/prithimpasha-zamindar-bari'),
     ('add', '/add'),
-    ('credits', '/image-credits'),
   ];
   for (final screen in longScreens) {
     for (final position in <(String, double?)>[
@@ -305,7 +307,6 @@ void main() {
     ('status', '/submission-status'),
     ('profile', '/profile'),
     ('auth', '/auth'),
-    ('request', '/request-admin'),
   ];
   for (final screen in partThreeScreens) {
     for (final language in ['en', 'bn']) {
@@ -667,15 +668,6 @@ void main() {
       );
     });
   }
-  testWidgets('Bangla tablet credits golden', (tester) async {
-    await capture(
-      tester,
-      '/image-credits',
-      'credits_bn_tablet',
-      language: 'bn',
-      size: const Size(820, 1180),
-    );
-  });
   testWidgets('Bangla wide phone Add golden', (tester) async {
     await capture(
       tester,

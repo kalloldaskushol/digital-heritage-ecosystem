@@ -1,0 +1,82 @@
+{
+  "homeUpazila": {
+    "bn": "নিজের উপজেলা",
+    "en": "Home Upazila"
+  },
+  "homeAreaRequired": {
+    "bn": "আপনার নিজের উপজেলা নির্বাচন করুন।",
+    "en": "Please select your home Upazila."
+  },
+  "homeLocationsLoading": {
+    "bn": "পাইলট এলাকার তালিকা লোড হচ্ছে…",
+    "en": "Loading pilot locations…"
+  },
+  "homeLocationsError": {
+    "bn": "পাইলট এলাকার তালিকা লোড করা যায়নি। সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।",
+    "en": "Pilot locations could not be loaded. Check your connection and retry."
+  },
+  "homeLocationsRetry": {
+    "bn": "এলাকার তালিকা আবার লোড করুন",
+    "en": "Retry locations"
+  },
+  "homeAreaUnset": {
+    "bn": "এলাকা নির্ধারিত নয়",
+    "en": "Area not set"
+  },
+  "homeAreaLoading": {
+    "bn": "আপনার এলাকার তথ্য লোড হচ্ছে…",
+    "en": "Loading your home area…"
+  },
+  "homeAreaReadError": {
+    "bn": "আপনার এলাকার তথ্য লোড করা যায়নি। প্রোফাইলের কোনো তথ্য পরিবর্তন হয়নি।",
+    "en": "Your home area could not be loaded. No profile data was changed."
+  },
+  "homeAreaRetry": {
+    "bn": "এলাকার তথ্য আবার লোড করুন",
+    "en": "Reload home area"
+  },
+  "homeAreaOnlyProfile": {
+    "bn": "নিজের এলাকা পরিবর্তন করলে শুধু প্রোফাইলের তথ্য বদলাবে। অ্যাডমিনের এলাকা বা অনুমতি বদলাবে না।",
+    "en": "Your home area updates your profile only. It does not change Admin areas or permissions."
+  },
+  "homeAreaDisabled": {
+    "bn": "সংরক্ষিত এলাকাটি নতুন করে নির্বাচন করা যাচ্ছে না। আপনি অন্য একটি চালু পাইলট এলাকা বেছে নিতে পারেন।",
+    "en": "This saved area is no longer available for new selections. You can choose another enabled pilot area."
+  },
+  "homeAreaChoose": {
+    "bn": "নিজের এলাকা নির্ধারণ বা পরিবর্তন করুন",
+    "en": "Set or change home area"
+  },
+  "homeAreaSave": {
+    "bn": "নিজের এলাকা সংরক্ষণ করুন",
+    "en": "Save home area"
+  },
+  "homeAreaSaving": {
+    "bn": "নিজের এলাকা সংরক্ষণ হচ্ছে…",
+    "en": "Saving home area…"
+  },
+  "homeAreaSaved": {
+    "bn": "নিজের এলাকা সংরক্ষণ হয়েছে।",
+    "en": "Home area saved."
+  },
+  "homeAreaSaveError": {
+    "bn": "পরিবর্তন নিশ্চিত করা যায়নি। আবার সংরক্ষণ করুন অথবা প্রোফাইল খুলে সংরক্ষিত এলাকা দেখুন।",
+    "en": "The change could not be confirmed. Retry saving, or reopen Profile to check the saved area."
+  },
+  "homeAreaCancel": {
+    "bn": "এলাকা পরিবর্তন বাতিল করুন",
+    "en": "Cancel area change"
+  },
+  "photoAttribution": {
+    "bn": "ছবির কৃতজ্ঞতা",
+    "en": "Photo attribution"
+  },
+  "photoRightsPending": {
+    "bn": "প্রোটোটাইপের ছবি—ব্যবহারের অধিকার পর্যালোচনাধীন",
+    "en": "Prototype media—rights review pending"
+  },
+  "photoModifications": {
+    "bn": "আকার ও ক্রপের বিবরণ",
+    "en": "Resizing and cropping notes"
+  }
+}

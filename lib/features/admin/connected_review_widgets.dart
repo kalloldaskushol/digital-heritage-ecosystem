@@ -11,6 +11,7 @@ import '../../l10n/heritage_localizations.dart';
 import '../workspace/private_audio_controls.dart';
 import 'admin_widgets.dart';
 import 'connected_admin_counts.dart';
+import 'connected_review_queue_screen.dart' show ConnectedReviewQueuePanel;
 
 String reviewFeedback(Object error) => switch (error is ContributionFailure
     ? error.code
@@ -151,7 +152,7 @@ class _ConnectedReviewLayoutState extends State<ConnectedReviewLayout> {
         ],
       ),
       AdminHero(
-        title: widget.detail ? 'Submission Review' : 'Review Queue',
+        title: widget.detail ? 'Submission Review' : 'Dashboard & Review Queue',
         bangla: widget.detail ? 'অবদান পর্যালোচনা' : 'পর্যালোচনা তালিকা',
         description:
             'Review contributions before they become heritage records.',
@@ -178,7 +179,7 @@ class _ConnectedReviewLayoutState extends State<ConnectedReviewLayout> {
       ),
       AdminButton(
         'View illustrative samples',
-        onPressed: () => context.push('/admin/review-queue?preview=samples'),
+        onPressed: () => context.go('/admin?preview=samples'),
       ),
     ],
   );
@@ -332,7 +333,7 @@ class ConnectedAdminHome extends StatelessWidget {
     },
     children: [
       const AdminHero(
-        title: 'Admin Dashboard',
+        title: 'Dashboard & Review Queue',
         bangla: 'প্রশাসনিক ড্যাশবোর্ড',
         description:
             'Review contributions and maintain heritage information within assigned permissions.',
@@ -348,20 +349,7 @@ class ConnectedAdminHome extends StatelessWidget {
           children: [
             ConnectedAdminCounts(actor: actor),
             const SizedBox(height: 16),
-            AdminPanel(
-              title: 'Review Queue',
-              children: [
-                const AdminCopy(
-                  'Only submissions in your assigned review area are available. You cannot review your own submissions.',
-                ),
-                const SizedBox(height: 16),
-                AdminButton(
-                  'Open Review Queue',
-                  primary: true,
-                  onPressed: () => context.push('/admin/review-queue'),
-                ),
-              ],
-            ),
+            ConnectedReviewQueuePanel(actor: actor),
           ],
         ),
       ),

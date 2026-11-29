@@ -1,6 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import 'pilot_location_repository.dart';
+
 /// Only the public client key belongs in a mobile build. Permissions come from SQL.
 class BackendConfiguration {
   const BackendConfiguration(this.url, this.key);
@@ -54,7 +56,12 @@ abstract interface class AccountRepository {
   Stream<void> get changes;
   Future<AccountIdentity?> readIdentity();
   Future<void> signIn(String email, String password);
-  Future<void> register(String name, String email, String password);
+  Future<void> register(
+    String name,
+    String email,
+    String password, {
+    String? homeUpazilaId,
+  });
   Future<void> signOut();
 }
 
@@ -86,11 +93,19 @@ class SupabaseAccountRepository implements AccountRepository {
   }
 
   @override
-  Future<void> register(String name, String email, String password) async {
+  Future<void> register(
+    String name,
+    String email,
+    String password, {
+    String? homeUpazilaId,
+  }) async {
+    if (homeUpazilaId != null && !isLocationId(homeUpazilaId)) {
+      throw const FormatException('Invalid home Upazila');
+    }
     await client.auth.signUp(
       email: email.trim(),
       password: password,
-      data: {'display_name': name.trim()},
+      data: {'display_name': name.trim(), 'home_upazila_id': ?homeUpazilaId},
     );
   }
 
@@ -99,13 +114,20 @@ class SupabaseAccountRepository implements AccountRepository {
 }
 
 final accountRepositoryProvider = Provider<AccountRepository?>((ref) => null);
+// GoTrue replays Auth events to every new subscriber. Keep one subscription
+// independent of identity refreshes, otherwise signedIn replays can invalidate
+// readIdentity forever. An increasing epoch also preserves repeated void events.
+final _accountEventEpochProvider = StreamProvider<int>((ref) async* {
+  final repository = ref.watch(accountRepositoryProvider);
+  if (repository == null) return;
+  var epoch = 0;
+  await for (final _ in repository.changes) {
+    yield ++epoch;
+  }
+});
 final accountIdentityProvider = FutureProvider<AccountIdentity?>((ref) async {
   final repository = ref.watch(accountRepositoryProvider);
   if (repository == null) return null;
-  final subscription = repository.changes.listen(
-    (_) => ref.invalidateSelf(),
-    onError: (Object error) => ref.invalidateSelf(),
-  );
-  ref.onDispose(subscription.cancel);
+  ref.watch(_accountEventEpochProvider);
   return repository.readIdentity();
 });

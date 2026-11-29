@@ -845,17 +845,19 @@ class _HighlightCard extends StatelessWidget {
                           )
                         : _PlaceholderMedia(media as PlaceholderHighlightMedia),
                   ),
-                  DecoratedBox(
-                    decoration: BoxDecoration(
-                      gradient: LinearGradient(
-                        begin: Alignment.topCenter,
-                        end: Alignment.bottomCenter,
-                        colors: <Color>[
-                          Colors.transparent,
-                          Color(0x16000000),
-                          Color(0xD9000000),
-                        ],
-                        stops: <double>[0, .5, 1],
+                  IgnorePointer(
+                    child: DecoratedBox(
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                          begin: Alignment.topCenter,
+                          end: Alignment.bottomCenter,
+                          colors: <Color>[
+                            Colors.transparent,
+                            Color(0x16000000),
+                            Color(0xD9000000),
+                          ],
+                          stops: <double>[0, .5, 1],
+                        ),
                       ),
                     ),
                   ),

@@ -13,7 +13,7 @@ import 'localized_test_support.dart';
 
 class FakeAccounts implements AccountRepository {
   AccountIdentity? identity;
-  String? submittedEmail, submittedPassword;
+  String? submittedEmail, submittedPassword, submittedHomeUpazila;
   bool denied = false;
   final events = StreamController<void>.broadcast();
   @override
@@ -30,9 +30,15 @@ class FakeAccounts implements AccountRepository {
   }
 
   @override
-  Future<void> register(String name, String email, String password) async {
+  Future<void> register(
+    String name,
+    String email,
+    String password, {
+    String? homeUpazilaId,
+  }) async {
     submittedEmail = email;
     submittedPassword = password;
+    submittedHomeUpazila = homeUpazilaId;
   }
 
   @override
@@ -45,11 +51,20 @@ class FakeAccounts implements AccountRepository {
 void main() {
   Future<ProviderContainer> setup(
     WidgetTester tester,
-    FakeAccounts accounts,
-  ) async {
+    FakeAccounts accounts, {
+    String? next,
+  }) async {
     final router = GoRouter(
       routes: [
-        GoRoute(path: '/', builder: (_, _) => const ConnectedAccountScreen()),
+        GoRoute(
+          path: '/',
+          builder: (_, _) => ConnectedAccountScreen(next: next),
+        ),
+        for (final route in ['/super-admin', '/super-admin/people'])
+          GoRoute(
+            path: route,
+            builder: (_, state) => Scaffold(body: Text(state.uri.toString())),
+          ),
       ],
     );
     addTearDown(router.dispose);
@@ -108,6 +123,49 @@ void main() {
     ); // retained input, no account card
     expect(find.text('Account role: USER'), findsNothing);
   });
+  for (final route in [
+    '/super-admin?area=pilot',
+    '/super-admin/people?person=91000000-0000-4000-8000-000000000003#access',
+  ]) {
+    testWidgets(
+      'sign-in can continue to the exact Super Admin destination $route',
+      (tester) async {
+        final accounts = FakeAccounts();
+        await setup(tester, accounts, next: route);
+        await tester.enterText(
+          find.byType(TextFormField).at(0),
+          'local@example.test',
+        );
+        await tester.enterText(
+          find.byType(TextFormField).at(1),
+          'local-password',
+        );
+        await tester.ensureVisible(
+          find.byKey(const Key('connected-auth-submit')),
+        );
+        await tester.tap(find.byKey(const Key('connected-auth-submit')));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('Continue'));
+        await tester.pumpAndSettle();
+        expect(find.text(route), findsOneWidget);
+      },
+    );
+  }
+  for (final invalid in [
+    'https://example.invalid/super-admin',
+    '/super-admin/not-a-screen',
+  ]) {
+    testWidgets('account continuation refuses $invalid', (tester) async {
+      final accounts = FakeAccounts()
+        ..identity = const AccountIdentity(
+          id: 'local',
+          role: 'SUPER_ADMIN',
+          email: 'local@example.test',
+        );
+      await setup(tester, accounts, next: invalid);
+      expect(find.text('Continue'), findsNothing);
+    });
+  }
   testWidgets(
     'language switching preserves literal input and failures do not expose server errors',
     (tester) async {

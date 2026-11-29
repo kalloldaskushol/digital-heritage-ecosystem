@@ -42,16 +42,8 @@ try{
     await page.getByText('Authentication is not connected. No login or account creation occurred.').last().waitFor();
     await page.getByRole('textbox',{name:/Email Address/}).click();await expect(page.getByRole('textbox',{name:/Email Address/})).toHaveValue('');
     await open('/request-admin');
-    await type(page.getByRole('textbox',{name:/Full Name/}),'Example citizen');
-    await type(page.getByRole('textbox',{name:/Email Address/}),'demo@example.com');
-    await page.mouse.wheel(0,800);
-    await page.getByRole('button',{name:'Select a pilot upazila',exact:true}).click();
-    await page.getByRole('menuitem',{name:'Jaintiapur',exact:true}).click();
-    await page.getByRole('checkbox',{name:/I understand/}).check();
-    await page.getByRole('button',{name:'Preview Request',exact:true}).click();
-    await page.getByText('Request not submitted').last().waitFor();
-    await page.getByText('Example citizen').last().waitFor();
-    assert.equal(await page.getByText('Experience & Motivation',{exact:true}).count(),0);
+    await page.waitForURL('**/profile');
+    assert.equal(await page.getByRole('button',{name:'Request to Become Admin',exact:true}).count(),0);
     await open('/food');await page.getByRole('button',{name:'Save Gopal Mishty Ghor',exact:true}).click();
     await open('/registry');await page.getByText('Gopal Mishty Ghor').last().waitFor();
     await type(page.getByRole('textbox').first(),'গোপাল');

@@ -6,14 +6,11 @@ import '../../data/contribution_repository.dart';
 import '../../l10n/heritage_localizations.dart';
 import 'admin_widgets.dart';
 import 'records_widgets.dart';
+import 'admin_routes.dart';
 
-const accountRecordsPath = '/admin/heritage-records?source=account';
+const accountRecordsPath = heritageRecordsWorkspacePath;
 String accountRecordPath(String id, {bool editing = false, int? version}) =>
-    '/admin/heritage-records/$id${editing
-        ? '/edit'
-        : version == null
-        ? ''
-        : '?version=$version'}';
+    recordWorkspacePath(id, editing: editing, version: version);
 
 String recordFeedback(Object error) => switch (error is ContributionFailure
     ? error.code
@@ -147,7 +144,8 @@ class RecordSourceNavigation extends StatelessWidget {
             child: AdminButton(
               'Demo Records',
               primary: !account,
-              onPressed: () => context.go('/admin/heritage-records'),
+              onPressed: () =>
+                  context.go('/admin/heritage-records?source=demo'),
             ),
           ),
           Semantics(
@@ -169,13 +167,19 @@ class ConnectedRecordLayout extends StatelessWidget {
     required this.children,
     this.editing = false,
     this.bottomActions,
+    this.embedded = false,
+    this.scrollController,
     super.key,
   });
   final List<Widget> children;
   final bool editing;
+  final bool embedded;
+  final ScrollController? scrollController;
   final Widget? bottomActions;
   @override
   Widget build(BuildContext context) => AdminScaffold(
+    embedded: embedded,
+    scrollController: scrollController,
     active: 'Heritage Records',
     connected: true,
     connectedLabel: 'Account records',
@@ -189,22 +193,24 @@ class ConnectedRecordLayout extends StatelessWidget {
       SnackBar(content: HeritageText(adminDeferredMessage(label))),
     ),
     children: [
-      const RecordSourceNavigation(account: true),
-      RecordTitlePanel(
-        title: editing ? 'Edit Account Record' : 'Account Heritage Records',
-        bangla: editing
-            ? 'অ্যাকাউন্ট রেকর্ড সম্পাদনা'
-            : 'অ্যাকাউন্টের ঐতিহ্য রেকর্ড',
-        eyebrow: 'Private account workspace',
-        description:
-            'Maintain approved submission candidates within your assigned area.',
-        notice:
-            'These are unpublished, non-authoritative prototype candidates. Editing does not approve sources, verify heritage claims or publish a public dossier.',
-      ),
-      const AdminNotice(
-        'Private account records are separate from the seven demo records. Demo records are never uploaded by this directory.',
-        'Record maintenance requires a separate administrator account with records.maintain for the assigned area. Reviewing submissions does not grant editing access.',
-      ),
+      if (!embedded) const RecordSourceNavigation(account: true),
+      if (!embedded)
+        RecordTitlePanel(
+          title: editing ? 'Edit Account Record' : 'Account Heritage Records',
+          bangla: editing
+              ? 'অ্যাকাউন্ট রেকর্ড সম্পাদনা'
+              : 'অ্যাকাউন্টের ঐতিহ্য রেকর্ড',
+          eyebrow: 'Private account workspace',
+          description:
+              'Maintain approved submission candidates within your assigned area.',
+          notice:
+              'These are unpublished, non-authoritative prototype candidates. Editing does not approve sources, verify heritage claims or publish a public dossier.',
+        ),
+      if (!embedded)
+        const AdminNotice(
+          'Private account records are separate from the seven demo records. Demo records are never uploaded by this directory.',
+          'Record maintenance requires a separate administrator account with records.maintain for the assigned area. Reviewing submissions does not grant editing access.',
+        ),
       ...children,
     ],
   );

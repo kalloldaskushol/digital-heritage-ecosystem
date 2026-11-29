@@ -1,0 +1,10 @@
+{
+  "adminDashboardQueue": {
+    "en": "Dashboard & Review Queue",
+    "bn": "ড্যাশবোর্ড ও পর্যালোচনা তালিকা"
+  },
+  "sampleRevisionUnavailable": {
+    "en": "Sample revision history is not connected.",
+    "bn": "নমুনা রেকর্ডের সংস্করণ ইতিহাস সংযুক্ত নয়।"
+  }
+}

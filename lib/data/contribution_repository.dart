@@ -7,6 +7,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:uuid/uuid.dart';
 
+import 'pilot_location_repository.dart';
+export 'pilot_location_repository.dart' show PilotLocation;
+
 bool validContributionId(Object? value) =>
     value is String &&
     RegExp(
@@ -78,18 +81,6 @@ class SubmissionVersion {
       _version(v['version']),
     );
   }
-}
-
-class PilotLocation {
-  const PilotLocation({
-    required this.id,
-    required this.code,
-    required this.nameEn,
-    required this.nameBn,
-    required this.geography,
-  });
-  final String id, code, nameEn, nameBn;
-  final Map<String, String> geography;
 }
 
 class ContributionContent {
@@ -392,53 +383,8 @@ class ContributionRepository {
     }
     return item;
   });
-  Future<List<PilotLocation>> locations() => _read(() async {
-    Future<List<Map<String, dynamic>>> rows(String? parent) async {
-      final data = await gateway.rpc('list_locations', {'p_parent_id': parent});
-      if (data is! List || data.length > 100) {
-        throw const FormatException('Invalid locations');
-      }
-      return data.map((v) {
-        final row = _map(v);
-        _id(row['id']);
-        for (final key in ['code', 'nameEn', 'nameBn']) {
-          _text(row, key, 300);
-        }
-        return row;
-      }).toList();
-    }
-
-    final result = <PilotLocation>[];
-    for (final division in (await rows(
-      null,
-    )).where((v) => v['kind'] == 'DIVISION' && v['parentId'] == null)) {
-      for (final district in (await rows(division['id'] as String)).where(
-        (v) => v['kind'] == 'DISTRICT' && v['parentId'] == division['id'],
-      )) {
-        for (final u in (await rows(district['id'] as String)).where(
-          (v) => v['kind'] == 'UPAZILA' && v['parentId'] == district['id'],
-        )) {
-          result.add(
-            PilotLocation(
-              id: u['id'] as String,
-              code: u['code'] as String,
-              nameEn: u['nameEn'] as String,
-              nameBn: u['nameBn'] as String,
-              geography: Map.unmodifiable({
-                'divisionId': division['id'] as String,
-                'districtId': district['id'] as String,
-                'upazilaId': u['id'] as String,
-              }),
-            ),
-          );
-        }
-      }
-    }
-    if (result.map((v) => v.id).toSet().length != result.length) {
-      throw const FormatException('Duplicate locations');
-    }
-    return List.unmodifiable(result);
-  });
+  Future<List<PilotLocation>> locations() =>
+      _read(PilotLocationRepository(gateway.rpc).locations);
   Future<ContributionPage> list([ContributionCursor? cursor]) =>
       _read(() async {
         final raw = await gateway.rpc('list_own_submissions', {

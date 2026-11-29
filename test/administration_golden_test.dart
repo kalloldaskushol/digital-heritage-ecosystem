@@ -5,10 +5,10 @@ import 'package:digital_heritage_app/data/heritage_repository.dart';
 import 'package:digital_heritage_app/data/providers.dart';
 import 'package:digital_heritage_app/l10n/heritage_localizations.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'administration_test.dart' show remainingRoutes;
+import 'golden_test_support.dart';
 
 class _Locale extends LocaleController {
   _Locale(this.code);
@@ -26,16 +26,7 @@ void main() {
       await FixtureAdminRecordsRepository().load(),
       await FixtureHeritageRepository().loadCatalog(),
     );
-    for (final font in [
-      'PlusJakartaSans',
-      'NotoSerif',
-      'NotoSerifBengali',
-      'JetBrainsMono',
-    ]) {
-      await (FontLoader(
-        font,
-      )..addFont(rootBundle.load('assets/fonts/$font.ttf'))).load();
-    }
+    await loadGoldenFonts();
   });
 
   Future<void> capture(
@@ -68,18 +59,7 @@ void main() {
         child: const DigitalHeritageApp(),
       ),
     );
-    await tester.pumpAndSettle();
-    final context = tester.element(find.byType(Scaffold).first);
-    await tester.runAsync(() async {
-      for (final image in catalog.heritage.images.values) {
-        await precacheImage(
-          AssetImage(image.assetPath),
-          context,
-          onError: (e, s) => Error.throwWithStackTrace(e, s!),
-        );
-      }
-    });
-    await tester.pumpAndSettle();
+    await settleGoldenScreen(tester, catalog.heritage);
     Future<void> tap(String key) async {
       final finder = find.byKey(Key(key));
       await tester.ensureVisible(finder);
@@ -98,9 +78,6 @@ void main() {
       FocusManager.instance.primaryFocus?.unfocus();
       await tester.pumpAndSettle();
       await tap('tag-preview');
-    } else if (preview == 'access') {
-      await tap('access-decision-reject');
-      await tap('access-preview');
     }
     if (position != 'top' && preview == null) {
       final root = find.byKey(
@@ -115,6 +92,7 @@ void main() {
       );
       await tester.pumpAndSettle();
     }
+    await settleGoldenScreen(tester, catalog.heritage);
     expect(tester.takeException(), isNull);
     final name = route.substring(1).replaceAll('/', '_');
     await expectLater(
@@ -125,7 +103,7 @@ void main() {
     );
   }
 
-  // New regression candidates only. Existing approved baselines are not rewritten.
+  // Shared footer changes are reviewed separately from Admin workflow behavior.
   for (final code in ['en', 'bn']) {
     for (final route in remainingRoutes) {
       for (final position in ['top', 'middle', 'bottom']) {
@@ -141,7 +119,6 @@ void main() {
       ('/admin/verification/prithimpasha-zamindar-bari', 'workflow'),
       ('/admin/status/prithimpasha-zamindar-bari/publication', 'workflow'),
       ('/admin/tags/historic-estates', 'tag'),
-      ('/super-admin/requests/applicant-a', 'access'),
     ]) {
       testWidgets('remaining $route $code $preview golden', (tester) async {
         await capture(tester, route, code, 'top', preview: preview);
