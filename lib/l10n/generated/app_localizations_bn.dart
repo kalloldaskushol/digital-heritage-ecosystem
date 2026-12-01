@@ -6466,4 +6466,26 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get pub9f5cd8a2e880 => 'আবার চেষ্টা করুন';
+
+  @override
+  String get pub406ed3e05a24 => 'আপনি কি বাংলাদেশি?';
+
+  @override
+  String get pub48045d832b79 => 'হ্যাঁ বা না বেছে নিন।';
+
+  @override
+  String get pub5397e0583f14 => 'হ্যাঁ';
+
+  @override
+  String get pub816c52fd2bdd => 'না';
+
+  @override
+  String get pub45e9a47255b6 =>
+      'সিলেটের পাইলট উদাহরণ ও স্থানীয় মানুষের অবদান দেখুন।';
+
+  @override
+  String get pub413ed791aa5f => 'পাইলট উদাহরণ · সরকারি যাচাই হয়নি';
+
+  @override
+  String get pubecc5a586a66e => 'এটি আগের ক্যাটালগের একটি পাইলট উদাহরণ।';
 }

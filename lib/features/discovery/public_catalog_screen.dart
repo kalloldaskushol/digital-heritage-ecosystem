@@ -50,6 +50,11 @@ String _heading(String? category) => switch (category) {
   'CULTURE' => 'Culture Vault',
   _ => 'Living Tapestry of Sylhet',
 };
+String _vaultIcon(String category) => switch (category) {
+  'PLACE' => 'building',
+  'FOOD' => 'bowl',
+  _ => 'community',
+};
 String _title(BuildContext context, PublicCatalogRecord record) =>
     Localizations.localeOf(context).languageCode == 'bn' &&
         record.titleBangla.isNotEmpty
@@ -59,8 +64,20 @@ String _area(BuildContext context, PublicCatalogRecord record) {
   final suffix = Localizations.localeOf(context).languageCode == 'bn'
       ? 'Bn'
       : 'En';
+  final region = suffix == 'Bn' ? record.exampleAreaBn : record.exampleAreaEn;
+  if (region != null && region.isNotEmpty) return region;
   return '${record.location['upazila$suffix']}, ${record.location['district$suffix']}';
 }
+
+String _recordText(
+  BuildContext context,
+  PublicCatalogRecord record,
+  String text,
+) => record.isExample ? localize(context, text) : text;
+
+String _recordStatus(PublicCatalogRecord record) => record.isExample
+    ? 'Pilot example · Not officially verified'
+    : 'Admin approved · Not officially verified';
 
 class PublicCatalogScreen extends ConsumerStatefulWidget {
   const PublicCatalogScreen({this.category, super.key});
@@ -227,7 +244,7 @@ class _PublicCatalogScreenState extends ConsumerState<PublicCatalogScreen> {
                           ),
                           const SizedBox(height: 10),
                           const HeritageText(
-                            'Discover public contributions approved by an Admin. Approval is not official heritage verification.',
+                            'Explore pilot examples and community contributions from Sylhet.',
                             style: TextStyle(color: Colors.white, height: 1.6),
                           ),
                           const SizedBox(height: 16),
@@ -266,9 +283,13 @@ class _PublicCatalogScreenState extends ConsumerState<PublicCatalogScreen> {
                         runSpacing: 8,
                         children: [
                           for (final category in ['PLACE', 'FOOD', 'CULTURE'])
-                            OutlinedButton(
+                            OutlinedButton.icon(
                               onPressed: () => context.go(_path(category)),
-                              child: HeritageText(_heading(category)),
+                              icon: ReferenceIcon(
+                                _vaultIcon(category),
+                                size: 22,
+                              ),
+                              label: HeritageText(_heading(category)),
                             ),
                         ],
                       ),
@@ -404,24 +425,7 @@ class PublicRecordCard extends ConsumerWidget {
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Container(
-          constraints: const BoxConstraints(minHeight: 150),
-          padding: const EdgeInsets.all(12),
-          decoration: BoxDecoration(
-            color: const Color(0xFFECE6D6),
-            borderRadius: BorderRadius.circular(16),
-          ),
-          child: const Center(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                ReferenceIcon('building', size: 38),
-                SizedBox(height: 8),
-                HeritageText('No public photograph'),
-              ],
-            ),
-          ),
-        ),
+        _RecordPhotograph(item: item),
         const SizedBox(height: 12),
         Text(
           _title(context, item),
@@ -435,16 +439,13 @@ class PublicRecordCard extends ConsumerWidget {
         Text(_area(context, item)),
         const SizedBox(height: 8),
         Text(
-          item.description,
+          _recordText(context, item, item.description),
           maxLines: 4,
           overflow: TextOverflow.ellipsis,
           style: const TextStyle(height: 1.6),
         ),
         const SizedBox(height: 12),
-        const HeritageText(
-          'Admin approved · Not officially verified',
-          style: TextStyle(fontSize: 11),
-        ),
+        HeritageText(_recordStatus(item), style: const TextStyle(fontSize: 11)),
         const SizedBox(height: 12),
         WorkspaceButton(
           'Explore Record',
@@ -471,6 +472,54 @@ class PublicRecordCard extends ConsumerWidget {
       ],
     ),
   );
+}
+
+class _RecordPhotograph extends ConsumerWidget {
+  const _RecordPhotograph({required this.item});
+
+  final PublicCatalogRecord item;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final photo = item.isExample
+        ? ref.watch(catalogProvider).asData?.value.images[item.examplePhoto]
+        : null;
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(16),
+      child: photo != null
+          ? AspectRatio(
+              aspectRatio: 16 / 9,
+              child: ColoredBox(
+                color: const Color(0xFFECE6D6),
+                child: HeritageAssetImage(
+                  image: photo,
+                  fit:
+                      const {
+                        'jaintapurRajbari',
+                        'gopalMishtyGhor',
+                      }.contains(photo.id)
+                      ? BoxFit.contain
+                      : BoxFit.cover,
+                ),
+              ),
+            )
+          : Container(
+              constraints: const BoxConstraints(minHeight: 150),
+              padding: const EdgeInsets.all(12),
+              color: const Color(0xFFECE6D6),
+              child: Center(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    ReferenceIcon(_vaultIcon(item.category), size: 38),
+                    const SizedBox(height: 8),
+                    const HeritageText('No public photograph'),
+                  ],
+                ),
+              ),
+            ),
+    );
+  }
 }
 
 class PublicRecordScreen extends ConsumerStatefulWidget {
@@ -543,11 +592,10 @@ class _PublicRecordScreenState extends ConsumerState<PublicRecordScreen> {
                     spacing: 16,
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
+                      if (item.isExample) _RecordPhotograph(item: item),
                       WorkspaceCard(
                         children: [
-                          const HeritageText(
-                            'Admin approved · Not officially verified',
-                          ),
+                          HeritageText(_recordStatus(item)),
                           Text(
                             _title(context, item),
                             style: context.serif.copyWith(
@@ -559,8 +607,10 @@ class _PublicRecordScreenState extends ConsumerState<PublicRecordScreen> {
                           Text(_area(context, item)),
                           Text(item.id),
                           const SizedBox(height: 12),
-                          const WorkspaceCopy(
-                            'Only approved public fields are shown. Private evidence, personal details and reviewer notes are not public.',
+                          WorkspaceCopy(
+                            item.isExample
+                                ? 'This record is a pilot example from the earlier catalog.'
+                                : 'Only approved public fields are shown. Private evidence, personal details and reviewer notes are not public.',
                           ),
                         ],
                       ),
@@ -568,7 +618,7 @@ class _PublicRecordScreenState extends ConsumerState<PublicRecordScreen> {
                         title: 'Description',
                         children: [
                           Text(
-                            item.description,
+                            _recordText(context, item, item.description),
                             style: const TextStyle(height: 1.8),
                           ),
                         ],
@@ -578,7 +628,7 @@ class _PublicRecordScreenState extends ConsumerState<PublicRecordScreen> {
                           title: 'Historical context',
                           children: [
                             Text(
-                              item.history,
+                              _recordText(context, item, item.history),
                               style: const TextStyle(height: 1.8),
                             ),
                           ],

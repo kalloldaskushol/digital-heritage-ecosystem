@@ -12,6 +12,8 @@ import 'package:digital_heritage_app/data/pilot_location_repository.dart';
 import 'package:digital_heritage_app/data/providers.dart';
 import 'package:digital_heritage_app/data/public_catalog_repository.dart';
 import 'package:digital_heritage_app/features/discovery/public_catalog_screen.dart';
+import 'package:digital_heritage_app/features/shared/app_chrome.dart';
+import 'package:digital_heritage_app/features/shared/reference_icon.dart';
 import 'package:digital_heritage_app/features/workspace/approval_certificate_panel.dart';
 import 'package:digital_heritage_app/features/workspace/home_area_picker.dart';
 import 'package:digital_heritage_app/l10n/generated/app_localizations.dart';
@@ -386,6 +388,58 @@ void main() {
     },
   );
   for (final language in ['en', 'bn']) {
+    testWidgets(
+      'connected catalog example has its vault icon and credited photo in $language',
+      (tester) async {
+        public.rows = [
+          {
+            ...publicRecord(category: 'FOOD', title: 'Gopal Mishty Ghor'),
+            'titleBangla': 'গোপাল মিষ্টি ঘর',
+            'verification': 'PILOT_EXAMPLE_NOT_VERIFIED',
+            'examplePhoto': 'gopalMishtyGhor',
+            'exampleAreaEn': '',
+            'exampleAreaBn': '',
+          },
+        ];
+        await open(tester, '/', language: language, width: 390);
+        final vault = find.ancestor(
+          of: find.text(label('Food Vault', language)),
+          matching: find.byWidgetPredicate((widget) => widget is OutlinedButton),
+        );
+        expect(
+          find.descendant(
+            of: vault,
+            matching: find.byWidgetPredicate(
+              (widget) => widget is ReferenceIcon && widget.name == 'bowl',
+            ),
+          ),
+          findsOneWidget,
+        );
+        await click(tester, label('Food Vault', language));
+        expect(public.calls.last['p_include_examples'], true);
+        expect(
+          find.text(label('Pilot example · Not officially verified', language)),
+          findsOneWidget,
+        );
+        final photograph = tester.widget<HeritageAssetImage>(
+          find.byType(HeritageAssetImage),
+        );
+        expect(photograph.image.id, 'gopalMishtyGhor');
+        expect(photograph.fit, BoxFit.contain);
+        expect(photograph.showAttributionButton, isTrue);
+        await click(tester, label('Explore Record', language));
+        expect(public.calls.last['p_include_examples'], true);
+        expect(find.byType(HeritageAssetImage), findsOneWidget);
+        expect(
+          find.text(
+            label('Admin approved · Not officially verified', language),
+          ),
+          findsNothing,
+        );
+        expect(tester.takeException(), isNull);
+      },
+    );
+
     testWidgets(
       'new approval appears in Explore/vault/detail and the applicant downloads one certificate in $language',
       (tester) async {

@@ -8,6 +8,15 @@ class CatalogPattern {
 }
 
 final catalogMessages = <String, String Function(AppLocalizations)>{
+  "Are you Bangladeshi?": (l) => l.pub406ed3e05a24,
+  "Select Yes or No.": (l) => l.pub48045d832b79,
+  "Yes": (l) => l.pub5397e0583f14,
+  "No": (l) => l.pub816c52fd2bdd,
+  "Explore pilot examples and community contributions from Sylhet.": (l) =>
+      l.pub45e9a47255b6,
+  "Pilot example · Not officially verified": (l) => l.pub413ed791aa5f,
+  "This record is a pilot example from the earlier catalog.": (l) =>
+      l.pubecc5a586a66e,
   "Approved certificates": (l) => l.pub639fb4ddc009,
   "Loading certificates…": (l) => l.puba0b00843fdd3,
   "No approval certificates are available for this account.": (l) =>

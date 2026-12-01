@@ -11737,6 +11737,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Retry'**
   String get pub9f5cd8a2e880;
+
+  /// No description provided for @pub406ed3e05a24.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you Bangladeshi?'**
+  String get pub406ed3e05a24;
+
+  /// No description provided for @pub48045d832b79.
+  ///
+  /// In en, this message translates to:
+  /// **'Select Yes or No.'**
+  String get pub48045d832b79;
+
+  /// No description provided for @pub5397e0583f14.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes'**
+  String get pub5397e0583f14;
+
+  /// No description provided for @pub816c52fd2bdd.
+  ///
+  /// In en, this message translates to:
+  /// **'No'**
+  String get pub816c52fd2bdd;
+
+  /// No description provided for @pub45e9a47255b6.
+  ///
+  /// In en, this message translates to:
+  /// **'Explore pilot examples and community contributions from Sylhet.'**
+  String get pub45e9a47255b6;
+
+  /// No description provided for @pub413ed791aa5f.
+  ///
+  /// In en, this message translates to:
+  /// **'Pilot example · Not officially verified'**
+  String get pub413ed791aa5f;
+
+  /// No description provided for @pubecc5a586a66e.
+  ///
+  /// In en, this message translates to:
+  /// **'This record is a pilot example from the earlier catalog.'**
+  String get pubecc5a586a66e;
 }
 
 class _AppLocalizationsDelegate

@@ -13,6 +13,9 @@ class PublicCatalogRecord {
     required this.publishedAt,
     required this.location,
     required this.fields,
+    this.examplePhoto,
+    this.exampleAreaEn,
+    this.exampleAreaBn,
   });
   final String id,
       category,
@@ -22,6 +25,8 @@ class PublicCatalogRecord {
       history,
       publishedAt;
   final Map<String, String> location, fields;
+  final String? examplePhoto, exampleAreaEn, exampleAreaBn;
+  bool get isExample => examplePhoto != null;
   String get route =>
       '/${switch (category) {
         'FOOD' => 'food',
@@ -33,7 +38,10 @@ class PublicCatalogRecord {
         !validContributionId(raw['id']) ||
         !['PLACE', 'FOOD', 'CULTURE'].contains(raw['category']) ||
         raw['publication'] != 'PUBLISHED' ||
-        raw['verification'] != 'ADMIN_APPROVED_NOT_OFFICIALLY_VERIFIED' ||
+        ![
+          'ADMIN_APPROVED_NOT_OFFICIALLY_VERIFIED',
+          'PILOT_EXAMPLE_NOT_VERIFIED',
+        ].contains(raw['verification']) ||
         raw['location'] is! Map ||
         DateTime.tryParse(raw['publishedAt']?.toString() ?? '') == null) {
       throw const FormatException('Invalid public record');
@@ -47,6 +55,7 @@ class PublicCatalogRecord {
     }
 
     final loc = raw['location'] as Map;
+    final example = raw['verification'] == 'PILOT_EXAMPLE_NOT_VERIFIED';
     if (!validContributionId(loc['upazilaId'])) {
       throw const FormatException('Invalid public location');
     }
@@ -74,6 +83,9 @@ class PublicCatalogRecord {
       history: text('history'),
       publishedAt: raw['publishedAt'] as String,
       location: Map.unmodifiable(location),
+      examplePhoto: example ? text('examplePhoto', 64) : null,
+      exampleAreaEn: example ? text('exampleAreaEn', 120) : null,
+      exampleAreaBn: example ? text('exampleAreaBn', 120) : null,
       fields: Map.unmodifiable({
         for (final key in ['visitingHours', 'conditions', 'etiquette'])
           key: text(key),
@@ -104,6 +116,7 @@ class PublicCatalogRepository {
       'p_limit': 20,
       'p_before_time': before?.publishedAt,
       'p_before_id': before?.id,
+      'p_include_examples': true,
     }).timeout(const Duration(seconds: 25));
     if (raw is! Map ||
         raw['items'] is! List ||
@@ -127,6 +140,7 @@ class PublicCatalogRepository {
     final item = PublicCatalogRecord.fromJson(
       await rpc('read_public_catalog_record', {
         'p_id': id,
+        'p_include_examples': true,
       }).timeout(const Duration(seconds: 25)),
     );
     if (item.id != id) throw const FormatException('Wrong public record');

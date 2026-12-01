@@ -6481,4 +6481,27 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get pub9f5cd8a2e880 => 'Retry';
+
+  @override
+  String get pub406ed3e05a24 => 'Are you Bangladeshi?';
+
+  @override
+  String get pub48045d832b79 => 'Select Yes or No.';
+
+  @override
+  String get pub5397e0583f14 => 'Yes';
+
+  @override
+  String get pub816c52fd2bdd => 'No';
+
+  @override
+  String get pub45e9a47255b6 =>
+      'Explore pilot examples and community contributions from Sylhet.';
+
+  @override
+  String get pub413ed791aa5f => 'Pilot example · Not officially verified';
+
+  @override
+  String get pubecc5a586a66e =>
+      'This record is a pilot example from the earlier catalog.';
 }

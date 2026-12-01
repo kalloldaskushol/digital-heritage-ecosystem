@@ -31,6 +31,7 @@ class _ConnectedAccountScreenState
   final _visible = <String, bool>{};
   String? _notice;
   String? _homeUpazilaId;
+  bool? _isBangladeshi;
   String word(String en, String bn) =>
       ref.read(localeProvider)?.languageCode == 'bn' ? bn : en;
 
@@ -98,7 +99,7 @@ class _ConnectedAccountScreenState
           _name.text,
           _email.text,
           _password.text,
-          homeUpazilaId: _homeUpazilaId,
+          homeUpazilaId: _isBangladeshi == true ? _homeUpazilaId : null,
         );
       } else {
         await repository.signIn(_email.text, _password.text);
@@ -371,17 +372,49 @@ class _ConnectedAccountScreenState
                               : null,
                         ),
                         const SizedBox(height: 16),
-                        Text(
-                          AppLocalizations.of(context).homeUpazila,
-                          style: const TextStyle(fontWeight: FontWeight.w600),
+                        DropdownButtonFormField<bool>(
+                          key: const Key('registration-nationality'),
+                          initialValue: _isBangladeshi,
+                          isExpanded: true,
+                          isDense: false,
+                          itemHeight: null,
+                          decoration: InputDecoration(
+                            labelText: localize(
+                              context,
+                              'Are you Bangladeshi?',
+                            ),
+                          ),
+                          items: [
+                            for (final value in [true, false])
+                              DropdownMenuItem(
+                                value: value,
+                                child: HeritageText(value ? 'Yes' : 'No'),
+                              ),
+                          ],
+                          validator: (value) => value == null
+                              ? localize(context, 'Select Yes or No.')
+                              : null,
+                          onChanged: _busy
+                              ? null
+                              : (value) => setState(() {
+                                  _isBangladeshi = value;
+                                  _homeUpazilaId = null;
+                                }),
                         ),
-                        const SizedBox(height: 8),
-                        HomeAreaPicker(
-                          value: _homeUpazilaId,
-                          enabled: !_busy,
-                          onChanged: (value) =>
-                              setState(() => _homeUpazilaId = value),
-                        ),
+                        if (_isBangladeshi == true) ...[
+                          const SizedBox(height: 16),
+                          Text(
+                            AppLocalizations.of(context).homeUpazila,
+                            style: const TextStyle(fontWeight: FontWeight.w600),
+                          ),
+                          const SizedBox(height: 8),
+                          HomeAreaPicker(
+                            value: _homeUpazilaId,
+                            enabled: !_busy,
+                            onChanged: (value) =>
+                                setState(() => _homeUpazilaId = value),
+                          ),
+                        ],
                       ],
                       const SizedBox(height: 20),
                       WorkspaceButton(

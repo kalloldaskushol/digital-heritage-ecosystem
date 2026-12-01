@@ -50,5 +50,12 @@
   "Citizen feedback is visible to the contributor. Internal notes remain private. Approval publishes only approved public fields and does not grant official heritage verification.": "অবদানকারী তাঁর জন্য দেওয়া মতামত দেখতে পারেন। অভ্যন্তরীণ নোট গোপন থাকে। অনুমোদনে শুধু অনুমোদিত প্রকাশ্য তথ্য প্রকাশিত হয়, সরকারি ঐতিহ্য যাচাই দেওয়া হয় না।",
   "Published": "প্রকাশিত",
   "Public status in record details": "রেকর্ডের বিবরণে প্রকাশের অবস্থা",
-  "New approvals have a public snapshot. Record edits remain private until a separate publication decision. Editing does not verify heritage claims or publish private evidence.": "নতুন অনুমোদনে প্রকাশ্য সংস্করণ থাকে। আলাদা প্রকাশের সিদ্ধান্ত না হওয়া পর্যন্ত রেকর্ডের সম্পাদনা গোপন থাকে। সম্পাদনা ঐতিহ্যের দাবি যাচাই করে না বা ব্যক্তিগত প্রমাণ প্রকাশ করে না।"
+  "New approvals have a public snapshot. Record edits remain private until a separate publication decision. Editing does not verify heritage claims or publish private evidence.": "নতুন অনুমোদনে প্রকাশ্য সংস্করণ থাকে। আলাদা প্রকাশের সিদ্ধান্ত না হওয়া পর্যন্ত রেকর্ডের সম্পাদনা গোপন থাকে। সম্পাদনা ঐতিহ্যের দাবি যাচাই করে না বা ব্যক্তিগত প্রমাণ প্রকাশ করে না।",
+  "Are you Bangladeshi?": "আপনি কি বাংলাদেশি?",
+  "Select Yes or No.": "হ্যাঁ বা না বেছে নিন।",
+  "Yes": "হ্যাঁ",
+  "No": "না",
+  "Explore pilot examples and community contributions from Sylhet.": "সিলেটের পাইলট উদাহরণ ও স্থানীয় মানুষের অবদান দেখুন।",
+  "Pilot example · Not officially verified": "পাইলট উদাহরণ · সরকারি যাচাই হয়নি",
+  "This record is a pilot example from the earlier catalog.": "এটি আগের ক্যাটালগের একটি পাইলট উদাহরণ।"
 }

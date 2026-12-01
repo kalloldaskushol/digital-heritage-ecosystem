@@ -2459,5 +2459,12 @@
   "pubb82bee9a5ad2": "This certificate could not be opened.",
   "pubc51f18d96edb": "The certificate is being prepared.",
   "pubbbfa773e5a63": "Close",
-  "pub9f5cd8a2e880": "Retry"
+  "pub9f5cd8a2e880": "Retry",
+  "pub406ed3e05a24": "Are you Bangladeshi?",
+  "pub48045d832b79": "Select Yes or No.",
+  "pub5397e0583f14": "Yes",
+  "pub816c52fd2bdd": "No",
+  "pub45e9a47255b6": "Explore pilot examples and community contributions from Sylhet.",
+  "pub413ed791aa5f": "Pilot example · Not officially verified",
+  "pubecc5a586a66e": "This record is a pilot example from the earlier catalog."
 }

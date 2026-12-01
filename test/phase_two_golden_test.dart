@@ -112,6 +112,11 @@ void main() {
     await settleGoldenScreen(tester, catalog);
   }
 
+  Future<void> selectBangladeshi(WidgetTester tester, String code) async {
+    await tap(tester, find.byKey(const Key('registration-nationality')));
+    await tap(tester, find.text(code == 'en' ? 'Yes' : 'হ্যাঁ').last);
+  }
+
   Future<void> capture(WidgetTester tester, String name) async {
     expectGoldenScreenReady();
     expect(tester.takeException(), isNull);
@@ -133,6 +138,7 @@ void main() {
       ) async {
         await open(tester, '/auth', code, Size(width, height));
         await tap(tester, find.byKey(const Key('workspace-tab-1')));
+        await selectBangladeshi(tester, code);
         for (final (id, en, bn) in [
           ('division', 'Sylhet Division', 'সিলেট বিভাগ'),
           ('district', 'Sylhet', 'সিলেট'),
@@ -170,6 +176,7 @@ void main() {
         locationError: true,
       );
       await tap(tester, find.byKey(const Key('workspace-tab-1')));
+      await selectBangladeshi(tester, code);
       await alignArea(tester);
       expect(
         find.text(lookupAppLocalizations(Locale(code)).homeLocationsError),

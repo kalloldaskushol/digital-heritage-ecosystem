@@ -123,6 +123,24 @@ void main() {
     }
   }
 
+  Future<void> chooseNationality(
+    WidgetTester tester,
+    String code,
+    bool bangladeshi,
+  ) async {
+    await tap(tester, find.byKey(const Key('registration-nationality')));
+    await tap(
+      tester,
+      find
+          .text(
+            code == 'en'
+                ? (bangladeshi ? 'Yes' : 'No')
+                : (bangladeshi ? 'হ্যাঁ' : 'না'),
+          )
+          .last,
+    );
+  }
+
   for (final code in ['en', 'bn']) {
     final m = lookupAppLocalizations(Locale(code));
     testWidgets(
@@ -147,6 +165,15 @@ void main() {
         ]) {
           await tester.enterText(find.byKey(Key('connected-$key')), value);
         }
+        await tap(tester, find.byKey(const Key('connected-auth-submit')));
+        expect(
+          find.text(
+            code == 'en' ? 'Select Yes or No.' : 'হ্যাঁ বা না বেছে নিন।',
+          ),
+          findsOneWidget,
+        );
+        expect(accounts.submittedEmail, isNull);
+        await chooseNationality(tester, code, true);
         await tap(tester, find.byKey(const Key('connected-auth-submit')));
         expect(find.text(m.homeAreaRequired), findsOneWidget);
         expect(accounts.submittedEmail, isNull);
@@ -196,6 +223,7 @@ void main() {
           find.byKey(const Key('connected-email')),
           'retained@example.test',
         );
+        await chooseNationality(tester, code, true);
         expect(find.text(m.homeLocationsError), findsOneWidget);
         expect(find.textContaining('Private server detail'), findsNothing);
         fail = false;
@@ -210,6 +238,32 @@ void main() {
         );
       },
     );
+
+    testWidgets('Signup $code can omit home area after choosing No', (
+      tester,
+    ) async {
+      final accounts = FakeAccounts();
+      addTearDown(accounts.events.close);
+      final gateway = TestContributionGateway()..userId = null;
+      await open(tester, '/auth', code, accounts, gateway);
+      await tap(tester, find.byKey(const Key('workspace-tab-1')));
+      await chooseNationality(tester, code, true);
+      await selectArea(tester, code);
+      await chooseNationality(tester, code, false);
+      expect(find.byType(DropdownButtonFormField<String>), findsNothing);
+      for (final (key, value) in [
+        ('name', 'Example citizen'),
+        ('email', 'visitor@example.test'),
+        ('password', 'Password-123'),
+        ('confirmation', 'Password-123'),
+      ]) {
+        await tester.enterText(find.byKey(Key('connected-$key')), value);
+      }
+      await tap(tester, find.byKey(const Key('connected-auth-submit')));
+      expect(accounts.submittedEmail, 'visitor@example.test');
+      expect(accounts.submittedHomeUpazila, isNull);
+      expect(tester.takeException(), isNull);
+    });
 
     testWidgets(
       'Profile $code permits unset area, saves, and reloads from the repository on reopening',
@@ -464,6 +518,7 @@ void main() {
           tester.platformDispatcher.textScaleFactorTestValue = 2;
           addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
           await tap(tester, find.byKey(const Key('workspace-tab-1')));
+          await chooseNationality(tester, code, true);
           await selectArea(tester, code);
           tester.view.viewInsets = const FakeViewPadding(bottom: 240);
           addTearDown(tester.view.resetViewInsets);
