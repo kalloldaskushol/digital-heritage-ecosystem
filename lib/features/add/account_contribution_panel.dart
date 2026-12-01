@@ -428,7 +428,7 @@ class _AccountEditorState extends ConsumerState<_AccountEditor> {
           if (_own != null) ...[
             const WorkspaceCopy('Upload selected file privately'),
             const WorkspaceCopy(
-              'JPEG, PNG, WebP, MP3, WAV, OGG or M4A · Maximum 5 MiB. Basic file checks are not malware scanning or heritage verification.',
+              'JPEG, PNG, WebP, MP3, WAV, OGG, M4A, MP4 or WebM · Maximum 5 MiB. Basic file checks are not malware scanning or heritage verification.',
             ),
             for (final item in widget.attachments.where((v) => v.file != null))
               OutlinedButton(

@@ -6279,4 +6279,175 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get superAdminRole => 'Admin';
+
+  @override
+  String get evidenceVideo => 'Video';
+
+  @override
+  String get evidenceAllTypes => 'Photo, audio and video attachments';
+
+  @override
+  String get evidenceAttach => 'Attach a photo, audio or video';
+
+  @override
+  String get evidenceSelectSupported =>
+      'Choose a supported photo, audio or video file, up to 5 MiB, and complete its description and consent.';
+
+  @override
+  String get evidenceSupportedFormats =>
+      'JPEG, PNG, WebP, MP3, WAV, OGG, M4A, MP4 or WebM · Maximum 5 MiB. Basic file checks are not malware scanning or heritage verification.';
+
+  @override
+  String get evidenceNoneSubmitted =>
+      'No uploaded photo, audio or video evidence was included in this submitted snapshot. Local example previews are not evidence.';
+
+  @override
+  String get videoPlay => 'Play private video';
+
+  @override
+  String get videoPause => 'Pause private video';
+
+  @override
+  String get videoLoading => 'Loading private video…';
+
+  @override
+  String get videoFailed =>
+      'The private video could not be played on this device. Try MP4 (H.264/AAC) or WebM.';
+
+  @override
+  String get pubef595b9ef174 => 'Published pilot records';
+
+  @override
+  String get pub41edc95ddd3e => 'Selected pilot area';
+
+  @override
+  String get pubf48b22c66532 => 'Choose pilot area';
+
+  @override
+  String get pubf7c3b1e2514b => 'Change area';
+
+  @override
+  String get pubc73deb234dfe => 'Refresh catalog';
+
+  @override
+  String get pub19c93fbcfc1c => 'Loading published heritage…';
+
+  @override
+  String get puba228bd36bf07 =>
+      'Discover public contributions approved by an Admin. Approval is not official heritage verification.';
+
+  @override
+  String get pub7adc2f1caa49 =>
+      'Search published heritage in English or Bangla';
+
+  @override
+  String get pub704638aae9f8 =>
+      'The public catalog could not be loaded. No sample records are shown.';
+
+  @override
+  String get pub474a1aadb03b => 'published records';
+
+  @override
+  String get pub7e00235076cf =>
+      'No published heritage matches this search or area.';
+
+  @override
+  String get pub3376fee6bcda => 'No public photograph';
+
+  @override
+  String get pubebe729f0c549 => 'Admin approved · Not officially verified';
+
+  @override
+  String get pub420ed2cd8c29 => 'Saved heritage could not be updated.';
+
+  @override
+  String get pub69a3a2ae5a27 => 'Heritage Record';
+
+  @override
+  String get pub3ab328640e19 =>
+      'This record is not published or is unavailable.';
+
+  @override
+  String get pub53ea7ab4aea7 =>
+      'Only approved public fields are shown. Private evidence, personal details and reviewer notes are not public.';
+
+  @override
+  String get pubb44508df45ae => 'Visiting information';
+
+  @override
+  String get pub1701b257af02 => 'No saved published heritage yet.';
+
+  @override
+  String get pub2a9a00fe8f8f => 'A saved record is currently unavailable.';
+
+  @override
+  String get pub85e864e945eb => 'Approval Certificate';
+
+  @override
+  String get pube39a3b849959 => 'Checking certificate…';
+
+  @override
+  String get pub931f0737bea3 =>
+      'The certificate service is unavailable. Your approval has not been changed.';
+
+  @override
+  String get pube2029f62c49a =>
+      'This older approval needs a separate publication decision. No certificate was issued by the new workflow.';
+
+  @override
+  String get puba82284c93346 =>
+      'Your approval is saved. The private PDF is being prepared automatically; failed generation retries without another Admin decision.';
+
+  @override
+  String get pub4f99cd49cd0c =>
+      'Your private certificate records the approval-time names, record and approval date. It is not official heritage verification.';
+
+  @override
+  String get pub4dca04c758eb => 'Download Approval Certificate';
+
+  @override
+  String get pub82a3a127bf30 => 'Refresh certificate';
+
+  @override
+  String get pube736d217d187 => 'Open published record';
+
+  @override
+  String get pub636a6aa2b5cd => 'Certificate download started.';
+
+  @override
+  String get pub3f38107b6b98 => 'Certificate save cancelled.';
+
+  @override
+  String get pub08d3525953a4 =>
+      'The certificate could not be downloaded. Retry without approving again.';
+
+  @override
+  String get pubfa9d1c89c889 =>
+      'Approved by an Admin. New approvals publish approved public fields; private evidence stays private. This is not official heritage verification.';
+
+  @override
+  String get pub94621de30906 =>
+      'Approval publishes the title, category, description, historical context and pilot location, and queues a private certificate. Private evidence, personal details and Admin notes stay private. Approval is not official heritage verification.';
+
+  @override
+  String get pub9f8fe0d0a5d1 =>
+      'Approval publishes approved public fields and queues a private applicant certificate. Evidence and Admin notes remain private; official verification is not granted.';
+
+  @override
+  String get pub52bfa98ab255 =>
+      'Approval publishes public fields, not private evidence or official verification.';
+
+  @override
+  String get pubf846ca04f055 =>
+      'Citizen feedback is visible to the contributor. Internal notes remain private. Approval publishes only approved public fields and does not grant official heritage verification.';
+
+  @override
+  String get pubdbd2e03de6b0 => 'Public status in record details';
+
+  @override
+  String get pub42254aa42f2e =>
+      'New approvals have a public snapshot. Record edits remain private until a separate publication decision. Editing does not verify heritage claims or publish private evidence.';
+
+  @override
+  String get pub8944be6a888d => 'Apply area';
 }

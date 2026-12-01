@@ -17,6 +17,8 @@ class ReferenceIcon extends StatelessWidget {
   final String? semanticLabel;
 
   static const _paths = <String, String>{
+    'video':
+        '<rect x="3" y="5" width="12" height="14" rx="2"/><path d="m15 10 6-4v12l-6-4Z"/>',
     'search': '<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',
     'user':
         '<circle cx="12" cy="8" r="4"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/>',

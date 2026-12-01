@@ -35,6 +35,18 @@ if ($Action -eq 'run' -and $Device -eq 'web-server') {
 }
 Push-Location -LiteralPath $projectRoot
 try {
-    & flutter @flutterArguments
-    if ($LASTEXITCODE -ne 0) { throw "Flutter command failed with exit code $LASTEXITCODE." }
+    # Resolve first under Stop: a missing executable must not reuse a stale
+    # LASTEXITCODE. Windows PowerShell wraps native stderr as error records,
+    # even for successful Gradle/Flutter warnings. Keep those visible without
+    # treating them as a failed build; the native exit code is authoritative.
+    $flutterCommand = Get-Command flutter -CommandType Application -ErrorAction Stop | Select-Object -First 1
+    $savedErrorPreference = $ErrorActionPreference
+    try {
+        $ErrorActionPreference = 'Continue'
+        & $flutterCommand.Source @flutterArguments
+        $flutterExitCode = $LASTEXITCODE
+    } finally {
+        $ErrorActionPreference = $savedErrorPreference
+    }
+    if ($flutterExitCode -ne 0) { throw "Flutter command failed with exit code $flutterExitCode." }
 } finally { Pop-Location }

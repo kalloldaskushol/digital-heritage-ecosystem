@@ -161,17 +161,15 @@ class UserProfileScreen extends ConsumerWidget {
         children: [
           for (final (label, description, path) in [
             (
+              'Admin Workspace',
               ref.watch(contributionGatewayProvider) == null
-                  ? 'Admin Workspace Preview'
-                  : 'Admin Workspace',
-              ref.watch(contributionGatewayProvider) == null
-                  ? 'View the disconnected dashboard. This does not grant admin access.'
+                  ? 'Sign in to open the live review queue.'
                   : 'Open the account review workspace. The server checks your assigned permissions.',
               '/admin',
             ),
             (
-              'Super Admin Workspace Preview',
-              'View illustrative access-management screens. This does not grant Super Admin access.',
+              'Super Admin Workspace',
+              'Only Super Admin can approve admin access and assign geographic scope and permissions.',
               '/super-admin',
             ),
           ]) ...[

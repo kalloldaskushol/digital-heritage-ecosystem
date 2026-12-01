@@ -116,12 +116,14 @@ class AccountHeritageRecord {
     required this.changeNote,
     required this.createdAt,
     required this.originatingSubmissionId,
+    this.publication = 'NOT_PUBLISHED',
   });
   final AccountRecordVersion revision;
   final int currentVersion;
   final ContributionContent content, sourceContent;
   final AccountRecordFields fields;
   final String changeNote, createdAt, originatingSubmissionId;
+  final String publication;
   factory AccountHeritageRecord.fromJson(Object? value) {
     final v = _object(value), revision = AccountRecordVersion.fromJson(value);
     final content = ContributionContent.fromJson(v['content']);
@@ -141,7 +143,7 @@ class AccountHeritageRecord {
         v['verification'] != 'UNDER_REVIEW' ||
         v['sourceReview'] != 'SOURCE_REVIEW_PENDING' ||
         v['authority'] != 'NON_AUTHORITATIVE_PROTOTYPE' ||
-        v['publication'] != 'NOT_PUBLISHED') {
+        !['NOT_PUBLISHED', 'PUBLISHED'].contains(v['publication'])) {
       throw const FormatException('Invalid private prototype record');
     }
     return AccountHeritageRecord(
@@ -158,6 +160,7 @@ class AccountHeritageRecord {
       changeNote: _text(v['changeNote'], 4000),
       createdAt: _date(v['createdAt']),
       originatingSubmissionId: _id(v['originatingSubmissionId']),
+      publication: v['publication'] as String,
     );
   }
 }

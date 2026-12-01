@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../data/account_repository.dart';
 import '../../data/connected_review_repository.dart';
 import '../../data/contribution_repository.dart';
+import '../../data/public_catalog_repository.dart';
 import '../../l10n/heritage_localizations.dart';
 import 'admin_widgets.dart';
 import 'connected_review_widgets.dart';
@@ -141,7 +142,7 @@ class _ReviewDetailState extends ConsumerState<_ReviewDetail> {
                   ReviewLiteral(_item!.content.title, heading: true),
                   const SizedBox(height: 12),
                   const AdminCopy(
-                    'This writes a real review decision. Approval does not verify or publish this contribution.',
+                    'Approval publishes the title, category, description, historical context and pilot location, and queues a private certificate. Private evidence, personal details and Admin notes stay private. Approval is not official heritage verification.',
                   ),
                   const SizedBox(height: 12),
                   const AdminCopy('Citizen-visible feedback', bold: true),
@@ -190,6 +191,7 @@ class _ReviewDetailState extends ConsumerState<_ReviewDetail> {
         await _mutation.send(command);
       }
       if (!mounted) return;
+      ref.read(publicCatalogEpochProvider.notifier).refresh();
       _message.clear();
       _note.clear();
       setState(
@@ -283,7 +285,7 @@ class _ReviewDetailState extends ConsumerState<_ReviewDetail> {
       children: [
         if (item.content.mediaIds.isEmpty)
           const AdminCopy(
-            'No uploaded photo or audio evidence was included in this submitted snapshot. Local example previews are not evidence.',
+            'No uploaded photo, audio or video evidence was included in this submitted snapshot. Local example previews are not evidence.',
           )
         else ...[
           const AdminCopy(
@@ -342,7 +344,7 @@ class _ReviewDetailState extends ConsumerState<_ReviewDetail> {
     icon: 'check',
     children: [
       const AdminCopy(
-        'Citizen feedback is visible to the contributor. Internal notes are visible only to authorized Admins. No verification or publication is performed here.',
+        'Citizen feedback is visible to the contributor. Internal notes remain private. Approval publishes only approved public fields and does not grant official heritage verification.',
       ),
       const SizedBox(height: 16),
       TextField(

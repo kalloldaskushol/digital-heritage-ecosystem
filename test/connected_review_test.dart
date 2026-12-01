@@ -1,4 +1,6 @@
 import 'dart:convert';
+import 'package:crypto/crypto.dart';
+import 'package:digital_heritage_app/features/workspace/private_video_controls.dart';
 import 'package:digital_heritage_app/app.dart';
 import 'package:digital_heritage_app/data/account_repository.dart';
 import 'package:digital_heritage_app/data/contribution_repository.dart';
@@ -174,17 +176,17 @@ void main() {
     );
     expect(find.text('Citizen literal title'), findsNothing);
   });
-  testWidgets('dummy samples remain explicit and never call live review RPCs', (
+  testWidgets('a retired sample opens the live queue without reviewing it', (
     tester,
   ) async {
-    await open(tester, '/admin/review-queue?preview=samples');
-    await click(tester, 'Review Contribution');
+    await open(tester, '/admin/review-queue/example-review?preview=samples');
+    expect(appRouter.routeInformationProvider.value.uri.toString(), '/admin');
+    expect(find.text('Citizen literal title'), findsOneWidget);
+    expect(find.text('Sample contribution — preview only.'), findsNothing);
     expect(
-      appRouter.routeInformationProvider.value.uri.path,
-      contains('/example-'),
+      gateway.calls.where((v) => v.$1 == 'transition_submission'),
+      isEmpty,
     );
-    expect(find.text('Sample contribution — preview only.'), findsOneWidget);
-    expect(gateway.calls, isEmpty);
   });
   testWidgets(
     'begin review requires confirmation; cancellation keeps notes and sends nothing',
@@ -406,6 +408,35 @@ void main() {
       expect(gateway.uploadCount, 0);
     },
   );
+  for (final extension in ['mp4', 'webm']) {
+    testWidgets(
+      'Admin opens submitted $extension with fresh authorization and no write',
+      (tester) async {
+        final bytes = extension == 'mp4' ? mp4Bytes() : webmBytes();
+        gateway.content = {
+          ...gateway.content,
+          'mediaIds': [mediaId],
+        };
+        gateway.evidence.add({
+          ...evidenceJson(state: 'UPLOADED'),
+          'originalName': 'field.$extension',
+          'declaredMimeType': 'video/$extension',
+          'declaredBytes': bytes.length,
+          'uploaderSha256': sha256.convert(bytes).toString(),
+        });
+        gateway.stored['$citizenId/$mediaId/evidence.bin'] = bytes;
+        await open(tester, '/admin/review-queue/$submissionId');
+        await click(tester, 'Open private evidence');
+        expect(find.byType(PrivateVideoControls), findsOneWidget);
+        expect(gateway.downloadCount, 1);
+        expect(gateway.uploadCount, 0);
+        expect(
+          gateway.calls.where((v) => v.$1 == 'transition_submission'),
+          isEmpty,
+        );
+      },
+    );
+  }
   for (final scale in [1.3, 2.0]) {
     for (final language in ['en', 'bn']) {
       testWidgets(

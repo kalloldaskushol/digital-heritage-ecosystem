@@ -384,7 +384,7 @@ void main() {
       final store = _DraftStore();
       await open(tester, '/profile', drafts: store);
       expect(find.text('Account not connected'), findsOneWidget);
-      await tap(tester, find.text('Super Admin Workspace Preview'));
+      await tap(tester, find.text('Super Admin Workspace'));
       expect(appRouter.routeInformationProvider.value.uri.path, '/super-admin');
       expect(store.reads, 0);
       expect(store.saves, 0);

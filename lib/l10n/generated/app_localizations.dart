@@ -11377,6 +11377,306 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Admin'**
   String get superAdminRole;
+
+  /// No description provided for @evidenceVideo.
+  ///
+  /// In en, this message translates to:
+  /// **'Video'**
+  String get evidenceVideo;
+
+  /// No description provided for @evidenceAllTypes.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo, audio and video attachments'**
+  String get evidenceAllTypes;
+
+  /// No description provided for @evidenceAttach.
+  ///
+  /// In en, this message translates to:
+  /// **'Attach a photo, audio or video'**
+  String get evidenceAttach;
+
+  /// No description provided for @evidenceSelectSupported.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a supported photo, audio or video file, up to 5 MiB, and complete its description and consent.'**
+  String get evidenceSelectSupported;
+
+  /// No description provided for @evidenceSupportedFormats.
+  ///
+  /// In en, this message translates to:
+  /// **'JPEG, PNG, WebP, MP3, WAV, OGG, M4A, MP4 or WebM · Maximum 5 MiB. Basic file checks are not malware scanning or heritage verification.'**
+  String get evidenceSupportedFormats;
+
+  /// No description provided for @evidenceNoneSubmitted.
+  ///
+  /// In en, this message translates to:
+  /// **'No uploaded photo, audio or video evidence was included in this submitted snapshot. Local example previews are not evidence.'**
+  String get evidenceNoneSubmitted;
+
+  /// No description provided for @videoPlay.
+  ///
+  /// In en, this message translates to:
+  /// **'Play private video'**
+  String get videoPlay;
+
+  /// No description provided for @videoPause.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause private video'**
+  String get videoPause;
+
+  /// No description provided for @videoLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading private video…'**
+  String get videoLoading;
+
+  /// No description provided for @videoFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The private video could not be played on this device. Try MP4 (H.264/AAC) or WebM.'**
+  String get videoFailed;
+
+  /// No description provided for @pubef595b9ef174.
+  ///
+  /// In en, this message translates to:
+  /// **'Published pilot records'**
+  String get pubef595b9ef174;
+
+  /// No description provided for @pub41edc95ddd3e.
+  ///
+  /// In en, this message translates to:
+  /// **'Selected pilot area'**
+  String get pub41edc95ddd3e;
+
+  /// No description provided for @pubf48b22c66532.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose pilot area'**
+  String get pubf48b22c66532;
+
+  /// No description provided for @pubf7c3b1e2514b.
+  ///
+  /// In en, this message translates to:
+  /// **'Change area'**
+  String get pubf7c3b1e2514b;
+
+  /// No description provided for @pubc73deb234dfe.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh catalog'**
+  String get pubc73deb234dfe;
+
+  /// No description provided for @pub19c93fbcfc1c.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading published heritage…'**
+  String get pub19c93fbcfc1c;
+
+  /// No description provided for @puba228bd36bf07.
+  ///
+  /// In en, this message translates to:
+  /// **'Discover public contributions approved by an Admin. Approval is not official heritage verification.'**
+  String get puba228bd36bf07;
+
+  /// No description provided for @pub7adc2f1caa49.
+  ///
+  /// In en, this message translates to:
+  /// **'Search published heritage in English or Bangla'**
+  String get pub7adc2f1caa49;
+
+  /// No description provided for @pub704638aae9f8.
+  ///
+  /// In en, this message translates to:
+  /// **'The public catalog could not be loaded. No sample records are shown.'**
+  String get pub704638aae9f8;
+
+  /// No description provided for @pub474a1aadb03b.
+  ///
+  /// In en, this message translates to:
+  /// **'published records'**
+  String get pub474a1aadb03b;
+
+  /// No description provided for @pub7e00235076cf.
+  ///
+  /// In en, this message translates to:
+  /// **'No published heritage matches this search or area.'**
+  String get pub7e00235076cf;
+
+  /// No description provided for @pub3376fee6bcda.
+  ///
+  /// In en, this message translates to:
+  /// **'No public photograph'**
+  String get pub3376fee6bcda;
+
+  /// No description provided for @pubebe729f0c549.
+  ///
+  /// In en, this message translates to:
+  /// **'Admin approved · Not officially verified'**
+  String get pubebe729f0c549;
+
+  /// No description provided for @pub420ed2cd8c29.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved heritage could not be updated.'**
+  String get pub420ed2cd8c29;
+
+  /// No description provided for @pub69a3a2ae5a27.
+  ///
+  /// In en, this message translates to:
+  /// **'Heritage Record'**
+  String get pub69a3a2ae5a27;
+
+  /// No description provided for @pub3ab328640e19.
+  ///
+  /// In en, this message translates to:
+  /// **'This record is not published or is unavailable.'**
+  String get pub3ab328640e19;
+
+  /// No description provided for @pub53ea7ab4aea7.
+  ///
+  /// In en, this message translates to:
+  /// **'Only approved public fields are shown. Private evidence, personal details and reviewer notes are not public.'**
+  String get pub53ea7ab4aea7;
+
+  /// No description provided for @pubb44508df45ae.
+  ///
+  /// In en, this message translates to:
+  /// **'Visiting information'**
+  String get pubb44508df45ae;
+
+  /// No description provided for @pub1701b257af02.
+  ///
+  /// In en, this message translates to:
+  /// **'No saved published heritage yet.'**
+  String get pub1701b257af02;
+
+  /// No description provided for @pub2a9a00fe8f8f.
+  ///
+  /// In en, this message translates to:
+  /// **'A saved record is currently unavailable.'**
+  String get pub2a9a00fe8f8f;
+
+  /// No description provided for @pub85e864e945eb.
+  ///
+  /// In en, this message translates to:
+  /// **'Approval Certificate'**
+  String get pub85e864e945eb;
+
+  /// No description provided for @pube39a3b849959.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking certificate…'**
+  String get pube39a3b849959;
+
+  /// No description provided for @pub931f0737bea3.
+  ///
+  /// In en, this message translates to:
+  /// **'The certificate service is unavailable. Your approval has not been changed.'**
+  String get pub931f0737bea3;
+
+  /// No description provided for @pube2029f62c49a.
+  ///
+  /// In en, this message translates to:
+  /// **'This older approval needs a separate publication decision. No certificate was issued by the new workflow.'**
+  String get pube2029f62c49a;
+
+  /// No description provided for @puba82284c93346.
+  ///
+  /// In en, this message translates to:
+  /// **'Your approval is saved. The private PDF is being prepared automatically; failed generation retries without another Admin decision.'**
+  String get puba82284c93346;
+
+  /// No description provided for @pub4f99cd49cd0c.
+  ///
+  /// In en, this message translates to:
+  /// **'Your private certificate records the approval-time names, record and approval date. It is not official heritage verification.'**
+  String get pub4f99cd49cd0c;
+
+  /// No description provided for @pub4dca04c758eb.
+  ///
+  /// In en, this message translates to:
+  /// **'Download Approval Certificate'**
+  String get pub4dca04c758eb;
+
+  /// No description provided for @pub82a3a127bf30.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh certificate'**
+  String get pub82a3a127bf30;
+
+  /// No description provided for @pube736d217d187.
+  ///
+  /// In en, this message translates to:
+  /// **'Open published record'**
+  String get pube736d217d187;
+
+  /// No description provided for @pub636a6aa2b5cd.
+  ///
+  /// In en, this message translates to:
+  /// **'Certificate download started.'**
+  String get pub636a6aa2b5cd;
+
+  /// No description provided for @pub3f38107b6b98.
+  ///
+  /// In en, this message translates to:
+  /// **'Certificate save cancelled.'**
+  String get pub3f38107b6b98;
+
+  /// No description provided for @pub08d3525953a4.
+  ///
+  /// In en, this message translates to:
+  /// **'The certificate could not be downloaded. Retry without approving again.'**
+  String get pub08d3525953a4;
+
+  /// No description provided for @pubfa9d1c89c889.
+  ///
+  /// In en, this message translates to:
+  /// **'Approved by an Admin. New approvals publish approved public fields; private evidence stays private. This is not official heritage verification.'**
+  String get pubfa9d1c89c889;
+
+  /// No description provided for @pub94621de30906.
+  ///
+  /// In en, this message translates to:
+  /// **'Approval publishes the title, category, description, historical context and pilot location, and queues a private certificate. Private evidence, personal details and Admin notes stay private. Approval is not official heritage verification.'**
+  String get pub94621de30906;
+
+  /// No description provided for @pub9f8fe0d0a5d1.
+  ///
+  /// In en, this message translates to:
+  /// **'Approval publishes approved public fields and queues a private applicant certificate. Evidence and Admin notes remain private; official verification is not granted.'**
+  String get pub9f8fe0d0a5d1;
+
+  /// No description provided for @pub52bfa98ab255.
+  ///
+  /// In en, this message translates to:
+  /// **'Approval publishes public fields, not private evidence or official verification.'**
+  String get pub52bfa98ab255;
+
+  /// No description provided for @pubf846ca04f055.
+  ///
+  /// In en, this message translates to:
+  /// **'Citizen feedback is visible to the contributor. Internal notes remain private. Approval publishes only approved public fields and does not grant official heritage verification.'**
+  String get pubf846ca04f055;
+
+  /// No description provided for @pubdbd2e03de6b0.
+  ///
+  /// In en, this message translates to:
+  /// **'Public status in record details'**
+  String get pubdbd2e03de6b0;
+
+  /// No description provided for @pub42254aa42f2e.
+  ///
+  /// In en, this message translates to:
+  /// **'New approvals have a public snapshot. Record edits remain private until a separate publication decision. Editing does not verify heritage claims or publish private evidence.'**
+  String get pub42254aa42f2e;
+
+  /// No description provided for @pub8944be6a888d.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply area'**
+  String get pub8944be6a888d;
 }
 
 class _AppLocalizationsDelegate

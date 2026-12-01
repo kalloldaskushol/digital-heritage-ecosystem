@@ -37,6 +37,30 @@ Map<String, dynamic> revision({String state = 'DRAFT', int version = 1}) => {
   'version': version,
 };
 Uint8List jpegBytes() => Uint8List.fromList([255, 216, 255, 1, 255, 217]);
+// Container-screening fixtures only, not decodable video or safety receipts.
+Uint8List mp4Bytes() => Uint8List.fromList([
+  0,
+  0,
+  0,
+  24,
+  ...ascii.encode('ftypisom'),
+  0,
+  0,
+  0,
+  0,
+  ...ascii.encode('isommp42'),
+]);
+Uint8List webmBytes() => Uint8List.fromList([
+  0x1a,
+  0x45,
+  0xdf,
+  0xa3,
+  0x87,
+  0x42,
+  0x82,
+  0x84,
+  ...ascii.encode('webm'),
+]);
 Map<String, dynamic> evidenceJson({
   String state = 'RESERVED',
   int submissionVersion = 1,

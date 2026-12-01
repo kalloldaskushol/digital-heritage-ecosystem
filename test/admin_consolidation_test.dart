@@ -7,6 +7,7 @@ import 'package:digital_heritage_app/data/providers.dart';
 import 'package:digital_heritage_app/l10n/heritage_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences_platform_interface/in_memory_shared_preferences_async.dart';
 import 'package:shared_preferences_platform_interface/shared_preferences_async_platform_interface.dart';
@@ -232,6 +233,8 @@ void main() {
       ) async {
         await open(tester, entry.value, language: language);
         await settleGoldenScreen(tester, catalog);
+        await tester.runAsync(() => vg.waitForPendingDecodes());
+        await tester.pumpAndSettle();
         expect(find.byType(Scaffold), findsOneWidget);
         expect(tester.takeException(), isNull);
         await expectLater(
@@ -247,6 +250,8 @@ void main() {
               .first,
         );
         scroll.position.jumpTo(scroll.position.maxScrollExtent);
+        await tester.pumpAndSettle();
+        await tester.runAsync(() => vg.waitForPendingDecodes());
         await tester.pumpAndSettle();
         expect(tester.takeException(), isNull);
         await expectLater(

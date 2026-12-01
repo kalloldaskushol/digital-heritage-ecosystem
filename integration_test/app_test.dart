@@ -5,10 +5,7 @@ import 'package:digital_heritage_app/data/external_links.dart';
 import 'package:digital_heritage_app/data/bookmark_store.dart';
 import 'package:digital_heritage_app/data/providers.dart';
 import 'package:digital_heritage_app/l10n/heritage_localizations.dart';
-import 'package:digital_heritage_app/data/admin_review.dart';
-import 'package:digital_heritage_app/data/admin_records.dart';
 import 'package:digital_heritage_app/data/admin_media.dart';
-import 'package:digital_heritage_app/data/administration.dart';
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -19,102 +16,62 @@ import 'package:shared_preferences/shared_preferences.dart';
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
 
-  testWidgets('Remaining Android workflows and tags never mutate pilot data', (
-    tester,
-  ) async {
-    final preferences = SharedPreferencesAsync();
-    final originals = <String, String?>{};
-    for (final key in [
-      PreferencesContributionDraftStore.storageKey,
-      PreferencesBookmarkStore.storageKey,
-    ]) {
-      originals[key] = await preferences.getString(key);
-    }
-    final container = ProviderContainer();
-    addTearDown(container.dispose);
-    appRouter.go('/admin/verification?review=remaining');
-    await tester.pumpWidget(
-      UncontrolledProviderScope(
-        container: container,
-        child: const DigitalHeritageApp(),
-      ),
-    );
-    await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const Key('choose-en')));
-    await tester.pumpAndSettle();
-    Future<void> tap(String key) async {
-      FocusManager.instance.primaryFocus?.unfocus();
+  testWidgets(
+    'Retired Admin demos redirect through live authorization guards',
+    (tester) async {
+      final preferences = SharedPreferencesAsync();
+      final keys = [
+        PreferencesContributionDraftStore.storageKey,
+        PreferencesBookmarkStore.storageKey,
+      ];
+      final originals = {
+        for (final key in keys) key: await preferences.getString(key),
+      };
+      final container = ProviderContainer();
+      addTearDown(container.dispose);
+      appRouter.go('/admin/verification?review=retired');
+      await tester.pumpWidget(
+        UncontrolledProviderScope(
+          container: container,
+          child: const DigitalHeritageApp(),
+        ),
+      );
       await tester.pumpAndSettle();
-      final finder = find.byKey(Key(key));
-      await tester.ensureVisible(finder);
+      container.read(localeProvider.notifier).choose('en');
       await tester.pumpAndSettle();
-      await tester.tap(finder);
-      await tester.pumpAndSettle();
-    }
-
-    await tester.enterText(
-      find.byKey(const Key('workflow-search')),
-      'পৃথিমপাশা',
-    );
-    await tester.pumpAndSettle();
-    await tap('manage-open-prithimpasha-zamindar-bari');
-    await tap('workflow-preview');
-    expect(
-      find.text('Choose a proposed review outcome for this preview.'),
-      findsOneWidget,
-    );
-    await tap('workflow-choice-0');
-    await tap('verification-check-0');
-    final notes = find.byKey(const Key('workflow-notes'));
-    await tester.ensureVisible(notes);
-    await tester.enterText(notes, 'Android local বাংলা');
-    await tap('change-language');
-    await tester.tap(find.byKey(const Key('choose-bn')));
-    await tester.pumpAndSettle();
-    await tap('workflow-preview');
-    expect(find.text('Android local বাংলা'), findsOneWidget);
-    await tap('workflow-confirm');
-    await tester.binding.handlePopRoute();
-    await tester.pumpAndSettle();
-    expect(
-      tester
-          .widget<TextField>(find.byKey(const Key('workflow-search')))
-          .controller!
-          .text,
-      'পৃথিমপাশা',
-    );
-    expect(
-      appRouter.routeInformationProvider.value.uri.query,
-      'review=remaining',
-    );
-    appRouter.go('/admin/status/prithimpasha-zamindar-bari/publication');
-    await tester.pumpAndSettle();
-    await tap('workflow-choice-2');
-    await tap('workflow-preview');
-    await tap('workflow-confirm');
-    appRouter.go('/admin/tags');
-    await tester.pumpAndSettle();
-    await tap('tag-new');
-    await tester.binding.handlePopRoute();
-    await tester.pumpAndSettle();
-    expect(find.byKey(const Key('tag-name')), findsNothing);
-    await tap('tag-open-historic-estates');
-    final tag = find.byKey(const Key('tag-name'));
-    await tester.ensureVisible(tag);
-    await tester.enterText(tag, 'Android raw tag বাংলা');
-    await tap('tag-preview');
-    await tap('tag-confirm');
-    final catalog = await container.read(administrationProvider.future);
-    expect(catalog.examples.tags.first.fields.name, 'Historic Estates');
-    expect(
-      catalog.records.find('prithimpasha-zamindar-bari')!.status,
-      RecordContentStatus.sourceReviewed,
-    );
-    for (final entry in originals.entries) {
-      expect(await preferences.getString(entry.key), entry.value);
-    }
-    expect(tester.takeException(), isNull);
-  });
+      for (final language in ['en', 'bn']) {
+        container.read(localeProvider.notifier).choose(language);
+        for (final route in [
+          '/admin/verification',
+          '/admin/status/example/publication',
+          '/admin/tags',
+          '/admin/activity-audit/example',
+          '/admin?preview=samples',
+          '/admin/review-queue/example-place',
+          '/admin/heritage-records?source=demo&record=example',
+        ]) {
+          appRouter.go(route);
+          await tester.pumpAndSettle();
+          expect(
+            appRouter.routeInformationProvider.value.uri.queryParameters
+                .containsKey('source'),
+            false,
+          );
+          expect(
+            appRouter.routeInformationProvider.value.uri.queryParameters
+                .containsKey('preview'),
+            false,
+          );
+          expect(find.byKey(const Key('review-confirm')), findsNothing);
+          expect(find.byKey(const Key('record-preview')), findsNothing);
+          expect(tester.takeException(), isNull);
+        }
+      }
+      for (final key in keys) {
+        expect(await preferences.getString(key), originals[key]);
+      }
+    },
+  );
 
   testWidgets(
     'Retired Super Admin URLs use People without illustrative access grants',
@@ -186,100 +143,6 @@ void main() {
           .where((r) => r.image.rightsStatus.name == 'prototypeOnly')
           .length,
       6,
-    );
-    expect(tester.takeException(), isNull);
-  });
-
-  testWidgets('Part 4B Android record editing is bilingual and preview-only', (
-    tester,
-  ) async {
-    final preferences = SharedPreferencesAsync();
-    final originals = <String, String?>{};
-    for (final key in [
-      PreferencesContributionDraftStore.storageKey,
-      PreferencesBookmarkStore.storageKey,
-    ]) {
-      originals[key] = await preferences.getString(key);
-    }
-    final container = ProviderContainer();
-    addTearDown(container.dispose);
-    appRouter.go('/admin/heritage-records?review=part4b');
-    await tester.pumpWidget(
-      UncontrolledProviderScope(
-        container: container,
-        child: const DigitalHeritageApp(),
-      ),
-    );
-    await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const Key('choose-en')));
-    await tester.pumpAndSettle();
-    Future<void> tap(Finder finder) async {
-      FocusManager.instance.primaryFocus?.unfocus();
-      await tester.pumpAndSettle();
-      await tester.ensureVisible(finder);
-      await tester.pumpAndSettle();
-      await tester.tap(finder);
-      await tester.pumpAndSettle();
-    }
-
-    await tester.enterText(find.byKey(const Key('record-search')), 'গোপাল');
-    await tester.pumpAndSettle();
-    expect(find.text('1 of 7 prototype records'), findsOneWidget);
-    await tap(find.byKey(const Key('record-edit-gopal-mishty-ghor-sylhet')));
-    await tester.ensureVisible(find.byKey(const Key('record-field-title')));
-    await tester.enterText(find.byKey(const Key('record-field-title')), '');
-    await tap(find.byKey(const Key('record-preview')));
-    expect(find.text('Enter an English title.'), findsOneWidget);
-    await tester.enterText(
-      find.byKey(const Key('record-field-title')),
-      'Android literal বাংলা proposal',
-    );
-    await tap(find.byKey(const Key('change-language')));
-    await tester.tap(find.byKey(const Key('choose-bn')));
-    await tester.pumpAndSettle();
-    expect(
-      tester
-          .widget<TextField>(find.byKey(const Key('record-field-title')))
-          .controller!
-          .text,
-      'Android literal বাংলা proposal',
-    );
-    await tap(find.byKey(const Key('record-preview')));
-    expect(find.byType(Dialog), findsOneWidget);
-    await tester.binding.handlePopRoute();
-    await tester.pumpAndSettle();
-    expect(find.byType(Dialog), findsNothing);
-    await tap(find.byKey(const Key('record-preview')));
-    await tap(find.byKey(const Key('record-confirm')));
-    expect(find.text('Android literal বাংলা proposal'), findsOneWidget);
-    final records = await container.read(adminRecordsProvider.future);
-    expect(
-      records.find('gopal-mishty-ghor-sylhet')!.fields[RecordField.title],
-      'Gopal Mishty Ghor',
-    );
-    expect(
-      records.find('gopal-mishty-ghor-sylhet')!.status,
-      RecordContentStatus.underReview,
-    );
-    for (final entry in originals.entries) {
-      expect(await preferences.getString(entry.key), entry.value);
-    }
-    await tap(find.byKey(const Key('record-edit-again')));
-    expect(
-      tester
-          .widget<TextField>(find.byKey(const Key('record-field-title')))
-          .controller!
-          .text,
-      'Android literal বাংলা proposal',
-    );
-    await tap(find.byKey(const Key('record-cancel')));
-    await tap(find.byKey(const Key('record-edit-gopal-mishty-ghor-sylhet')));
-    expect(
-      tester
-          .widget<TextField>(find.byKey(const Key('record-field-title')))
-          .controller!
-          .text,
-      'Gopal Mishty Ghor',
     );
     expect(tester.takeException(), isNull);
   });
@@ -639,20 +502,8 @@ void main() {
       );
       appRouter.go('/request-admin');
       await tester.pumpAndSettle();
-      await tester.enterText(
-        find.byKey(const Key('request-name')),
-        'Example citizen',
-      );
-      await tester.enterText(
-        find.byKey(const Key('request-email')),
-        'example@example.com',
-      );
-      await tap(find.byKey(const ValueKey('request-upazila-Sylhet')));
-      await tester.tap(find.text('Jaintiapur').last);
-      await tester.pumpAndSettle();
-      await tap(find.byKey(const Key('request-acknowledgement')));
-      await tap(find.byKey(const Key('request-submit')));
-      expect(find.text('Request not submitted'), findsOneWidget);
+      expect(appRouter.routeInformationProvider.value.uri.path, '/profile');
+      expect(find.byKey(const Key('request-name')), findsNothing);
       expect(
         (await PreferencesContributionDraftStore().load()).draft!.title,
         'Android Part3 literal বাংলা',
@@ -660,103 +511,6 @@ void main() {
       expect((await PreferencesBookmarkStore().load()).ids, {
         'gopal-mishty-ghor-sylhet',
       });
-      expect(tester.takeException(), isNull);
-    },
-  );
-  testWidgets(
-    'Part 4A Android admin queue and decision remain separate from citizen storage',
-    (tester) async {
-      final preferences = SharedPreferencesAsync();
-      final originals = <String, String?>{};
-      for (final key in [
-        PreferencesContributionDraftStore.storageKey,
-        PreferencesBookmarkStore.storageKey,
-      ]) {
-        originals[key] = await preferences.getString(key);
-      }
-      final container = ProviderContainer();
-      addTearDown(container.dispose);
-      appRouter.go('/profile');
-      await tester.pumpWidget(
-        UncontrolledProviderScope(
-          container: container,
-          child: const DigitalHeritageApp(),
-        ),
-      );
-      await tester.pumpAndSettle();
-      await tester.tap(find.byKey(const Key('choose-en')));
-      await tester.pumpAndSettle();
-      Future<void> tap(Finder finder) async {
-        FocusManager.instance.primaryFocus?.unfocus();
-        await tester.pumpAndSettle();
-        await tester.ensureVisible(finder);
-        await tester.pumpAndSettle();
-        await tester.tap(finder);
-        await tester.pumpAndSettle();
-      }
-
-      await tap(find.text('Admin Workspace Preview'));
-      expect(find.text('Administration not connected'), findsOneWidget);
-      await tap(find.byKey(const Key('admin-menu-toggle')));
-      await tester.binding.handlePopRoute();
-      await tester.pumpAndSettle();
-      expect(find.byKey(const Key('admin-nav-media-library')), findsNothing);
-      expect(appRouter.routeInformationProvider.value.uri.path, '/admin');
-      await tap(find.text('Open Review Queue'));
-      expect(
-        find.text('Queue disconnected · Count unavailable'),
-        findsOneWidget,
-      );
-      await tap(find.byKey(const Key('queue-show-samples')));
-      await tap(find.byKey(const Key('review-example-culture')));
-      await tap(find.byKey(const Key('evidence-photo')));
-      expect(
-        find.text(
-          'No real attachment exists. This dialog demonstrates evidence inspection only.',
-        ),
-        findsOneWidget,
-      );
-      await tester.binding.handlePopRoute();
-      await tester.pumpAndSettle();
-      await tap(find.byKey(const Key('review-decision-changes')));
-      expect(
-        find.text('Enter a reason for requesting changes.'),
-        findsOneWidget,
-      );
-      await tester.enterText(
-        find.byKey(const Key('review-feedback')),
-        'Android local review বাংলা',
-      );
-      await tap(find.byKey(const Key('review-check-0')));
-      await tap(find.byKey(const Key('change-language')));
-      await tester.tap(find.byKey(const Key('choose-bn')));
-      await tester.pumpAndSettle();
-      expect(
-        tester
-            .widget<TextField>(find.byKey(const Key('review-feedback')))
-            .controller!
-            .text,
-        'Android local review বাংলা',
-      );
-      await tap(find.byKey(const Key('review-decision-changes')));
-      await tap(find.byKey(const Key('review-confirm')));
-      expect(find.text('Android local review বাংলা'), findsOneWidget);
-      final previewCatalog = await container.read(
-        adminReviewCatalogProvider.future,
-      );
-      expect(
-        previewCatalog.find('example-culture')!.status,
-        ReviewStatus.changesRequested,
-      );
-      for (final entry in originals.entries) {
-        expect(await preferences.getString(entry.key), entry.value);
-      }
-      await tester.binding.handlePopRoute();
-      await tester.pumpAndSettle();
-      expect(
-        appRouter.routeInformationProvider.value.uri.query,
-        'preview=samples',
-      );
       expect(tester.takeException(), isNull);
     },
   );

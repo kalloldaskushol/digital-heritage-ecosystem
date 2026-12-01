@@ -515,13 +515,17 @@ class _RecordBodyState extends ConsumerState<_RecordBody> {
           AdminPanel(
             radius: 12,
             children: [
-              const Wrap(
+              Wrap(
                 spacing: 8,
                 runSpacing: 8,
                 children: [
                   AdminBadge('Under Review', coral: true),
                   AdminBadge('Source Review Pending'),
-                  AdminBadge('Not Published'),
+                  AdminBadge(
+                    record.publication == 'PUBLISHED'
+                        ? 'Published'
+                        : 'Not Published',
+                  ),
                 ],
               ),
               const SizedBox(height: 12),

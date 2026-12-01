@@ -8,6 +8,75 @@ class CatalogPattern {
 }
 
 final catalogMessages = <String, String Function(AppLocalizations)>{
+  "Apply area": (l) => l.pub8944be6a888d,
+  "Published pilot records": (l) => l.pubef595b9ef174,
+  "Selected pilot area": (l) => l.pub41edc95ddd3e,
+  "Choose pilot area": (l) => l.pubf48b22c66532,
+  "Change area": (l) => l.pubf7c3b1e2514b,
+  "Refresh catalog": (l) => l.pubc73deb234dfe,
+  "Loading published heritage…": (l) => l.pub19c93fbcfc1c,
+  "Discover public contributions approved by an Admin. Approval is not official heritage verification.":
+      (l) => l.puba228bd36bf07,
+  "Search published heritage in English or Bangla": (l) => l.pub7adc2f1caa49,
+  "The public catalog could not be loaded. No sample records are shown.": (l) =>
+      l.pub704638aae9f8,
+  "published records": (l) => l.pub474a1aadb03b,
+  "No published heritage matches this search or area.": (l) =>
+      l.pub7e00235076cf,
+  "No public photograph": (l) => l.pub3376fee6bcda,
+  "Admin approved · Not officially verified": (l) => l.pubebe729f0c549,
+  "Saved heritage could not be updated.": (l) => l.pub420ed2cd8c29,
+  "Heritage Record": (l) => l.pub69a3a2ae5a27,
+  "This record is not published or is unavailable.": (l) => l.pub3ab328640e19,
+  "Only approved public fields are shown. Private evidence, personal details and reviewer notes are not public.":
+      (l) => l.pub53ea7ab4aea7,
+  "Visiting information": (l) => l.pubb44508df45ae,
+  "No saved published heritage yet.": (l) => l.pub1701b257af02,
+  "A saved record is currently unavailable.": (l) => l.pub2a9a00fe8f8f,
+  "Approval Certificate": (l) => l.pub85e864e945eb,
+  "Checking certificate…": (l) => l.pube39a3b849959,
+  "The certificate service is unavailable. Your approval has not been changed.":
+      (l) => l.pub931f0737bea3,
+  "This older approval needs a separate publication decision. No certificate was issued by the new workflow.":
+      (l) => l.pube2029f62c49a,
+  "Your approval is saved. The private PDF is being prepared automatically; failed generation retries without another Admin decision.":
+      (l) => l.puba82284c93346,
+  "Your private certificate records the approval-time names, record and approval date. It is not official heritage verification.":
+      (l) => l.pub4f99cd49cd0c,
+  "Download Approval Certificate": (l) => l.pub4dca04c758eb,
+  "Refresh certificate": (l) => l.pub82a3a127bf30,
+  "Open published record": (l) => l.pube736d217d187,
+  "Certificate download started.": (l) => l.pub636a6aa2b5cd,
+  "Certificate save cancelled.": (l) => l.pub3f38107b6b98,
+  "The certificate could not be downloaded. Retry without approving again.":
+      (l) => l.pub08d3525953a4,
+  "Approved by an Admin. New approvals publish approved public fields; private evidence stays private. This is not official heritage verification.":
+      (l) => l.pubfa9d1c89c889,
+  "Approval publishes the title, category, description, historical context and pilot location, and queues a private certificate. Private evidence, personal details and Admin notes stay private. Approval is not official heritage verification.":
+      (l) => l.pub94621de30906,
+  "Approval publishes approved public fields and queues a private applicant certificate. Evidence and Admin notes remain private; official verification is not granted.":
+      (l) => l.pub9f8fe0d0a5d1,
+  "Approval publishes public fields, not private evidence or official verification.":
+      (l) => l.pub52bfa98ab255,
+  "Citizen feedback is visible to the contributor. Internal notes remain private. Approval publishes only approved public fields and does not grant official heritage verification.":
+      (l) => l.pubf846ca04f055,
+  "Public status in record details": (l) => l.pubdbd2e03de6b0,
+  "New approvals have a public snapshot. Record edits remain private until a separate publication decision. Editing does not verify heritage claims or publish private evidence.":
+      (l) => l.pub42254aa42f2e,
+  "Video": (l) => l.evidenceVideo,
+  "Photo, audio and video attachments": (l) => l.evidenceAllTypes,
+  "Attach a photo, audio or video": (l) => l.evidenceAttach,
+  "Choose a supported photo, audio or video file, up to 5 MiB, and complete its description and consent.":
+      (l) => l.evidenceSelectSupported,
+  "JPEG, PNG, WebP, MP3, WAV, OGG, M4A, MP4 or WebM · Maximum 5 MiB. Basic file checks are not malware scanning or heritage verification.":
+      (l) => l.evidenceSupportedFormats,
+  "No uploaded photo, audio or video evidence was included in this submitted snapshot. Local example previews are not evidence.":
+      (l) => l.evidenceNoneSubmitted,
+  "Play private video": (l) => l.videoPlay,
+  "Pause private video": (l) => l.videoPause,
+  "Loading private video…": (l) => l.videoLoading,
+  "The private video could not be played on this device. Try MP4 (H.264/AAC) or WebM.":
+      (l) => l.videoFailed,
   "People & Admin Access": (l) => l.superPeople,
   "Super Admin access is checked by the server.": (l) => l.superServerAccess,
   "Home areas and Admin assignments are independent.": (l) =>

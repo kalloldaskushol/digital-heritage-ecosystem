@@ -13,23 +13,18 @@ import 'features/places/place_detail_screen.dart';
 import 'features/places/places_screen.dart';
 import 'features/discovery/discovery_screen.dart';
 import 'features/discovery/research_detail_screen.dart';
+import 'features/discovery/public_catalog_screen.dart';
 import 'features/workspace/saved_screen.dart';
 import 'features/workspace/submissions_screen.dart';
 import 'features/workspace/profile_screen.dart';
 import 'features/workspace/preview_forms.dart';
-import 'features/admin/admin_dashboard_screen.dart';
-import 'features/admin/submission_review_screen.dart';
 import 'features/admin/connected_submission_review_screen.dart';
 import 'features/admin/connected_review_widgets.dart';
-import 'features/admin/heritage_records_workspace.dart';
+import 'features/admin/connected_records_screen.dart';
 import 'features/admin/admin_routes.dart';
-import 'features/admin/workflow_screens.dart';
-import 'features/admin/tag_screens.dart';
-import 'features/admin/activity_screens.dart';
 import 'features/admin/super_overview_screen.dart';
 import 'features/admin/super_people_screen.dart';
 import 'features/admin/super_admin_routes.dart';
-import 'data/administration.dart';
 import 'data/account_repository.dart';
 import 'data/contribution_repository.dart';
 import 'features/workspace/account_contributions.dart';
@@ -43,55 +38,16 @@ GoRouter _createRouter() {
   return GoRouter(
     observers: [appRouteObserver],
     routes: <RouteBase>[
-      GoRoute(path: '/', builder: (context, state) => const ExploreScreen()),
       GoRoute(
-        path: '/admin/verification',
+        path: '/',
         builder: (context, state) =>
-            const WorkflowDirectoryScreen(kind: WorkflowKind.verification),
+            const CatalogExperience(preview: ExploreScreen()),
       ),
-      GoRoute(
-        path: '/admin/verification/:recordId',
-        builder: (context, state) => WorkflowDetailScreen(
-          key: ValueKey(state.path),
-          kind: WorkflowKind.verification,
-          recordId: state.pathParameters['recordId']!,
+      for (final path in retiredAdminDemoRoutes)
+        GoRoute(
+          path: path,
+          redirect: (context, state) => retiredAdminDestination(state.uri),
         ),
-      ),
-      GoRoute(
-        path: '/admin/status',
-        builder: (context, state) =>
-            const WorkflowDirectoryScreen(kind: WorkflowKind.publication),
-      ),
-      GoRoute(
-        path: '/admin/status/:recordId/publication',
-        builder: (context, state) => WorkflowDetailScreen(
-          key: ValueKey(state.path),
-          kind: WorkflowKind.publication,
-          recordId: state.pathParameters['recordId']!,
-        ),
-      ),
-      GoRoute(
-        path: '/admin/tags',
-        builder: (context, state) => const TagsManagerScreen(),
-      ),
-      GoRoute(
-        path: '/admin/tags/:tagId',
-        builder: (context, state) => TagDetailScreen(
-          key: ValueKey(state.path),
-          tagId: state.pathParameters['tagId']!,
-        ),
-      ),
-      GoRoute(
-        path: '/admin/activity-audit',
-        builder: (context, state) => const ActivityAuditScreen(),
-      ),
-      GoRoute(
-        path: '/admin/activity-audit/:exampleKey',
-        builder: (context, state) => ActivityDetailScreen(
-          key: ValueKey(state.path),
-          exampleKey: state.pathParameters['exampleKey']!,
-        ),
-      ),
       GoRoute(
         path: '/super-admin',
         builder: (context, state) => const SuperOverviewScreen(),
@@ -124,25 +80,25 @@ GoRouter _createRouter() {
       ),
       GoRoute(
         path: '/admin',
-        builder: (context, state) => Consumer(
-          builder: (context, ref, _) =>
-              ref.watch(contributionGatewayProvider) == null ||
-                  state.uri.queryParameters['preview'] == 'samples'
-              ? const AdminDashboardScreen()
-              : const ConnectedAdminHome(),
-        ),
+        redirect: (context, state) =>
+            (state.uri.queryParameters.containsKey('preview') ||
+                state.uri.queryParameters.containsKey('source'))
+            ? retiredAdminDestination(state.uri)
+            : null,
+        builder: (context, state) => const ConnectedAdminHome(),
       ),
       GoRoute(
         path: '/admin/media-library',
-        redirect: (context, state) => adminWorkspacePath,
+        redirect: (context, state) => retiredAdminDestination(state.uri),
       ),
       GoRoute(
         path: '/admin/media-library/:mediaKey',
-        redirect: (context, state) => adminWorkspacePath,
+        redirect: (context, state) => retiredAdminDestination(state.uri),
       ),
       GoRoute(
         path: '/admin/heritage-records',
-        builder: (context, state) => const HeritageRecordsWorkspace(),
+        redirect: (context, state) => canonicalRecordsDestination(state.uri),
+        builder: (context, state) => const ConnectedRecordsScreen(),
       ),
       GoRoute(
         path: '/admin/heritage-records/:recordId/edit',
@@ -165,27 +121,21 @@ GoRouter _createRouter() {
       ),
       GoRoute(
         path: '/admin/review-queue/:sampleKey',
-        builder: (context, state) => Consumer(
-          builder: (context, ref, _) =>
-              ref.watch(contributionGatewayProvider) != null &&
-                  !const [
-                    'example-place',
-                    'example-food',
-                    'example-culture',
-                  ].contains(state.pathParameters['sampleKey'])
-              ? ConnectedSubmissionReviewScreen(
-                  key: ValueKey(state.pathParameters['sampleKey']),
-                  id: state.pathParameters['sampleKey']!,
-                )
-              : SubmissionReviewScreen(
-                  key: ValueKey(state.pathParameters['sampleKey']),
-                  sampleKey: state.pathParameters['sampleKey']!,
-                ),
+        redirect: (context, state) =>
+            !validContributionId(state.pathParameters['sampleKey'])
+            ? retiredAdminDestination(state.uri)
+            : canonicalReviewDestination(state.uri),
+        builder: (context, state) => ConnectedSubmissionReviewScreen(
+          key: ValueKey(state.pathParameters['sampleKey']),
+          id: state.pathParameters['sampleKey']!,
         ),
       ),
       GoRoute(
         path: '/registry',
-        builder: (context, state) => const SavedHeritageScreen(),
+        builder: (context, state) => const CatalogExperience(
+          saved: true,
+          preview: SavedHeritageScreen(),
+        ),
       ),
       GoRoute(
         path: '/my-submissions',
@@ -224,33 +174,52 @@ GoRouter _createRouter() {
       GoRoute(path: '/request-admin', redirect: (context, state) => '/profile'),
       GoRoute(
         path: '/places',
-        builder: (context, state) => const PlacesScreen(),
+        builder: (context, state) =>
+            const CatalogExperience(category: 'PLACE', preview: PlacesScreen()),
       ),
       GoRoute(
         path: '/food',
-        builder: (context, state) => const DiscoveryScreen(culture: false),
+        builder: (context, state) => const CatalogExperience(
+          category: 'FOOD',
+          preview: DiscoveryScreen(culture: false),
+        ),
       ),
       GoRoute(
         path: '/culture',
-        builder: (context, state) => const DiscoveryScreen(culture: true),
+        builder: (context, state) => const CatalogExperience(
+          category: 'CULTURE',
+          preview: DiscoveryScreen(culture: true),
+        ),
       ),
       GoRoute(
         path: '/food/:id',
-        builder: (context, state) => ResearchDetailScreen(
-          recordId: state.pathParameters['id']!,
-          culture: false,
+        builder: (context, state) => CatalogExperience(
+          category: 'FOOD',
+          recordId: state.pathParameters['id'],
+          preview: ResearchDetailScreen(
+            recordId: state.pathParameters['id']!,
+            culture: false,
+          ),
         ),
       ),
       GoRoute(
         path: '/culture/:id',
-        builder: (context, state) => ResearchDetailScreen(
-          recordId: state.pathParameters['id']!,
-          culture: true,
+        builder: (context, state) => CatalogExperience(
+          category: 'CULTURE',
+          recordId: state.pathParameters['id'],
+          preview: ResearchDetailScreen(
+            recordId: state.pathParameters['id']!,
+            culture: true,
+          ),
         ),
       ),
       GoRoute(
         path: '/places/prithimpasha-zamindar-bari',
-        builder: (context, state) => const PlaceDetailScreen(),
+        builder: (context, state) => const CatalogExperience(
+          category: 'PLACE',
+          recordId: 'prithimpasha-zamindar-bari',
+          preview: PlaceDetailScreen(),
+        ),
       ),
       GoRoute(
         path: '/places/jaintapur-megalithic-tombs',
@@ -274,8 +243,11 @@ GoRouter _createRouter() {
       ),
       GoRoute(
         path: '/places/:id',
-        builder: (context, state) =>
-            PlaceDetailScreen(recordId: state.pathParameters['id']!),
+        builder: (context, state) => CatalogExperience(
+          category: 'PLACE',
+          recordId: state.pathParameters['id'],
+          preview: PlaceDetailScreen(recordId: state.pathParameters['id']!),
+        ),
       ),
       GoRoute(path: '/image-credits', redirect: (context, state) => '/'),
     ],

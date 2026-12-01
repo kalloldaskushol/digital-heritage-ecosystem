@@ -1,5 +1,29 @@
 # Digital Heritage Ecosystem — Flutter prototype
 
+## Local Admin and build cleanup — 1 December 2026
+
+- Old Admin preview links now open the protected dashboard, review, or record directory. Live record and revision links keep their selection. The tests cover the redirects in English and Bangla, with and without a backend connection.
+- On Windows, `tool/run_connected.ps1 -Action apk` shows native build warnings and fails when Flutter returns a nonzero exit code. Run `powershell -NoProfile -ExecutionPolicy Bypass -File tool/test_run_connected.ps1` to check warning and failure handling with a local test executable.
+
+## Automatic approval publication and private certificates — local, 1 December 2026
+
+- The configured/connected app now reads Explore, Places/Food/Culture vaults, saved published records and UUID dossiers from the public Supabase catalog. English/Bangla search, canonical pilot-area filters and cursor pages use backend data. Loading/failure/empty states are explicit: bundled samples never fill a live error or empty result. The no-backend sample preview remains unchanged. Private evidence is **not** promoted to public photography; new public cards use a labelled placeholder.
+- Admin approval confirms which public fields will be published, retains the existing scoped review command, and refreshes the public catalog after success. The backend transaction creates one approved public snapshot and one certificate outbox job. Private notes, personal information and evidence remain private. Record editing remains permission-protected and creates private revisions, not automatic public updates. Published approval is still not official heritage verification.
+- Approved Submission Details shows PDF preparation/retry status and an applicant-only **Download Approval Certificate** action once ready. Names, record title/ID and date come from the immutable approval-time snapshot. A failed renderer/upload retries in the server worker, without asking the Admin to approve again. Downloads recheck the current owner and validate the private path, size, PDF header and SHA-256. Web explicitly downloads a blob; Android uses the system Save document dialog without broad storage permissions.
+- Shared-backend prerequisite: migration `20261201001300_public_catalog_and_certificates.sql`, its private certificate Storage setup, and a running server-only PDF worker/scheduler. None were deployed to the hosted pilot here. See the backend sibling README for the local worker and separate rollout prerequisites. Until configured, live catalog failures are shown honestly rather than presenting samples as published records.
+- Older approvals remain unpublished and show that a separate publication decision is needed; no automatic backfill or certificate is invented. The backend's read-only `supabase/reports/legacy_publication_candidates.sql` reports those records. Existing fixture classifications and media rights are unchanged.
+- Feature tests: `flutter test test/publication_workflow_test.dart` exercises approval through public navigation and applicant download in both languages, all three vaults, filtering, pagination, saved records, certificate ownership/error states, legacy behavior and 320–1280 px layouts at 200% text. Sixteen new phone/desktop snapshots are separate from the unchanged sample-preview references. Related Admin snapshots update publication wording; their tests now wait for SVG decoding instead of capturing empty icons.
+- Final local verification: **1,304 Flutter tests passed** with `flutter test --concurrency=2`, including 344 active snapshot comparisons and 39 new feature tests. Twelve reviewed connected-Admin baselines changed and sixteen publication baselines were added; the two previously changed Video snapshots were not overwritten. Analysis, formatting of all 137 project Dart files, 1,930-message localization validation, prototype media rights, connected web release build and debug APK build passed. Release media validation intentionally remains blocked by six prototype-only images. The initial unconstrained parallel run hit an image-decoder resource error; the complete reduced-parallelism rerun passed without changing production code to hide it.
+- Manual acceptance still needed: a real Android Save/cancel/reopen, actual hosted Auth/Storage downloads, deployed Edge/cron retries and real concurrent worker sessions. A successful local build or widget test is not hosted deployment.
+
+## Private video evidence — local implementation, 30 November 2026
+
+- Flutter Add now selects MP4/WebM alongside photos and audio. The existing combined limit is three files, 5 MiB per file. Selecting a file alone never uploads it: save an account draft, describe the evidence, attest private-sharing permission, then explicitly upload.
+- Citizens and scoped Admin reviewers can open private video evidence and play/pause it. Authenticated downloads retain checksum/container checks; no public/signed media URL is generated. Web playback uses a disposable in-memory blob. Android playback uses app-private temporary cache, deleted on disposal (a terminated process can leave OS-cleanable cache). Files remain UNVALIDATED and prototype-only, not approved for publication. Device/browser codecs vary; MOV/AVI/MKV are not accepted.
+- Requires shared backend migration `20261130001200_private_video_evidence.sql`. It widens the reservation/table/private-bucket MIME allowlists only, retaining size/count budgets, ownership, scoped evidence access, audit and review decisions. No hosted deployment is included.
+- Next.js UI remains unchanged. Actual hosted upload/playback and Android-device playback need separate acceptance after deployment.
+- Local checks: 1,265 Flutter tests and 148 SQL tests passed; Flutter analysis, format, 1,890-message localization coverage, prototype media rights, connected web release build and debug APK build passed. Only the two reviewed English/Bangla Add-middle snapshots were updated for the Video option. Player controls use a test controller in widget tests, not a real codec/device.
+
 ## Phase 4 browser acceptance - local, 29 November 2026
 
 - `node tool/smoke_super_admin.mjs` passed against a freshly built app and an ephemeral SQL-backed loopback fixture in the backend sibling. It runs real migrations and permission/command SQL with synthetic Auth/HTTP transport, not hosted Supabase. Browser traffic is blocked outside loopback and the intercepted reserved `.invalid` alias; no project credentials are used.
@@ -175,7 +199,7 @@ Verification for this delivery: static analysis, 940 unit/widget/golden checks, 
 ## Prototype boundaries
 
 - All heritage descriptions are non-authoritative fixture data.
-- Video uploads, playback and video review are deferred to a future update. Current evidence supports photographs and audio only.
+- Video was initially deferred; the local video-evidence delivery above adds MP4/WebM without changing private-evidence permissions.
 - Unconfigured builds use local previews. Configured builds support the Supabase citizen flows above; maps, real GPS and public publication remain unavailable.
 - Contribution drafts are stored locally under `digital-heritage-contribution-draft-v1`; attachments remain in memory only.
 - Six photographs are prototype-only and block a public production release.

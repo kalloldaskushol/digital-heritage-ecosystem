@@ -341,15 +341,31 @@ void main() {
     },
   );
   test(
-    'video stays deferred while photo and audio evidence remain supported',
+    'MP4 and WebM evidence is supported without widening to MOV or arbitrary media',
     () {
-      for (final name in ['recording.mp4', 'recording.MOV', 'recording.webm']) {
+      expect(evidenceMimeForName('recording.MP4'), 'video/mp4');
+      expect(evidenceMimeForName('recording.webm'), 'video/webm');
+      for (final name in ['recording.MOV', 'recording.avi', 'recording.mkv']) {
         expect(
           () => evidenceMimeForName(name),
           throwsA(failure('INVALID_FILE')),
         );
       }
-      for (final mime in ['video/mp4', 'video/quicktime', 'video/webm']) {
+      for (final mime in ['video/mp4', 'video/webm']) {
+        expect(evidenceMimeTypes, contains(mime));
+        expect(
+          PrivateEvidence.fromJson({
+            ...evidenceJson(),
+            'declaredMimeType': mime,
+          }).mime,
+          mime,
+        );
+      }
+      for (final mime in [
+        'video/quicktime',
+        'video/x-msvideo',
+        'video/x-matroska',
+      ]) {
         expect(evidenceMimeTypes, isNot(contains(mime)));
         expect(
           () => PrivateEvidence.fromJson({
@@ -363,6 +379,44 @@ void main() {
       expect(evidenceMimeForName('recording.mp3'), 'audio/mpeg');
       // M4A audio uses an MP4 container; it is not a video upload option.
       expect(evidenceMimeForName('recording.m4a'), 'audio/mp4');
+    },
+  );
+  test(
+    'video container screening rejects truncated, mismatched and oversized files',
+    () {
+      expect(matchesEvidenceHeader(mp4Bytes(), 'video/mp4'), isTrue);
+      expect(matchesEvidenceHeader(webmBytes(), 'video/webm'), isTrue);
+      expect(matchesEvidenceHeader(mp4Bytes(), 'video/webm'), isFalse);
+      expect(matchesEvidenceHeader(webmBytes(), 'video/mp4'), isFalse);
+      final badSize = mp4Bytes()..[3] = 255;
+      expect(matchesEvidenceHeader(badSize, 'video/mp4'), isFalse);
+      final audioBrand = mp4Bytes()..setAll(8, ascii.encode('M4A '));
+      expect(matchesEvidenceHeader(audioBrand, 'video/mp4'), isFalse);
+      final notWebm = webmBytes()..[8] = 0;
+      expect(matchesEvidenceHeader(notWebm, 'video/webm'), isFalse);
+      for (final bytes in [mp4Bytes(), webmBytes()]) {
+        final mime = bytes[0] == 0 ? 'video/mp4' : 'video/webm';
+        checkEvidenceBytes(
+          bytes,
+          mime,
+          bytes.length,
+          sha256.convert(bytes).toString(),
+        );
+        expect(
+          () => checkEvidenceBytes(bytes, mime, bytes.length, 'a' * 64),
+          throwsA(failure('FILE_MISMATCH')),
+        );
+      }
+      final huge = Uint8List(evidenceByteLimit + 1)..setAll(0, mp4Bytes());
+      expect(
+        () => checkEvidenceBytes(
+          huge,
+          'video/mp4',
+          huge.length,
+          sha256.convert(huge).toString(),
+        ),
+        throwsA(failure('FILE_MISMATCH')),
+      );
     },
   );
   test(

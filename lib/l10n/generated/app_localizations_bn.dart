@@ -6266,4 +6266,174 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get superAdminRole => 'অ্যাডমিন';
+
+  @override
+  String get evidenceVideo => 'ভিডিও';
+
+  @override
+  String get evidenceAllTypes => 'ছবি, অডিও ও ভিডিও সংযুক্তি';
+
+  @override
+  String get evidenceAttach => 'ছবি, অডিও বা ভিডিও যোগ করুন';
+
+  @override
+  String get evidenceSelectSupported =>
+      'সমর্থিত ছবি, অডিও বা ভিডিও ফাইল বেছে নিন (সর্বোচ্চ ৫ MiB) এবং বিবরণ ও সম্মতি দিন।';
+
+  @override
+  String get evidenceSupportedFormats =>
+      'JPEG, PNG, WebP, MP3, WAV, OGG, M4A, MP4 বা WebM · সর্বোচ্চ ৫ MiB। প্রাথমিক ফাইল পরীক্ষা ম্যালওয়্যার স্ক্যান বা ঐতিহ্য যাচাই নয়।';
+
+  @override
+  String get evidenceNoneSubmitted =>
+      'এই জমা দেওয়া সংস্করণে আপলোড করা ছবি, অডিও বা ভিডিও প্রমাণ নেই। স্থানীয় নমুনা প্রিভিউ প্রমাণ নয়।';
+
+  @override
+  String get videoPlay => 'ব্যক্তিগত ভিডিও চালান';
+
+  @override
+  String get videoPause => 'ব্যক্তিগত ভিডিও বিরতি দিন';
+
+  @override
+  String get videoLoading => 'ব্যক্তিগত ভিডিও লোড হচ্ছে…';
+
+  @override
+  String get videoFailed =>
+      'এই ডিভাইসে ব্যক্তিগত ভিডিও চালানো যায়নি। MP4 (H.264/AAC) বা WebM দিয়ে চেষ্টা করুন।';
+
+  @override
+  String get pubef595b9ef174 => 'প্রকাশিত পাইলট রেকর্ড';
+
+  @override
+  String get pub41edc95ddd3e => 'নির্বাচিত পাইলট এলাকা';
+
+  @override
+  String get pubf48b22c66532 => 'পাইলট এলাকা বেছে নিন';
+
+  @override
+  String get pubf7c3b1e2514b => 'এলাকা পরিবর্তন করুন';
+
+  @override
+  String get pubc73deb234dfe => 'ক্যাটালগ হালনাগাদ করুন';
+
+  @override
+  String get pub19c93fbcfc1c => 'প্রকাশিত ঐতিহ্য লোড হচ্ছে…';
+
+  @override
+  String get puba228bd36bf07 =>
+      'অ্যাডমিনের অনুমোদিত প্রকাশ্য অবদান দেখুন। অনুমোদন সরকারি ঐতিহ্য যাচাই নয়।';
+
+  @override
+  String get pub7adc2f1caa49 => 'ইংরেজি বা বাংলায় প্রকাশিত ঐতিহ্য খুঁজুন';
+
+  @override
+  String get pub704638aae9f8 =>
+      'প্রকাশ্য ক্যাটালগ লোড করা যায়নি। কোনো নমুনা রেকর্ড দেখানো হচ্ছে না।';
+
+  @override
+  String get pub474a1aadb03b => 'প্রকাশিত রেকর্ড';
+
+  @override
+  String get pub7e00235076cf =>
+      'এই অনুসন্ধান বা এলাকায় কোনো প্রকাশিত ঐতিহ্য পাওয়া যায়নি।';
+
+  @override
+  String get pub3376fee6bcda => 'প্রকাশ্য ছবি নেই';
+
+  @override
+  String get pubebe729f0c549 => 'অ্যাডমিন অনুমোদিত · সরকারি যাচাই নয়';
+
+  @override
+  String get pub420ed2cd8c29 => 'সংরক্ষিত ঐতিহ্য হালনাগাদ করা যায়নি।';
+
+  @override
+  String get pub69a3a2ae5a27 => 'ঐতিহ্যের রেকর্ড';
+
+  @override
+  String get pub3ab328640e19 =>
+      'এই রেকর্ড প্রকাশিত নয় অথবা এখন পাওয়া যাচ্ছে না।';
+
+  @override
+  String get pub53ea7ab4aea7 =>
+      'শুধু অনুমোদিত প্রকাশ্য তথ্য দেখানো হয়। ব্যক্তিগত প্রমাণ, ব্যক্তিগত বিবরণ ও পর্যালোচকের নোট প্রকাশ্য নয়।';
+
+  @override
+  String get pubb44508df45ae => 'পরিদর্শনের তথ্য';
+
+  @override
+  String get pub1701b257af02 => 'এখনো কোনো প্রকাশিত ঐতিহ্য সংরক্ষণ করা হয়নি।';
+
+  @override
+  String get pub2a9a00fe8f8f => 'একটি সংরক্ষিত রেকর্ড এখন পাওয়া যাচ্ছে না।';
+
+  @override
+  String get pub85e864e945eb => 'অনুমোদনের সনদ';
+
+  @override
+  String get pube39a3b849959 => 'সনদ পরীক্ষা করা হচ্ছে…';
+
+  @override
+  String get pub931f0737bea3 =>
+      'সনদ সেবা এখন পাওয়া যাচ্ছে না। আপনার অনুমোদন পরিবর্তিত হয়নি।';
+
+  @override
+  String get pube2029f62c49a =>
+      'এই পুরোনো অনুমোদনের জন্য আলাদা প্রকাশের সিদ্ধান্ত দরকার। নতুন প্রক্রিয়ায় কোনো সনদ দেওয়া হয়নি।';
+
+  @override
+  String get puba82284c93346 =>
+      'আপনার অনুমোদন সংরক্ষিত আছে। ব্যক্তিগত পিডিএফ স্বয়ংক্রিয়ভাবে তৈরি হচ্ছে; ব্যর্থ হলে নতুন অ্যাডমিন সিদ্ধান্ত ছাড়াই আবার চেষ্টা হবে।';
+
+  @override
+  String get pub4f99cd49cd0c =>
+      'আপনার ব্যক্তিগত সনদে অনুমোদনের সময়কার নাম, রেকর্ড ও অনুমোদনের তারিখ রয়েছে। এটি সরকারি ঐতিহ্য যাচাই নয়।';
+
+  @override
+  String get pub4dca04c758eb => 'অনুমোদনের সনদ ডাউনলোড করুন';
+
+  @override
+  String get pub82a3a127bf30 => 'সনদ হালনাগাদ করুন';
+
+  @override
+  String get pube736d217d187 => 'প্রকাশিত রেকর্ড খুলুন';
+
+  @override
+  String get pub636a6aa2b5cd => 'সনদ ডাউনলোড শুরু হয়েছে।';
+
+  @override
+  String get pub3f38107b6b98 => 'সনদ সংরক্ষণ বাতিল করা হয়েছে।';
+
+  @override
+  String get pub08d3525953a4 =>
+      'সনদ ডাউনলোড করা যায়নি। আবার অনুমোদন না দিয়েই পুনরায় চেষ্টা করুন।';
+
+  @override
+  String get pubfa9d1c89c889 =>
+      'অ্যাডমিন অনুমোদন দিয়েছেন। নতুন অনুমোদনে অনুমোদিত প্রকাশ্য তথ্য প্রকাশিত হয়; ব্যক্তিগত প্রমাণ গোপন থাকে। এটি সরকারি ঐতিহ্য যাচাই নয়।';
+
+  @override
+  String get pub94621de30906 =>
+      'অনুমোদনে শিরোনাম, শ্রেণি, বিবরণ, ঐতিহাসিক প্রেক্ষাপট ও পাইলট এলাকা প্রকাশিত হয় এবং ব্যক্তিগত সনদ তৈরির কাজ যুক্ত হয়। ব্যক্তিগত প্রমাণ, ব্যক্তিগত বিবরণ ও অ্যাডমিনের নোট গোপন থাকে। অনুমোদন সরকারি ঐতিহ্য যাচাই নয়।';
+
+  @override
+  String get pub9f8fe0d0a5d1 =>
+      'অনুমোদনে অনুমোদিত প্রকাশ্য তথ্য প্রকাশিত হয় এবং আবেদনকারীর ব্যক্তিগত সনদ তৈরির কাজ যুক্ত হয়। প্রমাণ ও অ্যাডমিনের নোট গোপন থাকে; সরকারি যাচাই দেওয়া হয় না।';
+
+  @override
+  String get pub52bfa98ab255 =>
+      'অনুমোদনে প্রকাশ্য তথ্য প্রকাশিত হয়, ব্যক্তিগত প্রমাণ বা সরকারি যাচাই নয়।';
+
+  @override
+  String get pubf846ca04f055 =>
+      'অবদানকারী তাঁর জন্য দেওয়া মতামত দেখতে পারেন। অভ্যন্তরীণ নোট গোপন থাকে। অনুমোদনে শুধু অনুমোদিত প্রকাশ্য তথ্য প্রকাশিত হয়, সরকারি ঐতিহ্য যাচাই দেওয়া হয় না।';
+
+  @override
+  String get pubdbd2e03de6b0 => 'রেকর্ডের বিবরণে প্রকাশের অবস্থা';
+
+  @override
+  String get pub42254aa42f2e =>
+      'নতুন অনুমোদনে প্রকাশ্য সংস্করণ থাকে। আলাদা প্রকাশের সিদ্ধান্ত না হওয়া পর্যন্ত রেকর্ডের সম্পাদনা গোপন থাকে। সম্পাদনা ঐতিহ্যের দাবি যাচাই করে না বা ব্যক্তিগত প্রমাণ প্রকাশ করে না।';
+
+  @override
+  String get pub8944be6a888d => 'এলাকা প্রয়োগ করুন';
 }

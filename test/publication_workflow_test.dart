@@ -1,0 +1,568 @@
+import 'dart:async';
+import 'dart:convert';
+import 'dart:typed_data';
+import 'package:crypto/crypto.dart';
+import 'package:digital_heritage_app/app.dart';
+import 'package:digital_heritage_app/data/account_repository.dart';
+import 'package:digital_heritage_app/data/approval_certificate_repository.dart';
+import 'package:digital_heritage_app/data/contribution_repository.dart';
+import 'package:digital_heritage_app/data/heritage_repository.dart';
+import 'package:digital_heritage_app/data/models.dart';
+import 'package:digital_heritage_app/data/pilot_location_repository.dart';
+import 'package:digital_heritage_app/data/providers.dart';
+import 'package:digital_heritage_app/data/public_catalog_repository.dart';
+import 'package:digital_heritage_app/features/discovery/public_catalog_screen.dart';
+import 'package:digital_heritage_app/features/workspace/approval_certificate_panel.dart';
+import 'package:digital_heritage_app/features/workspace/home_area_picker.dart';
+import 'package:digital_heritage_app/l10n/generated/app_localizations.dart';
+import 'package:digital_heritage_app/l10n/heritage_localizations.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences_platform_interface/in_memory_shared_preferences_async.dart';
+import 'package:shared_preferences_platform_interface/shared_preferences_async_platform_interface.dart';
+import 'connected_review_test_support.dart';
+import 'contribution_test_support.dart';
+import 'golden_test_support.dart';
+import 'localized_test_support.dart';
+
+const recordId = '40000000-0000-4000-8000-000000000001';
+const certificateId = '50000000-0000-4000-8000-000000000001';
+Map<String, dynamic> publicRecord({
+  String category = 'PLACE',
+  String id = recordId,
+  String title = 'Published citizen heritage',
+}) => {
+  'id': id,
+  'category': category,
+  'placeType': category == 'PLACE' ? 'HERITAGE' : null,
+  'title': title,
+  'titleBangla': 'প্রকাশিত নাগরিক ঐতিহ্য',
+  'description': 'Approved public description',
+  'history': 'Approved public history',
+  'visitingHours': '',
+  'conditions': '',
+  'etiquette': '',
+  'publishedAt': '2026-12-01T00:00:00Z',
+  'publication': 'PUBLISHED',
+  'verification': 'ADMIN_APPROVED_NOT_OFFICIALLY_VERIFIED',
+  'location': {
+    'upazilaId': upazilaId,
+    'upazilaEn': 'Jaintiapur',
+    'upazilaBn': 'জৈন্তাপুর',
+    'districtEn': 'Sylhet',
+    'districtBn': 'সিলেট',
+    'divisionEn': 'Sylhet',
+    'divisionBn': 'সিলেট',
+  },
+};
+final pdfBytes = Uint8List.fromList(
+  utf8.encode('%PDF-1.7\nClient download fixture\n%%EOF'),
+);
+Map<String, dynamic> certificate(String state) => {
+  'id': certificateId,
+  'recordId': recordId,
+  'state': state,
+  'approvedAt': '2026-12-01T00:00:00Z',
+  'bucket': 'approval-certificates',
+  'path': state == 'READY' ? '$submissionId/$certificateId.pdf' : null,
+  'bytes': state == 'READY' ? pdfBytes.length : null,
+  'sha256': state == 'READY' ? sha256.convert(pdfBytes).toString() : null,
+};
+
+class _PublicRpc {
+  List<Map<String, dynamic>> rows = [publicRecord()];
+  final calls = <Map<String, dynamic>>[];
+  bool fail = false;
+  Future<Object?> call(String name, Map<String, dynamic> params) async {
+    calls.add({'name': name, ...params});
+    if (fail) throw StateError('Transport unavailable');
+    if (name == 'read_public_catalog_record') {
+      return rows.singleWhere((r) => r['id'] == params['p_id']);
+    }
+    final filtered = rows
+        .where(
+          (r) =>
+              (params['p_category'] == null ||
+                  r['category'] == params['p_category']) &&
+              (params['p_upazila_id'] == null ||
+                  (r['location'] as Map)['upazilaId'] ==
+                      params['p_upazila_id']) &&
+              '${r['title']} ${r['titleBangla']}'.toLowerCase().contains(
+                (params['p_search'] as String).toLowerCase(),
+              ),
+        )
+        .toList();
+    final offset = params['p_before_id'] == null
+        ? 0
+        : filtered.indexWhere((r) => r['id'] == params['p_before_id']) + 1;
+    return {
+      'items': filtered.skip(offset).take(20).toList(),
+      'total': filtered.length,
+    };
+  }
+}
+
+class _PublishingReview extends ReviewTestGateway {
+  _PublishingReview(this.catalog);
+  final _PublicRpc catalog;
+  @override
+  Future<Object?> rpc(String name, Map<String, dynamic> params) async {
+    final result = await super.rpc(name, params);
+    if (name == 'transition_submission' && params['p_next'] == 'APPROVED') {
+      if (catalog.rows.isEmpty) catalog.rows.add(publicRecord());
+      return {
+        ...result as Map<String, dynamic>,
+        'recordId': recordId,
+        'certificateId': certificateId,
+      };
+    }
+    return result;
+  }
+}
+
+void main() {
+  late HeritageCatalog fixtures;
+  late _PublicRpc public;
+  late _PublishingReview gateway;
+  late ReviewTestAccounts accounts;
+  var certificateState = 'PENDING', downloads = 0, saves = 0;
+  String? savedName;
+  setUpAll(() async {
+    await loadGoldenFonts();
+    fixtures = await FixtureHeritageRepository().loadCatalog();
+  });
+  setUp(() {
+    public = _PublicRpc();
+    gateway = _PublishingReview(public);
+    accounts = ReviewTestAccounts(gateway);
+    certificateState = 'PENDING';
+    downloads = 0;
+    saves = 0;
+    savedName = null;
+    SharedPreferencesAsyncPlatform.instance =
+        InMemorySharedPreferencesAsync.empty();
+  });
+  tearDown(() async {
+    appRouter.go('/');
+    await accounts.events.close();
+  });
+  ApprovalCertificateRepository certificates() => ApprovalCertificateRepository(
+    currentUserId: () => gateway.userId,
+    rpc: (name, params) async {
+      expect(name, 'read_own_approval_certificate');
+      return certificate(certificateState);
+    },
+    download: (path) async {
+      downloads++;
+      return pdfBytes;
+    },
+  );
+  Future<ProviderContainer> open(
+    WidgetTester tester,
+    String route, {
+    String language = 'en',
+    double width = 390,
+    double scale = 1,
+  }) async {
+    tester.view.physicalSize = Size(width, 844);
+    tester.view.devicePixelRatio = 1;
+    tester.platformDispatcher.textScaleFactorTestValue = scale;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+    appRouter.go(route);
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          englishLocaleOverride,
+          catalogProvider.overrideWith((ref) => fixtures),
+          accountRepositoryProvider.overrideWithValue(accounts),
+          contributionGatewayProvider.overrideWithValue(gateway),
+          enabledPilotLocationsProvider.overrideWith(
+            (ref) async => const [
+              PilotLocation(
+                id: upazilaId,
+                code: 'jaintiapur',
+                nameEn: 'Jaintiapur',
+                nameBn: 'জৈন্তাপুর',
+                geography: geography,
+                division: PilotLocationName(
+                  divisionId,
+                  'Sylhet division',
+                  'সিলেট বিভাগ',
+                ),
+                district: PilotLocationName(
+                  districtId,
+                  'Sylhet district',
+                  'সিলেট জেলা',
+                ),
+              ),
+            ],
+          ),
+          publicCatalogRepositoryProvider.overrideWithValue(
+            PublicCatalogRepository(public.call),
+          ),
+          approvalCertificateRepositoryProvider.overrideWithValue(
+            certificates(),
+          ),
+          saveCertificateProvider.overrideWithValue((bytes, name) async {
+            expect(bytes, pdfBytes);
+            saves++;
+            savedName = name;
+            return true;
+          }),
+        ],
+        child: const RepaintBoundary(
+          key: Key('publication-capture'),
+          child: DigitalHeritageApp(),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    final container = ProviderScope.containerOf(
+      tester.element(find.byType(DigitalHeritageApp)),
+    );
+    container.read(localeProvider.notifier).choose(language);
+    await tester.pumpAndSettle();
+    return container;
+  }
+
+  String label(String text, String language) =>
+      translated(text, lookupAppLocalizations(Locale(language)));
+  Future<void> click(WidgetTester tester, String text) async {
+    final f = find.text(text).last;
+    await tester.ensureVisible(f);
+    await tester.pumpAndSettle();
+    await tester.tap(f);
+    await tester.pumpAndSettle();
+  }
+
+  test(
+    'public repository queries the server, validates page IDs, and never uses fixtures on error',
+    () async {
+      final repo = PublicCatalogRepository(public.call);
+      expect(
+        (await repo.page(
+          category: 'PLACE',
+          search: ' নাগরিক ',
+          upazilaId: upazilaId,
+        )).total,
+        1,
+      );
+      expect(public.calls.last['p_search'], 'নাগরিক');
+      expect(public.calls.last['p_upazila_id'], upazilaId);
+      expect((await repo.read(recordId)).route, '/places/$recordId');
+      await expectLater(repo.read('candidate-fixture'), throwsFormatException);
+      public.fail = true;
+      await expectLater(repo.page(), throwsStateError);
+    },
+  );
+  test(
+    'certificate download validates owner, exact private path, PDF header and checksum',
+    () async {
+      gateway.userId = citizenId;
+      certificateState = 'READY';
+      final repo = certificates();
+      expect((await repo.fetch(citizenId, submissionId)).$2, pdfBytes);
+      expect(downloads, 1);
+      gateway.userId = reviewerId;
+      await expectLater(
+        repo.fetch(citizenId, submissionId),
+        throwsA(isA<ContributionFailure>()),
+      );
+      expect(downloads, 1);
+      final bad = ApprovalCertificateRepository(
+        currentUserId: () => citizenId,
+        rpc: (_, _) async => certificate('READY'),
+        download: (_) async => Uint8List.fromList([1, 2, 3]),
+      );
+      await expectLater(
+        bad.fetch(citizenId, submissionId),
+        throwsA(isA<ContributionFailure>()),
+      );
+      expect(
+        () => ApprovalCertificate.fromJson({
+          ...certificate('READY'),
+          'path': 'foreign/certificate.pdf',
+        }, submissionId),
+        throwsFormatException,
+      );
+    },
+  );
+  test(
+    'logout during certificate fetch suppresses the private bytes',
+    () async {
+      var owner = citizenId;
+      final pending = Completer<Uint8List>();
+      final repo = ApprovalCertificateRepository(
+        currentUserId: () => owner,
+        rpc: (_, _) async => certificate('READY'),
+        download: (_) => pending.future,
+      );
+      final fetch = repo.fetch(citizenId, submissionId);
+      await Future<void>.delayed(Duration.zero);
+      owner = reviewerId;
+      pending.complete(pdfBytes);
+      await expectLater(fetch, throwsA(isA<ContributionFailure>()));
+    },
+  );
+  for (final language in ['en', 'bn']) {
+    testWidgets(
+      'new approval appears in Explore/vault/detail and the applicant downloads one certificate in $language',
+      (tester) async {
+        public.rows = [];
+        gateway.state = 'UNDER_REVIEW';
+        final container = await open(
+          tester,
+          '/admin/review-queue/$submissionId',
+          language: language,
+        );
+        await click(tester, label('Approve Contribution', language));
+        expect(
+          find.text(
+            label(
+              'Approval publishes the title, category, description, historical context and pilot location, and queues a private certificate. Private evidence, personal details and Admin notes stay private. Approval is not official heritage verification.',
+              language,
+            ),
+          ),
+          findsOneWidget,
+        );
+        await click(tester, label('Confirm Review Decision', language));
+        expect(gateway.state, 'APPROVED');
+        appRouter.go('/');
+        await tester.pumpAndSettle();
+        expect(find.byType(PublicCatalogScreen), findsOneWidget);
+        expect(
+          find.text(
+            language == 'bn'
+                ? 'প্রকাশিত নাগরিক ঐতিহ্য'
+                : 'Published citizen heritage',
+          ),
+          findsOneWidget,
+        );
+        appRouter.go('/places');
+        await tester.pumpAndSettle();
+        await click(tester, label('Explore Record', language));
+        expect(find.byType(PublicRecordScreen), findsOneWidget);
+        expect(find.text('Approved public description'), findsOneWidget);
+        expect(find.text('Internal Admin note'), findsNothing);
+        gateway.userId = citizenId;
+        gateway.role = 'USER';
+        accounts.events.add(null);
+        appRouter.go('/submission-status?id=$submissionId');
+        await tester.pumpAndSettle();
+        expect(
+          find.text(label('Download Approval Certificate', language)),
+          findsNothing,
+        );
+        certificateState = 'READY';
+        await tester.pump(const Duration(seconds: 10));
+        await tester.pumpAndSettle();
+        await click(tester, label('Download Approval Certificate', language));
+        expect(downloads, 1);
+        expect(saves, 1);
+        expect(savedName, 'approval-certificate-$certificateId.pdf');
+        expect(
+          gateway.calls
+              .where(
+                (c) =>
+                    c.$1 == 'transition_submission' &&
+                    c.$2['p_next'] == 'APPROVED',
+              )
+              .length,
+          1,
+        );
+        container
+            .read(localeProvider.notifier)
+            .choose(language == 'en' ? 'bn' : 'en');
+        await tester.pumpAndSettle();
+        expect(saves, 1);
+        await tester.pumpWidget(const SizedBox());
+      },
+    );
+    testWidgets(
+      'bilingual search, zero and errors never display bundled demo records in $language',
+      (tester) async {
+        await open(tester, '/', language: language);
+        await tester.enterText(
+          find.byKey(const Key('public-catalog-search')),
+          'নাগরিক',
+        );
+        await tester.pump(const Duration(milliseconds: 400));
+        await tester.pumpAndSettle();
+        expect(find.byType(PublicRecordCard), findsOneWidget);
+        await tester.enterText(
+          find.byKey(const Key('public-catalog-search')),
+          'not-matching',
+        );
+        await tester.pump(const Duration(milliseconds: 400));
+        await tester.pumpAndSettle();
+        expect(find.byType(PublicRecordCard), findsNothing);
+        expect(
+          find.text(
+            label(
+              'No published heritage matches this search or area.',
+              language,
+            ),
+          ),
+          findsOneWidget,
+        );
+        public.fail = true;
+        await click(tester, label('Refresh catalog', language));
+        expect(
+          find.text(
+            label(
+              'The public catalog could not be loaded. No sample records are shown.',
+              language,
+            ),
+          ),
+          findsOneWidget,
+        );
+        expect(find.text('Gopal Mishty Ghor'), findsNothing);
+      },
+    );
+    for (final width in [320.0, 540.0, 820.0, 1280.0]) {
+      testWidgets(
+        'published catalog/detail $language ${width}px at 200% has no overflow',
+        (tester) async {
+          await open(
+            tester,
+            '/places',
+            language: language,
+            width: width,
+            scale: 2,
+          );
+          await click(tester, label('Explore Record', language));
+          expect(find.byType(PublicRecordScreen), findsOneWidget);
+          expect(tester.takeException(), isNull);
+        },
+      );
+    }
+  }
+  testWidgets(
+    'public pagination loads the 21st record and bookmarking survives reopening',
+    (tester) async {
+      public.rows = List.generate(
+        21,
+        (i) => publicRecord(
+          id: '40000000-0000-4000-8000-${(i + 1).toString().padLeft(12, '0')}',
+          title: 'Published record $i',
+        ),
+      );
+      final container = await open(tester, '/');
+      await click(tester, 'Next');
+      expect(find.text('Published record 20'), findsOneWidget);
+      await click(tester, 'Save');
+      await container.read(bookmarksProvider.notifier).ready;
+      appRouter.go('/registry');
+      await tester.pumpAndSettle();
+      expect(find.byType(PublicSavedScreen), findsOneWidget);
+      expect(find.text('Published record 20'), findsOneWidget);
+    },
+  );
+  testWidgets(
+    'legacy certificate state has no download or approval-again action',
+    (tester) async {
+      gateway.userId = citizenId;
+      gateway.role = 'USER';
+      gateway.state = 'APPROVED';
+      certificateState = 'LEGACY_NOT_ISSUED';
+      await open(tester, '/submission-status?id=$submissionId');
+      expect(find.textContaining('older approval needs'), findsOneWidget);
+      expect(find.text('Download Approval Certificate'), findsNothing);
+      expect(downloads, 0);
+    },
+  );
+  for (final language in ['en', 'bn']) {
+    for (final category in ['FOOD', 'CULTURE']) {
+      testWidgets('published $category vault and detail in $language', (
+        tester,
+      ) async {
+        public.rows = [publicRecord(category: category)];
+        await open(
+          tester,
+          category == 'FOOD' ? '/food' : '/culture',
+          language: language,
+        );
+        expect(find.byType(PublicRecordCard), findsOneWidget);
+        expect(public.calls.last['p_category'], category);
+        await click(tester, label('Explore Record', language));
+        expect(find.byType(PublicRecordScreen), findsOneWidget);
+        expect(find.text('Approved public description'), findsOneWidget);
+      });
+    }
+    testWidgets(
+      'public area picker requires all three levels before applying in $language',
+      (tester) async {
+        await open(tester, '/', language: language);
+        await click(tester, label('All Areas', language));
+        final picker = find.byType(HomeAreaPicker);
+        expect(picker, findsOneWidget);
+        final levels = find.descendant(
+          of: picker,
+          matching: find.byType(DropdownButtonFormField<String>),
+        );
+        final division = tester.widget<DropdownButtonFormField<String>>(
+          levels.at(0),
+        );
+        division.onChanged!(divisionId);
+        await tester.pumpAndSettle();
+        expect(
+          picker,
+          findsOneWidget,
+          reason: 'Selecting a division must not close the sheet.',
+        );
+        tester.widget<DropdownButtonFormField<String>>(levels.at(1)).onChanged!(
+          districtId,
+        );
+        await tester.pumpAndSettle();
+        expect(picker, findsOneWidget);
+        tester.widget<DropdownButtonFormField<String>>(levels.at(2)).onChanged!(
+          upazilaId,
+        );
+        await tester.pumpAndSettle();
+        await click(tester, label('Apply area', language));
+        expect(picker, findsNothing);
+        expect(public.calls.last['p_upazila_id'], upazilaId);
+      },
+    );
+    for (final width in [390.0, 1280.0]) {
+      for (final screen in ['explore', 'vault', 'record', 'certificate']) {
+        testWidgets('publication capture $screen $language ${width}px', (
+          tester,
+        ) async {
+          if (screen == 'certificate') {
+            gateway.userId = citizenId;
+            gateway.role = 'USER';
+            gateway.state = 'APPROVED';
+            certificateState = 'READY';
+          }
+          final route = switch (screen) {
+            'vault' => '/places',
+            'record' => '/places/$recordId',
+            'certificate' => '/submission-status?id=$submissionId',
+            _ => '/',
+          };
+          await open(tester, route, language: language, width: width);
+          await settleGoldenScreen(tester, fixtures);
+          if (screen == 'certificate') {
+            await tester.ensureVisible(find.byType(ApprovalCertificatePanel));
+            await tester.pumpAndSettle();
+          }
+          expectGoldenScreenReady();
+          await tester.runAsync(() => vg.waitForPendingDecodes());
+          await tester.pumpAndSettle();
+          expect(tester.takeException(), isNull);
+          await expectLater(
+            find.byKey(const Key('publication-capture')),
+            matchesGoldenFile(
+              'goldens/publication_${screen}_${language}_${width.toInt()}.png',
+            ),
+          );
+        });
+      }
+    }
+  }
+}

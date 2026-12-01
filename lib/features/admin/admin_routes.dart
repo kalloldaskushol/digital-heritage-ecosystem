@@ -3,32 +3,81 @@ import '../../data/contribution_repository.dart' show validContributionId;
 const adminWorkspacePath = '/admin';
 const heritageRecordsWorkspacePath = '/admin/heritage-records';
 
-String legacyQueueDestination(Uri uri) =>
-    uri.replace(path: adminWorkspacePath).toString();
+// Retired illustration-only entry points. They never select a live record or
+// run a review command; canonical workspace guards still enforce sign-in.
+const retiredAdminDemoRoutes = [
+  '/admin/verification',
+  '/admin/verification/:recordId',
+  '/admin/status',
+  '/admin/status/:recordId/publication',
+  '/admin/tags',
+  '/admin/tags/:tagId',
+  '/admin/activity-audit',
+  '/admin/activity-audit/:exampleKey',
+];
 
-String recordWorkspacePath(
-  String id, {
-  bool editing = false,
-  int? version,
-  bool demo = false,
-}) => Uri(
-  path: heritageRecordsWorkspacePath,
-  queryParameters: {
-    if (demo) 'source': 'demo',
-    'record': id,
-    if (editing) 'edit': '1',
-    if (!editing && version != null) 'version': '$version',
-  },
+String _destination(Uri uri, String path, Map<String, String> query) => Uri(
+  path: path,
+  queryParameters: query.isEmpty ? null : query,
+  fragment: uri.hasFragment ? uri.fragment : null,
 ).toString();
 
-String legacyRecordDestination(Uri uri, String id, {bool editing = false}) {
-  final query = Map<String, String>.from(uri.queryParameters)..['record'] = id;
-  if (!validContributionId(id)) {
-    query['source'] = 'demo';
-  } else {
-    // A live UUID must never be turned into a sample by a legacy source flag.
-    query.remove('source');
+String retiredAdminDestination(Uri uri) {
+  final query = Map<String, String>.from(uri.queryParameters)
+    ..remove('preview')
+    ..remove('source')
+    ..remove('record')
+    ..remove('version')
+    ..remove('edit');
+  return _destination(uri, adminWorkspacePath, query);
+}
+
+String? canonicalRecordsDestination(Uri uri) {
+  final query = Map<String, String>.from(uri.queryParameters)
+    ..remove('preview')
+    ..remove('source');
+  if (query.containsKey('record') && !validContributionId(query['record'])) {
+    query
+      ..remove('record')
+      ..remove('version')
+      ..remove('edit');
   }
+  final target = _destination(uri, heritageRecordsWorkspacePath, query);
+  return target == uri.toString() ? null : target;
+}
+
+String legacyQueueDestination(Uri uri) => retiredAdminDestination(uri);
+
+String? canonicalReviewDestination(Uri uri) {
+  final query = Map<String, String>.from(uri.queryParameters)
+    ..remove('preview')
+    ..remove('source');
+  final target = _destination(uri, uri.path, query);
+  return target == uri.toString() ? null : target;
+}
+
+String recordWorkspacePath(String id, {bool editing = false, int? version}) =>
+    Uri(
+      path: heritageRecordsWorkspacePath,
+      queryParameters: {
+        'record': id,
+        if (editing) 'edit': '1',
+        if (!editing && version != null) 'version': '$version',
+      },
+    ).toString();
+
+String legacyRecordDestination(Uri uri, String id, {bool editing = false}) {
+  final query = Map<String, String>.from(uri.queryParameters)
+    ..remove('source')
+    ..remove('preview');
+  if (!validContributionId(id)) {
+    query
+      ..remove('record')
+      ..remove('version')
+      ..remove('edit');
+    return _destination(uri, heritageRecordsWorkspacePath, query);
+  }
+  query['record'] = id;
   if (editing) {
     query['edit'] = '1';
     // Editing always starts from the latest revision, just as before.
@@ -44,13 +93,7 @@ String recordsDirectoryPath(Uri uri) {
     ..remove('record')
     ..remove('version')
     ..remove('edit');
-  return uri
-      .replace(
-        path: heritageRecordsWorkspacePath,
-        queryParameters: query.isEmpty ? null : query,
-        query: query.isEmpty ? '' : null,
-      )
-      .toString();
+  return _destination(uri, heritageRecordsWorkspacePath, query);
 }
 
 class RecordSelection {

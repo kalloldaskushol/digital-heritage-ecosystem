@@ -9,7 +9,9 @@ import 'package:digital_heritage_app/data/heritage_repository.dart';
 import 'package:digital_heritage_app/data/models.dart';
 import 'package:digital_heritage_app/data/providers.dart';
 import 'package:digital_heritage_app/features/workspace/account_contributions.dart';
+import 'package:digital_heritage_app/features/workspace/private_video_controls.dart';
 import 'package:digital_heritage_app/l10n/heritage_localizations.dart';
+import 'package:digital_heritage_app/l10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -338,6 +340,101 @@ void main() {
       expect(gateway.version, 3);
     },
   );
+  for (final language in ['en', 'bn']) {
+    for (final extension in ['mp4', 'webm']) {
+      testWidgets(
+        'private $extension upload, reopen and removal in $language',
+        (tester) async {
+          final bytes = extension == 'mp4' ? mp4Bytes() : webmBytes();
+          final container = await open(
+            tester,
+            '/add?submission=$submissionId',
+            files: [
+              XFile.fromData(
+                bytes,
+                name: 'own.$extension',
+                path: 'own.$extension',
+                mimeType: 'video/$extension',
+              ),
+            ],
+          );
+          container.read(localeProvider.notifier).choose(language);
+          await tester.pumpAndSettle();
+          String label(String en) =>
+              translated(en, lookupAppLocalizations(Locale(language)));
+          await click(tester, label('Video'));
+          expect(gateway.uploadCount, 0);
+          final upload = find.widgetWithText(
+            OutlinedButton,
+            '${label('Upload privately')}: own.$extension',
+          );
+          await tester.ensureVisible(upload);
+          await tester.pumpAndSettle();
+          await tester.tap(upload);
+          await tester.pumpAndSettle();
+          final dialog = find.byType(AlertDialog);
+          await tester.enterText(
+            find.descendant(of: dialog, matching: find.byType(TextField)).first,
+            'My private clip',
+          );
+          await tester.tap(find.byType(CheckboxListTile));
+          await tester.pumpAndSettle();
+          await tester.tap(
+            find.descendant(of: dialog, matching: find.byType(FilledButton)),
+          );
+          await tester.pumpAndSettle();
+          expect(gateway.uploadCount, 1);
+          expect(gateway.content['mediaIds'], [mediaId]);
+          expect(
+            gateway.evidence.single['declaredMimeType'],
+            'video/$extension',
+          );
+          await click(tester, label('View Submission Status'));
+          container.read(localeProvider.notifier).choose('en');
+          await tester.pumpAndSettle();
+          await click(tester, 'Open private evidence');
+          expect(find.byType(PrivateVideoControls), findsOneWidget);
+          expect(gateway.uploadCount, 1);
+          await click(tester, 'Edit account draft');
+          await click(tester, 'Remove from account draft');
+          expect(gateway.content['mediaIds'], isEmpty);
+        },
+      );
+    }
+  }
+  testWidgets(
+    'cancelled video selection leaves the draft and server unchanged',
+    (tester) async {
+      await open(tester, '/add?submission=$submissionId');
+      await click(tester, 'Video');
+      expect(gateway.uploadCount, 0);
+      expect(gateway.evidence, isEmpty);
+      expect(
+        gateway.calls.where((v) => v.$1 == 'reserve_evidence_upload'),
+        isEmpty,
+      );
+    },
+  );
+  for (final language in ['en', 'bn']) {
+    testWidgets(
+      'video attachment controls fit 320px at 200% text in $language',
+      (tester) async {
+        final container = await open(
+          tester,
+          '/add?submission=$submissionId',
+          width: 320,
+          scale: 2,
+        );
+        container.read(localeProvider.notifier).choose(language);
+        await tester.pumpAndSettle();
+        final video = find.text(language == 'en' ? 'Video' : 'ভিডিও');
+        await tester.ensureVisible(video);
+        await tester.pumpAndSettle();
+        expect(video, findsOneWidget);
+        expect(tester.takeException(), isNull);
+      },
+    );
+  }
   testWidgets(
     'lost submit response retries only the frozen transition, not a second save',
     (tester) async {

@@ -212,11 +212,12 @@ class _AddScreenState extends ConsumerState<AddScreen> {
           if (length < 1 ||
               length > evidenceByteLimit ||
               (kind == 'image' && !mime.startsWith('image/')) ||
-              (kind == 'audio' && !mime.startsWith('audio/'))) {
+              (kind == 'audio' && !mime.startsWith('audio/')) ||
+              (kind == 'video' && !mime.startsWith('video/'))) {
             if (mounted) {
               showAppMessage(
                 context,
-                'Choose a supported photo or audio file, up to 5 MiB, and complete its description and consent.',
+                'Choose a supported photo, audio or video file, up to 5 MiB, and complete its description and consent.',
               );
             }
             return;
@@ -230,7 +231,11 @@ class _AddScreenState extends ConsumerState<AddScreen> {
           ...files
               .take(3 - _attachments.length)
               .map(
-                (file) => FieldAttachment.file(file, audio: kind == 'audio'),
+                (file) => FieldAttachment.file(
+                  file,
+                  audio: kind == 'audio',
+                  video: kind == 'video',
+                ),
               ),
         ],
       );
@@ -422,6 +427,7 @@ class _AddScreenState extends ConsumerState<AddScreen> {
                                     catalog.images['jaintapurMegaliths']!,
                                 onPickImage: () => _pick('image'),
                                 onPickAudio: () => _pick('audio'),
+                                onPickVideo: () => _pick('video'),
                                 onRemove: (index) => setState(
                                   () => _attachments = <FieldAttachment>[
                                     ..._attachments,
@@ -783,67 +789,85 @@ class _DraftStatus extends StatelessWidget {
         ),
       ],
     ),
-    child: Row(
-      children: <Widget>[
-        Expanded(
-          child: Align(
-            alignment: Alignment.centerLeft,
-            child: Container(
-              padding: EdgeInsets.symmetric(horizontal: 9, vertical: 5),
-              decoration: BoxDecoration(
-                color: Color(0xFFFFDAD3),
-                borderRadius: BorderRadius.circular(20),
+    child: MediaQuery.textScalerOf(context).scale(10) > 13
+        ? Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const HeritageText(
+                'Unverified Draft • খসড়া',
+                style: TextStyle(fontSize: 10, color: Color(0xFF3D0600)),
               ),
-              child: Row(
+              const SizedBox(height: 8),
+              HeritageText(
+                saving ? 'Saving…' : status,
+                style: const TextStyle(fontSize: 10, color: Color(0xFF61636A)),
+              ),
+            ],
+          )
+        : Row(
+            children: <Widget>[
+              Expanded(
+                child: Align(
+                  alignment: Alignment.centerLeft,
+                  child: Container(
+                    padding: EdgeInsets.symmetric(horizontal: 9, vertical: 5),
+                    decoration: BoxDecoration(
+                      color: Color(0xFFFFDAD3),
+                      borderRadius: BorderRadius.circular(20),
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: <Widget>[
+                        CircleAvatar(
+                          radius: 3,
+                          backgroundColor: Color(0xFFB12E11),
+                        ),
+                        SizedBox(width: 5),
+                        Flexible(
+                          child: HeritageText(
+                            'Unverified Draft • খসড়া',
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                              fontSize: 10,
+                              fontWeight: FontWeight.w600,
+                              color: Color(0xFF3D0600),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+              SizedBox(width: 8),
+              Row(
                 mainAxisSize: MainAxisSize.min,
                 children: <Widget>[
-                  CircleAvatar(radius: 3, backgroundColor: Color(0xFFB12E11)),
-                  SizedBox(width: 5),
-                  Flexible(
-                    child: HeritageText(
-                      'Unverified Draft • খসড়া',
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        fontSize: 10,
-                        fontWeight: FontWeight.w600,
-                        color: Color(0xFF3D0600),
+                  Container(
+                    width: 16,
+                    height: 16,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      border: Border.all(color: Color(0xFFB12E11)),
+                    ),
+                    child: Center(
+                      child: ReferenceIcon(
+                        'check',
+                        size: 10,
+                        color: Color(0xFFB12E11),
                       ),
                     ),
                   ),
+                  SizedBox(width: 5),
+                  HeritageText(
+                    saving ? 'Saving…' : status,
+                    style: TextStyle(fontSize: 10, color: Color(0xFF61636A)),
+                  ),
                 ],
               ),
-            ),
+            ],
           ),
-        ),
-        SizedBox(width: 8),
-        Row(
-          mainAxisSize: MainAxisSize.min,
-          children: <Widget>[
-            Container(
-              width: 16,
-              height: 16,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                border: Border.all(color: Color(0xFFB12E11)),
-              ),
-              child: Center(
-                child: ReferenceIcon(
-                  'check',
-                  size: 10,
-                  color: Color(0xFFB12E11),
-                ),
-              ),
-            ),
-            SizedBox(width: 5),
-            HeritageText(
-              saving ? 'Saving…' : status,
-              style: TextStyle(fontSize: 10, color: Color(0xFF61636A)),
-            ),
-          ],
-        ),
-      ],
-    ),
   );
 }
 
@@ -852,21 +876,42 @@ class _SectionLabel extends StatelessWidget {
   final String title;
   final String bangla;
   @override
-  Widget build(BuildContext context) => Row(
-    crossAxisAlignment: CrossAxisAlignment.end,
-    children: <Widget>[
-      Expanded(
-        child: HeritageText(
-          title,
-          style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
-        ),
-      ),
-      HeritageText(
-        bangla,
-        style: context.bangla.copyWith(fontSize: 10, color: Color(0xFF5F6167)),
-      ),
-    ],
-  );
+  Widget build(BuildContext context) =>
+      MediaQuery.textScalerOf(context).scale(10) > 13
+      ? Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            HeritageText(
+              title,
+              style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
+            ),
+            HeritageText(
+              bangla,
+              style: context.bangla.copyWith(
+                fontSize: 10,
+                color: const Color(0xFF5F6167),
+              ),
+            ),
+          ],
+        )
+      : Row(
+          crossAxisAlignment: CrossAxisAlignment.end,
+          children: <Widget>[
+            Expanded(
+              child: HeritageText(
+                title,
+                style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
+              ),
+            ),
+            HeritageText(
+              bangla,
+              style: context.bangla.copyWith(
+                fontSize: 10,
+                color: Color(0xFF5F6167),
+              ),
+            ),
+          ],
+        );
 }
 
 class _PillarChoice extends StatelessWidget {
@@ -1129,6 +1174,11 @@ class _DetailsCard extends StatelessWidget {
                     ),
                   ),
                   Container(
+                    constraints: BoxConstraints(
+                      maxWidth: MediaQuery.textScalerOf(context).scale(10) > 13
+                          ? 104
+                          : double.infinity,
+                    ),
                     padding: EdgeInsets.symmetric(horizontal: 12, vertical: 8),
                     decoration: BoxDecoration(
                       color: Color(0xFFE7E8EA),
@@ -1173,12 +1223,14 @@ class _EvidenceCard extends StatelessWidget {
     required this.previewImage,
     required this.onPickImage,
     required this.onPickAudio,
+    required this.onPickVideo,
     required this.onRemove,
   });
   final List<FieldAttachment> attachments;
   final HeritageImage previewImage;
   final VoidCallback onPickImage;
   final VoidCallback onPickAudio;
+  final VoidCallback onPickVideo;
   final ValueChanged<int> onRemove;
 
   @override
@@ -1197,7 +1249,7 @@ class _EvidenceCard extends StatelessWidget {
                     style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
                   ),
                   HeritageText(
-                    'ছবি ও অডিও সংযুক্তি',
+                    'Photo, audio and video attachments',
                     style: TextStyle(fontSize: 10, color: Color(0xFF61636A)),
                   ),
                 ],
@@ -1246,7 +1298,7 @@ class _EvidenceCard extends StatelessWidget {
                     ),
                     SizedBox(height: 8),
                     HeritageText(
-                      'Tap to attach photo or field audio',
+                      'Attach a photo, audio or video',
                       style: TextStyle(
                         fontSize: 13,
                         fontWeight: FontWeight.w600,
@@ -1265,30 +1317,39 @@ class _EvidenceCard extends StatelessWidget {
           ),
         ),
         SizedBox(height: 8),
-        Row(
-          children: <Widget>[
-            Expanded(
-              child: OutlinedButton.icon(
-                onPressed: onPickImage,
-                icon: ReferenceIcon('photo-add', size: 17),
-                label: HeritageText('Photo', style: TextStyle(fontSize: 11)),
-                style: OutlinedButton.styleFrom(
-                  minimumSize: Size.fromHeight(44),
-                ),
-              ),
-            ),
-            SizedBox(width: 8),
-            Expanded(
-              child: OutlinedButton.icon(
-                onPressed: onPickAudio,
-                icon: ReferenceIcon('microphone', size: 17),
-                label: HeritageText('Audio', style: TextStyle(fontSize: 11)),
-                style: OutlinedButton.styleFrom(
-                  minimumSize: Size.fromHeight(44),
-                ),
-              ),
-            ),
-          ],
+        LayoutBuilder(
+          builder: (context, constraints) {
+            final stacked = MediaQuery.textScalerOf(context).scale(11) > 15;
+            final width = stacked
+                ? constraints.maxWidth
+                : (constraints.maxWidth - 16) / 3;
+            return Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                for (final option in [
+                  ('Photo', 'photo-add', onPickImage),
+                  ('Audio', 'microphone', onPickAudio),
+                  ('Video', 'video', onPickVideo),
+                ])
+                  SizedBox(
+                    width: width,
+                    child: OutlinedButton.icon(
+                      onPressed: option.$3,
+                      icon: ReferenceIcon(option.$2, size: 17),
+                      label: HeritageText(
+                        option.$1,
+                        style: TextStyle(fontSize: 11),
+                      ),
+                      style: OutlinedButton.styleFrom(
+                        minimumSize: Size.fromHeight(48),
+                        padding: EdgeInsets.symmetric(horizontal: 6),
+                      ),
+                    ),
+                  ),
+              ],
+            );
+          },
         ),
         if (attachments.isNotEmpty) ...<Widget>[
           SizedBox(height: 10),
@@ -1310,10 +1371,10 @@ class _EvidenceCard extends StatelessWidget {
                   child: Stack(
                     children: <Widget>[
                       Positioned.fill(
-                        child: audio
+                        child: audio || file.video
                             ? Center(
                                 child: ReferenceIcon(
-                                  'audio-wave',
+                                  file.video ? 'video' : 'audio-wave',
                                   size: 42,
                                   color: context.heritage.terracotta,
                                 ),
@@ -1511,24 +1572,43 @@ class _CardTitle extends StatelessWidget {
   final String title;
   final String bangla;
   @override
-  Widget build(BuildContext context) => Row(
-    children: <Widget>[
-      Expanded(
-        child: HeritageText(
-          title,
-          style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
-        ),
-      ),
-      HeritageText(
-        bangla,
-        style: context.bangla.copyWith(
-          fontSize: 11,
-          fontWeight: FontWeight.w600,
-          color: Color(0xFFB12E11),
-        ),
-      ),
-    ],
-  );
+  Widget build(BuildContext context) =>
+      MediaQuery.textScalerOf(context).scale(10) > 13
+      ? Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            HeritageText(
+              title,
+              style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
+            ),
+            HeritageText(
+              bangla,
+              style: context.bangla.copyWith(
+                fontSize: 11,
+                fontWeight: FontWeight.w600,
+                color: const Color(0xFFB12E11),
+              ),
+            ),
+          ],
+        )
+      : Row(
+          children: <Widget>[
+            Expanded(
+              child: HeritageText(
+                title,
+                style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
+              ),
+            ),
+            HeritageText(
+              bangla,
+              style: context.bangla.copyWith(
+                fontSize: 11,
+                fontWeight: FontWeight.w600,
+                color: Color(0xFFB12E11),
+              ),
+            ),
+          ],
+        );
 }
 
 class _FieldLabel extends StatelessWidget {

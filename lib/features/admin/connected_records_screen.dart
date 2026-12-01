@@ -349,7 +349,7 @@ class _DirectoryState extends ConsumerState<_Directory> {
                     runSpacing: 8,
                     children: [
                       AdminBadge('Under Review', coral: true),
-                      AdminBadge('Not Published'),
+                      AdminBadge('Public status in record details'),
                     ],
                   ),
                   const SizedBox(height: 12),

@@ -193,14 +193,14 @@ void main() {
       expect(gateway.countRequests, 0);
     });
   }
-  testWidgets(
-    'sample dashboard remains disconnected and requests no aggregate',
-    (tester) async {
-      await open(tester, route: '/admin?preview=samples');
-      expect(gateway.countRequests, 0);
-      expect(find.text('Live dashboard totals'), findsNothing);
-    },
-  );
+  testWidgets('retired sample dashboard opens the authorized live totals', (
+    tester,
+  ) async {
+    await open(tester, route: '/admin?preview=samples');
+    expect(gateway.countRequests, 1);
+    expect(appRouter.routeInformationProvider.value.uri.toString(), '/admin');
+    totals(tester, '7', '12');
+  });
   testWidgets(
     'begin, approval and native/browser back refetch after real review controls',
     (tester) async {

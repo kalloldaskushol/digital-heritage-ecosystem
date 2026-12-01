@@ -120,19 +120,26 @@ void main() {
       await open(tester, accountRecordsPath);
       expect(find.text('No account records on this page'), findsOneWidget);
       expect(find.text('Prithimpasha Zamindar Bari'), findsNothing);
-      await click(tester, 'Demo Records');
-      expect(find.text('Prithimpasha Zamindar Bari'), findsWidgets);
+      expect(find.text('Demo Records'), findsNothing);
     },
   );
-  testWidgets('demo records remain separate and do not call maintenance APIs', (
-    tester,
-  ) async {
-    await open(tester, '/admin/heritage-records?source=demo');
-    expect(find.text('Prithimpasha Zamindar Bari'), findsWidgets);
-    expect(gateway.calls, isEmpty);
-    await click(tester, 'Account Records');
-    expect(find.text('Citizen literal title'), findsOneWidget);
-  });
+  testWidgets(
+    'retired demo flags open the protected live directory, never samples',
+    (tester) async {
+      await open(tester, '/admin/heritage-records?source=demo');
+      expect(
+        appRouter.routeInformationProvider.value.uri.queryParameters
+            .containsKey('source'),
+        false,
+      );
+      expect(find.text('Prithimpasha Zamindar Bari'), findsNothing);
+      expect(
+        gateway.calls.any((call) => call.$1 == 'list_heritage_records'),
+        isTrue,
+      );
+      expect(find.text('Citizen literal title'), findsOneWidget);
+    },
+  );
   testWidgets(
     'bilingual directory search/pillar filters survive locale changes',
     (tester) async {

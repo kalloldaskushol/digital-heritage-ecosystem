@@ -8,6 +8,9 @@ import '../../data/account_repository.dart';
 import '../../data/contribution_repository.dart';
 import '../../l10n/heritage_localizations.dart';
 import 'private_audio_controls.dart';
+import 'private_video_controls.dart';
+import 'approval_certificate_panel.dart';
+import '../../data/approval_certificate_repository.dart';
 import 'workspace_widgets.dart';
 
 String contributionFeedback(
@@ -34,7 +37,7 @@ String contributionFeedback(
   'UPLOAD_EXPIRED' =>
     'This upload reservation expired or the draft changed. Reopen the account draft and choose the file again.',
   'INVALID_FILE' || 'FILE_MISMATCH' =>
-    'Choose a supported photo or audio file, up to 5 MiB, and complete its description and consent.',
+    'Choose a supported photo, audio or video file, up to 5 MiB, and complete its description and consent.',
   'UNCERTAIN' =>
     'The save result could not be confirmed. Retry the pending request before editing; it will use the same request key.',
   'INVALID_INPUT' => 'Check the contribution fields and try again.',
@@ -300,7 +303,7 @@ class _AccountDetailState extends ConsumerState<_AccountDetail> {
                 ContributionState.changesRequested =>
                   'Changes were requested. Edit your account draft and explicitly resubmit it for review.',
                 ContributionState.approved =>
-                  'Approved by an Admin. This does not verify or publish a heritage record.',
+                  'Approved by an Admin. New approvals publish approved public fields; private evidence stays private. This is not official heritage verification.',
                 ContributionState.rejected =>
                   'This contribution was not approved. Read any citizen-visible feedback below.',
                 _ =>
@@ -314,6 +317,15 @@ class _AccountDetailState extends ConsumerState<_AccountDetail> {
                 const WorkspaceCopy('No citizen-visible Admin feedback yet.'),
               for (final message in item.citizenMessages)
                 LiteralContributionText(message),
+              if (item.revision.state == ContributionState.approved &&
+                  ref.watch(approvalCertificateRepositoryProvider) != null) ...[
+                const SizedBox(height: 12),
+                ApprovalCertificatePanel(
+                  owner: widget.owner,
+                  submissionId: widget.id,
+                ),
+                const SizedBox(height: 12),
+              ],
               if (item.revision.state.editable)
                 WorkspaceButton(
                   'Edit account draft',
@@ -494,6 +506,12 @@ class _EvidenceCardState extends ConsumerState<_EvidenceCard> {
           semanticLabel: widget.media.description,
           errorBuilder: (_, _, _) =>
               const WorkspaceCopy('The private file could not be displayed.'),
+        )
+      else if (widget.media.mime.startsWith('video/'))
+        PrivateVideoControls(
+          bytes: _bytes!,
+          mime: widget.media.mime,
+          description: widget.media.description,
         )
       else
         PrivateAudioControls(bytes: _bytes!, mime: widget.media.mime),

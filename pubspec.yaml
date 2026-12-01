@@ -49,6 +49,9 @@ dependencies:
   crypto: 3.0.7
   uuid: 4.6.0
   audioplayers: 6.8.1
+  video_player: 2.14.1
+  path_provider: 2.1.6
+  web: 1.1.1
 
 dev_dependencies:
   flutter_test:

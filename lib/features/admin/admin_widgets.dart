@@ -1,9 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../core/heritage_theme.dart';
-import '../../data/admin_review.dart';
 import '../../l10n/heritage_localizations.dart';
 import '../shared/app_chrome.dart';
 import '../shared/reference_icon.dart';
@@ -19,42 +17,6 @@ const adminItems = <(String, String, String?)>[
   ('Dashboard & Review Queue', 'dashboard', '/admin'),
   ('Heritage Records', 'building', '/admin/heritage-records'),
 ];
-
-class AdminCatalogGate extends ConsumerWidget {
-  const AdminCatalogGate({required this.builder, super.key});
-  final Widget Function(BuildContext, AdminReviewCatalog) builder;
-  @override
-  Widget build(BuildContext context, WidgetRef ref) => ref
-      .watch(adminReviewCatalogProvider)
-      .when(
-        data: (data) => builder(context, data),
-        loading: () =>
-            const Scaffold(body: Center(child: CircularProgressIndicator())),
-        error: (error, stack) => Scaffold(
-          body: SafeArea(
-            child: Center(
-              child: Padding(
-                padding: const EdgeInsets.all(24),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    const AdminCopy(
-                      'The local review examples could not be loaded.',
-                    ),
-                    const SizedBox(height: 12),
-                    AdminButton(
-                      'Try again',
-                      onPressed: () =>
-                          ref.invalidate(adminReviewCatalogProvider),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ),
-        ),
-      );
-}
 
 class AdminScaffold extends StatefulWidget {
   const AdminScaffold({
@@ -193,7 +155,7 @@ class _AdminScaffoldState extends State<AdminScaffold> {
                           const SizedBox(height: 32),
                           AdminCopy(
                             widget.connected
-                                ? 'Access is checked on the server. Record maintenance requires separate permission; some tools remain previews.'
+                                ? 'Record maintenance requires a separate administrator account with records.maintain for the assigned area. Reviewing submissions does not grant editing access.'
                                 : 'Local prototype — no administrative access granted.',
                           ),
                         ],

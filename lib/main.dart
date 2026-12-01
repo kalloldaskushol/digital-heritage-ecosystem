@@ -6,6 +6,8 @@ import 'app.dart';
 import 'data/account_repository.dart';
 import 'data/contribution_repository.dart';
 import 'data/pilot_location_repository.dart';
+import 'data/public_catalog_repository.dart';
+import 'data/approval_certificate_repository.dart';
 import 'core/app_startup.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -28,6 +30,29 @@ Future<Widget> initializeApplication() async {
   }
   return ProviderScope(
     overrides: [
+      publicCatalogRepositoryProvider.overrideWithValue(
+        configuration.configured
+            ? PublicCatalogRepository(
+                (name, params) => Supabase.instance.client
+                    .schema('api')
+                    .rpc(name, params: params),
+              )
+            : null,
+      ),
+      approvalCertificateRepositoryProvider.overrideWithValue(
+        configuration.configured
+            ? ApprovalCertificateRepository(
+                rpc: (name, params) => Supabase.instance.client
+                    .schema('api')
+                    .rpc(name, params: params),
+                download: (path) => Supabase.instance.client.storage
+                    .from('approval-certificates')
+                    .download(path),
+                currentUserId: () =>
+                    Supabase.instance.client.auth.currentUser?.id,
+              )
+            : null,
+      ),
       accountRepositoryProvider.overrideWithValue(repository),
       pilotLocationRepositoryProvider.overrideWithValue(
         configuration.configured

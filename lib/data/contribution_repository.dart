@@ -227,6 +227,8 @@ const evidenceMimeTypes = [
   'audio/wav',
   'audio/ogg',
   'audio/mp4',
+  'video/mp4',
+  'video/webm',
 ];
 
 class PrivateEvidence {
@@ -560,6 +562,8 @@ String evidenceMimeForName(String name) =>
       'wav' => 'audio/wav',
       'ogg' => 'audio/ogg',
       'm4a' => 'audio/mp4',
+      'mp4' => 'video/mp4',
+      'webm' => 'video/webm',
       _ => throw const ContributionFailure('INVALID_FILE'),
     };
 void checkEvidenceBytes(
@@ -607,6 +611,40 @@ bool matchesEvidenceHeader(Uint8List b, String mime) {
       b.length >= 16 &&
           ascii(4, 8) == 'ftyp' &&
           ['M4A ', 'M4B ', 'isom', 'mp42', 'mp41'].contains(ascii(8, 12)),
+    'video/mp4' =>
+      b.length >= 24 &&
+          ascii(4, 8) == 'ftyp' &&
+          ByteData.sublistView(b).getUint32(0) >= 16 &&
+          ByteData.sublistView(b).getUint32(0) <= b.length &&
+          ByteData.sublistView(b).getUint32(0) % 4 == 0 &&
+          [
+            'isom',
+            'iso2',
+            'mp41',
+            'mp42',
+            'avc1',
+            'dash',
+          ].contains(ascii(8, 12)),
+    'video/webm' =>
+      b.length >= 12 &&
+          b[0] == 0x1a &&
+          b[1] == 0x45 &&
+          b[2] == 0xdf &&
+          b[3] == 0xa3 &&
+          // EBML DocType = webm, within the bounded container header. Not a
+          // codec check, decoder, virus scan or proof that this is safe media.
+          _hasWebmDocType(b),
     _ => false,
   };
+}
+
+bool _hasWebmDocType(Uint8List bytes) {
+  const marker = [0x42, 0x82, 0x84, 0x77, 0x65, 0x62, 0x6d];
+  final end = bytes.length < 512 ? bytes.length : 512;
+  for (var i = 4; i <= end - marker.length; i++) {
+    if (marker.indexed.every((v) => bytes[i + v.$1] == v.$2)) {
+      return true;
+    }
+  }
+  return false;
 }

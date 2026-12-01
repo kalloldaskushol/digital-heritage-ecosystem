@@ -9,6 +9,7 @@ import '../../data/connected_review_repository.dart';
 import '../../data/contribution_repository.dart';
 import '../../l10n/heritage_localizations.dart';
 import '../workspace/private_audio_controls.dart';
+import '../workspace/private_video_controls.dart';
 import 'admin_widgets.dart';
 import 'connected_admin_counts.dart';
 import 'connected_review_queue_screen.dart' show ConnectedReviewQueuePanel;
@@ -159,7 +160,7 @@ class _ConnectedReviewLayoutState extends State<ConnectedReviewLayout> {
       ),
       const AdminNotice(
         'Only submissions in your assigned review area are available. You cannot review your own submissions.',
-        'Approval creates an internal candidate. Verification and publication remain separate, deferred decisions.',
+        'Approval publishes approved public fields and queues a private applicant certificate. Evidence and Admin notes remain private; official verification is not granted.',
       ),
       widget.child,
       if (_feedback.isNotEmpty) AdminFeedback(_feedback),
@@ -168,7 +169,9 @@ class _ConnectedReviewLayoutState extends State<ConnectedReviewLayout> {
         icon: 'shield',
         color: adminNoticeBlue,
         children: [
-          AdminCopy('Approval and publication are separate decisions.'),
+          AdminCopy(
+            'Approval publishes public fields, not private evidence or official verification.',
+          ),
           SizedBox(height: 12),
           AdminCopy('Review access depends on assigned scope and permissions.'),
           SizedBox(height: 12),
@@ -176,10 +179,6 @@ class _ConnectedReviewLayoutState extends State<ConnectedReviewLayout> {
             'Sensitive cultural information may require restricted visibility.',
           ),
         ],
-      ),
-      AdminButton(
-        'View illustrative samples',
-        onPressed: () => context.go('/admin?preview=samples'),
       ),
     ],
   );
@@ -309,6 +308,12 @@ class _ReviewEvidenceCardState extends ConsumerState<ReviewEvidenceCard> {
                     'The private file could not be displayed.',
                   ),
                 )
+              else if (media.mime.startsWith('video/'))
+                PrivateVideoControls(
+                  bytes: _bytes!,
+                  mime: media.mime,
+                  description: media.description,
+                )
               else
                 PrivateAudioControls(bytes: _bytes!, mime: media.mime),
               if (_error != null) AdminFeedback(_error!),
@@ -340,7 +345,7 @@ class ConnectedAdminHome extends StatelessWidget {
       ),
       const AdminNotice(
         'Account review is connected',
-        'Review, record maintenance and live totals use server-assigned permissions. Other Super Admin tools remain previews.',
+        'Review access depends on assigned scope and permissions.',
       ),
       ReviewAccess(
         next: '/admin',
@@ -372,14 +377,9 @@ class ConnectedAdminHome extends StatelessWidget {
           AdminButton(
             'Open Account Records',
             primary: true,
-            onPressed: () =>
-                context.push('/admin/heritage-records?source=account'),
+            onPressed: () => context.push('/admin/heritage-records'),
           ),
         ],
-      ),
-      AdminButton(
-        'View dashboard preview',
-        onPressed: () => context.push('/admin?preview=samples'),
       ),
     ],
   );

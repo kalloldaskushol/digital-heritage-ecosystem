@@ -47,7 +47,7 @@ void main() {
         throwsUnsupportedError,
       );
       for (final change in [
-        {'publication': 'PUBLISHED'},
+        {'publication': 'FORGED_PUBLICATION'},
         {'verification': 'VERIFIED'},
         {'authority': 'OFFICIAL'},
         {'sourceReview': 'SOURCE_REVIEWED'},

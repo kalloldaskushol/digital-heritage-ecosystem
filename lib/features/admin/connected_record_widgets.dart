@@ -128,40 +128,6 @@ class AccountRecordAccess extends ConsumerWidget {
       );
 }
 
-class RecordSourceNavigation extends StatelessWidget {
-  const RecordSourceNavigation({required this.account, super.key});
-  final bool account;
-  @override
-  Widget build(BuildContext context) => AdminPanel(
-    radius: 12,
-    children: [
-      Wrap(
-        spacing: 8,
-        runSpacing: 8,
-        children: [
-          Semantics(
-            selected: !account,
-            child: AdminButton(
-              'Demo Records',
-              primary: !account,
-              onPressed: () =>
-                  context.go('/admin/heritage-records?source=demo'),
-            ),
-          ),
-          Semantics(
-            selected: account,
-            child: AdminButton(
-              'Account Records',
-              primary: account,
-              onPressed: () => context.go(accountRecordsPath),
-            ),
-          ),
-        ],
-      ),
-    ],
-  );
-}
-
 class ConnectedRecordLayout extends StatelessWidget {
   const ConnectedRecordLayout({
     required this.children,
@@ -193,7 +159,6 @@ class ConnectedRecordLayout extends StatelessWidget {
       SnackBar(content: HeritageText(adminDeferredMessage(label))),
     ),
     children: [
-      if (!embedded) const RecordSourceNavigation(account: true),
       if (!embedded)
         RecordTitlePanel(
           title: editing ? 'Edit Account Record' : 'Account Heritage Records',
@@ -204,11 +169,11 @@ class ConnectedRecordLayout extends StatelessWidget {
           description:
               'Maintain approved submission candidates within your assigned area.',
           notice:
-              'These are unpublished, non-authoritative prototype candidates. Editing does not approve sources, verify heritage claims or publish a public dossier.',
+              'New approvals have a public snapshot. Record edits remain private until a separate publication decision. Editing does not verify heritage claims or publish private evidence.',
         ),
       if (!embedded)
         const AdminNotice(
-          'Private account records are separate from the seven demo records. Demo records are never uploaded by this directory.',
+          'Permissions',
           'Record maintenance requires a separate administrator account with records.maintain for the assigned area. Reviewing submissions does not grant editing access.',
         ),
       ...children,
