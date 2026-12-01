@@ -140,10 +140,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                                 SizedBox(height: 24),
                               ],
                               if (nearby.isNotEmpty) ...<Widget>[
-                                const _CompactTitle(
-                                  title: 'Nearby',
-                                  trailing: _GpsBadge(),
-                                ),
+                                const _CompactTitle(title: 'Nearby'),
                                 SizedBox(height: 12),
                                 _Nearby(records: nearby),
                                 SizedBox(height: 24),
@@ -191,8 +188,6 @@ class _ExploreScreenState extends State<ExploreScreen> {
                               ],
                               if (query.isEmpty) ...<Widget>[
                                 SizedBox(height: 24),
-                                const _MapPlaceholder(),
-                                SizedBox(height: 16),
                                 _ContributionCard(
                                   onPressed: () => context.push('/add'),
                                 ),
@@ -559,26 +554,6 @@ class _CompactTitle extends StatelessWidget {
   );
 }
 
-class _GpsBadge extends StatelessWidget {
-  const _GpsBadge();
-  @override
-  Widget build(BuildContext context) => Container(
-    padding: EdgeInsets.symmetric(horizontal: 9, vertical: 5),
-    decoration: BoxDecoration(
-      color: Color(0xFFDFF8E9),
-      borderRadius: BorderRadius.circular(20),
-    ),
-    child: HeritageText(
-      'Demo distances',
-      style: TextStyle(
-        color: Color(0xFF168249),
-        fontSize: 9,
-        fontWeight: FontWeight.w600,
-      ),
-    ),
-  );
-}
-
 class _Pillars extends StatelessWidget {
   const _Pillars({required this.pillars});
   final List<HeritagePillar> pillars;
@@ -725,38 +700,26 @@ class _NearbyCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
-          Row(
-            children: <Widget>[
-              Container(
-                padding: EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                decoration: BoxDecoration(
-                  color: item.tone == 'green'
-                      ? Color(0xFFE8F7EF)
-                      : Color(0xFFEEF4FF),
-                  borderRadius: BorderRadius.circular(20),
-                ),
-                child: HeritageText(
-                  item.distance,
-                  style: TextStyle(
-                    fontSize: 9,
-                    fontWeight: FontWeight.w600,
-                    color: item.tone == 'green'
-                        ? Color(0xFF0B8A4B)
-                        : Color(0xFF2F6FD3),
-                  ),
-                ),
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+            decoration: BoxDecoration(
+              color: item.tone == 'green'
+                  ? const Color(0xFFE8F7EF)
+                  : const Color(0xFFEEF4FF),
+              borderRadius: BorderRadius.circular(20),
+            ),
+            child: HeritageText(
+              item.type,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(
+                fontSize: 9,
+                fontWeight: FontWeight.w600,
+                color: item.tone == 'green'
+                    ? const Color(0xFF0B8A4B)
+                    : const Color(0xFF2F6FD3),
               ),
-              SizedBox(width: 12),
-              Expanded(
-                child: HeritageText(
-                  item.type,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  textAlign: TextAlign.end,
-                  style: TextStyle(fontSize: 9, color: Color(0xFF959C98)),
-                ),
-              ),
-            ],
+            ),
           ),
           SizedBox(height: 8),
           HeritageText(
@@ -1016,149 +979,6 @@ class _PlaceholderMedia extends StatelessWidget {
       ),
     ),
   );
-}
-
-class _MapPlaceholder extends StatelessWidget {
-  const _MapPlaceholder();
-  @override
-  Widget build(BuildContext context) => Column(
-    crossAxisAlignment: CrossAxisAlignment.start,
-    children: <Widget>[
-      Row(
-        children: <Widget>[
-          Expanded(
-            child: HeritageText(
-              'Territorial Topography',
-              style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700),
-            ),
-          ),
-          HeritageText(
-            'Jaintiapur Pilot Grid',
-            style: TextStyle(
-              fontSize: 9,
-              fontWeight: FontWeight.w600,
-              color: context.heritage.terracotta,
-            ),
-          ),
-        ],
-      ),
-      SizedBox(height: 12),
-      Container(
-        height: MediaQuery.sizeOf(context).width >= smBreakpoint ? 192 : 160,
-        padding: EdgeInsets.all(8),
-        decoration: BoxDecoration(
-          color: Color(0xFFF9FAFB),
-          borderRadius: BorderRadius.circular(22),
-          border: Border.all(color: Color(0xFFE8EBE9)),
-        ),
-        child: CustomPaint(
-          painter: const _TerritorialGridPainter(),
-          child: Align(
-            alignment: Alignment.bottomCenter,
-            child: Container(
-              width: double.infinity,
-              padding: const EdgeInsets.all(8),
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(12),
-                boxShadow: const [
-                  BoxShadow(
-                    color: Color(0x18000000),
-                    blurRadius: 3,
-                    offset: Offset(0, 1),
-                  ),
-                ],
-              ),
-              child: Wrap(
-                spacing: 8,
-                runSpacing: 6,
-                alignment: WrapAlignment.spaceBetween,
-                crossAxisAlignment: WrapCrossAlignment.center,
-                children: [
-                  Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      ReferenceIcon(
-                        'location',
-                        size: 16,
-                        color: context.heritage.terracotta,
-                      ),
-                      const SizedBox(width: 6),
-                      Flexible(
-                        child: HeritageText(
-                          'Demo grid: 25.1322° N, 92.1198° E',
-                          style: context.mono.copyWith(fontSize: 9),
-                        ),
-                      ),
-                    ],
-                  ),
-                  FilledButton(
-                    onPressed: () => showAppMessage(
-                      context,
-                      'Atlas will be available with mapping in a later step.',
-                    ),
-                    style: FilledButton.styleFrom(
-                      backgroundColor: const Color(0xFF17201C),
-                      minimumSize: const Size(104, 44),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(8),
-                      ),
-                    ),
-                    child: const HeritageText(
-                      'Explore Atlas',
-                      style: TextStyle(fontSize: 10),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-        ),
-      ),
-    ],
-  );
-}
-
-/// Decorative survey grid only; it does not resolve or render real map data.
-class _TerritorialGridPainter extends CustomPainter {
-  const _TerritorialGridPainter();
-  @override
-  void paint(Canvas canvas, Size size) {
-    final dots = Paint()..color = const Color(0xFFBED0C7);
-    for (double x = 0; x < size.width; x += 16) {
-      for (double y = 0; y < size.height; y += 16) {
-        canvas.drawCircle(Offset(x, y), .8, dots);
-      }
-    }
-    final path = Path()
-      ..moveTo(12, size.height * .55)
-      ..cubicTo(
-        size.width * .25,
-        size.height * .2,
-        size.width * .38,
-        size.height * .7,
-        size.width * .55,
-        size.height * .34,
-      )
-      ..cubicTo(size.width * .7, 20, size.width * .85, 45, size.width - 12, 18);
-    final line = Paint()
-      ..color = const Color(0xFFD6E0D9)
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 1.5;
-    for (final metric in path.computeMetrics()) {
-      for (double distance = 0; distance < metric.length; distance += 10) {
-        canvas.drawPath(metric.extractPath(distance, distance + 4), line);
-      }
-    }
-    canvas.drawCircle(
-      Offset(size.width * .58, size.height * .34),
-      3,
-      Paint()..color = const Color(0xFF688776),
-    );
-  }
-
-  @override
-  bool shouldRepaint(_TerritorialGridPainter oldDelegate) => false;
 }
 
 class _ContributionCard extends StatelessWidget {

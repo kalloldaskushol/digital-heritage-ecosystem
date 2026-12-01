@@ -372,7 +372,7 @@ void main() {
     },
   );
   testWidgets(
-    'Gopal dossier keeps candidate boundaries and deferred directions',
+    'Gopal dossier keeps candidate boundaries and its evidence action',
     (tester) async {
       await open(tester, '/food/gopal-mishty-ghor-sylhet');
       expect(
@@ -381,38 +381,19 @@ void main() {
       );
       expect(find.text('Under Review'), findsWidgets);
       expect(find.text('What is currently known'), findsOneWidget);
-      await tester.tap(find.text('Directions'));
-      await tester.pump();
-      expect(
-        find.text('Directions remain deferred until the map phase.'),
-        findsOneWidget,
-      );
+      expect(find.text('Directions'), findsNothing);
+      expect(find.text('Google Place ID'), findsNothing);
       await tester.tap(find.text('Report Evidence'));
       await tester.pumpAndSettle();
       expect(appRouter.routeInformationProvider.value.uri.query, 'mode=report');
     },
   );
   testWidgets(
-    'related place links use the correct dossier and copying uses its coordinates',
+    'related place links use the correct dossier without coordinate controls',
     (tester) async {
-      String? copied;
-      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
-          .setMockMethodCallHandler(SystemChannels.platform, (call) async {
-            if (call.method == 'Clipboard.setData') {
-              copied = (call.arguments as Map)['text'] as String?;
-            }
-            return null;
-          });
-      addTearDown(
-        () => TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
-            .setMockMethodCallHandler(SystemChannels.platform, null),
-      );
       await open(tester, '/places/shah-jalal-dargah-complex');
-      await tester.ensureVisible(find.text('Copy'));
-      await tester.pumpAndSettle();
-      await tester.tap(find.text('Copy'));
-      await tester.pump();
-      expect(copied, '24.902592, 91.866589');
+      expect(find.text('Copy'), findsNothing);
+      expect(find.text('Get Directions'), findsNothing);
       final related = find.text("Ali Amjad's Clock & Keane Bridge");
       await tester.ensureVisible(related);
       await tester.pumpAndSettle();
@@ -498,23 +479,26 @@ void main() {
     );
   });
   testWidgets(
-    'candidate source opens the supplied listing and handles launcher failure',
+    'dossier source opens the supplied reference and handles launcher failure',
     (tester) async {
       Uri? destination;
       await open(
         tester,
-        '/food/gopal-mishty-ghor-sylhet',
+        '/culture/sylheti-dhamail',
         launcher: (uri) async {
           destination = uri;
           return false;
         },
       );
-      final link = find.text(catalog.food.single.source.label);
+      final dossier =
+          catalog.dossiers['sylheti-dhamail'] as CultureDetailRecord;
+      final source = dossier.sources.first;
+      final link = find.text(source.label);
       await tester.ensureVisible(link);
       await tester.pumpAndSettle();
       await tester.tap(link);
       await tester.pumpAndSettle();
-      expect(destination?.toString(), catalog.food.single.source.url);
+      expect(destination?.toString(), source.url);
       expect(find.text('The link could not be opened.'), findsOneWidget);
     },
   );

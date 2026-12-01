@@ -70,9 +70,8 @@ try {
     await page.mouse.wheel(0,-300);
     await page.getByRole('button',{name:'Review Candidate',exact:true}).click();
     await page.waitForURL('**/food/gopal-mishty-ghor-sylhet');
-    await page.getByRole('button',{name:'Directions',exact:true}).click();
-    // The visible SnackBar and its polite accessibility announcement share text.
-    await page.getByText('Directions remain deferred until the map phase.',{exact:true}).last().waitFor();
+    await page.getByRole('button',{name:'Report Evidence',exact:true}).waitFor();
+    assert.equal(await page.getByRole('button',{name:'Directions',exact:true}).count(),0);
     await page.goBack();await page.waitForURL('**/food?review=part2');
     await page.goto('http://127.0.0.1:5001/culture');await choose();
     await page.getByRole('textbox').first().click();
@@ -85,7 +84,7 @@ try {
     assert.equal(await page.getByRole('button',{name:'অনুলিপি করুন',exact:true}).count(),0);
     assert.deepEqual(errors,[]);assert.deepEqual(remoteImages,[]);
     const result={passed:true,bookmarkReload:true,bilingualSearch:true,languagePreservesInputAndQuery:true,
-      pushedUrlAndBack:true,foodAndCultureDossiers:true,deferredDirections:true,irabatiNoInventedCoordinates:true,errors,remoteImages};
+      pushedUrlAndBack:true,foodAndCultureDossiers:true,directionsHidden:true,irabatiNoInventedCoordinates:true,errors,remoteImages};
     fs.writeFileSync('build/part2-web-smoke.json',JSON.stringify(result,null,2));console.log(result);
   }
 } finally {await browser.close();}

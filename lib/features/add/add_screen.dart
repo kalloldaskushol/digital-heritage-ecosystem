@@ -404,7 +404,6 @@ class _AddScreenState extends ConsumerState<AddScreen> {
                             builder: (context, constraints) {
                               final wide = constraints.maxWidth >= 820;
                               final details = _DetailsCard(
-                                connected: _connected,
                                 placeType: _placeType,
                                 onPlaceType: (value) =>
                                     setState(() => _placeType = value),
@@ -415,10 +414,6 @@ class _AddScreenState extends ConsumerState<AddScreen> {
                                 descriptionController: _description,
                                 onLocation: (value) => _updateDraft(
                                   draft.copyWith(location: value),
-                                ),
-                                onGps: () => showAppMessage(
-                                  context,
-                                  'Prototype GPS location re-detected. No device location was collected.',
                                 ),
                               );
                               final evidence = _EvidenceCard(
@@ -1008,10 +1003,8 @@ class _DetailsCard extends StatelessWidget {
     required this.landmarkController,
     required this.descriptionController,
     required this.onLocation,
-    required this.onGps,
     required this.placeType,
     required this.onPlaceType,
-    this.connected = false,
   });
   final ContributionDraft draft;
   final ContributionFixtures fixtures;
@@ -1019,10 +1012,8 @@ class _DetailsCard extends StatelessWidget {
   final TextEditingController landmarkController;
   final TextEditingController descriptionController;
   final ValueChanged<String> onLocation;
-  final VoidCallback onGps;
   final String placeType;
   final ValueChanged<String> onPlaceType;
-  final bool connected;
   @override
   Widget build(BuildContext context) => _FormCard(
     child: Column(
@@ -1118,82 +1109,6 @@ class _DetailsCard extends StatelessWidget {
                 : null,
             decoration: InputDecoration(
               hintText: localize(context, 'Village, Mauza or Local Landmark'),
-            ),
-          ),
-        ),
-        SizedBox(height: 8),
-        Material(
-          color: Color(0xFFF0F2F5),
-          borderRadius: BorderRadius.circular(16),
-          child: InkWell(
-            onTap: onGps,
-            borderRadius: BorderRadius.circular(16),
-            child: Padding(
-              padding: EdgeInsets.all(8),
-              child: Row(
-                children: <Widget>[
-                  Container(
-                    width: 28,
-                    height: 28,
-                    decoration: BoxDecoration(
-                      color: Color(0xFFFFDAD3),
-                      shape: BoxShape.circle,
-                    ),
-                    child: Center(
-                      child: ReferenceIcon(
-                        'gps',
-                        size: 16,
-                        color: Color(0xFF8C1800),
-                      ),
-                    ),
-                  ),
-                  SizedBox(width: 8),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: <Widget>[
-                        HeritageText(
-                          connected
-                              ? 'GPS is not enabled'
-                              : '25.1328° N, 92.1189° E',
-                          style: TextStyle(
-                            fontSize: 10,
-                            fontWeight: FontWeight.w700,
-                          ),
-                        ),
-                        HeritageText(
-                          connected
-                              ? 'Choose an account pilot location below'
-                              : 'GPS Matched • High Precision',
-                          style: TextStyle(
-                            fontSize: 9,
-                            color: Color(0xFFB12E11),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                  Container(
-                    constraints: BoxConstraints(
-                      maxWidth: MediaQuery.textScalerOf(context).scale(10) > 13
-                          ? 104
-                          : double.infinity,
-                    ),
-                    padding: EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-                    decoration: BoxDecoration(
-                      color: Color(0xFFE7E8EA),
-                      borderRadius: BorderRadius.circular(20),
-                    ),
-                    child: HeritageText(
-                      'Re-detect',
-                      style: TextStyle(
-                        fontSize: 10,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
             ),
           ),
         ),

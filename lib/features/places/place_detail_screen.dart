@@ -1,6 +1,5 @@
 import '../../l10n/heritage_localizations.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/heritage_theme.dart';
@@ -36,10 +35,6 @@ class PlaceDetailScreen extends StatelessWidget {
         ),
         bottomNavigationBar: _DetailActions(
           onReport: () => context.push('/add?mode=report'),
-          onDirections: () => showAppMessage(
-            context,
-            'Directions will be available with mapping in a later step.',
-          ),
         ),
         body: SafeArea(
           top: false,
@@ -411,85 +406,27 @@ class _RecordFigure extends StatelessWidget {
 class _LocationCard extends StatelessWidget {
   const _LocationCard({required this.record});
   final MonumentDetailRecord record;
+
   @override
   Widget build(BuildContext context) => SurfaceCard(
-    padding: EdgeInsets.all(16),
+    padding: const EdgeInsets.all(16),
     child: Row(
-      children: <Widget>[
+      children: [
         ReferenceIcon('location', size: 20, color: context.heritage.heritage),
-        SizedBox(width: 12),
+        const SizedBox(width: 12),
         Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: <Widget>[
-              HeritageText(
-                record.location,
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(
-                  fontSize: 12,
-                  fontWeight: FontWeight.w700,
-                  color: context.heritage.heritage,
-                ),
-              ),
-              SizedBox(height: 4),
-              InkWell(
-                onTap: record.coordinateValue == null
-                    ? null
-                    : () => _copyCoordinates(context),
-                borderRadius: BorderRadius.circular(4),
-                child: Padding(
-                  padding: EdgeInsets.symmetric(vertical: 2),
-                  child: HeritageText(
-                    record.coordinates,
-                    style: context.mono.copyWith(
-                      fontSize: 9,
-                      color: Color(0xFF606963),
-                    ),
-                  ),
-                ),
-              ),
-            ],
+          child: HeritageText(
+            record.location,
+            style: TextStyle(
+              fontSize: 12,
+              fontWeight: FontWeight.w700,
+              color: context.heritage.heritage,
+            ),
           ),
         ),
-        if (record.coordinateValue != null) ...[
-          SizedBox(width: 8),
-          TextButton.icon(
-            onPressed: () => _copyCoordinates(context),
-            icon: ReferenceIcon('copy', size: 16),
-            label: HeritageText(
-              'Copy',
-              style: TextStyle(fontSize: 16, fontWeight: FontWeight.w400),
-            ),
-            style: TextButton.styleFrom(
-              minimumSize: Size(72, 44),
-              backgroundColor: Color(0xFFEEF4FF),
-              foregroundColor: context.heritage.heritage,
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(8),
-              ),
-            ),
-          ),
-        ],
       ],
     ),
   );
-
-  Future<void> _copyCoordinates(BuildContext context) async {
-    final value = record.coordinateValue;
-    if (value == null) return;
-    try {
-      await Clipboard.setData(ClipboardData(text: value));
-    } on Object {
-      if (context.mounted) {
-        showAppMessage(context, 'Coordinates: ${record.coordinates}');
-      }
-      return;
-    }
-    if (context.mounted) {
-      showAppMessage(context, 'Coordinates copied.');
-    }
-  }
 }
 
 class _DossierCard extends StatelessWidget {
@@ -791,9 +728,8 @@ class _SourcesList extends StatelessWidget {
 }
 
 class _DetailActions extends StatelessWidget {
-  const _DetailActions({required this.onReport, required this.onDirections});
+  const _DetailActions({required this.onReport});
   final VoidCallback onReport;
-  final VoidCallback onDirections;
   @override
   Widget build(BuildContext context) => SafeArea(
     minimum: EdgeInsets.fromLTRB(12, 0, 12, 8),
@@ -801,7 +737,7 @@ class _DetailActions extends StatelessWidget {
       heightFactor: 1,
       alignment: Alignment.bottomCenter,
       child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 976),
+        constraints: const BoxConstraints(maxWidth: 576),
         child: Container(
           padding: EdgeInsets.all(8),
           decoration: BoxDecoration(
@@ -816,70 +752,23 @@ class _DetailActions extends StatelessWidget {
               ),
             ],
           ),
-          child: Row(
-            children: <Widget>[
-              Expanded(
-                child: OutlinedButton(
-                  onPressed: onReport,
-                  style: OutlinedButton.styleFrom(
-                    minimumSize: Size.fromHeight(52),
-                    side: BorderSide(color: Color(0xFFDFE4E0)),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                  ),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: <Widget>[
-                      ReferenceIcon('edit', size: 18),
-                      SizedBox(width: 6),
-                      Flexible(
-                        child: HeritageText(
-                          'Report Update',
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: TextStyle(
-                            fontSize: 11,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
+          child: SizedBox(
+            width: double.infinity,
+            child: OutlinedButton.icon(
+              onPressed: onReport,
+              style: OutlinedButton.styleFrom(
+                minimumSize: const Size.fromHeight(52),
+                side: const BorderSide(color: Color(0xFFDFE4E0)),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12),
                 ),
               ),
-              SizedBox(width: 8),
-              Expanded(
-                child: FilledButton(
-                  onPressed: onDirections,
-                  style: FilledButton.styleFrom(
-                    backgroundColor: context.heritage.terracotta,
-                    minimumSize: Size.fromHeight(52),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                  ),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: <Widget>[
-                      ReferenceIcon('route', size: 18, color: Colors.white),
-                      SizedBox(width: 6),
-                      Flexible(
-                        child: HeritageText(
-                          'Get Directions',
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: TextStyle(
-                            fontSize: 12,
-                            fontWeight: FontWeight.w700,
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
+              icon: const ReferenceIcon('edit', size: 18),
+              label: const HeritageText(
+                'Report Update',
+                style: TextStyle(fontSize: 11, fontWeight: FontWeight.w600),
               ),
-            ],
+            ),
           ),
         ),
       ),

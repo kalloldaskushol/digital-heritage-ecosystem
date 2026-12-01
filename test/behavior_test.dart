@@ -6,7 +6,6 @@ import 'package:digital_heritage_app/data/providers.dart';
 import 'package:digital_heritage_app/features/shared/app_chrome.dart';
 import 'package:digital_heritage_app/features/places/places_screen.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences_platform_interface/in_memory_shared_preferences_async.dart';
@@ -147,34 +146,48 @@ void main() {
     expect(find.byTooltip('Remove bookmark'), findsOneWidget);
   });
 
-  testWidgets('Legacy route redirects and coordinates copy from record data', (
+  for (final width in [390.0, 1280.0]) {
+    testWidgets('Explore and Places have no map entry at $width', (
+      tester,
+    ) async {
+      await pumpRoute(tester, '/', width: width);
+      await tester.pumpAndSettle();
+      expect(find.text('Map'), findsNothing);
+      expect(find.byKey(const Key('bottom-nav-map')), findsNothing);
+      expect(find.text('Territorial Topography'), findsNothing);
+      expect(find.text('Demo distances'), findsNothing);
+      for (final label in ['Explore', 'Places', 'Add', 'Registry']) {
+        expect(find.text(label), findsWidgets);
+      }
+
+      appRouter.go('/places');
+      await tester.pumpAndSettle();
+      expect(find.text('Switch to Map View (Coming Later)'), findsNothing);
+      expect(find.text('Prithimpasha Zamindar Bari'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
+  }
+
+  testWidgets('Legacy route redirects to a dossier with its written location', (
     tester,
   ) async {
-    String? copiedCoordinates;
-    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
-        .setMockMethodCallHandler(SystemChannels.platform, (call) async {
-          if (call.method == 'Clipboard.setData') {
-            copiedCoordinates =
-                (call.arguments as Map<Object?, Object?>)['text'] as String?;
-          }
-          return null;
-        });
     await pumpRoute(tester, '/places/jaintiapur-megalithic-tombs');
     expect(find.text('Heritage Place Detail'), findsOneWidget);
-    final coordinates = find.text('24.440881° N, 91.995096° E');
-    await tester.ensureVisible(coordinates);
-    await tester.pumpAndSettle();
-    await tester.tap(coordinates);
-    await tester.pump();
-    expect(copiedCoordinates, '24.440881, 91.995096');
-    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
-        .setMockMethodCallHandler(SystemChannels.platform, null);
+    expect(
+      find.text('Prithimpasha, Kulaura, Moulvibazar, Bangladesh'),
+      findsOneWidget,
+    );
+    expect(find.text('24.440881° N, 91.995096° E'), findsNothing);
+    expect(find.text('Get Directions'), findsNothing);
+    expect(find.text('Report Update'), findsOneWidget);
   });
 
   testWidgets('Add renders a contained Tradition Bearer switch', (
     tester,
   ) async {
     await pumpRoute(tester, '/add');
+    expect(find.text('Re-detect'), findsNothing);
+    expect(find.textContaining('Location Context'), findsWidgets);
     final switchFinder = find.byType(Switch);
     final traditionSwitch = tester.widget<Switch>(switchFinder);
     expect(traditionSwitch.value, isTrue);

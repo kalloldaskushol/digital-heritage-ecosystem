@@ -317,12 +317,8 @@ void main() {
         find.text('Non-authoritative prototype candidate'),
         findsOneWidget,
       );
-      await tester.tap(find.text('Directions'));
-      await tester.pump();
-      expect(
-        find.text('Directions remain deferred until the map phase.'),
-        findsOneWidget,
-      );
+      expect(find.text('Directions'), findsNothing);
+      expect(find.text('Report Evidence'), findsOneWidget);
       await tester.binding.handlePopRoute();
       await tester.pumpAndSettle();
       expect(appRouter.routeInformationProvider.value.uri.path, '/food');

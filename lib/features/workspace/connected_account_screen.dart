@@ -8,8 +8,7 @@ import '../../l10n/heritage_localizations.dart';
 import '../shared/app_chrome.dart';
 import '../shared/reference_icon.dart';
 import 'workspace_widgets.dart';
-import 'home_area_picker.dart';
-import '../../l10n/generated/app_localizations.dart';
+import 'registration_home_fields.dart';
 
 /// Controllers and session providers survive display-language changes.
 class ConnectedAccountScreen extends ConsumerStatefulWidget {
@@ -372,49 +371,17 @@ class _ConnectedAccountScreenState
                               : null,
                         ),
                         const SizedBox(height: 16),
-                        DropdownButtonFormField<bool>(
-                          key: const Key('registration-nationality'),
-                          initialValue: _isBangladeshi,
-                          isExpanded: true,
-                          isDense: false,
-                          itemHeight: null,
-                          decoration: InputDecoration(
-                            labelText: localize(
-                              context,
-                              'Are you Bangladeshi?',
-                            ),
-                          ),
-                          items: [
-                            for (final value in [true, false])
-                              DropdownMenuItem(
-                                value: value,
-                                child: HeritageText(value ? 'Yes' : 'No'),
-                              ),
-                          ],
-                          validator: (value) => value == null
-                              ? localize(context, 'Select Yes or No.')
-                              : null,
-                          onChanged: _busy
-                              ? null
-                              : (value) => setState(() {
-                                  _isBangladeshi = value;
-                                  _homeUpazilaId = null;
-                                }),
+                        RegistrationHomeFields(
+                          isBangladeshi: _isBangladeshi,
+                          enabled: !_busy,
+                          homeUpazilaId: _homeUpazilaId,
+                          onNationalityChanged: (value) => setState(() {
+                            _isBangladeshi = value;
+                            _homeUpazilaId = null;
+                          }),
+                          onHomeUpazilaChanged: (value) =>
+                              setState(() => _homeUpazilaId = value),
                         ),
-                        if (_isBangladeshi == true) ...[
-                          const SizedBox(height: 16),
-                          Text(
-                            AppLocalizations.of(context).homeUpazila,
-                            style: const TextStyle(fontWeight: FontWeight.w600),
-                          ),
-                          const SizedBox(height: 8),
-                          HomeAreaPicker(
-                            value: _homeUpazilaId,
-                            enabled: !_busy,
-                            onChanged: (value) =>
-                                setState(() => _homeUpazilaId = value),
-                          ),
-                        ],
                       ],
                       const SizedBox(height: 20),
                       WorkspaceButton(

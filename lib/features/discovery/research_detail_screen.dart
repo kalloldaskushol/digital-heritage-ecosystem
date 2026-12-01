@@ -253,36 +253,11 @@ class _FoodDossier extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             ResearchSection(
-              title: 'Current reference',
+              title: 'Verification status',
               eyebrow: 'Sources & verification',
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  _SourceLink(record.source),
-                  const SizedBox(height: 16),
-                  const HeritageText(
-                    'Google Place ID',
-                    style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
-                  ),
-                  const SizedBox(height: 4),
-                  Text(
-                    record.googlePlaceId,
-                    style: context.mono.copyWith(fontSize: 10),
-                  ),
-                  const SizedBox(height: 12),
-                  const HeritageText(
-                    'Verification status',
-                    style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
-                  ),
-                  const SizedBox(height: 4),
-                  HeritageText(
-                    record.verificationStatus.label,
-                    style: const TextStyle(
-                      fontSize: 12,
-                      color: Color(0xFF76530D),
-                    ),
-                  ),
-                ],
+              child: HeritageText(
+                record.verificationStatus.label,
+                style: const TextStyle(fontSize: 12, color: Color(0xFF76530D)),
               ),
             ),
             const SizedBox(height: 20),
@@ -862,32 +837,27 @@ class _ResearchActions extends StatelessWidget {
                     ),
                   ),
                 ),
-                const SizedBox(width: 8),
-                Expanded(
-                  child: FilledButton(
-                    onPressed: () => culture
-                        ? context.push('/add?mode=report')
-                        : showAppMessage(
-                            context,
-                            'Directions remain deferred until the map phase.',
-                          ),
-                    style: FilledButton.styleFrom(
-                      backgroundColor: culture
-                          ? context.heritage.heritage
-                          : const Color(0xFF6D4316),
-                      minimumSize: const Size(48, 48),
-                      padding: const EdgeInsets.all(12),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(12),
+                if (culture) ...[
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: FilledButton(
+                      onPressed: () => context.push('/add?mode=report'),
+                      style: FilledButton.styleFrom(
+                        backgroundColor: context.heritage.heritage,
+                        minimumSize: const Size(48, 48),
+                        padding: const EdgeInsets.all(12),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                      ),
+                      child: const HeritageText(
+                        'Report Update',
+                        textAlign: TextAlign.center,
+                        style: TextStyle(fontSize: 12),
                       ),
                     ),
-                    child: HeritageText(
-                      culture ? 'Report Update' : 'Directions',
-                      textAlign: TextAlign.center,
-                      style: const TextStyle(fontSize: 12),
-                    ),
                   ),
-                ),
+                ],
               ],
             ),
           ),

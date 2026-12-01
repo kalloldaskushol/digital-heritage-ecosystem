@@ -617,7 +617,6 @@ class DesktopNavigation extends StatelessWidget {
     const items = <(String, String)>[
       ('Explore', '/'),
       ('Places', '/places'),
-      ('Map', 'deferred-map'),
       ('Add', '/add'),
       ('Registry', '/registry'),
     ];
@@ -628,16 +627,8 @@ class DesktopNavigation extends StatelessWidget {
             final active = item.$2 == activePath;
             return TextButton(
               onPressed: () {
-                if (item.$2.startsWith('deferred')) {
-                  showAppMessage(
-                    context,
-                    '${item.$1} will be available in a later step.',
-                  );
-                } else if ([
-                  '/auth',
-                ].contains(GoRouterState.of(context).uri.path)) {
-                  context.go(item.$2);
-                } else if (item.$2 == '/add') {
+                if (item.$2 == '/add' &&
+                    GoRouterState.of(context).uri.path != '/auth') {
                   context.push(item.$2);
                 } else {
                   context.go(item.$2);
@@ -697,7 +688,6 @@ class HeritageBottomNavigation extends StatelessWidget {
     const items = <(String, String, String)>[
       ('Explore', 'home', '/'),
       ('Places', 'building', '/places'),
-      ('Map', 'map', 'deferred-map'),
       ('Add', 'plus', '/add'),
       ('Registry', 'archive', '/registry'),
     ];
@@ -742,16 +732,8 @@ class HeritageBottomNavigation extends StatelessWidget {
                           key: Key('bottom-nav-${item.$1.toLowerCase()}'),
                           borderRadius: BorderRadius.circular(12),
                           onTap: () {
-                            if (item.$3.startsWith('deferred')) {
-                              showAppMessage(
-                                context,
-                                '${item.$1} will be available in a later step.',
-                              );
-                            } else if ([
-                              '/auth',
-                            ].contains(GoRouterState.of(context).uri.path)) {
-                              context.go(item.$3);
-                            } else if (item.$3 == '/add') {
+                            if (item.$3 == '/add' &&
+                                GoRouterState.of(context).uri.path != '/auth') {
                               context.push(item.$3);
                             } else {
                               context.go(item.$3);

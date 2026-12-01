@@ -76,14 +76,11 @@ class _PlacesScreenState extends ConsumerState<PlacesScreen> {
               : null,
         ),
         bottomNavigationBar: HeritageBottomNavigation(activePath: '/places'),
-        floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,
-        floatingActionButton: const _MapViewAction(),
         body: SafeArea(
           top: false,
           child: SingleChildScrollView(
             padding: EdgeInsets.zero,
             child: WithMediaFooter(
-              additionalBottomInset: 64,
               child: ContentWidth(
                 child: Padding(
                   padding: EdgeInsets.fromLTRB(
@@ -275,34 +272,6 @@ class _PlacesScreenState extends ConsumerState<PlacesScreen> {
     });
     showAppMessage(this.context, 'Survey scope changed to $selected.');
   }
-}
-
-class _MapViewAction extends StatelessWidget {
-  const _MapViewAction();
-  @override
-  Widget build(BuildContext context) => ConstrainedBox(
-    constraints: BoxConstraints(
-      maxWidth: MediaQuery.sizeOf(context).width - 32,
-    ),
-    child: FilledButton.icon(
-      onPressed: () => showAppMessage(
-        context,
-        'Map view will be available in a later step.',
-      ),
-      style: FilledButton.styleFrom(
-        backgroundColor: const Color(0xFF111827),
-        minimumSize: const Size(230, 48),
-        shape: const StadiumBorder(),
-        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
-      ),
-      icon: const ReferenceIcon('map', size: 20, color: Color(0xFFFFB59C)),
-      label: const HeritageText(
-        'Switch to Map View (Coming Later)',
-        textAlign: TextAlign.center,
-        style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
-      ),
-    ),
-  );
 }
 
 class _VaultModeButton extends StatelessWidget {

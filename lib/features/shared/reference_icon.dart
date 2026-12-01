@@ -38,8 +38,6 @@ class ReferenceIcon extends StatelessWidget {
         '<circle cx="12" cy="8" r="3"/><circle cx="5" cy="10" r="2"/><circle cx="19" cy="10" r="2"/><path d="M7 20v-2a5 5 0 0 1 10 0v2M2 20v-1a4 4 0 0 1 4-4M22 20v-1a4 4 0 0 0-4-4"/>',
     'compass':
         '<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2Z"/>',
-    'map':
-        '<path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6Z"/><path d="M9 3v15M15 6v15"/>',
     'plus': '<path d="M12 5v14M5 12h14"/>',
     'archive':
         '<path d="M4 7h16v14H4z"/><path d="M3 3h18v4H3z"/><path d="M9 11h6"/>',
@@ -55,14 +53,11 @@ class ReferenceIcon extends StatelessWidget {
         '<rect x="8" y="8" width="11" height="11" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/>',
     'edit':
         '<path d="M4 20h4L19 9l-4-4L4 16v4Z"/><path d="m13.5 6.5 4 4"/><path d="M11 20h9"/>',
-    'gps':
-        '<circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2V0M12 24v-2M2 12H0M24 12h-2"/>',
     'microphone':
         '<rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M8 22h8"/>',
     'photo-add':
         '<rect x="3" y="5" width="16" height="14" rx="2"/><circle cx="11" cy="12" r="3"/><path d="M8 5 9.5 3h3L14 5M20 8h4M22 6v4"/>',
     'play': '<path d="m8 5 11 7-11 7V5Z"/>',
-    'route': '<path d="m12 3 6 18-6-4-6 4 6-18Z"/><path d="M12 17V9"/>',
     'save':
         '<path d="M6 3h12l3 3v15H3V3h3Z"/><path d="M7 3v6h9V3M8 21v-7h8v7"/>',
     'shield':

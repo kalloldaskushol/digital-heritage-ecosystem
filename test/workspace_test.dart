@@ -468,6 +468,61 @@ void main() {
     },
   );
 
+  for (final locale in ['en', 'bn']) {
+    testWidgets('offline registration nationality works in $locale', (
+      tester,
+    ) async {
+      final bangla = locale == 'bn';
+      await open(tester, '/auth', language: locale, size: const Size(390, 844));
+      await tap(tester, find.byKey(const Key('workspace-tab-1')));
+      final nationality = find.byKey(const Key('registration-nationality'));
+      final submit = find.byKey(const Key('auth-submit'));
+      final areaFields = find.byType(DropdownButtonFormField<String>);
+      expect(nationality, findsOneWidget);
+      expect(areaFields, findsNothing);
+      await tap(tester, submit);
+      expect(
+        find.text(bangla ? 'হ্যাঁ বা না বেছে নিন।' : 'Select Yes or No.'),
+        findsOneWidget,
+      );
+
+      await tap(tester, nationality);
+      await tap(tester, find.text(bangla ? 'হ্যাঁ' : 'Yes').last);
+      expect(areaFields, findsNWidgets(3));
+      expect(find.byKey(const Key('home-locations-error')), findsNothing);
+      for (final (index, english, bengali) in [
+        (0, 'Sylhet Division', 'সিলেট বিভাগ'),
+        (1, 'Sylhet', 'সিলেট'),
+        (2, 'Sylhet Sadar', 'সিলেট সদর'),
+      ]) {
+        await tap(tester, areaFields.at(index));
+        await tap(tester, find.text(bangla ? bengali : english).last);
+      }
+      expect(find.text(bangla ? 'সিলেট সদর' : 'Sylhet Sadar'), findsOneWidget);
+
+      await tap(tester, nationality);
+      await tap(tester, find.text(bangla ? 'না' : 'No').last);
+      expect(areaFields, findsNothing);
+      for (final (field, value) in [
+        ('name', 'Example name'),
+        ('email', 'demo@example.test'),
+        ('password', 'test-password'),
+        ('confirmation', 'test-password'),
+      ]) {
+        await tester.enterText(find.byKey(Key('auth-$field')), value);
+      }
+      await tap(tester, submit);
+      expect(
+        tester
+            .widget<TextField>(find.byKey(const Key('auth-email')))
+            .controller!
+            .text,
+        isEmpty,
+      );
+      expect(tester.takeException(), isNull);
+    });
+  }
+
   const routes = [
     '/registry',
     '/my-submissions',

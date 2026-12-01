@@ -4,7 +4,7 @@ import '../../data/citizen_workspace.dart';
 import '../../l10n/heritage_localizations.dart';
 import '../shared/reference_icon.dart';
 import 'workspace_widgets.dart';
-import 'home_area_picker.dart';
+import 'registration_home_fields.dart';
 
 class AccountAccessScreen extends StatefulWidget {
   const AccountAccessScreen({super.key});
@@ -24,7 +24,8 @@ class _AccountAccessScreenState extends State<AccountAccessScreen> {
   final _visible = <String, bool>{};
   Map<String, String> _errors = {};
   bool _register = false, _result = false;
-  final _homeKey = GlobalKey<FormFieldState<String>>();
+  final _registrationKey = GlobalKey<FormState>();
+  bool? _isBangladeshi;
   String? _homeUpazilaId;
   @override
   void dispose() {
@@ -46,6 +47,8 @@ class _AccountAccessScreenState extends State<AccountAccessScreen> {
       _errors = {};
       _visible.clear();
       _result = false;
+      _isBangladeshi = null;
+      _homeUpazilaId = null;
     });
   }
 
@@ -58,10 +61,11 @@ class _AccountAccessScreenState extends State<AccountAccessScreen> {
       password: _fields['password']!.text,
       confirmation: _fields['confirmation']!.text,
     );
-    final areaValid = !_register || _homeKey.currentState?.validate() == true;
+    final registrationValid =
+        !_register || _registrationKey.currentState!.validate();
     setState(() {
       _errors = errors;
-      _result = errors.isEmpty && areaValid;
+      _result = errors.isEmpty && registrationValid;
       if (_result) {
         for (final c in _fields.values) {
           c.clear();
@@ -143,10 +147,22 @@ class _AccountAccessScreenState extends State<AccountAccessScreen> {
             const SizedBox(height: 16),
           ],
           if (_register) ...[
-            HomeAreaPicker(
-              fieldKey: _homeKey,
-              value: _homeUpazilaId,
-              onChanged: (value) => setState(() => _homeUpazilaId = value),
+            Form(
+              key: _registrationKey,
+              child: RegistrationHomeFields(
+                preview: true,
+                isBangladeshi: _isBangladeshi,
+                homeUpazilaId: _homeUpazilaId,
+                onNationalityChanged: (value) => setState(() {
+                  _isBangladeshi = value;
+                  _homeUpazilaId = null;
+                  _result = false;
+                }),
+                onHomeUpazilaChanged: (value) => setState(() {
+                  _homeUpazilaId = value;
+                  _result = false;
+                }),
+              ),
             ),
             const SizedBox(height: 16),
           ],

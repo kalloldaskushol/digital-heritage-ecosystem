@@ -5,7 +5,7 @@ import '../../data/pilot_location_repository.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../../l10n/heritage_localizations.dart';
 
-/// Canonical Division -> District -> Upazila choices, including before sign-in.
+/// Division -> District -> Upazila choices, including before sign-in.
 /// Selection is caller-owned so locale changes never reset the chosen IDs.
 class HomeAreaPicker extends ConsumerStatefulWidget {
   const HomeAreaPicker({
@@ -15,6 +15,7 @@ class HomeAreaPicker extends ConsumerStatefulWidget {
     this.fieldKey,
     this.allowDistrictSelection = false,
     this.requiredMessage,
+    this.previewLocations,
     super.key,
   });
   final String? value;
@@ -26,6 +27,7 @@ class HomeAreaPicker extends ConsumerStatefulWidget {
   /// remain Upazila-only and keep the existing required-field validation.
   final bool allowDistrictSelection;
   final String? requiredMessage;
+  final List<PilotLocation>? previewLocations;
   @override
   ConsumerState<HomeAreaPicker> createState() => _HomeAreaPickerState();
 }
@@ -36,7 +38,10 @@ class _HomeAreaPickerState extends ConsumerState<HomeAreaPicker> {
   @override
   Widget build(BuildContext context) {
     final messages = AppLocalizations.of(context);
-    final locations = ref.watch(enabledPilotLocationsProvider);
+    final preview = widget.previewLocations;
+    final locations = preview == null
+        ? ref.watch(enabledPilotLocationsProvider)
+        : AsyncData(preview);
     final all = locations.asData?.value ?? <PilotLocation>[];
     final selected = all
         .where(
