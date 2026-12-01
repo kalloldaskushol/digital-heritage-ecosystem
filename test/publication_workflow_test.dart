@@ -129,6 +129,7 @@ void main() {
   late ReviewTestAccounts accounts;
   var certificateState = 'PENDING', downloads = 0, saves = 0;
   String? savedName;
+  final certificateCalls = <String>[];
   setUpAll(() async {
     await loadGoldenFonts();
     fixtures = await FixtureHeritageRepository().loadCatalog();
@@ -141,6 +142,7 @@ void main() {
     downloads = 0;
     saves = 0;
     savedName = null;
+    certificateCalls.clear();
     SharedPreferencesAsyncPlatform.instance =
         InMemorySharedPreferencesAsync.empty();
   });
@@ -151,7 +153,25 @@ void main() {
   ApprovalCertificateRepository certificates() => ApprovalCertificateRepository(
     currentUserId: () => gateway.userId,
     rpc: (name, params) async {
-      expect(name, 'read_own_approval_certificate');
+      certificateCalls.add(name);
+      if (name == 'list_staff_approval_certificates') {
+        expect(params['p_limit'], 11);
+        return [
+          {
+            'id': certificateId,
+            'submissionId': submissionId,
+            'title': 'Approved staff certificate',
+            'approvedAt': '2026-12-01T00:00:00Z',
+          },
+        ];
+      }
+      expect(
+        name,
+        anyOf(
+          'read_own_approval_certificate',
+          'read_staff_approval_certificate',
+        ),
+      );
       return certificate(certificateState);
     },
     download: (path) async {
@@ -238,6 +258,63 @@ void main() {
     await tester.tap(f);
     await tester.pumpAndSettle();
   }
+
+  for (final (role, route, language) in [
+    ('ADMIN', '/admin', 'en'),
+    ('SUPER_ADMIN', '/super-admin', 'bn'),
+  ]) {
+    testWidgets(
+      '$role opens and downloads an authorized certificate in $language',
+      (tester) async {
+        gateway.role = role;
+        await open(tester, route, language: language, width: 320, scale: 2);
+        expect(certificateCalls, isEmpty);
+        await click(tester, label('Approved certificates', language));
+        expect(find.text('Approved staff certificate'), findsOneWidget);
+        await click(tester, label('Open certificate', language));
+        expect(
+          find.text(label('The certificate is being prepared.', language)),
+          findsOneWidget,
+        );
+        expect(
+          find.text(label('Download Approval Certificate', language)),
+          findsNothing,
+        );
+        certificateState = 'READY';
+        await tester.pump(const Duration(seconds: 10));
+        await tester.pumpAndSettle();
+        await click(tester, label('Download Approval Certificate', language));
+        expect(downloads, 1);
+        expect(saves, 1);
+        expect(savedName, 'approval-certificate-$certificateId.pdf');
+        expect(certificateCalls, contains('read_staff_approval_certificate'));
+        expect(
+          certificateCalls,
+          isNot(contains('read_own_approval_certificate')),
+        );
+        await accounts.signOut();
+        await tester.pumpAndSettle();
+        expect(
+          find.text(label('Download Approval Certificate', language)),
+          findsNothing,
+        );
+        expect(tester.takeException(), isNull);
+      },
+    );
+  }
+
+  testWidgets('a Citizen sees neither staff certificate entry point', (
+    tester,
+  ) async {
+    gateway.userId = citizenId;
+    gateway.role = 'USER';
+    await open(tester, '/admin');
+    expect(find.text('Approved certificates'), findsNothing);
+    appRouter.go('/super-admin');
+    await tester.pumpAndSettle();
+    expect(find.text('Approved certificates'), findsNothing);
+    expect(certificateCalls, isEmpty);
+  });
 
   test(
     'public repository queries the server, validates page IDs, and never uses fixtures on error',

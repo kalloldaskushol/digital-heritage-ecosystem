@@ -7,6 +7,31 @@ import 'pilot_location_repository.dart';
 
 const approvalCertificateByteLimit = 2 * 1024 * 1024;
 
+enum ApprovalCertificateAccess { applicant, staff }
+
+class StaffCertificateEntry {
+  const StaffCertificateEntry(this.submissionId, this.title, this.cursor);
+
+  final String submissionId, title;
+  final ContributionCursor cursor;
+
+  factory StaffCertificateEntry.fromJson(Object? raw) {
+    if (raw is! Map ||
+        !validContributionId(raw['id']) ||
+        !validContributionId(raw['submissionId']) ||
+        raw['title'] is! String ||
+        raw['approvedAt'] is! String ||
+        DateTime.tryParse(raw['approvedAt'] as String) == null) {
+      throw const FormatException('Invalid certificate listing');
+    }
+    return StaffCertificateEntry(
+      raw['submissionId'] as String,
+      raw['title'] as String,
+      ContributionCursor(raw['approvedAt'] as String, raw['id'] as String),
+    );
+  }
+}
+
 class ApprovalCertificate {
   const ApprovalCertificate({
     required this.state,
@@ -74,12 +99,41 @@ class ApprovalCertificateRepository {
     }
   }
 
-  Future<ApprovalCertificate> read(String owner, String submissionId) async {
+  Future<(List<StaffCertificateEntry>, ContributionCursor?)> listStaff(
+    String viewer,
+    ContributionCursor? cursor,
+  ) async {
+    checkOwner(viewer);
+    const pageSize = 10;
+    final raw = await rpc('list_staff_approval_certificates', {
+      'p_limit': pageSize + 1,
+      if (cursor != null) 'p_before_time': cursor.time,
+      if (cursor != null) 'p_before_id': cursor.id,
+    }).timeout(const Duration(seconds: 25));
+    checkOwner(viewer);
+    if (raw is! List || raw.length > pageSize + 1) {
+      throw const FormatException('Invalid certificate listing');
+    }
+    final entries = raw
+        .take(pageSize)
+        .map(StaffCertificateEntry.fromJson)
+        .toList();
+    return (entries, raw.length > pageSize ? entries.last.cursor : null);
+  }
+
+  Future<ApprovalCertificate> read(
+    String owner,
+    String submissionId, {
+    ApprovalCertificateAccess access = ApprovalCertificateAccess.applicant,
+  }) async {
     checkOwner(owner);
     if (!validContributionId(submissionId)) {
       throw const ContributionFailure('NOT_FOUND');
     }
-    final raw = await rpc('read_own_approval_certificate', {
+    final rpcName = access == ApprovalCertificateAccess.staff
+        ? 'read_staff_approval_certificate'
+        : 'read_own_approval_certificate';
+    final raw = await rpc(rpcName, {
       'p_submission_id': submissionId,
     }).timeout(const Duration(seconds: 25));
     checkOwner(owner);
@@ -88,9 +142,10 @@ class ApprovalCertificateRepository {
 
   Future<(ApprovalCertificate, Uint8List)> fetch(
     String owner,
-    String submissionId,
-  ) async {
-    final item = await read(owner, submissionId);
+    String submissionId, {
+    ApprovalCertificateAccess access = ApprovalCertificateAccess.applicant,
+  }) async {
+    final item = await read(owner, submissionId, access: access);
     if (item.state != 'READY') {
       throw const ContributionFailure('CERTIFICATE_NOT_READY');
     }

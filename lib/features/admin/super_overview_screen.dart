@@ -5,6 +5,7 @@ import '../../data/super_admin_repository.dart';
 import '../../l10n/heritage_localizations.dart';
 import '../workspace/home_area_picker.dart';
 import 'admin_widgets.dart';
+import 'staff_approval_certificates.dart';
 import 'super_admin_access.dart';
 
 class SuperOverviewScreen extends StatelessWidget {
@@ -41,6 +42,7 @@ class _OverviewState extends ConsumerState<_Overview> {
         'Pilot area totals',
         'Registered records include unpublished candidates. Pending totals include all submitted and under-review contributions, including your own. Self-review remains forbidden in the Review Queue.',
       ),
+      StaffApprovalCertificatesButton(actor: widget.actor),
       const SizedBox(height: 16),
       AdminPanel(
         children: [

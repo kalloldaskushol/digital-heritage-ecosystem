@@ -8,6 +8,17 @@ class CatalogPattern {
 }
 
 final catalogMessages = <String, String Function(AppLocalizations)>{
+  "Approved certificates": (l) => l.pub639fb4ddc009,
+  "Loading certificates…": (l) => l.puba0b00843fdd3,
+  "No approval certificates are available for this account.": (l) =>
+      l.pub5f8a2868a9cc,
+  "Approved certificates could not be loaded.": (l) => l.pubeba3d26d0433,
+  "Back to certificates": (l) => l.pub17af55a274b9,
+  "Open certificate": (l) => l.pubbc41158f7775,
+  "This certificate could not be opened.": (l) => l.pubb82bee9a5ad2,
+  "The certificate is being prepared.": (l) => l.pubc51f18d96edb,
+  "Close": (l) => l.pubbbfa773e5a63,
+  "Retry": (l) => l.pub9f5cd8a2e880,
   "Apply area": (l) => l.pub8944be6a888d,
   "Published pilot records": (l) => l.pubef595b9ef174,
   "Selected pilot area": (l) => l.pub41edc95ddd3e,

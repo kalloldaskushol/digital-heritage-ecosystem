@@ -6436,4 +6436,34 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get pub8944be6a888d => 'এলাকা প্রয়োগ করুন';
+
+  @override
+  String get pub639fb4ddc009 => 'অনুমোদিত সনদ';
+
+  @override
+  String get puba0b00843fdd3 => 'সনদ লোড হচ্ছে…';
+
+  @override
+  String get pub5f8a2868a9cc => 'এই অ্যাকাউন্টের জন্য কোনো অনুমোদন সনদ নেই।';
+
+  @override
+  String get pubeba3d26d0433 => 'অনুমোদিত সনদ লোড করা যায়নি।';
+
+  @override
+  String get pub17af55a274b9 => 'সনদের তালিকায় ফিরুন';
+
+  @override
+  String get pubbc41158f7775 => 'সনদ খুলুন';
+
+  @override
+  String get pubb82bee9a5ad2 => 'এই সনদটি খোলা যায়নি।';
+
+  @override
+  String get pubc51f18d96edb => 'সনদটি প্রস্তুত হচ্ছে।';
+
+  @override
+  String get pubbbfa773e5a63 => 'বন্ধ করুন';
+
+  @override
+  String get pub9f5cd8a2e880 => 'আবার চেষ্টা করুন';
 }

@@ -13,6 +13,7 @@ import '../workspace/private_video_controls.dart';
 import 'admin_widgets.dart';
 import 'connected_admin_counts.dart';
 import 'connected_review_queue_screen.dart' show ConnectedReviewQueuePanel;
+import 'staff_approval_certificates.dart';
 
 String reviewFeedback(Object error) => switch (error is ContributionFailure
     ? error.code
@@ -353,6 +354,7 @@ class ConnectedAdminHome extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             ConnectedAdminCounts(actor: actor),
+            StaffApprovalCertificatesButton(actor: actor),
             const SizedBox(height: 16),
             ConnectedReviewQueuePanel(actor: actor),
           ],

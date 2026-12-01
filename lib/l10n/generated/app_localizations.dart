@@ -11677,6 +11677,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Apply area'**
   String get pub8944be6a888d;
+
+  /// No description provided for @pub639fb4ddc009.
+  ///
+  /// In en, this message translates to:
+  /// **'Approved certificates'**
+  String get pub639fb4ddc009;
+
+  /// No description provided for @puba0b00843fdd3.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading certificates…'**
+  String get puba0b00843fdd3;
+
+  /// No description provided for @pub5f8a2868a9cc.
+  ///
+  /// In en, this message translates to:
+  /// **'No approval certificates are available for this account.'**
+  String get pub5f8a2868a9cc;
+
+  /// No description provided for @pubeba3d26d0433.
+  ///
+  /// In en, this message translates to:
+  /// **'Approved certificates could not be loaded.'**
+  String get pubeba3d26d0433;
+
+  /// No description provided for @pub17af55a274b9.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to certificates'**
+  String get pub17af55a274b9;
+
+  /// No description provided for @pubbc41158f7775.
+  ///
+  /// In en, this message translates to:
+  /// **'Open certificate'**
+  String get pubbc41158f7775;
+
+  /// No description provided for @pubb82bee9a5ad2.
+  ///
+  /// In en, this message translates to:
+  /// **'This certificate could not be opened.'**
+  String get pubb82bee9a5ad2;
+
+  /// No description provided for @pubc51f18d96edb.
+  ///
+  /// In en, this message translates to:
+  /// **'The certificate is being prepared.'**
+  String get pubc51f18d96edb;
+
+  /// No description provided for @pubbbfa773e5a63.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get pubbbfa773e5a63;
+
+  /// No description provided for @pub9f5cd8a2e880.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get pub9f5cd8a2e880;
 }
 
 class _AppLocalizationsDelegate

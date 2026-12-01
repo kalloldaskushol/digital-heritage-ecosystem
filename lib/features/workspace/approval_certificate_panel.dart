@@ -17,9 +17,11 @@ class ApprovalCertificatePanel extends ConsumerStatefulWidget {
   const ApprovalCertificatePanel({
     required this.owner,
     required this.submissionId,
+    this.access = ApprovalCertificateAccess.applicant,
     super.key,
   });
   final String owner, submissionId;
+  final ApprovalCertificateAccess access;
   @override
   ConsumerState<ApprovalCertificatePanel> createState() =>
       _ApprovalCertificatePanelState();
@@ -52,15 +54,16 @@ class _ApprovalCertificatePanelState
     try {
       final item = await ref
           .read(approvalCertificateRepositoryProvider)!
-          .read(widget.owner, widget.submissionId);
+          .read(widget.owner, widget.submissionId, access: widget.access);
       if (!mounted) return;
       setState(() => _certificate = item);
       if (item.pending) _poll = Timer(const Duration(seconds: 10), _load);
     } on Object {
       if (mounted) {
         setState(
-          () => _error =
-              'The certificate service is unavailable. Your approval has not been changed.',
+          () => _error = widget.access == ApprovalCertificateAccess.staff
+              ? 'This certificate could not be opened.'
+              : 'The certificate service is unavailable. Your approval has not been changed.',
         );
       }
     } finally {
@@ -76,7 +79,11 @@ class _ApprovalCertificatePanelState
     });
     try {
       final repo = ref.read(approvalCertificateRepositoryProvider)!;
-      final result = await repo.fetch(widget.owner, widget.submissionId);
+      final result = await repo.fetch(
+        widget.owner,
+        widget.submissionId,
+        access: widget.access,
+      );
       if (!mounted) return;
       repo.checkOwner(widget.owner);
       final saved = await ref.read(saveCertificateProvider)(
@@ -115,14 +122,18 @@ class _ApprovalCertificatePanelState
           'This older approval needs a separate publication decision. No certificate was issued by the new workflow.',
         )
       else if (_certificate?.pending == true)
-        const WorkspaceCopy(
-          'Your approval is saved. The private PDF is being prepared automatically; failed generation retries without another Admin decision.',
+        WorkspaceCopy(
+          widget.access == ApprovalCertificateAccess.staff
+              ? 'The certificate is being prepared.'
+              : 'Your approval is saved. The private PDF is being prepared automatically; failed generation retries without another Admin decision.',
         )
       else if (_certificate?.state == 'READY') ...[
-        const WorkspaceCopy(
-          'Your private certificate records the approval-time names, record and approval date. It is not official heritage verification.',
-        ),
-        const SizedBox(height: 12),
+        if (widget.access == ApprovalCertificateAccess.applicant) ...[
+          const WorkspaceCopy(
+            'Your private certificate records the approval-time names, record and approval date. It is not official heritage verification.',
+          ),
+          const SizedBox(height: 12),
+        ],
         WorkspaceButton(
           'Download Approval Certificate',
           primary: true,
@@ -135,7 +146,8 @@ class _ApprovalCertificatePanelState
         const SizedBox(height: 8),
         WorkspaceButton('Refresh certificate', onPressed: _load),
       ],
-      if (_certificate?.recordId != null &&
+      if (widget.access == ApprovalCertificateAccess.applicant &&
+          _certificate?.recordId != null &&
           ref.watch(publicCatalogRepositoryProvider) != null)
         Padding(
           padding: const EdgeInsets.only(top: 8),

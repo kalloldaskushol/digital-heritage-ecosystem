@@ -6450,4 +6450,35 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get pub8944be6a888d => 'Apply area';
+
+  @override
+  String get pub639fb4ddc009 => 'Approved certificates';
+
+  @override
+  String get puba0b00843fdd3 => 'Loading certificates…';
+
+  @override
+  String get pub5f8a2868a9cc =>
+      'No approval certificates are available for this account.';
+
+  @override
+  String get pubeba3d26d0433 => 'Approved certificates could not be loaded.';
+
+  @override
+  String get pub17af55a274b9 => 'Back to certificates';
+
+  @override
+  String get pubbc41158f7775 => 'Open certificate';
+
+  @override
+  String get pubb82bee9a5ad2 => 'This certificate could not be opened.';
+
+  @override
+  String get pubc51f18d96edb => 'The certificate is being prepared.';
+
+  @override
+  String get pubbbfa773e5a63 => 'Close';
+
+  @override
+  String get pub9f5cd8a2e880 => 'Retry';
 }

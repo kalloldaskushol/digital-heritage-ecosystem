@@ -1,5 +1,9 @@
 # Digital Heritage Ecosystem — Flutter prototype
 
+## Staff certificate downloads
+
+Open **Approved certificates** in the Admin dashboard or Super Admin Overview. With backend migration 015 applied, the approving Admin can open certificates in their current review area, and verified active Super Admins can open them across areas. The applicant still uses **My Submissions → Submission Details**.
+
 ## Local Admin and build cleanup — 1 December 2026
 
 - Old Admin preview links now open the protected dashboard, review, or record directory. Live record and revision links keep their selection. The tests cover the redirects in English and Bangla, with and without a backend connection.
