@@ -402,20 +402,35 @@ void main() {
           },
         ];
         await open(tester, '/', language: language, width: 390);
-        final vault = find.ancestor(
-          of: find.text(label('Food Vault', language)),
-          matching: find.byWidgetPredicate((widget) => widget is OutlinedButton),
-        );
-        expect(
-          find.descendant(
-            of: vault,
-            matching: find.byWidgetPredicate(
-              (widget) => widget is ReferenceIcon && widget.name == 'bowl',
+        for (final (id, name, icon) in [
+          ('places', 'Places', 'building'),
+          ('food', 'Food', 'bowl'),
+          ('culture', 'Culture', 'community'),
+        ]) {
+          final card = find.byKey(ValueKey('explore-vault-$id'));
+          expect(
+            find.descendant(
+              of: card,
+              matching: find.text(label(name, language)),
             ),
-          ),
-          findsOneWidget,
-        );
-        await click(tester, label('Food Vault', language));
+            findsOneWidget,
+          );
+          expect(
+            find.descendant(
+              of: card,
+              matching: find.byWidgetPredicate(
+                (widget) => widget is ReferenceIcon && widget.name == icon,
+              ),
+            ),
+            findsOneWidget,
+          );
+        }
+        final food = find.byKey(const ValueKey('explore-vault-food'));
+        await tester.ensureVisible(food);
+        await tester.pumpAndSettle();
+        await tester.tap(food);
+        await tester.pumpAndSettle();
+        expect(appRouter.routeInformationProvider.value.uri.path, '/food');
         expect(public.calls.last['p_include_examples'], true);
         expect(
           find.text(label('Pilot example · Not officially verified', language)),

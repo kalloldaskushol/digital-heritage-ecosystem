@@ -20,21 +20,13 @@ class CitizenScaffold extends StatelessWidget {
   final List<Widget> children;
   @override
   Widget build(BuildContext context) => Scaffold(
-    extendBody: true,
     appBar: _CitizenHeader(
       title: title,
       activePath: activePath,
       backPath: backPath,
       strip: strip,
     ),
-    bottomNavigationBar: Align(
-      alignment: Alignment.bottomCenter,
-      heightFactor: 1,
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 454),
-        child: HeritageBottomNavigation(activePath: activePath),
-      ),
-    ),
+    bottomNavigationBar: HeritageBottomNavigation(activePath: activePath),
     body: SafeArea(
       top: false,
       bottom: false,
@@ -57,16 +49,12 @@ class CitizenScaffold extends StatelessWidget {
                           MediaQuery.sizeOf(context).width >= smBreakpoint
                       ? 20
                       : screenGutter(context),
-                  32,
+                  24,
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    for (final child in children) ...[
-                      child,
-                      const SizedBox(height: 16),
-                    ],
-                  ],
+                  spacing: 16,
+                  children: children,
                 ),
               ),
             ),

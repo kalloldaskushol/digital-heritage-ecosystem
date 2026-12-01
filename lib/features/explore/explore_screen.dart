@@ -6,6 +6,7 @@ import '../../core/heritage_theme.dart';
 import '../../data/models.dart';
 import '../shared/app_chrome.dart';
 import '../shared/reference_icon.dart';
+import 'explore_vault_cards.dart';
 
 class ExploreScreen extends StatefulWidget {
   const ExploreScreen({super.key});
@@ -51,7 +52,6 @@ class _ExploreScreenState extends State<ExploreScreen> {
       final hasResults = highlights.isNotEmpty || nearby.isNotEmpty;
 
       return Scaffold(
-        extendBody: true,
         appBar: ArchiveHeader(
           pageLabel: 'Explore',
           activePath: '/',
@@ -63,6 +63,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
         body: SafeArea(
           top: false,
           child: SingleChildScrollView(
+            keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
             padding: EdgeInsets.zero,
             child: Column(
               children: <Widget>[
@@ -136,7 +137,10 @@ class _ExploreScreenState extends State<ExploreScreen> {
                                   ),
                                 ),
                                 SizedBox(height: 12),
-                                _Pillars(pillars: catalog.pillars),
+                                ExploreVaultCards(
+                                  previewPillars: catalog.pillars,
+                                  onOpen: (path) => context.push(path),
+                                ),
                                 SizedBox(height: 24),
                               ],
                               if (nearby.isNotEmpty) ...<Widget>[
@@ -551,96 +555,6 @@ class _CompactTitle extends StatelessWidget {
       ),
       ?trailing,
     ],
-  );
-}
-
-class _Pillars extends StatelessWidget {
-  const _Pillars({required this.pillars});
-  final List<HeritagePillar> pillars;
-
-  @override
-  Widget build(BuildContext context) => Row(
-    children: pillars
-        .map((pillar) {
-          final index = pillars.indexOf(pillar);
-          final colors = <Color>[
-            Color(0xFFE8F7EF),
-            Color(0xFFFFF0EC),
-            Color(0xFFEEF4FF),
-          ];
-          final iconColors = <Color>[
-            Color(0xFF0B8A4B),
-            Color(0xFFE85B3C),
-            Color(0xFF2F6FD3),
-          ];
-          return Expanded(
-            child: Padding(
-              padding: EdgeInsets.only(
-                right: index == pillars.length - 1 ? 0 : 10,
-              ),
-              child: SurfaceCard(
-                radius: 16,
-                child: InkWell(
-                  onTap: () => context.push('/${pillar.id}'),
-                  borderRadius: BorderRadius.circular(16),
-                  child: ConstrainedBox(
-                    constraints: BoxConstraints(
-                      minHeight:
-                          MediaQuery.sizeOf(context).width >= smBreakpoint
-                          ? 120
-                          : 100,
-                    ),
-                    child: Padding(
-                      padding: EdgeInsets.symmetric(
-                        horizontal: 6,
-                        vertical: 12,
-                      ),
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: <Widget>[
-                          Container(
-                            width: 40,
-                            height: 40,
-                            decoration: BoxDecoration(
-                              color: colors[index],
-                              borderRadius: BorderRadius.circular(12),
-                            ),
-                            child: Center(
-                              child: ReferenceIcon(
-                                pillar.icon,
-                                size: 20,
-                                color: iconColors[index],
-                              ),
-                            ),
-                          ),
-                          SizedBox(height: 7),
-                          HeritageText(
-                            pillar.label,
-                            style: TextStyle(
-                              fontSize: 12,
-                              fontWeight: FontWeight.w600,
-                            ),
-                          ),
-                          SizedBox(height: 3),
-                          HeritageText(
-                            '${pillar.count} ${localize(context, pillar.countLabel)}',
-                            maxLines: 1,
-                            style: TextStyle(
-                              fontSize: 9,
-                              fontWeight: FontWeight.w600,
-                              color: context.heritage.terracotta,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-            ),
-          );
-        })
-        .toList(growable: false),
   );
 }
 

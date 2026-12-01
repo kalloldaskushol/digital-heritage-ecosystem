@@ -699,7 +699,7 @@ class HeritageBottomNavigation extends StatelessWidget {
         child: SafeArea(
           minimum: EdgeInsets.fromLTRB(12, 0, 12, 8),
           child: Container(
-            height: 66,
+            constraints: const BoxConstraints(minHeight: 66),
             decoration: BoxDecoration(
               color: Colors.white.withValues(alpha: .97),
               borderRadius: BorderRadius.circular(16),
@@ -740,6 +740,7 @@ class HeritageBottomNavigation extends StatelessWidget {
                             }
                           },
                           child: Column(
+                            mainAxisSize: MainAxisSize.min,
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: <Widget>[
                               Container(
@@ -762,9 +763,9 @@ class HeritageBottomNavigation extends StatelessWidget {
                               SizedBox(height: 4),
                               HeritageText(
                                 item.$1,
-                                maxLines: 1,
+                                maxLines: 2,
                                 overflow: TextOverflow.ellipsis,
-                                textScaler: TextScaler.noScaling,
+                                textAlign: TextAlign.center,
                                 style: TextStyle(
                                   color: color,
                                   fontSize: 9,
@@ -788,19 +789,13 @@ class HeritageBottomNavigation extends StatelessWidget {
 }
 
 class MediaRightsFooter extends StatelessWidget {
-  const MediaRightsFooter({this.additionalBottomInset = 0, super.key});
-  final double additionalBottomInset;
+  const MediaRightsFooter({super.key});
 
   @override
   Widget build(BuildContext context) => ColoredBox(
     color: Color(0xFF17261F),
     child: Padding(
-      padding: EdgeInsets.fromLTRB(
-        16,
-        20,
-        16,
-        (usesCompactNavigation(context) ? 96 : 20) + additionalBottomInset,
-      ),
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 20),
       child: Center(
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -812,20 +807,11 @@ class MediaRightsFooter extends StatelessWidget {
 }
 
 class WithMediaFooter extends StatelessWidget {
-  const WithMediaFooter({
-    required this.child,
-    this.additionalBottomInset = 0,
-    super.key,
-  });
+  const WithMediaFooter({required this.child, super.key});
   final Widget child;
-  final double additionalBottomInset;
   @override
   Widget build(BuildContext context) => Column(
-    children: [
-      child,
-      const SizedBox(height: 24),
-      MediaRightsFooter(additionalBottomInset: additionalBottomInset),
-    ],
+    children: [child, const SizedBox(height: 24), const MediaRightsFooter()],
   );
 }
 

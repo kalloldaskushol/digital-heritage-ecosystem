@@ -7,6 +7,7 @@ import '../../core/heritage_theme.dart';
 import '../../data/public_catalog_repository.dart';
 import '../../data/providers.dart';
 import '../../l10n/heritage_localizations.dart';
+import '../explore/explore_vault_cards.dart';
 import '../shared/app_chrome.dart';
 import '../shared/reference_icon.dart';
 import '../workspace/home_area_picker.dart';
@@ -191,7 +192,6 @@ class _PublicCatalogScreenState extends ConsumerState<PublicCatalogScreen> {
   Widget build(BuildContext context) {
     ref.listen(publicCatalogEpochProvider, (_, _) => _refresh());
     return Scaffold(
-      extendBody: true,
       appBar: ArchiveHeader(
         pageLabel: widget.category == null
             ? 'Explore'
@@ -209,6 +209,7 @@ class _PublicCatalogScreenState extends ConsumerState<PublicCatalogScreen> {
       body: SafeArea(
         top: false,
         child: SingleChildScrollView(
+          keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
           child: WithMediaFooter(
             child: ContentWidth(
               child: Padding(
@@ -277,22 +278,10 @@ class _PublicCatalogScreenState extends ConsumerState<PublicCatalogScreen> {
                       ),
                     ),
                     const SizedBox(height: 16),
-                    if (widget.category == null)
-                      Wrap(
-                        spacing: 8,
-                        runSpacing: 8,
-                        children: [
-                          for (final category in ['PLACE', 'FOOD', 'CULTURE'])
-                            OutlinedButton.icon(
-                              onPressed: () => context.go(_path(category)),
-                              icon: ReferenceIcon(
-                                _vaultIcon(category),
-                                size: 22,
-                              ),
-                              label: HeritageText(_heading(category)),
-                            ),
-                        ],
-                      ),
+                    if (widget.category == null) ...[
+                      ExploreVaultCards(onOpen: (path) => context.go(path)),
+                      const SizedBox(height: 12),
+                    ],
                     Wrap(
                       spacing: 8,
                       runSpacing: 8,
@@ -311,6 +300,7 @@ class _PublicCatalogScreenState extends ConsumerState<PublicCatalogScreen> {
                         ),
                       ],
                     ),
+                    const SizedBox(height: 8),
                     FutureBuilder<PublicCatalogPage>(
                       future: _page,
                       builder: (context, snapshot) {
@@ -376,6 +366,7 @@ class _PublicCatalogScreenState extends ConsumerState<PublicCatalogScreen> {
                             const SizedBox(height: 16),
                             Wrap(
                               spacing: 8,
+                              runSpacing: 8,
                               children: [
                                 if (_cursors.length > 1)
                                   OutlinedButton(
@@ -682,6 +673,7 @@ class PublicSavedScreen extends ConsumerWidget {
               child: Padding(
                 padding: EdgeInsets.all(screenGutter(context)),
                 child: Column(
+                  spacing: 16,
                   children: [
                     if (ids.isEmpty)
                       const WorkspaceCard(
@@ -724,10 +716,7 @@ class _SavedPublishedRecordState extends ConsumerState<_SavedPublishedRecord> {
         );
       }
       if (!snapshot.hasData) return const LinearProgressIndicator();
-      return Padding(
-        padding: const EdgeInsets.only(bottom: 16),
-        child: PublicRecordCard(item: snapshot.data!),
-      );
+      return PublicRecordCard(item: snapshot.data!);
     },
   );
 }

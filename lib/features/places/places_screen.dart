@@ -44,7 +44,6 @@ class _PlacesScreenState extends ConsumerState<PlacesScreen> {
           : <PlaceVaultRecord>[];
 
       return Scaffold(
-        extendBody: true,
         appBar: ArchiveHeader(
           pageLabel: 'Places Vault',
           activePath: '/places',
@@ -79,6 +78,7 @@ class _PlacesScreenState extends ConsumerState<PlacesScreen> {
         body: SafeArea(
           top: false,
           child: SingleChildScrollView(
+            keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
             padding: EdgeInsets.zero,
             child: WithMediaFooter(
               child: ContentWidth(
@@ -424,23 +424,27 @@ class _PlaceCard extends ConsumerWidget {
                   Positioned(
                     left: 12,
                     top: 12,
-                    child: Container(
-                      padding: EdgeInsets.symmetric(
-                        horizontal: 10,
-                        vertical: 6,
-                      ),
-                      decoration: BoxDecoration(
-                        color: record.badgeTone == 'terracotta'
-                            ? Color(0xE6A23E18)
-                            : Color(0xE6111827),
-                        borderRadius: BorderRadius.circular(8),
-                      ),
-                      child: HeritageText(
-                        record.category,
-                        style: context.mono.copyWith(
-                          color: Colors.white,
-                          fontSize: 9,
-                          fontWeight: FontWeight.w600,
+                    right: 64,
+                    child: Align(
+                      alignment: Alignment.topLeft,
+                      child: Container(
+                        padding: EdgeInsets.symmetric(
+                          horizontal: 10,
+                          vertical: 6,
+                        ),
+                        decoration: BoxDecoration(
+                          color: record.badgeTone == 'terracotta'
+                              ? Color(0xE6A23E18)
+                              : Color(0xE6111827),
+                          borderRadius: BorderRadius.circular(8),
+                        ),
+                        child: HeritageText(
+                          record.category,
+                          style: context.mono.copyWith(
+                            color: Colors.white,
+                            fontSize: 9,
+                            fontWeight: FontWeight.w600,
+                          ),
                         ),
                       ),
                     ),

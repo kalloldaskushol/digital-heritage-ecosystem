@@ -49,7 +49,6 @@ class _DiscoveryScreenState extends State<DiscoveryScreen> {
       );
       final empty = culture ? cultureRecords.isEmpty : foodRecords.isEmpty;
       return Scaffold(
-        extendBody: true,
         appBar: DiscoveryHeader(culture: culture),
         bottomNavigationBar: HeritageBottomNavigation(
           activePath: culture ? '/' : '/food',
@@ -57,6 +56,7 @@ class _DiscoveryScreenState extends State<DiscoveryScreen> {
         body: SafeArea(
           top: false,
           child: SingleChildScrollView(
+            keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
             padding: EdgeInsets.zero,
             child: WithMediaFooter(
               child: Padding(

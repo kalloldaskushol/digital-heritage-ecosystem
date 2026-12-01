@@ -28,7 +28,6 @@ class PlaceDetailScreen extends StatelessWidget {
           ? 20.0
           : 12.0;
       return Scaffold(
-        extendBody: true,
         appBar: CompactHeader(
           title: 'Heritage Place Detail',
           onBack: () => context.go('/places'),
@@ -39,7 +38,6 @@ class PlaceDetailScreen extends StatelessWidget {
         body: SafeArea(
           top: false,
           child: SingleChildScrollView(
-            padding: EdgeInsets.only(bottom: 96),
             child: WithMediaFooter(
               child: ContentWidth(
                 maxWidth: 1040,
@@ -732,6 +730,7 @@ class _DetailActions extends StatelessWidget {
   final VoidCallback onReport;
   @override
   Widget build(BuildContext context) => SafeArea(
+    top: false,
     minimum: EdgeInsets.fromLTRB(12, 0, 12, 8),
     child: Align(
       heightFactor: 1,

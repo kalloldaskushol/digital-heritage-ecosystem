@@ -168,6 +168,7 @@ class _SuperFrameState extends State<SuperFrame> {
               ),
             ],
           ),
+          const SizedBox(height: 4),
           Wrap(
             spacing: 8,
             runSpacing: 4,
@@ -176,6 +177,7 @@ class _SuperFrameState extends State<SuperFrame> {
             children: [
               AdminButton(
                 'Back to Citizen App',
+                compact: true,
                 icon: 'arrow-left',
                 onPressed: !widget.navigationEnabled
                     ? null
@@ -184,6 +186,7 @@ class _SuperFrameState extends State<SuperFrame> {
               const AdminBadge('Sylhet Pilot'),
             ],
           ),
+          const SizedBox(height: 8),
           if (_menu)
             Container(
               padding: const EdgeInsets.all(8),

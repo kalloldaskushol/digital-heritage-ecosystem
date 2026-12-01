@@ -164,202 +164,33 @@ class _AdminScaffoldState extends State<AdminScaffold> {
                   ),
                 ),
               Expanded(
-                child: Column(
-                  children: [
-                    CallbackShortcuts(
-                      bindings: {
-                        const SingleActivator(LogicalKeyboardKey.escape): () {
-                          if (_menu) _close();
-                        },
-                      },
-                      child: Material(
-                        color: context.heritage.parchment,
-                        child: Container(
-                          padding: EdgeInsets.symmetric(
-                            horizontal: gutter,
-                            vertical: 10,
-                          ),
-                          decoration: const BoxDecoration(
-                            border: Border(
-                              bottom: BorderSide(color: Color(0xFFE5E8EE)),
-                            ),
-                          ),
-                          child: Column(
-                            mainAxisSize: MainAxisSize.min,
-                            crossAxisAlignment: CrossAxisAlignment.stretch,
-                            children: [
-                              Row(
-                                children: [
-                                  InkWell(
-                                    onTap: () => context.go('/'),
-                                    child: Image.asset(
-                                      'assets/images/heritage-logo.png',
-                                      width: 32,
-                                      height: 32,
-                                      semanticLabel: localize(
-                                        context,
-                                        'Digital Heritage Ecosystem emblem',
-                                      ),
-                                    ),
-                                  ),
-                                  const SizedBox(width: 8),
-                                  Expanded(
-                                    child: Column(
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.start,
-                                      children: [
-                                        HeritageText(
-                                          'Digital Heritage Ecosystem',
-                                          maxLines: 2,
-                                          overflow: TextOverflow.ellipsis,
-                                          textScaler: MediaQuery.textScalerOf(
-                                            context,
-                                          ).clamp(maxScaleFactor: 1.3),
-                                          style: TextStyle(
-                                            fontSize: desktop ? 20 : 13,
-                                            height: 1.5,
-                                            fontWeight: FontWeight.w700,
-                                          ),
-                                        ),
-                                        HeritageText(
-                                          'Administrative Workspace',
-                                          maxLines: 2,
-                                          textScaler: MediaQuery.textScalerOf(
-                                            context,
-                                          ).clamp(maxScaleFactor: 1.3),
-                                          style: const TextStyle(
-                                            fontSize: 10,
-                                            height: 2,
-                                            color: adminCoral,
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                  const SizedBox(width: 8),
-                                  if (desktop)
-                                    IconButton.filled(
-                                      onPressed: () => context.go('/profile'),
-                                      tooltip: localize(
-                                        context,
-                                        'Open citizen profile',
-                                      ),
-                                      icon: const ReferenceIcon(
-                                        'user',
-                                        color: Colors.white,
-                                      ),
-                                    )
-                                  else
-                                    IconButton(
-                                      key: const Key('admin-menu-toggle'),
-                                      focusNode: _toggle,
-                                      onPressed: () {
-                                        setState(() => _menu = !_menu);
-                                        _toggle.requestFocus();
-                                      },
-                                      tooltip: localize(
-                                        context,
-                                        _menu
-                                            ? 'Close workspace menu'
-                                            : 'Open workspace menu',
-                                      ),
-                                      style: IconButton.styleFrom(
-                                        backgroundColor: adminBlueStrong,
-                                        minimumSize: const Size(48, 48),
-                                        shape: RoundedRectangleBorder(
-                                          borderRadius: BorderRadius.circular(
-                                            8,
-                                          ),
-                                        ),
-                                      ),
-                                      icon: ReferenceIcon(
-                                        _menu ? 'x' : 'menu',
-                                        size: 20,
-                                      ),
-                                    ),
-                                ],
-                              ),
-                              if (!desktop && !compactForKeyboard) ...[
-                                const SizedBox(height: 4),
-                                Wrap(
-                                  alignment: WrapAlignment.spaceBetween,
-                                  crossAxisAlignment: WrapCrossAlignment.center,
-                                  spacing: 8,
-                                  children: [
-                                    TextButton.icon(
-                                      style: TextButton.styleFrom(
-                                        minimumSize: const Size(48, 48),
-                                        padding: const EdgeInsets.symmetric(
-                                          horizontal: 4,
-                                        ),
-                                      ),
-                                      onPressed: () => context.go('/'),
-                                      icon: const ReferenceIcon(
-                                        'arrow-left',
-                                        size: 16,
-                                      ),
-                                      label: const HeritageText(
-                                        'Back to Citizen App',
-                                        style: TextStyle(fontSize: 11),
-                                      ),
-                                    ),
-                                    _PilotBadges(
-                                      connected: widget.connected,
-                                      label: widget.connectedLabel,
-                                    ),
-                                  ],
-                                ),
-                                if (_menu)
-                                  ConstrainedBox(
-                                    constraints: BoxConstraints(
-                                      maxHeight:
-                                          MediaQuery.sizeOf(context).height *
-                                          .5,
-                                    ),
-                                    child: SingleChildScrollView(
-                                      child: Container(
-                                        color: adminBlue,
-                                        padding: const EdgeInsets.all(8),
-                                        child: _navigation(mobile: true),
-                                      ),
-                                    ),
-                                  ),
-                              ],
-                            ],
-                          ),
-                        ),
-                      ),
-                    ),
-                    Expanded(
-                      child: SingleChildScrollView(
-                        key: const Key('admin-scroll'),
-                        controller: widget.scrollController,
-                        keyboardDismissBehavior:
-                            ScrollViewKeyboardDismissBehavior.onDrag,
-                        padding: EdgeInsets.fromLTRB(
-                          contentGutter,
-                          widget.topPadding ??
-                              (desktop
-                                  ? 24
-                                  : MediaQuery.sizeOf(context).width >= 640
-                                  ? 20
-                                  : 12),
-                          contentGutter,
-                          24 + MediaQuery.paddingOf(context).bottom,
-                        ),
-                        child: Center(
-                          child: ConstrainedBox(
-                            constraints: BoxConstraints(
-                              maxWidth: widget.contentWidth ?? double.infinity,
-                            ),
+                child: LayoutBuilder(
+                  builder: (context, constraints) {
+                    final scrollHeader = constraints.maxHeight < 480;
+                    final header = _header(
+                      context,
+                      gutter,
+                      desktop: desktop,
+                      showMobileLinks: !compactForKeyboard,
+                      menuMaxHeight: constraints.maxHeight * .5,
+                    );
+                    return Column(
+                      children: [
+                        if (!scrollHeader) header,
+                        Expanded(
+                          child: SingleChildScrollView(
+                            key: const Key('admin-scroll'),
+                            controller: widget.scrollController,
+                            keyboardDismissBehavior:
+                                ScrollViewKeyboardDismissBehavior.onDrag,
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.stretch,
                               children: [
-                                for (final child in widget.children) ...[
-                                  child,
-                                  SizedBox(
-                                    height:
-                                        widget.sectionGap ??
+                                if (scrollHeader) header,
+                                Padding(
+                                  padding: EdgeInsets.fromLTRB(
+                                    contentGutter,
+                                    widget.topPadding ??
                                         (desktop
                                             ? 24
                                             : MediaQuery.sizeOf(
@@ -367,25 +198,59 @@ class _AdminScaffoldState extends State<AdminScaffold> {
                                                   ).width >=
                                                   640
                                             ? 20
-                                            : 16),
+                                            : 12),
+                                    contentGutter,
+                                    24 + MediaQuery.paddingOf(context).bottom,
                                   ),
-                                ],
-                                widget.footerNotice ??
-                                    AdminCopy(
-                                      widget.connected
-                                          ? 'Review actions are sent only after your explicit confirmation. Verification and publication remain separate.'
-                                          : 'Local prototype — no administrative changes are sent to a server.',
-                                      center: true,
+                                  child: Center(
+                                    child: ConstrainedBox(
+                                      constraints: BoxConstraints(
+                                        maxWidth:
+                                            widget.contentWidth ??
+                                            double.infinity,
+                                      ),
+                                      child: Column(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.stretch,
+                                        children: [
+                                          for (final child
+                                              in widget.children) ...[
+                                            child,
+                                            SizedBox(
+                                              height:
+                                                  widget.sectionGap ??
+                                                  (desktop
+                                                      ? 24
+                                                      : MediaQuery.sizeOf(
+                                                              context,
+                                                            ).width >=
+                                                            640
+                                                      ? 20
+                                                      : 16),
+                                            ),
+                                          ],
+                                          widget.footerNotice ??
+                                              AdminCopy(
+                                                widget.connected
+                                                    ? 'Review actions are sent only after your explicit confirmation. Verification and publication remain separate.'
+                                                    : 'Local prototype — no administrative changes are sent to a server.',
+                                                center: true,
+                                              ),
+                                          const SizedBox(height: 12),
+                                          widget.footer ??
+                                              const MediaRightsFooter(),
+                                        ],
+                                      ),
                                     ),
-                                const SizedBox(height: 12),
-                                widget.footer ?? const MediaRightsFooter(),
+                                  ),
+                                ),
                               ],
                             ),
                           ),
                         ),
-                      ),
-                    ),
-                  ],
+                      ],
+                    );
+                  },
                 ),
               ),
             ],
@@ -394,6 +259,149 @@ class _AdminScaffoldState extends State<AdminScaffold> {
       ),
     );
   }
+
+  Widget _header(
+    BuildContext context,
+    double gutter, {
+    required bool desktop,
+    required bool showMobileLinks,
+    required double menuMaxHeight,
+  }) => CallbackShortcuts(
+    bindings: {
+      const SingleActivator(LogicalKeyboardKey.escape): () {
+        if (_menu) _close();
+      },
+    },
+    child: Material(
+      color: context.heritage.parchment,
+      child: Container(
+        padding: EdgeInsets.symmetric(horizontal: gutter, vertical: 10),
+        decoration: const BoxDecoration(
+          border: Border(bottom: BorderSide(color: Color(0xFFE5E8EE))),
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Row(
+              children: [
+                InkWell(
+                  onTap: () => context.go('/'),
+                  child: Image.asset(
+                    'assets/images/heritage-logo.png',
+                    width: 32,
+                    height: 32,
+                    semanticLabel: localize(
+                      context,
+                      'Digital Heritage Ecosystem emblem',
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      HeritageText(
+                        'Digital Heritage Ecosystem',
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        textScaler: MediaQuery.textScalerOf(
+                          context,
+                        ).clamp(maxScaleFactor: 1.3),
+                        style: TextStyle(
+                          fontSize: desktop ? 20 : 13,
+                          height: 1.5,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                      HeritageText(
+                        'Administrative Workspace',
+                        maxLines: 2,
+                        textScaler: MediaQuery.textScalerOf(
+                          context,
+                        ).clamp(maxScaleFactor: 1.3),
+                        style: const TextStyle(
+                          fontSize: 10,
+                          height: 2,
+                          color: adminCoral,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(width: 8),
+                if (desktop)
+                  IconButton.filled(
+                    onPressed: () => context.go('/profile'),
+                    tooltip: localize(context, 'Open citizen profile'),
+                    icon: const ReferenceIcon('user', color: Colors.white),
+                  )
+                else
+                  IconButton(
+                    key: const Key('admin-menu-toggle'),
+                    focusNode: _toggle,
+                    onPressed: () {
+                      setState(() => _menu = !_menu);
+                      _toggle.requestFocus();
+                    },
+                    tooltip: localize(
+                      context,
+                      _menu ? 'Close workspace menu' : 'Open workspace menu',
+                    ),
+                    style: IconButton.styleFrom(
+                      backgroundColor: adminBlueStrong,
+                      minimumSize: const Size(48, 48),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(8),
+                      ),
+                    ),
+                    icon: ReferenceIcon(_menu ? 'x' : 'menu', size: 20),
+                  ),
+              ],
+            ),
+            if (!desktop && showMobileLinks) ...[
+              const SizedBox(height: 4),
+              Wrap(
+                alignment: WrapAlignment.spaceBetween,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                spacing: 8,
+                children: [
+                  TextButton.icon(
+                    style: TextButton.styleFrom(
+                      minimumSize: const Size(48, 48),
+                      padding: const EdgeInsets.symmetric(horizontal: 4),
+                    ),
+                    onPressed: () => context.go('/'),
+                    icon: const ReferenceIcon('arrow-left', size: 16),
+                    label: const HeritageText(
+                      'Back to Citizen App',
+                      style: TextStyle(fontSize: 11),
+                    ),
+                  ),
+                  _PilotBadges(
+                    connected: widget.connected,
+                    label: widget.connectedLabel,
+                  ),
+                ],
+              ),
+              if (_menu)
+                ConstrainedBox(
+                  constraints: BoxConstraints(maxHeight: menuMaxHeight),
+                  child: SingleChildScrollView(
+                    child: Container(
+                      color: adminBlue,
+                      padding: const EdgeInsets.all(8),
+                      child: _navigation(mobile: true),
+                    ),
+                  ),
+                ),
+            ],
+          ],
+        ),
+      ),
+    ),
+  );
 
   Widget _navigation({bool mobile = false}) => Column(
     crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -658,6 +666,7 @@ class AdminButton extends StatelessWidget {
     required this.onPressed,
     this.icon,
     this.primary = false,
+    this.compact = false,
     this.color,
     this.buttonKey,
     super.key,
@@ -665,7 +674,7 @@ class AdminButton extends StatelessWidget {
   final String label;
   final String? icon;
   final VoidCallback? onPressed;
-  final bool primary;
+  final bool primary, compact;
   final Color? color;
   final Key? buttonKey;
   @override
@@ -682,6 +691,7 @@ class AdminButton extends StatelessWidget {
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
     ),
     child: Row(
+      mainAxisSize: compact ? MainAxisSize.min : MainAxisSize.max,
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
         if (icon != null) ...[

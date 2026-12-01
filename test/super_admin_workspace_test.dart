@@ -158,7 +158,6 @@ void main() {
     (tester) async {
       gateway.overviewResponse = Completer<Object?>();
       await open(tester, '/super-admin');
-      await district(tester);
       expect(find.byKey(const Key('super-registered-total')), findsNothing);
       final empty = gateway.overview(districtId);
       empty['registeredHeritageRecords'] = 0;
@@ -194,7 +193,6 @@ void main() {
       expect(find.byType(SuperAreaChart), findsNothing);
       gateway.failLocations = false;
       await click(tester, find.byKey(const Key('home-locations-retry')));
-      await district(tester);
       expect(find.byType(SuperAreaChart), findsOneWidget);
     },
   );
@@ -338,8 +336,15 @@ void main() {
       'district has paired bars per Upazila and single selection has exact totals $language',
       (tester) async {
         await open(tester, '/super-admin', language: language);
-        expect(find.byType(SuperAreaChart), findsNothing);
-        await district(tester, language: language);
+        expect(find.byType(SuperAreaChart), findsOneWidget);
+        expect(
+          gateway.calls
+              .where((call) => call.$1 == 'read_super_admin_overview')
+              .map((call) => call.$2),
+          [
+            {'p_location_id': districtId},
+          ],
+        );
         expect(
           find.byWidgetPredicate(
             (w) => w.key.toString().contains('super-bar-'),
@@ -383,7 +388,6 @@ void main() {
   ) async {
     gateway.overviewResponse = Completer<Object?>();
     await open(tester, '/super-admin');
-    await district(tester);
     expect(find.text('Loading area totals…'), findsOneWidget);
     expect(find.byType(SuperAreaChart), findsNothing);
     gateway.overviewResponse!.completeError(
@@ -401,7 +405,6 @@ void main() {
     (tester) async {
       gateway.denySuper = true;
       await open(tester, '/super-admin');
-      await district(tester);
       expect(find.byType(SuperAreaChart), findsNothing);
       appRouter.go('/super-admin/people');
       await tester.pumpAndSettle();
@@ -614,7 +617,6 @@ void main() {
         tester,
       ) async {
         await open(tester, entry.value, language: language);
-        if (entry.key == 'overview') await district(tester, language: language);
         await settleGoldenScreen(tester, catalog);
         final scroll = tester.state<ScrollableState>(
           find
@@ -648,9 +650,6 @@ void main() {
                 width: width,
                 scale: scale,
               );
-              if (entry.key == 'overview') {
-                await district(tester, language: language);
-              }
               if (entry.key == 'person') {
                 tester.view.viewInsets = const FakeViewPadding(bottom: 300);
                 addTearDown(tester.view.resetViewInsets);

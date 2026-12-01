@@ -91,7 +91,7 @@ class _RecordsWorkspaceState extends State<_RecordsWorkspace> {
                         ((MediaQuery.sizeOf(context).height -
                                     MediaQuery.viewInsetsOf(context).bottom) *
                                 .5)
-                            .clamp(96, 280),
+                            .clamp(0, 280),
                   ),
                   child: SingleChildScrollView(child: _bottomActions),
                 ),

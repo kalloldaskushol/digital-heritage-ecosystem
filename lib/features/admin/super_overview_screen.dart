@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../data/account_repository.dart';
+import '../../data/approval_certificate_repository.dart';
+import '../../data/pilot_location_repository.dart';
 import '../../data/super_admin_repository.dart';
 import '../../l10n/heritage_localizations.dart';
 import '../workspace/home_area_picker.dart';
@@ -27,6 +29,23 @@ class _Overview extends ConsumerStatefulWidget {
 class _OverviewState extends ConsumerState<_Overview> {
   String? _area;
   Future<SuperOverview>? _totals;
+  bool _defaultAreaSet = false;
+
+  @override
+  void initState() {
+    super.initState();
+    ref.listenManual(enabledPilotLocationsProvider, (_, next) {
+      final locations = next.asData?.value;
+      if (_defaultAreaSet || locations == null || locations.isEmpty) return;
+      _defaultAreaSet = true;
+      final location = locations.firstWhere(
+        (location) => location.district?.nameEn == 'Sylhet',
+        orElse: () => locations.first,
+      );
+      _load(location.geography['districtId']);
+    }, fireImmediately: true);
+  }
+
   void _load(String? id) => setState(() {
     _area = id;
     _totals = id == null
@@ -38,12 +57,10 @@ class _OverviewState extends ConsumerState<_Overview> {
   Widget build(BuildContext context) => Column(
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
-      const AdminNotice(
-        'Pilot area totals',
-        'Registered records include unpublished candidates. Pending totals include all submitted and under-review contributions, including your own. Self-review remains forbidden in the Review Queue.',
-      ),
-      StaffApprovalCertificatesButton(actor: widget.actor),
-      const SizedBox(height: 16),
+      if (ref.watch(approvalCertificateRepositoryProvider) != null) ...[
+        StaffApprovalCertificatesButton(actor: widget.actor),
+        const SizedBox(height: 16),
+      ],
       AdminPanel(
         children: [
           const AdminCopy('Select a district or Upazila to load totals.'),
@@ -53,8 +70,10 @@ class _OverviewState extends ConsumerState<_Overview> {
             allowDistrictSelection: true,
             onChanged: _load,
           ),
-          if (_area != null)
+          if (_area != null) ...[
+            const SizedBox(height: 12),
             AdminButton('Refresh totals', onPressed: () => _load(_area)),
+          ],
         ],
       ),
       const SizedBox(height: 16),
@@ -71,6 +90,11 @@ class _OverviewState extends ConsumerState<_Overview> {
             return SuperAreaChart(totals: snapshot.data!);
           },
         ),
+      const SizedBox(height: 16),
+      const AdminNotice(
+        'Pilot area totals',
+        'Registered records include unpublished candidates. Pending totals include all submitted and under-review contributions, including your own. Self-review remains forbidden in the Review Queue.',
+      ),
     ],
   );
 }

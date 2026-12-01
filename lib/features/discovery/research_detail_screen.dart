@@ -45,7 +45,6 @@ class _ResearchPage extends StatelessWidget {
   final Widget child;
   @override
   Widget build(BuildContext context) => Scaffold(
-    extendBody: true,
     appBar: PreferredSize(
       preferredSize: Size.fromHeight(culture ? 104 : 68),
       child: Material(
@@ -131,7 +130,6 @@ class _ResearchPage extends StatelessWidget {
     body: SafeArea(
       top: false,
       child: SingleChildScrollView(
-        padding: const EdgeInsets.only(bottom: 112),
         child: WithMediaFooter(
           child: ContentWidth(
             maxWidth: 1100,
@@ -173,7 +171,7 @@ class _FoodDossier extends StatelessWidget {
                   Positioned(
                     left: 12,
                     top: 12,
-                    right: 12,
+                    right: 64,
                     child: Align(
                       alignment: Alignment.topLeft,
                       child: StatusBadge(
