@@ -276,22 +276,32 @@ void main() {
   });
   for (final width in [320.0, 390.0, 540.0, 820.0, 1280.0]) {
     for (final scale in [1.0, 1.3, 2.0]) {
-      testWidgets('counters fit $width px at $scale text in both languages', (
-        tester,
-      ) async {
-        final container = await open(tester, width: width, scale: scale);
-        for (final lang in ['en', 'bn']) {
-          container.read(localeProvider.notifier).choose(lang);
-          await tester.pumpAndSettle();
-          final finder = find.byKey(const Key('pending-submissions-total'));
-          await tester.ensureVisible(finder);
-          await tester.pumpAndSettle();
-          final rect = tester.getRect(finder);
-          expect(rect.left, greaterThanOrEqualTo(0));
-          expect(rect.right, lessThanOrEqualTo(width));
-          expect(tester.takeException(), isNull);
-        }
-      });
+      testWidgets(
+        'counters share one row at $width px and $scale text in both languages',
+        (tester) async {
+          final container = await open(tester, width: width, scale: scale);
+          for (final lang in ['en', 'bn']) {
+            container.read(localeProvider.notifier).choose(lang);
+            await tester.pumpAndSettle();
+            final finder = find.byKey(const Key('pending-submissions-total'));
+            await tester.ensureVisible(finder);
+            await tester.pumpAndSettle();
+            final registered = tester.getRect(
+              find.byKey(const Key('registered-heritage-total-card')),
+            );
+            final pending = tester.getRect(
+              find.byKey(const Key('pending-submissions-total-card')),
+            );
+            expect(registered.top, pending.top);
+            expect(registered.height, closeTo(pending.height, .01));
+            expect(registered.width, closeTo(pending.width, .01));
+            expect(pending.left - registered.right, closeTo(12, .01));
+            expect(registered.left, greaterThanOrEqualTo(0));
+            expect(pending.right, lessThanOrEqualTo(width));
+            expect(tester.takeException(), isNull);
+          }
+        },
+      );
     }
   }
 }

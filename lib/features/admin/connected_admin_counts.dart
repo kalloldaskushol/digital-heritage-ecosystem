@@ -57,36 +57,27 @@ class _ConnectedAdminCountsState extends ConsumerState<ConnectedAdminCounts>
           error: (_, _) => const AdminFeedback(
             'Dashboard totals could not be confirmed. Refresh totals or check account access. No zero has been assumed.',
           ),
-          data: (counts) => LayoutBuilder(
-            builder: (context, constraints) {
-              final cards = [
-                _Count(
-                  label: 'Registered heritage records',
-                  value: counts.registeredHeritageRecords,
-                  valueKey: 'registered-heritage-total',
+          data: (counts) => IntrinsicHeight(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              spacing: 12,
+              children: [
+                Expanded(
+                  child: _Count(
+                    label: 'Registered heritage records',
+                    value: counts.registeredHeritageRecords,
+                    valueKey: 'registered-heritage-total',
+                  ),
                 ),
-                _Count(
-                  label: 'Pending submissions',
-                  value: counts.pendingSubmissions,
-                  valueKey: 'pending-submissions-total',
+                Expanded(
+                  child: _Count(
+                    label: 'Pending submissions',
+                    value: counts.pendingSubmissions,
+                    valueKey: 'pending-submissions-total',
+                  ),
                 ),
-              ];
-              if (constraints.maxWidth < 540 ||
-                  MediaQuery.textScalerOf(context).scale(1) > 1.3) {
-                return Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [cards[0], const SizedBox(height: 12), cards[1]],
-                );
-              }
-              return Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Expanded(child: cards[0]),
-                  const SizedBox(width: 12),
-                  Expanded(child: cards[1]),
-                ],
-              );
-            },
+              ],
+            ),
           ),
         ),
         const SizedBox(height: 12),
@@ -110,11 +101,13 @@ class _Count extends StatelessWidget {
   final int? value;
   @override
   Widget build(BuildContext context) => AdminPanel(
+    key: Key('$valueKey-card'),
     radius: 12,
     color: adminBlue,
     children: [
       AdminCopy(label, bold: true),
       const SizedBox(height: 8),
+      const Spacer(),
       if (value == null)
         const AdminCopy('No permission assigned for this total.')
       else
