@@ -122,10 +122,7 @@ void main() {
 
   Future<void> grant(WidgetTester tester, {String language = 'en'}) async {
     await district(tester, language: language);
-    await click(
-      tester,
-      find.byKey(const Key('super-permission-contributions.review')),
-    );
+    expect(find.byType(CheckboxListTile), findsNothing);
     await reason(tester, 'Explicit local appointment বাংলা');
     await click(tester, find.byKey(const Key('super-review-access')));
   }
@@ -506,11 +503,11 @@ void main() {
           (gateway.peopleRows.first['grants'] as List).single['locationId'],
           districtId,
         );
-        await click(
-          tester,
-          find.byKey(const Key('super-permission-records.maintain')),
+        expect(
+          (gateway.peopleRows.first['grants'] as List).single['permissions'],
+          ['contributions.review', 'records.maintain'],
         );
-        await reason(tester, 'Add separate record maintenance');
+        await reason(tester, 'Renew the area assignment');
         await click(tester, find.byKey(const Key('super-review-access')));
         await click(tester, find.byKey(const Key('super-confirm-access')));
         expect(gateway.assignmentWrites, 2);

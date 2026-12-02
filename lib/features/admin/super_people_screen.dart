@@ -346,7 +346,6 @@ class _PersonEditorState extends ConsumerState<_PersonEditor> {
   late final _mutation = AdminAssignmentMutation(_repository);
   final _reason = TextEditingController();
   final _areaField = GlobalKey<FormFieldState<String>>();
-  final _permissions = <String>{};
   SuperPerson? _person;
   String? _area, _error, _feedback;
   String _status = 'ACTIVE';
@@ -422,7 +421,6 @@ class _PersonEditorState extends ConsumerState<_PersonEditor> {
     final command = AdminAssignment(
       target: widget.id,
       location: _area ?? '',
-      permissions: _permissions.toList()..sort(),
       status: _status,
       version: _person!.version,
       reason: _reason.text.trim(),
@@ -477,8 +475,13 @@ class _PersonEditorState extends ConsumerState<_PersonEditor> {
                     const SizedBox(height: 12),
                     const AdminCopy('Assigned Admin area', bold: true),
                     Text(_selectedAreaName()),
-                    for (final permission in command.permissions)
-                      HeritageText(_permissionLabel(permission)),
+                    if (command.status == 'ACTIVE')
+                      for (final permission in command.permissions)
+                        HeritageText(_permissionLabel(permission))
+                    else
+                      const AdminCopy(
+                        'Suspension ends the review and record maintenance access provided by this assignment.',
+                      ),
                     HeritageText(
                       command.status == 'ACTIVE' ? 'Active' : 'Suspended',
                     ),
@@ -637,13 +640,6 @@ class _PersonEditorState extends ConsumerState<_PersonEditor> {
                       ? null
                       : () => setState(() {
                           _area = grant.locationId;
-                          _permissions
-                            ..clear()
-                            ..addAll(
-                              grant.permissions.where(
-                                assignablePermissions.contains,
-                              ),
-                            );
                           _status = grant.status;
                         }),
                 ),
@@ -655,7 +651,7 @@ class _PersonEditorState extends ConsumerState<_PersonEditor> {
             title: 'Choose Admin access explicitly',
             children: [
               const AdminCopy(
-                'Choose an assignment area and permissions. A home Upazila never grants Admin access.',
+                'An active Admin assignment includes reviewing submissions and maintaining heritage records in the selected area.',
               ),
               const SizedBox(height: 16),
               HomeAreaPicker(
@@ -669,27 +665,15 @@ class _PersonEditorState extends ConsumerState<_PersonEditor> {
                 ),
                 onChanged: (id) => setState(() => _area = id),
               ),
-              for (final permission in assignablePermissions)
-                Material(
-                  color: Colors.transparent,
-                  child: CheckboxListTile(
-                    key: Key('super-permission-$permission'),
-                    contentPadding: EdgeInsets.zero,
-                    title: HeritageText(_permissionLabel(permission)),
-                    value: _permissions.contains(permission),
-                    onChanged: !editable
-                        ? null
-                        : (value) => setState(() {
-                            if (value == true) {
-                              _permissions.add(permission);
-                            } else {
-                              _permissions.remove(permission);
-                            }
-                          }),
-                  ),
+              const SizedBox(height: 12),
+              if (_status == 'ACTIVE')
+                for (final permission in assignablePermissions)
+                  AdminCopy(_permissionLabel(permission))
+              else
+                const AdminCopy(
+                  'Suspension ends the review and record maintenance access provided by this assignment.',
                 ),
-              if (_validation && _permissions.isEmpty)
-                const AdminFeedback('Choose at least one permission.'),
+              const SizedBox(height: 12),
               DropdownButtonFormField<String>(
                 key: ValueKey('super-grant-status-$_area-$_status'),
                 initialValue: _status,

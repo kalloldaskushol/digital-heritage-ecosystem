@@ -12,8 +12,7 @@ String superFeedback(Object error) => switch (error is ContributionFailure
   'SESSION_REQUIRED' => 'Sign in to open the Super Admin workspace.',
   'SUPER_ADMIN_REQUIRED' ||
   'ACCOUNT_UNAVAILABLE' => 'Verified, active Super Admin access is required.',
-  'INVALID_INPUT' =>
-    'Choose an area, permissions and a reason before confirming.',
+  'INVALID_INPUT' => 'Choose an area and enter a reason before confirming.',
   'VERSION_CONFLICT' =>
     'Access changed elsewhere. Reload the person and review your choices again. Your proposed choices are retained.',
   'INVALID_TRANSITION' =>

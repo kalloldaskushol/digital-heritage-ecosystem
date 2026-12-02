@@ -336,7 +336,7 @@ class _DirectoryState extends ConsumerState<_Directory> {
                 title: 'No account records on this page',
                 children: [
                   AdminCopy(
-                    'Only approved candidates in your maintenance area appear here. Review permission alone does not grant maintenance access. Demo records are still available separately.',
+                    'Approved records in your assigned Admin areas will appear here.',
                   ),
                 ],
               ),

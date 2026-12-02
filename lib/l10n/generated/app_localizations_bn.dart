@@ -5784,7 +5784,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get mfa183e5d0905 =>
-      'রেকর্ড রক্ষণাবেক্ষণের জন্য নির্ধারিত এলাকায় records.maintain অনুমতিসহ পৃথক প্রশাসক অ্যাকাউন্ট প্রয়োজন। জমা পর্যালোচনার অনুমতি সম্পাদনার অধিকার দেয় না।';
+      'ঐতিহ্যের রেকর্ড রক্ষণাবেক্ষণের জন্য রেকর্ডের এলাকায় সক্রিয় অ্যাডমিন দায়িত্ব প্রয়োজন।';
 
   @override
   String get mab4ee4f5daba =>
@@ -5872,7 +5872,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get mecd97366fa12 =>
-      'এখানে শুধু আপনার রক্ষণাবেক্ষণ এলাকার অনুমোদিত প্রার্থী রেকর্ড দেখা যায়। শুধু পর্যালোচনার অনুমতি রক্ষণাবেক্ষণের অধিকার দেয় না। নমুনা রেকর্ডগুলো আলাদাভাবে দেখা যায়।';
+      'আপনার নির্ধারিত অ্যাডমিন এলাকার অনুমোদিত রেকর্ড এখানে দেখা যাবে।';
 
   @override
   String get m28b95873befa => 'অ্যাকাউন্টের রেকর্ড খুলুন';
@@ -6116,7 +6116,7 @@ class AppLocalizationsBn extends AppLocalizations {
       'যাচাইকৃত ও সক্রিয় সুপার অ্যাডমিনের অনুমতি প্রয়োজন।';
 
   @override
-  String get superInputs => 'নিশ্চিত করার আগে এলাকা, ক্ষমতা ও কারণ দিন।';
+  String get superInputs => 'নিশ্চিত করার আগে এলাকা বেছে নিন ও কারণ লিখুন।';
 
   @override
   String get superConflict =>
@@ -6231,13 +6231,14 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get superExplicitHelp =>
-      'দায়িত্বপ্রাপ্ত এলাকা ও ক্ষমতা নির্বাচন করুন। নিজের উপজেলা থেকে কখনো অ্যাডমিনের ক্ষমতা দেওয়া হয় না।';
+      'সক্রিয় অ্যাডমিন দায়িত্বের মধ্যে নির্বাচিত এলাকার জমা পর্যালোচনা ও ঐতিহ্যের রেকর্ড রক্ষণাবেক্ষণ দুটোই রয়েছে।';
 
   @override
   String get superChooseAssignment => 'দায়িত্বপ্রাপ্ত এলাকা নির্বাচন করুন।';
 
   @override
-  String get superChoosePermission => 'অন্তত একটি ক্ষমতা নির্বাচন করুন।';
+  String get superSuspendArea =>
+      'স্থগিত করলে এই দায়িত্ব থেকে পাওয়া জমা পর্যালোচনা ও রেকর্ড রক্ষণাবেক্ষণের অধিকার বন্ধ হবে।';
 
   @override
   String get superAssignmentStatus => 'দায়িত্বের অবস্থা';

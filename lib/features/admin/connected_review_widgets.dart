@@ -373,7 +373,7 @@ class ConnectedAdminHome extends StatelessWidget {
         title: 'Account Heritage Records',
         children: [
           const AdminCopy(
-            'Record maintenance requires a separate administrator account with records.maintain for the assigned area. Reviewing submissions does not grant editing access.',
+            'An active Admin assignment for the record area is required to maintain heritage records.',
           ),
           const SizedBox(height: 12),
           AdminButton(

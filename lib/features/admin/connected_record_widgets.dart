@@ -20,7 +20,7 @@ String recordFeedback(Object error) => switch (error is ContributionFailure
   'SESSION_REQUIRED' =>
     'Sign in with the separate editor account to open account records.',
   'RECORD_ACCESS_REQUIRED' =>
-    'Record maintenance requires a separate administrator account with records.maintain for the assigned area. Reviewing submissions does not grant editing access.',
+    'An active Admin assignment for the record area is required to maintain heritage records.',
   'ACCOUNT_UNAVAILABLE' =>
     'Account access could not be confirmed. Please refresh your account access.',
   'NOT_FOUND' =>
@@ -174,7 +174,7 @@ class ConnectedRecordLayout extends StatelessWidget {
       if (!embedded)
         const AdminNotice(
           'Permissions',
-          'Record maintenance requires a separate administrator account with records.maintain for the assigned area. Reviewing submissions does not grant editing access.',
+          'An active Admin assignment for the record area is required to maintain heritage records.',
         ),
       ...children,
     ],

@@ -140,7 +140,6 @@ try {
     const before=await fixture.access(); assert.equal(before.person.grants.length,0);
     await choose('Division','Sylhet Division'); await choose('District','Sylhet');
     await choose('Upazila All Upazilas','Jaintiapur');
-    await click(page.getByRole('checkbox',{name:'Review submissions',exact:true}));
     const reason=page.getByRole('textbox',{name:/^Reason\b/});
     async function confirmChange(text) {
       await type(reason,text); await page.keyboard.press('Tab');
@@ -159,10 +158,9 @@ try {
     assert.equal(granted.person.role,'ADMIN');
     assert.equal(granted.person.homeUpazila.id,fixtureAreas.secondUpazila);
     assert.equal(granted.person.grants[0].locationId,fixtureAreas.upazila);
-    assert.deepEqual(granted.person.grants[0].permissions,['contributions.review']);
+    assert.deepEqual(granted.person.grants[0].permissions,['contributions.review','records.maintain']);
     await click(button('Edit this assignment'));
-    await click(page.getByRole('checkbox',{name:'Maintain heritage records',exact:true}));
-    const updated=await confirmChange('Local browser update - add maintenance');
+    const updated=await confirmChange('Local browser update - renew appointment');
     assert.deepEqual(updated.person.grants[0].permissions,['contributions.review','records.maintain']);
     await click(button('Edit this assignment'));
     await choose('Assignment status Active','Suspended');

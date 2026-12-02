@@ -5800,7 +5800,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mfa183e5d0905 =>
-      'Record maintenance requires a separate administrator account with records.maintain for the assigned area. Reviewing submissions does not grant editing access.';
+      'An active Admin assignment for the record area is required to maintain heritage records.';
 
   @override
   String get mab4ee4f5daba =>
@@ -5888,7 +5888,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mecd97366fa12 =>
-      'Only approved candidates in your maintenance area appear here. Review permission alone does not grant maintenance access. Demo records are still available separately.';
+      'Approved records in your assigned Admin areas will appear here.';
 
   @override
   String get m28b95873befa => 'Open Account Record';
@@ -6132,7 +6132,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get superInputs =>
-      'Choose an area, permissions and a reason before confirming.';
+      'Choose an area and enter a reason before confirming.';
 
   @override
   String get superConflict =>
@@ -6244,13 +6244,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get superExplicitHelp =>
-      'Choose an assignment area and permissions. A home Upazila never grants Admin access.';
+      'An active Admin assignment includes reviewing submissions and maintaining heritage records in the selected area.';
 
   @override
   String get superChooseAssignment => 'Choose an assignment area.';
 
   @override
-  String get superChoosePermission => 'Choose at least one permission.';
+  String get superSuspendArea =>
+      'Suspension ends the review and record maintenance access provided by this assignment.';
 
   @override
   String get superAssignmentStatus => 'Assignment status';

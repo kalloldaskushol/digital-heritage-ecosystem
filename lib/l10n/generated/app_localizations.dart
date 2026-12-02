@@ -10511,7 +10511,7 @@ abstract class AppLocalizations {
   /// No description provided for @mfa183e5d0905.
   ///
   /// In en, this message translates to:
-  /// **'Record maintenance requires a separate administrator account with records.maintain for the assigned area. Reviewing submissions does not grant editing access.'**
+  /// **'An active Admin assignment for the record area is required to maintain heritage records.'**
   String get mfa183e5d0905;
 
   /// No description provided for @mab4ee4f5daba.
@@ -10661,7 +10661,7 @@ abstract class AppLocalizations {
   /// No description provided for @mecd97366fa12.
   ///
   /// In en, this message translates to:
-  /// **'Only approved candidates in your maintenance area appear here. Review permission alone does not grant maintenance access. Demo records are still available separately.'**
+  /// **'Approved records in your assigned Admin areas will appear here.'**
   String get mecd97366fa12;
 
   /// No description provided for @m28b95873befa.
@@ -11105,7 +11105,7 @@ abstract class AppLocalizations {
   /// No description provided for @superInputs.
   ///
   /// In en, this message translates to:
-  /// **'Choose an area, permissions and a reason before confirming.'**
+  /// **'Choose an area and enter a reason before confirming.'**
   String get superInputs;
 
   /// No description provided for @superConflict.
@@ -11309,7 +11309,7 @@ abstract class AppLocalizations {
   /// No description provided for @superExplicitHelp.
   ///
   /// In en, this message translates to:
-  /// **'Choose an assignment area and permissions. A home Upazila never grants Admin access.'**
+  /// **'An active Admin assignment includes reviewing submissions and maintaining heritage records in the selected area.'**
   String get superExplicitHelp;
 
   /// No description provided for @superChooseAssignment.
@@ -11318,11 +11318,11 @@ abstract class AppLocalizations {
   /// **'Choose an assignment area.'**
   String get superChooseAssignment;
 
-  /// No description provided for @superChoosePermission.
+  /// No description provided for @superSuspendArea.
   ///
   /// In en, this message translates to:
-  /// **'Choose at least one permission.'**
-  String get superChoosePermission;
+  /// **'Suspension ends the review and record maintenance access provided by this assignment.'**
+  String get superSuspendArea;
 
   /// No description provided for @superAssignmentStatus.
   ///

@@ -155,7 +155,7 @@ class _AdminScaffoldState extends State<AdminScaffold> {
                           const SizedBox(height: 32),
                           AdminCopy(
                             widget.connected
-                                ? 'Record maintenance requires a separate administrator account with records.maintain for the assigned area. Reviewing submissions does not grant editing access.'
+                                ? 'An active Admin assignment for the record area is required to maintain heritage records.'
                                 : 'Local prototype — no administrative access granted.',
                           ),
                         ],

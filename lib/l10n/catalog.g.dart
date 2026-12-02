@@ -109,8 +109,7 @@ final catalogMessages = <String, String Function(AppLocalizations)>{
   "Checking Super Admin access…": (l) => l.superChecking,
   "Sign in to open the Super Admin workspace.": (l) => l.superSignIn,
   "Verified, active Super Admin access is required.": (l) => l.superRequired,
-  "Choose an area, permissions and a reason before confirming.": (l) =>
-      l.superInputs,
+  "Choose an area and enter a reason before confirming.": (l) => l.superInputs,
   "Access changed elsewhere. Reload the person and review your choices again. Your proposed choices are retained.":
       (l) => l.superConflict,
   "This assignment cannot be changed here. Reload the person and check the existing permissions.":
@@ -153,10 +152,11 @@ final catalogMessages = <String, String Function(AppLocalizations)>{
       l.superIneligible,
   "Edit this assignment": (l) => l.superEditAssignment,
   "Choose Admin access explicitly": (l) => l.superChooseAccess,
-  "Choose an assignment area and permissions. A home Upazila never grants Admin access.":
+  "An active Admin assignment includes reviewing submissions and maintaining heritage records in the selected area.":
       (l) => l.superExplicitHelp,
   "Choose an assignment area.": (l) => l.superChooseAssignment,
-  "Choose at least one permission.": (l) => l.superChoosePermission,
+  "Suspension ends the review and record maintenance access provided by this assignment.":
+      (l) => l.superSuspendArea,
   "Assignment status": (l) => l.superAssignmentStatus,
   "This assignment has unsupported existing permissions. They will not be silently removed.":
       (l) => l.superUnsupported,
@@ -2277,7 +2277,7 @@ final catalogMessages = <String, String Function(AppLocalizations)>{
   "Visitor etiquette": (l) => l.mabaeb4022403,
   "View revision": (l) => l.m7c1ae999d322,
   "Account Heritage Records": (l) => l.m17f5c7d6eeeb,
-  "Record maintenance requires a separate administrator account with records.maintain for the assigned area. Reviewing submissions does not grant editing access.":
+  "An active Admin assignment for the record area is required to maintain heritage records.":
       (l) => l.mfa183e5d0905,
   "Record changes saved. A new revision and audit entry were created. Nothing was published.":
       (l) => l.mab4ee4f5daba,
@@ -2315,8 +2315,8 @@ final catalogMessages = <String, String Function(AppLocalizations)>{
   "Reload account records": (l) => l.m899176798bd4,
   "Loading account records…": (l) => l.md31374fe77b2,
   "No account records on this page": (l) => l.m4b744f97ebf4,
-  "Only approved candidates in your maintenance area appear here. Review permission alone does not grant maintenance access. Demo records are still available separately.":
-      (l) => l.mecd97366fa12,
+  "Approved records in your assigned Admin areas will appear here.": (l) =>
+      l.mecd97366fa12,
   "Open Account Record": (l) => l.m28b95873befa,
   "Latest record loaded. Your proposed fields and change note are retained. Compare them before saving.":
       (l) => l.me0955eddb93a,

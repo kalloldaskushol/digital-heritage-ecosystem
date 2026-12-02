@@ -299,7 +299,7 @@ class AdminAssignment {
   AdminAssignment({
     required this.target,
     required this.location,
-    required List<String> permissions,
+    List<String> permissions = assignablePermissions,
     required this.status,
     required this.version,
     required this.reason,
@@ -315,7 +315,9 @@ class AdminAssignment {
         reason.trim().isEmpty ||
         reason.runes.length > 2000 ||
         permissions.isEmpty ||
-        permissions.length > 2 ||
+        permissions.length > assignablePermissions.length ||
+        (status == 'ACTIVE' &&
+            permissions.length != assignablePermissions.length) ||
         permissions.toSet().length != permissions.length ||
         permissions.any((p) => !assignablePermissions.contains(p))) {
       throw const ContributionFailure('INVALID_INPUT');

@@ -141,7 +141,7 @@ void main() {
     'assignment uses 007 RPC and exact version, reason, permission list and idempotent retry',
     () async {
       final mutation = AdminAssignmentMutation(repository);
-      final permissions = ['contributions.review'];
+      final permissions = ['contributions.review', 'records.maintain'];
       final command = AdminAssignment(
         target: selectedPersonId,
         location: upazilaId,
@@ -150,7 +150,7 @@ void main() {
         version: 1,
         reason: 'Explicit appointment',
       );
-      permissions.add('records.maintain');
+      permissions.clear();
       gateway.loseResponseOn = 'assign_admin_area';
       await expectLater(
         mutation.send(command),
@@ -164,7 +164,10 @@ void main() {
       await mutation.retry();
       expect(gateway.assignmentWrites, 1);
       expect(gateway.calls.last.$2, first);
-      expect(first['p_permissions'], ['contributions.review']);
+      expect(first['p_permissions'], [
+        'contributions.review',
+        'records.maintain',
+      ]);
       expect(first['p_version'], 1);
       expect(first['p_reason'], 'Explicit appointment');
       expect(
@@ -187,7 +190,6 @@ void main() {
       AdminAssignment(
         target: selectedPersonId,
         location: upazilaId,
-        permissions: ['records.maintain'],
         status: 'ACTIVE',
         version: 1,
         reason: '  ',
@@ -201,9 +203,16 @@ void main() {
         reason: 'Reason',
       ),
       AdminAssignment(
-        target: superActorId,
+        target: selectedPersonId,
         location: upazilaId,
         permissions: ['records.maintain'],
+        status: 'ACTIVE',
+        version: 1,
+        reason: 'A single power is rejected',
+      ),
+      AdminAssignment(
+        target: superActorId,
+        location: upazilaId,
         status: 'ACTIVE',
         version: 1,
         reason: 'Reason',
@@ -226,7 +235,6 @@ void main() {
           AdminAssignment(
             target: selectedPersonId,
             location: upazilaId,
-            permissions: ['contributions.review'],
             status: 'ACTIVE',
             version: 1,
             reason: 'Explicit appointment',
