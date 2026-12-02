@@ -371,6 +371,7 @@ class WorkspaceCard extends StatelessWidget {
     this.title,
     this.description,
     this.tinted = false,
+    this.backgroundColor,
     this.center = false,
     this.leading,
     this.icon,
@@ -379,6 +380,7 @@ class WorkspaceCard extends StatelessWidget {
   final String? title, description;
   final List<Widget> children;
   final bool tinted, center;
+  final Color? backgroundColor;
   final Widget? leading;
   final String? icon;
   @override
@@ -387,7 +389,8 @@ class WorkspaceCard extends StatelessWidget {
       MediaQuery.sizeOf(context).width >= smBreakpoint ? 24 : 20,
     ),
     decoration: BoxDecoration(
-      color: tinted ? const Color(0xFFEAF1ED) : Colors.white,
+      color:
+          backgroundColor ?? (tinted ? const Color(0xFFEAF1ED) : Colors.white),
       borderRadius: BorderRadius.circular(22),
       border: Border.all(color: const Color(0xFFE0E5E1)),
       boxShadow: softShadow,

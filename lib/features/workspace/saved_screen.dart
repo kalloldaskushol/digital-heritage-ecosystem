@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 import '../../core/heritage_theme.dart';
 import '../../data/citizen_workspace.dart';
 import '../../data/models.dart';
@@ -9,6 +8,7 @@ import '../../l10n/heritage_localizations.dart';
 import '../discovery/discovery_widgets.dart';
 import '../shared/app_chrome.dart';
 import '../shared/reference_icon.dart';
+import 'saved_heritage_quote_card.dart';
 import 'workspace_widgets.dart';
 
 class SavedHeritageScreen extends ConsumerStatefulWidget {
@@ -162,21 +162,7 @@ class _SavedHeritageScreenState extends ConsumerState<SavedHeritageScreen> {
               children: [WorkspaceCopy('Loading your collection…')],
             )
           else if (records.isEmpty)
-            WorkspaceCard(
-              title: 'Your saved heritage starts here',
-              description:
-                  'Save records while exploring Places, Food, and Culture.',
-              center: true,
-              leading: const WorkspaceEmblem('bookmark', size: 80),
-              children: [
-                WorkspaceButton(
-                  'Explore Heritage',
-                  primary: true,
-                  onPressed: () => context.go('/'),
-                  icon: 'arrow-right',
-                ),
-              ],
-            )
+            const SavedHeritageQuoteCard()
           else if (visible.isEmpty)
             WorkspaceCard(
               title: _query.text.trim().isEmpty

@@ -219,7 +219,8 @@ void main() {
       await open(tester, '/');
       await tap(tester, find.byKey(const Key('bottom-nav-registry')));
       expect(appRouter.routeInformationProvider.value.uri.path, '/registry');
-      expect(find.text('Your saved heritage starts here'), findsOneWidget);
+      expect(find.text('Start your heritage collection'), findsOneWidget);
+      expect(find.text('Explore Heritage'), findsOneWidget);
       expect(
         tester
             .getSemantics(find.byKey(const Key('bottom-nav-registry')))

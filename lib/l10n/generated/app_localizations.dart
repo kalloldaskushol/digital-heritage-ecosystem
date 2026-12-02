@@ -11779,6 +11779,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This record is a pilot example from the earlier catalog.'**
   String get pubecc5a586a66e;
+
+  /// No description provided for @registryEmptyHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Start your heritage collection'**
+  String get registryEmptyHeading;
+
+  /// No description provided for @registryEmptyQuote.
+  ///
+  /// In en, this message translates to:
+  /// **'“Bangladesh’s heritage lives in the places we protect, the traditions we share, and the stories we pass on.”'**
+  String get registryEmptyQuote;
+
+  /// No description provided for @registryEmptyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Save a place, food, or tradition from Explore to find it here later.'**
+  String get registryEmptyHint;
 }
 
 class _AppLocalizationsDelegate

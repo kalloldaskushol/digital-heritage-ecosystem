@@ -588,6 +588,24 @@ void main() {
     }
   }
   testWidgets(
+    'empty connected Registry translates the quote and links to Explore',
+    (tester) async {
+      final container = await open(tester, '/registry', width: 320, scale: 2);
+      final english = lookupAppLocalizations(const Locale('en'));
+      final bangla = lookupAppLocalizations(const Locale('bn'));
+      expect(find.text(english.registryEmptyQuote), findsOneWidget);
+      expect(find.text(bangla.registryEmptyQuote), findsNothing);
+      container.read(localeProvider.notifier).choose('bn');
+      await tester.pumpAndSettle();
+      expect(find.text(bangla.registryEmptyQuote), findsOneWidget);
+      expect(find.text(english.registryEmptyQuote), findsNothing);
+      expect(tester.takeException(), isNull);
+      await click(tester, label('Explore Heritage', 'bn'));
+      expect(appRouter.routeInformationProvider.value.uri.path, '/');
+      expect(tester.takeException(), isNull);
+    },
+  );
+  testWidgets(
     'public pagination loads the 21st record and bookmarking survives reopening',
     (tester) async {
       public.rows = List.generate(
@@ -606,6 +624,12 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.byType(PublicSavedScreen), findsOneWidget);
       expect(find.text('Published record 20'), findsOneWidget);
+      expect(
+        find.text(
+          lookupAppLocalizations(const Locale('en')).registryEmptyQuote,
+        ),
+        findsNothing,
+      );
     },
   );
   testWidgets(
@@ -675,7 +699,13 @@ void main() {
       },
     );
     for (final width in [390.0, 1280.0]) {
-      for (final screen in ['explore', 'vault', 'record', 'certificate']) {
+      for (final screen in [
+        'explore',
+        'vault',
+        'record',
+        'registry',
+        'certificate',
+      ]) {
         testWidgets('publication capture $screen $language ${width}px', (
           tester,
         ) async {
@@ -688,6 +718,7 @@ void main() {
           final route = switch (screen) {
             'vault' => '/places',
             'record' => '/places/$recordId',
+            'registry' => '/registry',
             'certificate' => '/submission-status?id=$submissionId',
             _ => '/',
           };

@@ -11,6 +11,7 @@ import '../explore/explore_vault_cards.dart';
 import '../shared/app_chrome.dart';
 import '../shared/reference_icon.dart';
 import '../workspace/home_area_picker.dart';
+import '../workspace/saved_heritage_quote_card.dart';
 import '../workspace/workspace_widgets.dart';
 
 class CatalogExperience extends ConsumerWidget {
@@ -676,10 +677,16 @@ class PublicSavedScreen extends ConsumerWidget {
                   spacing: 16,
                   children: [
                     if (ids.isEmpty)
-                      const WorkspaceCard(
-                        children: [
-                          WorkspaceCopy('No saved published heritage yet.'),
-                        ],
+                      FutureBuilder<void>(
+                        future: ref.read(bookmarksProvider.notifier).ready,
+                        builder: (context, snapshot) =>
+                            snapshot.connectionState == ConnectionState.done
+                            ? const SavedHeritageQuoteCard()
+                            : const WorkspaceCard(
+                                children: [
+                                  WorkspaceCopy('Loading your collection…'),
+                                ],
+                              ),
                       ),
                     for (final id in ids)
                       _SavedPublishedRecord(key: ValueKey(id), id: id),

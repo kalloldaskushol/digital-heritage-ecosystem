@@ -6489,4 +6489,15 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get pubecc5a586a66e => 'এটি আগের ক্যাটালগের একটি পাইলট উদাহরণ।';
+
+  @override
+  String get registryEmptyHeading => 'আপনার ঐতিহ্যের সংগ্রহ শুরু করুন';
+
+  @override
+  String get registryEmptyQuote =>
+      '“যে স্থান আমরা রক্ষা করি, যে রীতি আমরা পালন করি আর যে গল্প প্রজন্ম থেকে প্রজন্মে বলি, সেখানেই বেঁচে থাকে বাংলাদেশের ঐতিহ্য।”';
+
+  @override
+  String get registryEmptyHint =>
+      '“ঘুরে দেখুন” থেকে কোনো স্থান, খাবার বা ঐতিহ্য সংরক্ষণ করুন। পরে এখানে তা খুঁজে পাবেন।';
 }

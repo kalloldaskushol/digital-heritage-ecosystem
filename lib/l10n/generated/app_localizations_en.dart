@@ -6505,4 +6505,15 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get pubecc5a586a66e =>
       'This record is a pilot example from the earlier catalog.';
+
+  @override
+  String get registryEmptyHeading => 'Start your heritage collection';
+
+  @override
+  String get registryEmptyQuote =>
+      '“Bangladesh’s heritage lives in the places we protect, the traditions we share, and the stories we pass on.”';
+
+  @override
+  String get registryEmptyHint =>
+      'Save a place, food, or tradition from Explore to find it here later.';
 }
