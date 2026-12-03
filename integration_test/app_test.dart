@@ -252,11 +252,15 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(const Key('choose-en')));
       await tester.pumpAndSettle();
-      appRouter.go('/image-credits');
+      final attribution = find.byKey(
+        const ValueKey('photo-attribution-jaintapurMegaliths'),
+      );
+      await tester.ensureVisible(attribution);
       await tester.pumpAndSettle();
-      await tester.ensureVisible(find.text('Open original source ↗').first);
+      await tester.tap(attribution);
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Open original source ↗').first);
+      expect(find.text('Photo attribution'), findsOneWidget);
+      await tester.tap(find.widgetWithText(TextButton, 'Source'));
       await tester.pumpAndSettle();
       expect(failedLinks, 1);
       expect(find.text('The link could not be opened.'), findsOneWidget);
