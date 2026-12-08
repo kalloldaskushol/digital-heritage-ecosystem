@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/heritage_theme.dart';
 import '../../data/home_upazila_repository.dart';
 import '../../l10n/generated/app_localizations.dart';
 import 'home_area_picker.dart';
@@ -55,7 +56,9 @@ class _ProfileHomeAreaState extends ConsumerState<ProfileHomeArea> {
     final m = AppLocalizations.of(context);
     return WorkspaceCard(
       title: m.homeUpazila,
+      leading: const WorkspaceEmblem('location', size: 48),
       description: m.homeAreaOnlyProfile,
+      backgroundColor: const Color(0xFFF5F8F5),
       children: [
         FutureBuilder<HomeUpazila?>(
           future: _loaded,
@@ -81,15 +84,42 @@ class _ProfileHomeAreaState extends ConsumerState<ProfileHomeArea> {
             return Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Text(
-                  home == null
-                      ? m.homeAreaUnset
-                      : Localizations.localeOf(context).languageCode == 'bn'
-                      ? home.location.nameBn
-                      : home.location.nameEn,
-                  key: const Key('profile-home-value'),
+                Container(
+                  width: double.infinity,
+                  padding: const EdgeInsets.all(16),
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    border: Border.all(color: context.heritage.heritageSoft),
+                    borderRadius: BorderRadius.circular(14),
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    spacing: 4,
+                    children: [
+                      Text(
+                        home == null
+                            ? m.homeAreaUnset
+                            : Localizations.localeOf(context).languageCode ==
+                                  'bn'
+                            ? home.location.nameBn
+                            : home.location.nameEn,
+                        key: const Key('profile-home-value'),
+                        style: context.serif.copyWith(
+                          fontSize: 20,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                      if (home?.location.district case final district?)
+                        Text(
+                          Localizations.localeOf(context).languageCode == 'bn'
+                              ? district.nameBn
+                              : district.nameEn,
+                        ),
+                      if (home != null && !home.selectable)
+                        Text(m.homeAreaDisabled),
+                    ],
+                  ),
                 ),
-                if (home != null && !home.selectable) Text(m.homeAreaDisabled),
                 const SizedBox(height: 12),
                 if (_editing)
                   Form(
@@ -124,7 +154,8 @@ class _ProfileHomeAreaState extends ConsumerState<ProfileHomeArea> {
                   )
                 else
                   WorkspaceButton(
-                    m.homeAreaChoose,
+                    home == null ? 'Choose area' : 'Change area',
+                    icon: 'edit',
                     buttonKey: const Key('profile-home-edit'),
                     onPressed: () => setState(() {
                       _selection = home?.selectable == true

@@ -30,196 +30,189 @@ class PlaceDetailScreen extends StatelessWidget {
       return Scaffold(
         appBar: CompactHeader(
           title: 'Heritage Place Detail',
-          onBack: () => context.go('/places'),
+          onBack: () => backOrGo(context, '/places'),
         ),
         bottomNavigationBar: _DetailActions(
           onReport: () => context.push('/add?mode=report'),
         ),
         body: SafeArea(
           top: false,
-          child: SingleChildScrollView(
-            child: WithMediaFooter(
-              child: ContentWidth(
-                maxWidth: 1040,
-                child: Padding(
-                  padding: EdgeInsets.fromLTRB(
-                    sidePadding,
-                    12,
-                    sidePadding,
-                    24,
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: <Widget>[
-                      LayoutBuilder(
-                        builder: (context, constraints) {
-                          final wide = constraints.maxWidth >= 900;
-                          final identity = _IdentityCard(record: record);
-                          final figure = _RecordFigure(
-                            record: record,
-                            image: catalog.images[record.imageId]!,
-                          );
-                          if (!wide) {
-                            return Column(
-                              children: <Widget>[
-                                identity,
-                                SizedBox(height: 16),
-                                figure,
-                              ],
-                            );
-                          }
-                          return IntrinsicHeight(
-                            child: Row(
-                              crossAxisAlignment: CrossAxisAlignment.stretch,
-                              children: <Widget>[
-                                Expanded(flex: 9, child: identity),
-                                SizedBox(width: 20),
-                                Expanded(flex: 11, child: figure),
-                              ],
-                            ),
-                          );
-                        },
-                      ),
-                      SizedBox(height: 16),
-                      _LocationCard(record: record),
-                      SizedBox(height: 16),
-                      Container(
-                        height: 2,
-                        decoration: BoxDecoration(
-                          gradient: LinearGradient(
-                            colors: <Color>[
-                              Color(0xFFC85A32),
-                              Color(0xFFFE8357),
-                              Colors.transparent,
+          child: WithMediaFooter(
+            child: ContentWidth(
+              maxWidth: 1040,
+              child: Padding(
+                padding: EdgeInsets.fromLTRB(sidePadding, 12, sidePadding, 24),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: <Widget>[
+                    LayoutBuilder(
+                      builder: (context, constraints) {
+                        final wide = constraints.maxWidth >= 900;
+                        final identity = _IdentityCard(record: record);
+                        final figure = _RecordFigure(
+                          record: record,
+                          image: catalog.images[record.imageId]!,
+                        );
+                        if (!wide) {
+                          return Column(
+                            children: <Widget>[
+                              identity,
+                              SizedBox(height: 16),
+                              figure,
                             ],
-                            stops: <double>[0, .7, 1],
+                          );
+                        }
+                        return IntrinsicHeight(
+                          child: Row(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: <Widget>[
+                              Expanded(flex: 9, child: identity),
+                              SizedBox(width: 20),
+                              Expanded(flex: 11, child: figure),
+                            ],
                           ),
+                        );
+                      },
+                    ),
+                    SizedBox(height: 16),
+                    _LocationCard(record: record),
+                    SizedBox(height: 16),
+                    Container(
+                      height: 2,
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                          colors: <Color>[
+                            Color(0xFFC85A32),
+                            Color(0xFFFE8357),
+                            Colors.transparent,
+                          ],
+                          stops: <double>[0, .7, 1],
                         ),
                       ),
-                      SizedBox(height: 16),
-                      _DossierCard(
-                        title: 'Historical Lineage',
-                        child: LayoutBuilder(
-                          builder: (context, constraints) {
-                            final columns = constraints.maxWidth >= 620;
-                            if (!columns) {
-                              return Column(
-                                children: record.historicalLineage
-                                    .map(
-                                      (text) => Padding(
-                                        padding: EdgeInsets.only(top: 12),
-                                        child: HeritageText(
-                                          text,
-                                          style: TextStyle(
-                                            fontSize: 12,
-                                            height: 1.7,
-                                            color: Color(0xFF424B45),
-                                          ),
+                    ),
+                    SizedBox(height: 16),
+                    _DossierCard(
+                      title: 'Historical Lineage',
+                      child: LayoutBuilder(
+                        builder: (context, constraints) {
+                          final columns = constraints.maxWidth >= 620;
+                          if (!columns) {
+                            return Column(
+                              children: record.historicalLineage
+                                  .map(
+                                    (text) => Padding(
+                                      padding: EdgeInsets.only(top: 12),
+                                      child: HeritageText(
+                                        text,
+                                        style: TextStyle(
+                                          fontSize: 12,
+                                          height: 1.7,
+                                          color: Color(0xFF424B45),
                                         ),
                                       ),
-                                    )
-                                    .toList(),
-                              );
-                            }
-                            return Row(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: <Widget>[
-                                Expanded(
-                                  child: HeritageText(
-                                    record.historicalLineage[0],
-                                    style: TextStyle(
-                                      fontSize: 13,
-                                      height: 1.7,
-                                      color: Color(0xFF424B45),
                                     ),
-                                  ),
-                                ),
-                                SizedBox(width: 20),
-                                Expanded(
-                                  child: HeritageText(
-                                    record.historicalLineage[1],
-                                    style: TextStyle(
-                                      fontSize: 13,
-                                      height: 1.7,
-                                      color: Color(0xFF667069),
-                                    ),
-                                  ),
-                                ),
-                              ],
-                            );
-                          },
-                        ),
-                      ),
-                      SizedBox(height: 16),
-                      LayoutBuilder(
-                        builder: (context, constraints) {
-                          final two = constraints.maxWidth >= 620;
-                          final why = _DossierCard(
-                            title: 'Why It Matters',
-                            child: _SignificanceList(
-                              entries: record.significance,
-                            ),
-                          );
-                          final visitor = _DossierCard(
-                            title: 'Visitor Guide & Stewardship',
-                            child: _VisitorGuide(record: record),
-                          );
-                          if (!two) {
-                            return Column(
-                              children: <Widget>[
-                                why,
-                                SizedBox(height: 16),
-                                visitor,
-                              ],
+                                  )
+                                  .toList(),
                             );
                           }
                           return Row(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: <Widget>[
-                              Expanded(child: why),
-                              SizedBox(width: 16),
-                              Expanded(child: visitor),
+                              Expanded(
+                                child: HeritageText(
+                                  record.historicalLineage[0],
+                                  style: TextStyle(
+                                    fontSize: 13,
+                                    height: 1.7,
+                                    color: Color(0xFF424B45),
+                                  ),
+                                ),
+                              ),
+                              SizedBox(width: 20),
+                              Expanded(
+                                child: HeritageText(
+                                  record.historicalLineage[1],
+                                  style: TextStyle(
+                                    fontSize: 13,
+                                    height: 1.7,
+                                    color: Color(0xFF667069),
+                                  ),
+                                ),
+                              ),
                             ],
                           );
                         },
                       ),
-                      SizedBox(height: 16),
-                      LayoutBuilder(
-                        builder: (context, constraints) {
-                          final two = constraints.maxWidth >= 620;
-                          final related = _DossierCard(
-                            title: 'Connected Heritage',
-                            marker: 'Related',
-                            child: _RelatedList(
-                              records: record.connected,
-                              images: catalog.images,
-                            ),
-                          );
-                          final sources = _DossierCard(
-                            title: 'Sources & Verification',
-                            child: _SourcesList(sources: record.sources),
-                          );
-                          if (!two) {
-                            return Column(
-                              children: <Widget>[
-                                related,
-                                SizedBox(height: 16),
-                                sources,
-                              ],
-                            );
-                          }
-                          return Row(
-                            crossAxisAlignment: CrossAxisAlignment.start,
+                    ),
+                    SizedBox(height: 16),
+                    LayoutBuilder(
+                      builder: (context, constraints) {
+                        final two = constraints.maxWidth >= 620;
+                        final why = _DossierCard(
+                          title: 'Why It Matters',
+                          child: _SignificanceList(
+                            entries: record.significance,
+                          ),
+                        );
+                        final visitor = _DossierCard(
+                          title: 'Visitor Guide & Stewardship',
+                          child: _VisitorGuide(record: record),
+                        );
+                        if (!two) {
+                          return Column(
                             children: <Widget>[
-                              Expanded(child: related),
-                              SizedBox(width: 16),
-                              Expanded(child: sources),
+                              why,
+                              SizedBox(height: 16),
+                              visitor,
                             ],
                           );
-                        },
-                      ),
-                    ],
-                  ),
+                        }
+                        return Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: <Widget>[
+                            Expanded(child: why),
+                            SizedBox(width: 16),
+                            Expanded(child: visitor),
+                          ],
+                        );
+                      },
+                    ),
+                    SizedBox(height: 16),
+                    LayoutBuilder(
+                      builder: (context, constraints) {
+                        final two = constraints.maxWidth >= 620;
+                        final related = _DossierCard(
+                          title: 'Connected Heritage',
+                          marker: 'Related',
+                          child: _RelatedList(
+                            records: record.connected,
+                            images: catalog.images,
+                          ),
+                        );
+                        final sources = _DossierCard(
+                          title: 'Sources & Verification',
+                          child: _SourcesList(sources: record.sources),
+                        );
+                        if (!two) {
+                          return Column(
+                            children: <Widget>[
+                              related,
+                              SizedBox(height: 16),
+                              sources,
+                            ],
+                          );
+                        }
+                        return Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: <Widget>[
+                            Expanded(child: related),
+                            SizedBox(width: 16),
+                            Expanded(child: sources),
+                          ],
+                        );
+                      },
+                    ),
+                  ],
                 ),
               ),
             ),
@@ -290,7 +283,7 @@ class _IdentityCard extends StatelessWidget {
         ),
         SizedBox(height: 16),
         HeritageText(
-          record.title,
+          preferredLocalizedText(context, record.title, record.titleBangla),
           style: context.serif.copyWith(
             fontSize: MediaQuery.sizeOf(context).width >= smBreakpoint
                 ? 30
@@ -299,18 +292,6 @@ class _IdentityCard extends StatelessWidget {
             letterSpacing: -.55,
             fontWeight: FontWeight.w700,
             color: Color(0xFF1B2430),
-          ),
-        ),
-        SizedBox(height: 8),
-        HeritageText(
-          record.titleBangla,
-          style: context.bangla.copyWith(
-            fontSize: MediaQuery.sizeOf(context).width >= smBreakpoint
-                ? 24
-                : 20,
-            height: 1.35,
-            fontWeight: FontWeight.w700,
-            color: Color(0xFF505954),
           ),
         ),
         SizedBox(height: 12),

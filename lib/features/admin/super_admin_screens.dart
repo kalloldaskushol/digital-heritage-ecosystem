@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 import '../../core/heritage_theme.dart';
 import '../../l10n/heritage_localizations.dart';
+import '../shared/app_chrome.dart' show WithMediaFooter;
 import '../shared/reference_icon.dart';
 import 'admin_widgets.dart';
 import 'management_widgets.dart';
@@ -313,25 +314,23 @@ class _SuperFrameState extends State<SuperFrame> {
                       ),
                     ),
                   ),
-                  const RecordsFooter(),
                 ], 20),
               );
-              final scroll = SingleChildScrollView(
-                key: const Key('super-scroll'),
+              final scroll = WithMediaFooter(
+                scrollKey: const Key('super-scroll'),
                 controller: _scroll,
-                keyboardDismissBehavior:
-                    ScrollViewKeyboardDismissBehavior.onDrag,
+                gap: 20,
+                bottomPadding: 24 + MediaQuery.paddingOf(context).bottom,
+                footer: Padding(
+                  padding: EdgeInsets.symmetric(horizontal: gutter),
+                  child: const RecordsFooter(),
+                ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     if (flow) _header(context, gutter),
                     Padding(
-                      padding: EdgeInsets.fromLTRB(
-                        gutter,
-                        16,
-                        gutter,
-                        24 + MediaQuery.paddingOf(context).bottom,
-                      ),
+                      padding: EdgeInsets.fromLTRB(gutter, 16, gutter, 0),
                       child: content,
                     ),
                   ],

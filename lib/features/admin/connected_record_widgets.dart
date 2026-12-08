@@ -162,9 +162,6 @@ class ConnectedRecordLayout extends StatelessWidget {
       if (!embedded)
         RecordTitlePanel(
           title: editing ? 'Edit Account Record' : 'Account Heritage Records',
-          bangla: editing
-              ? 'অ্যাকাউন্ট রেকর্ড সম্পাদনা'
-              : 'অ্যাকাউন্টের ঐতিহ্য রেকর্ড',
           eyebrow: 'Private account workspace',
           description:
               'Maintain approved submission candidates within your assigned area.',

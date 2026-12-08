@@ -57,6 +57,24 @@ void showAppMessage(BuildContext context, String message) {
     );
 }
 
+void backOrGo(BuildContext context, String fallback) {
+  if (context.canPop()) {
+    context.pop();
+  } else {
+    context.go(fallback);
+  }
+}
+
+void _openTab(BuildContext context, String path) {
+  final current = GoRouterState.of(context).uri.path;
+  if (path == current) return;
+  if (path == '/registry' || (path == '/add' && current != '/auth')) {
+    context.push(path);
+  } else {
+    context.go(path);
+  }
+}
+
 void openHeritageRecord(BuildContext context, String id, String title) {
   final catalog = ProviderScope.containerOf(
     context,
@@ -386,7 +404,7 @@ class ArchiveHeader extends StatelessWidget implements PreferredSizeWidget {
                         ),
                       ),
                       HeritageText(
-                        'বাংলাদেশের ঐতিহ্য · $pageLabel',
+                        'Heritage of Bangladesh · $pageLabel',
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         textScaler: MediaQuery.textScalerOf(
@@ -626,14 +644,7 @@ class DesktopNavigation extends StatelessWidget {
           .map((item) {
             final active = item.$2 == activePath;
             return TextButton(
-              onPressed: () {
-                if (item.$2 == '/add' &&
-                    GoRouterState.of(context).uri.path != '/auth') {
-                  context.push(item.$2);
-                } else {
-                  context.go(item.$2);
-                }
-              },
+              onPressed: () => _openTab(context, item.$2),
               style: TextButton.styleFrom(
                 minimumSize: Size(48, 44),
                 padding: EdgeInsets.symmetric(horizontal: 12),
@@ -731,14 +742,7 @@ class HeritageBottomNavigation extends StatelessWidget {
                         child: InkWell(
                           key: Key('bottom-nav-${item.$1.toLowerCase()}'),
                           borderRadius: BorderRadius.circular(12),
-                          onTap: () {
-                            if (item.$3 == '/add' &&
-                                GoRouterState.of(context).uri.path != '/auth') {
-                              context.push(item.$3);
-                            } else {
-                              context.go(item.$3);
-                            }
-                          },
+                          onTap: () => _openTab(context, item.$3),
                           child: Column(
                             mainAxisSize: MainAxisSize.min,
                             mainAxisAlignment: MainAxisAlignment.center,
@@ -807,12 +811,49 @@ class MediaRightsFooter extends StatelessWidget {
 }
 
 class WithMediaFooter extends StatelessWidget {
-  const WithMediaFooter({required this.child, super.key});
-  final Widget child;
+  const WithMediaFooter({
+    required this.child,
+    this.scrollKey,
+    this.controller,
+    this.footer = const MediaRightsFooter(),
+    this.gap = 24,
+    this.bottomPadding = 0,
+    this.centerContent = false,
+    super.key,
+  });
+
+  final Widget child, footer;
+  final Key? scrollKey;
+  final ScrollController? controller;
+  final double gap, bottomPadding;
+  final bool centerContent;
+
   @override
-  Widget build(BuildContext context) => Column(
-    children: [child, const SizedBox(height: 24), const MediaRightsFooter()],
-  );
+  Widget build(BuildContext context) {
+    final paddedFooter = Padding(
+      padding: EdgeInsets.only(top: gap, bottom: bottomPadding),
+      child: footer,
+    );
+    return LayoutBuilder(
+      builder: (context, constraints) => SingleChildScrollView(
+        key: scrollKey,
+        controller: controller,
+        keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+        child: ConstrainedBox(
+          constraints: BoxConstraints(minHeight: constraints.maxHeight),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              if (centerContent) const SizedBox.shrink(),
+              child,
+              paddedFooter,
+            ],
+          ),
+        ),
+      ),
+    );
+  }
 }
 
 class ContentWidth extends StatelessWidget {
@@ -834,17 +875,19 @@ class SurfaceCard extends StatelessWidget {
     required this.child,
     this.padding = EdgeInsets.zero,
     this.radius = 22,
+    this.background = Colors.white,
     super.key,
   });
   final Widget child;
   final EdgeInsets padding;
   final double radius;
+  final Color background;
 
   @override
   Widget build(BuildContext context) => Container(
     padding: padding,
     decoration: BoxDecoration(
-      color: Colors.white,
+      color: background,
       borderRadius: BorderRadius.circular(radius),
       border: Border.all(color: Color(0xFFE8EBE9)),
       boxShadow: softShadow,

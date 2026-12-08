@@ -144,6 +144,26 @@ void main() {
       expect(find.text('Changes Requested'), findsOneWidget);
     },
   );
+  for (final code in ['en', 'bn']) {
+    testWidgets('Empty submission status guides users to Add in $code', (
+      tester,
+    ) async {
+      gateway.empty = true;
+      final container = await open(tester, '/submission-status');
+      container.read(localeProvider.notifier).choose(code);
+      await tester.pumpAndSettle();
+      final m = lookupAppLocalizations(Locale(code));
+      expect(find.text(m.polishFirstSubmissionTitle), findsOneWidget);
+      expect(find.text(m.polishFirstSubmissionBody), findsOneWidget);
+      final action = find.text(translated('Add Heritage', m));
+      await tester.ensureVisible(action);
+      await tester.pumpAndSettle();
+      await tester.tap(action);
+      await tester.pumpAndSettle();
+      expect(appRouter.routeInformationProvider.value.uri.path, '/add');
+    });
+  }
+
   testWidgets(
     'new account draft is blank, stays local until explicit account save',
     (tester) async {
@@ -478,7 +498,7 @@ void main() {
         container.read(localeProvider.notifier).choose('bn');
         await tester.pumpAndSettle();
         await tester.drag(
-          find.byType(SingleChildScrollView).first,
+          find.byKey(const Key('workspace-scroll')),
           const Offset(0, -700),
         );
         await tester.pumpAndSettle();

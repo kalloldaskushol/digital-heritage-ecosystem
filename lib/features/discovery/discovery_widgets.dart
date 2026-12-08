@@ -26,8 +26,10 @@ class DiscoveryHeader extends StatelessWidget implements PreferredSizeWidget {
               child: Row(
                 children: [
                   IconButton(
-                    onPressed: () => context.go('/'),
-                    tooltip: localize(context, 'Back to Explore'),
+                    onPressed: () => backOrGo(context, '/'),
+                    tooltip: MaterialLocalizations.of(
+                      context,
+                    ).backButtonTooltip,
                     icon: const ReferenceIcon('arrow-left', size: 20),
                   ),
                   const SizedBox(width: 8),
@@ -65,8 +67,8 @@ class DiscoveryHeader extends StatelessWidget implements PreferredSizeWidget {
                         ),
                         HeritageText(
                           culture
-                              ? 'বাংলাদেশের ঐতিহ্য'
-                              : 'বাংলাদেশের ঐতিহ্য · Food Vault',
+                              ? 'Heritage of Bangladesh'
+                              : 'Heritage of Bangladesh · Food Vault',
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           textScaler: MediaQuery.textScalerOf(
@@ -393,9 +395,10 @@ class MissingDossier extends StatelessWidget {
   Widget build(BuildContext context) => Scaffold(
     appBar: CompactHeader(
       title: 'This path is not in the archive.',
-      onBack: () => context.go(back),
+      onBack: () => backOrGo(context, back),
     ),
-    body: const Center(
+    body: const WithMediaFooter(
+      centerContent: true,
       child: Padding(
         padding: EdgeInsets.all(24),
         child: Column(
@@ -405,8 +408,6 @@ class MissingDossier extends StatelessWidget {
               'The requested screen does not exist in this prototype.',
               textAlign: TextAlign.center,
             ),
-            SizedBox(height: 20),
-            LanguageControl(),
           ],
         ),
       ),

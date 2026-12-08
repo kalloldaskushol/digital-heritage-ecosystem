@@ -9,6 +9,7 @@ import 'core/heritage_theme.dart';
 import 'core/app_route_observer.dart';
 import 'features/add/add_screen.dart';
 import 'features/explore/explore_screen.dart';
+import 'features/shared/app_chrome.dart' show WithMediaFooter;
 import 'features/places/place_detail_screen.dart';
 import 'features/places/places_screen.dart';
 import 'features/discovery/discovery_screen.dart';
@@ -311,7 +312,8 @@ class _NotFoundScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Scaffold(
     body: SafeArea(
-      child: Center(
+      child: WithMediaFooter(
+        centerContent: true,
         child: Padding(
           padding: const EdgeInsets.all(24),
           child: ConstrainedBox(
@@ -344,8 +346,6 @@ class _NotFoundScreen extends StatelessWidget {
                   icon: const Icon(Icons.home_outlined),
                   label: const HeritageText('Return to Explore'),
                 ),
-                const SizedBox(height: 16),
-                const LanguageControl(),
               ],
             ),
           ),

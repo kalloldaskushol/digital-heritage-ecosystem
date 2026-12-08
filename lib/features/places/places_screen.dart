@@ -77,135 +77,129 @@ class _PlacesScreenState extends ConsumerState<PlacesScreen> {
         bottomNavigationBar: HeritageBottomNavigation(activePath: '/places'),
         body: SafeArea(
           top: false,
-          child: SingleChildScrollView(
-            keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-            padding: EdgeInsets.zero,
-            child: WithMediaFooter(
-              child: ContentWidth(
-                child: Padding(
-                  padding: EdgeInsets.fromLTRB(
-                    screenGutter(context),
-                    12,
-                    screenGutter(context),
-                    24,
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: <Widget>[
-                      Row(
-                        children: <Widget>[
-                          Expanded(
-                            child: _VaultModeButton(
-                              active: _heritageMode,
-                              icon: 'building',
-                              title: 'Heritage Vault',
-                              subtitle: '38 Preserved Sites',
-                              onTap: () => setState(() => _heritageMode = true),
-                            ),
+          child: WithMediaFooter(
+            child: ContentWidth(
+              child: Padding(
+                padding: EdgeInsets.fromLTRB(
+                  screenGutter(context),
+                  12,
+                  screenGutter(context),
+                  24,
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: <Widget>[
+                    Row(
+                      children: <Widget>[
+                        Expanded(
+                          child: _VaultModeButton(
+                            active: _heritageMode,
+                            icon: 'building',
+                            title: 'Heritage Vault',
+                            subtitle: '38 Preserved Sites',
+                            onTap: () => setState(() => _heritageMode = true),
                           ),
-                          SizedBox(width: 10),
-                          Expanded(
-                            child: _VaultModeButton(
-                              active: !_heritageMode,
-                              icon: 'compass',
-                              title: 'Tourism Vault',
-                              subtitle: '21 Scenic Spots',
-                              onTap: () {
-                                setState(() => _heritageMode = false);
-                                showAppMessage(
-                                  context,
-                                  'Tourism Vault records will be added in a later step.',
-                                );
-                              },
-                            ),
-                          ),
-                        ],
-                      ),
-                      SizedBox(
-                        height:
-                            MediaQuery.sizeOf(context).width >= mobileBreakpoint
-                            ? 24
-                            : 16,
-                      ),
-                      Row(
-                        children: <Widget>[
-                          Expanded(
-                            child: HeritageText(
-                              'Filter by Area',
-                              style: TextStyle(
-                                fontSize: 11,
-                                fontWeight: FontWeight.w600,
-                                color: Color(0xFF59615C),
-                              ),
-                            ),
-                          ),
-                          TextButton(
-                            onPressed: () => setState(() => _area = 'All'),
-                            child: HeritageText(
-                              'All Upazilas',
-                              style: TextStyle(
-                                fontSize: 16,
-                                fontWeight: FontWeight.w600,
-                                color: context.heritage.terracotta,
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                      const SizedBox(height: 8),
-                      SizedBox(
-                        height: 45,
-                        child: ListView.separated(
-                          scrollDirection: Axis.horizontal,
-                          itemCount: areas.length,
-                          separatorBuilder: (_, _) => SizedBox(width: 8),
-                          itemBuilder: (context, index) {
-                            final area = areas[index];
-                            final active = area == _area;
-                            return ChoiceChip(
-                              label: HeritageText(
-                                area == 'All' ? 'All (38)' : area,
-                              ),
-                              selected: active,
-                              showCheckmark: false,
-                              onSelected: (_) => setState(() => _area = area),
-                              labelStyle: TextStyle(
-                                fontSize: 16,
-                                fontWeight: FontWeight.w400,
-                                color: active
-                                    ? Colors.white
-                                    : Color(0xFF5E6761),
-                              ),
-                              backgroundColor: Colors.white,
-                              selectedColor: Color(0xFF111827),
-                              side: BorderSide(
-                                color: active
-                                    ? Color(0xFF111827)
-                                    : Color(0xFFE1E5E2),
-                              ),
-                              shape: StadiumBorder(),
-                              padding: EdgeInsets.symmetric(
-                                horizontal: 10,
-                                vertical: 10,
-                              ),
-                            );
-                          },
                         ),
+                        SizedBox(width: 10),
+                        Expanded(
+                          child: _VaultModeButton(
+                            active: !_heritageMode,
+                            icon: 'compass',
+                            title: 'Tourism Vault',
+                            subtitle: '21 Scenic Spots',
+                            onTap: () {
+                              setState(() => _heritageMode = false);
+                              showAppMessage(
+                                context,
+                                'Tourism Vault records will be added in a later step.',
+                              );
+                            },
+                          ),
+                        ),
+                      ],
+                    ),
+                    SizedBox(
+                      height:
+                          MediaQuery.sizeOf(context).width >= mobileBreakpoint
+                          ? 24
+                          : 16,
+                    ),
+                    Row(
+                      children: <Widget>[
+                        Expanded(
+                          child: HeritageText(
+                            'Filter by Area',
+                            style: TextStyle(
+                              fontSize: 11,
+                              fontWeight: FontWeight.w600,
+                              color: Color(0xFF59615C),
+                            ),
+                          ),
+                        ),
+                        TextButton(
+                          onPressed: () => setState(() => _area = 'All'),
+                          child: HeritageText(
+                            'All Upazilas',
+                            style: TextStyle(
+                              fontSize: 16,
+                              fontWeight: FontWeight.w600,
+                              color: context.heritage.terracotta,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 8),
+                    SizedBox(
+                      height: 45,
+                      child: ListView.separated(
+                        scrollDirection: Axis.horizontal,
+                        itemCount: areas.length,
+                        separatorBuilder: (_, _) => SizedBox(width: 8),
+                        itemBuilder: (context, index) {
+                          final area = areas[index];
+                          final active = area == _area;
+                          return ChoiceChip(
+                            label: HeritageText(
+                              area == 'All' ? 'All (38)' : area,
+                            ),
+                            selected: active,
+                            showCheckmark: false,
+                            onSelected: (_) => setState(() => _area = area),
+                            labelStyle: TextStyle(
+                              fontSize: 16,
+                              fontWeight: FontWeight.w400,
+                              color: active ? Colors.white : Color(0xFF5E6761),
+                            ),
+                            backgroundColor: Colors.white,
+                            selectedColor: Color(0xFF111827),
+                            side: BorderSide(
+                              color: active
+                                  ? Color(0xFF111827)
+                                  : Color(0xFFE1E5E2),
+                            ),
+                            shape: StadiumBorder(),
+                            padding: EdgeInsets.symmetric(
+                              horizontal: 10,
+                              vertical: 10,
+                            ),
+                          );
+                        },
                       ),
-                      SizedBox(height: 20),
-                      if (records.isEmpty)
-                        _EmptyPlaces(
-                          tourism: !_heritageMode,
-                          onReset: () => setState(() {
-                            _heritageMode = true;
-                            _area = 'All';
-                            _query = '';
-                          }),
-                        )
-                      else
-                        _PlacesGrid(records: records, images: catalog.images),
-                    ],
-                  ),
+                    ),
+                    SizedBox(height: 20),
+                    if (records.isEmpty)
+                      _EmptyPlaces(
+                        tourism: !_heritageMode,
+                        onReset: () => setState(() {
+                          _heritageMode = true;
+                          _area = 'All';
+                          _query = '';
+                        }),
+                      )
+                    else
+                      _PlacesGrid(records: records, images: catalog.images),
+                  ],
                 ),
               ),
             ),

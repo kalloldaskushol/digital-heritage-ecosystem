@@ -6500,4 +6500,107 @@ class AppLocalizationsBn extends AppLocalizations {
   @override
   String get registryEmptyHint =>
       '“ঘুরে দেখুন” থেকে কোনো স্থান, খাবার বা ঐতিহ্য সংরক্ষণ করুন। পরে এখানে তা খুঁজে পাবেন।';
+
+  @override
+  String get polishLanguage => 'ভাষা';
+
+  @override
+  String get polishEnglish => 'ইংরেজি';
+
+  @override
+  String get polishBangla => 'বাংলা';
+
+  @override
+  String get polishSiteSubtitle => 'বাংলাদেশের ঐতিহ্য';
+
+  @override
+  String get polishAllPilotRecords => 'পাইলটের সব প্রকাশিত রেকর্ড';
+
+  @override
+  String get polishTitle => 'শিরোনাম';
+
+  @override
+  String get polishDraft => 'যাচাই না করা খসড়া';
+
+  @override
+  String get polishSaveDraft => 'অফলাইন খসড়া রাখুন';
+
+  @override
+  String get polishEnterEitherLanguage => 'বাংলা বা ইংরেজিতে লিখতে পারেন';
+
+  @override
+  String get polishWhoShared => '৪. কে আপনাকে এই তথ্য দিয়েছেন?';
+
+  @override
+  String get polishAddName => 'তাঁর নাম যোগ করুন';
+
+  @override
+  String get polishPersonName => 'তাঁর নাম';
+
+  @override
+  String get polishOptionalAttribution =>
+      'কেউ এই ঐতিহ্য সম্পর্কে আপনাকে জানালে তাঁর নাম যোগ করতে পারেন।';
+
+  @override
+  String get polishWelcome => 'ডিজিটাল ঐতিহ্যে স্বাগতম';
+
+  @override
+  String get polishWelcomeBack => 'আবারও স্বাগতম';
+
+  @override
+  String get polishAccountIntro =>
+      'স্থানীয় ঐতিহ্য তুলে ধরতে সাইন ইন করুন বা অ্যাকাউন্ট খুলুন।';
+
+  @override
+  String get polishAccountSignedInIntro =>
+      'এখন আপনার অবদান ও প্রোফাইল দেখতে ও সম্পাদনা করতে পারেন।';
+
+  @override
+  String get polishRole => 'ভূমিকা';
+
+  @override
+  String get polishCitizenRole => 'নাগরিক';
+
+  @override
+  String get polishAdminRole => 'অ্যাডমিন';
+
+  @override
+  String get polishSuperAdminRole => 'সুপার অ্যাডমিন';
+
+  @override
+  String get polishWorkspaceAction => 'কর্মক্ষেত্র খুলুন';
+
+  @override
+  String get polishChooseArea => 'এলাকা বেছে নিন';
+
+  @override
+  String get polishFirstSubmissionTitle => 'প্রথম অবদান শুরু করুন';
+
+  @override
+  String get polishFirstSubmissionBody =>
+      'শুরু করতে একটি স্থান, খাবার বা লোকসংস্কৃতি যোগ করুন।';
+
+  @override
+  String get polishSource => 'উৎস';
+
+  @override
+  String get polishContinue => 'এগিয়ে যান';
+
+  @override
+  String get polishSignOut => 'সাইন আউট';
+
+  @override
+  String get polishVideoError => 'ভিডিও চালানো যাচ্ছে না।';
+
+  @override
+  String get polishCreator => 'নির্মাতা:';
+
+  @override
+  String get polishProposed => 'প্রস্তাবিত:';
+
+  @override
+  String get polishReport => 'ঐতিহ্য সম্পর্কে জানান';
+
+  @override
+  String get polishSaved => 'সংরক্ষিত';
 }

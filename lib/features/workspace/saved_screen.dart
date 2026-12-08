@@ -49,8 +49,17 @@ class _SavedHeritageScreenState extends ConsumerState<SavedHeritageScreen> {
       final records = savedRecords(catalog, ref.watch(bookmarksProvider));
       final visible = filterSavedRecords(records, _kind, _query.text);
       final available = ref.read(bookmarksProvider.notifier).storageAvailable;
+      if (_ready && records.isEmpty && available) {
+        return const CitizenScaffold(
+          title: 'Saved Heritage',
+          activePath: '/registry',
+          strip: 'Saved locally',
+          centerContent: true,
+          children: [SavedHeritageQuoteCard()],
+        );
+      }
       return CitizenScaffold(
-        title: 'বাংলাদেশের ঐতিহ্য · Registry',
+        title: 'Saved Heritage',
         activePath: '/registry',
         maxWidth: 1180,
         strip: available ? 'Saved locally' : 'Temporary collection',
@@ -288,22 +297,17 @@ class _SavedHeritageScreenState extends ConsumerState<SavedHeritageScreen> {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 HeritageText(
-                  record.title,
+                  preferredLocalizedText(
+                    context,
+                    record.title,
+                    record.titleBangla,
+                  ),
                   style: context.serif.copyWith(
                     fontSize: 20,
                     fontWeight: FontWeight.w700,
                     height: 1.4,
                   ),
                 ),
-                if (record.titleBangla != null)
-                  Text(
-                    record.titleBangla!,
-                    style: context.bangla.copyWith(
-                      fontSize: 14,
-                      color: context.heritage.terracotta,
-                      height: 1.8,
-                    ),
-                  ),
                 const SizedBox(height: 8),
                 WorkspaceCopy(record.location),
                 const SizedBox(height: 12),

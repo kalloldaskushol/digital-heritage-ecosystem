@@ -178,11 +178,27 @@ class _AdminScaffoldState extends State<AdminScaffold> {
                       children: [
                         if (!scrollHeader) header,
                         Expanded(
-                          child: SingleChildScrollView(
-                            key: const Key('admin-scroll'),
+                          child: WithMediaFooter(
+                            scrollKey: const Key('admin-scroll'),
                             controller: widget.scrollController,
-                            keyboardDismissBehavior:
-                                ScrollViewKeyboardDismissBehavior.onDrag,
+                            gap: 0,
+                            bottomPadding:
+                                24 + MediaQuery.paddingOf(context).bottom,
+                            footer: Padding(
+                              padding: EdgeInsets.symmetric(
+                                horizontal: contentGutter,
+                              ),
+                              child: ContentWidth(
+                                maxWidth:
+                                    widget.contentWidth ?? double.infinity,
+                                child: SizedBox(
+                                  width: double.infinity,
+                                  child:
+                                      widget.footer ??
+                                      const MediaRightsFooter(),
+                                ),
+                              ),
+                            ),
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.stretch,
                               children: [
@@ -200,7 +216,7 @@ class _AdminScaffoldState extends State<AdminScaffold> {
                                             ? 20
                                             : 12),
                                     contentGutter,
-                                    24 + MediaQuery.paddingOf(context).bottom,
+                                    12,
                                   ),
                                   child: Center(
                                     child: ConstrainedBox(
@@ -236,9 +252,6 @@ class _AdminScaffoldState extends State<AdminScaffold> {
                                                     : 'Local prototype — no administrative changes are sent to a server.',
                                                 center: true,
                                               ),
-                                          const SizedBox(height: 12),
-                                          widget.footer ??
-                                              const MediaRightsFooter(),
                                         ],
                                       ),
                                     ),
@@ -773,12 +786,11 @@ class AdminNotice extends StatelessWidget {
 class AdminHero extends StatelessWidget {
   const AdminHero({
     required this.title,
-    required this.bangla,
     required this.description,
     this.dashboard = false,
     super.key,
   });
-  final String title, bangla, description;
+  final String title, description;
   final bool dashboard;
   @override
   Widget build(BuildContext context) => Container(
@@ -811,29 +823,14 @@ class AdminHero extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 4),
-        Wrap(
-          spacing: 12,
-          runSpacing: 4,
-          crossAxisAlignment: WrapCrossAlignment.center,
-          children: [
-            HeritageText(
-              title,
-              style: context.serif.copyWith(
-                fontSize: MediaQuery.sizeOf(context).width >= 1024 ? 28 : 24,
-                fontWeight: FontWeight.w700,
-                height: 1.35,
-                color: Colors.white,
-              ),
-            ),
-            Text(
-              bangla,
-              style: context.bangla.copyWith(
-                fontSize: 16,
-                height: 1.7,
-                color: const Color(0xFFA5D0B9),
-              ),
-            ),
-          ],
+        HeritageText(
+          title,
+          style: context.serif.copyWith(
+            fontSize: MediaQuery.sizeOf(context).width >= 1024 ? 28 : 24,
+            fontWeight: FontWeight.w700,
+            height: 1.35,
+            color: Colors.white,
+          ),
         ),
         const SizedBox(height: 8),
         AdminCopy(description, color: const Color(0xFFE8F2EC)),

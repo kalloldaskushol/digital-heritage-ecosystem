@@ -587,6 +587,65 @@ void main() {
       );
     }
   }
+  testWidgets('Explore shows the selected Upazila in the active language', (
+    tester,
+  ) async {
+    final container = await open(tester, '/');
+    expect(find.text('All published pilot record'), findsOneWidget);
+    await click(tester, 'All Areas');
+    for (final (level, name) in [
+      ('division', 'Sylhet division'),
+      ('district', 'Sylhet district'),
+      ('upazila', 'Jaintiapur'),
+    ]) {
+      final field = find.byWidgetPredicate(
+        (widget) =>
+            widget is DropdownButtonFormField<String> &&
+            widget.key.toString().contains('home-$level-'),
+      );
+      await tester.tap(field);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(name).last);
+      await tester.pumpAndSettle();
+    }
+    await click(tester, 'Apply area');
+    expect(find.text('Jaintiapur'), findsNWidgets(2));
+    expect(public.calls.last['p_upazila_id'], upazilaId);
+    container.read(localeProvider.notifier).choose('bn');
+    await tester.pumpAndSettle();
+    expect(find.text('জৈন্তাপুর'), findsNWidgets(2));
+    expect(find.text('Selected pilot area'), findsNothing);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets(
+    'Registry back follows Profile and the footer stays at the bottom',
+    (tester) async {
+      await open(tester, '/profile');
+      final link = find.byKey(const Key('profile-link-/registry'));
+      await tester.ensureVisible(link);
+      await tester.pumpAndSettle();
+      await tester.tap(link);
+      await tester.pumpAndSettle();
+
+      final footer = tester.getRect(find.byType(MediaRightsFooter));
+      final navigation = tester.getRect(find.byType(HeritageBottomNavigation));
+      final quote = tester.getRect(find.text('Start your heritage collection'));
+      expect(footer.bottom, navigation.top);
+      expect(quote.center.dy, greaterThan(150));
+
+      await tester.tap(find.byTooltip('Back'));
+      await tester.pumpAndSettle();
+      expect(appRouter.routeInformationProvider.value.uri.path, '/profile');
+
+      appRouter.go('/registry');
+      await tester.pumpAndSettle();
+      await tester.tap(find.byTooltip('Back'));
+      await tester.pumpAndSettle();
+      expect(appRouter.routeInformationProvider.value.uri.path, '/');
+    },
+  );
+
   testWidgets(
     'empty connected Registry translates the quote and links to Explore',
     (tester) async {

@@ -6516,4 +6516,107 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get registryEmptyHint =>
       'Save a place, food, or tradition from Explore to find it here later.';
+
+  @override
+  String get polishLanguage => 'Language';
+
+  @override
+  String get polishEnglish => 'English';
+
+  @override
+  String get polishBangla => 'Bangla';
+
+  @override
+  String get polishSiteSubtitle => 'Heritage of Bangladesh';
+
+  @override
+  String get polishAllPilotRecords => 'All published pilot record';
+
+  @override
+  String get polishTitle => 'Title';
+
+  @override
+  String get polishDraft => 'Unverified Draft';
+
+  @override
+  String get polishSaveDraft => 'Save Offline Draft';
+
+  @override
+  String get polishEnterEitherLanguage => 'Can be entered in English or Bangla';
+
+  @override
+  String get polishWhoShared => '4. Who shared this with you?';
+
+  @override
+  String get polishAddName => 'Add their name';
+
+  @override
+  String get polishPersonName => 'Person’s name';
+
+  @override
+  String get polishOptionalAttribution =>
+      'If someone told you about this heritage, you can add their name.';
+
+  @override
+  String get polishWelcome => 'Welcome to Digital Heritage';
+
+  @override
+  String get polishWelcomeBack => 'Welcome back';
+
+  @override
+  String get polishAccountIntro =>
+      'Sign in or create an account to share your local heritage.';
+
+  @override
+  String get polishAccountSignedInIntro =>
+      'You can now manage your contributions and profile.';
+
+  @override
+  String get polishRole => 'Role';
+
+  @override
+  String get polishCitizenRole => 'Citizen';
+
+  @override
+  String get polishAdminRole => 'Admin';
+
+  @override
+  String get polishSuperAdminRole => 'Super Admin';
+
+  @override
+  String get polishWorkspaceAction => 'Open workspace';
+
+  @override
+  String get polishChooseArea => 'Choose area';
+
+  @override
+  String get polishFirstSubmissionTitle => 'Start your first submission';
+
+  @override
+  String get polishFirstSubmissionBody =>
+      'Add a place, food, or tradition to begin.';
+
+  @override
+  String get polishSource => 'Source';
+
+  @override
+  String get polishContinue => 'Continue';
+
+  @override
+  String get polishSignOut => 'Sign Out';
+
+  @override
+  String get polishVideoError => 'Video playback is unavailable.';
+
+  @override
+  String get polishCreator => 'Creator:';
+
+  @override
+  String get polishProposed => 'Proposed:';
+
+  @override
+  String get polishReport => 'Report Heritage';
+
+  @override
+  String get polishSaved => 'Saved';
 }

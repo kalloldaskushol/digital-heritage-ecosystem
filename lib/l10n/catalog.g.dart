@@ -2369,6 +2369,43 @@ final catalogMessages = <String, String Function(AppLocalizations)>{
   "Refresh totals": (l) => l.m2c9f3ab5b84c,
   "Review, record maintenance and live totals use server-assigned permissions. Other Super Admin tools remain previews.":
       (l) => l.me9004207afcf,
+  "Language": (l) => l.polishLanguage,
+  "English": (l) => l.polishEnglish,
+  "Bangla": (l) => l.polishBangla,
+  "Heritage of Bangladesh": (l) => l.polishSiteSubtitle,
+  "All published pilot record": (l) => l.polishAllPilotRecords,
+  "Title": (l) => l.polishTitle,
+  "Unverified Draft": (l) => l.polishDraft,
+  "Save Offline Draft": (l) => l.polishSaveDraft,
+  "Can be entered in English or Bangla": (l) => l.polishEnterEitherLanguage,
+  "4. Who shared this with you?": (l) => l.polishWhoShared,
+  "Add their name": (l) => l.polishAddName,
+  "Person’s name": (l) => l.polishPersonName,
+  "If someone told you about this heritage, you can add their name.": (l) =>
+      l.polishOptionalAttribution,
+  "Welcome to Digital Heritage": (l) => l.polishWelcome,
+  "Welcome back": (l) => l.polishWelcomeBack,
+  "Sign in or create an account to share your local heritage.": (l) =>
+      l.polishAccountIntro,
+  "You can now manage your contributions and profile.": (l) =>
+      l.polishAccountSignedInIntro,
+  "Role": (l) => l.polishRole,
+  "Citizen": (l) => l.polishCitizenRole,
+  "Admin": (l) => l.polishAdminRole,
+  "Super Admin": (l) => l.polishSuperAdminRole,
+  "Open workspace": (l) => l.polishWorkspaceAction,
+  "Choose area": (l) => l.polishChooseArea,
+  "Start your first submission": (l) => l.polishFirstSubmissionTitle,
+  "Add a place, food, or tradition to begin.": (l) =>
+      l.polishFirstSubmissionBody,
+  "Source": (l) => l.polishSource,
+  "Continue": (l) => l.polishContinue,
+  "Sign Out": (l) => l.polishSignOut,
+  "Video playback is unavailable.": (l) => l.polishVideoError,
+  "Creator:": (l) => l.polishCreator,
+  "Proposed:": (l) => l.polishProposed,
+  "Report Heritage": (l) => l.polishReport,
+  "Saved": (l) => l.polishSaved,
 };
 final catalogPatterns = <CatalogPattern>[
   CatalogPattern("{0} — edit preview", (l, a) => l.m3c3df392349a(a[0])),

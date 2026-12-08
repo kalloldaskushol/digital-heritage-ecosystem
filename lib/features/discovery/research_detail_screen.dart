@@ -63,7 +63,7 @@ class _ResearchPage extends StatelessWidget {
                     children: [
                       TextButton.icon(
                         onPressed: () =>
-                            context.go(culture ? '/culture' : '/food'),
+                            backOrGo(context, culture ? '/culture' : '/food'),
                         icon: const ReferenceIcon('arrow-left', size: 20),
                         label: HeritageText(
                           culture ? 'Culture Vault' : 'Food Vault',
@@ -89,15 +89,6 @@ class _ResearchPage extends StatelessWidget {
                                       style: context.serif.copyWith(
                                         fontSize: 14,
                                         fontWeight: FontWeight.w700,
-                                      ),
-                                    ),
-                                    HeritageText(
-                                      'সিলেটি ধামাইল',
-                                      maxLines: 1,
-                                      overflow: TextOverflow.ellipsis,
-                                      style: context.bangla.copyWith(
-                                        fontSize: 10,
-                                        color: context.heritage.terracotta,
                                       ),
                                     ),
                                   ],
@@ -129,19 +120,17 @@ class _ResearchPage extends StatelessWidget {
     bottomNavigationBar: _ResearchActions(culture: culture),
     body: SafeArea(
       top: false,
-      child: SingleChildScrollView(
-        child: WithMediaFooter(
-          child: ContentWidth(
-            maxWidth: 1100,
-            child: Padding(
-              padding: EdgeInsets.fromLTRB(
-                screenGutter(context),
-                12,
-                screenGutter(context),
-                0,
-              ),
-              child: child,
+      child: WithMediaFooter(
+        child: ContentWidth(
+          maxWidth: 1100,
+          child: Padding(
+            padding: EdgeInsets.fromLTRB(
+              screenGutter(context),
+              12,
+              screenGutter(context),
+              0,
             ),
+            child: child,
           ),
         ),
       ),
@@ -342,18 +331,14 @@ class _CultureDossier extends StatelessWidget {
                 ),
                 const SizedBox(height: 12),
                 HeritageText(
-                  'Sylheti Dhamail',
+                  preferredLocalizedText(
+                    context,
+                    record.title,
+                    record.titleBangla,
+                  ),
                   style: context.serif.copyWith(
                     fontSize: 30,
                     fontWeight: FontWeight.w700,
-                  ),
-                ),
-                const SizedBox(height: 4),
-                HeritageText(
-                  record.titleBangla,
-                  style: context.bangla.copyWith(
-                    fontSize: 16,
-                    color: context.heritage.terracotta,
                   ),
                 ),
                 const SizedBox(height: 16),

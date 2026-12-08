@@ -326,7 +326,6 @@ class _SubmissionStatusScreenState extends State<SubmissionStatusScreen> {
       ),
       const WorkspaceHero(
         title: 'Submission Status',
-        bangla: 'জমাদানের অবস্থা',
         eyebrow: 'Contributor workspace',
         description:
             'Follow the review and publication journey of your heritage contribution.',

@@ -353,9 +353,10 @@ class _DirectoryState extends ConsumerState<_Directory> {
                     ],
                   ),
                   const SizedBox(height: 12),
-                  ReviewLiteral(row.title, heading: true),
-                  if (row.titleBangla.isNotEmpty)
-                    ReviewLiteral(row.titleBangla),
+                  ReviewLiteral(
+                    preferredLocalizedText(context, row.title, row.titleBangla),
+                    heading: true,
+                  ),
                   const SizedBox(height: 8),
                   ReviewLiteral(_area(row.upazilaId)),
                   const SizedBox(height: 8),

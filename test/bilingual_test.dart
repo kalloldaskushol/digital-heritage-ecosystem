@@ -84,8 +84,23 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('change-language')));
     await tester.pumpAndSettle();
+    final current = Localizations.localeOf(
+      tester.element(find.byType(AlertDialog)),
+    ).languageCode;
+    expect(
+      find.text(lookupAppLocalizations(Locale(current)).m1ee9cc3793a0),
+      findsOneWidget,
+    );
+    expect(
+      find.text('Choose your language / আপনার ভাষা নির্বাচন করুন'),
+      findsNothing,
+    );
     await tester.tap(find.byKey(Key('choose-$language')));
     await tester.pumpAndSettle();
+    expect(
+      find.text(language == 'en' ? 'Language: English' : 'ভাষা: বাংলা'),
+      findsOneWidget,
+    );
   }
 
   test('English and Bangla content search share stable identifiers', () {
@@ -272,7 +287,7 @@ void main() {
         invalid,
       );
       await switchUsingFooter(tester, 'en');
-      final save = find.text('Save Offline Draft (খসড়া রাখুন)');
+      final save = find.text('Save Offline Draft');
       await tester.ensureVisible(save);
       await tester.pumpAndSettle();
       await tester.tap(save);

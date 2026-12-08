@@ -460,7 +460,13 @@ void main() {
             .text,
         'গোপাল',
       );
-      await tester.binding.handlePopRoute();
+      await tap(
+        find.byTooltip(
+          MaterialLocalizations.of(
+            tester.element(find.byType(Scaffold).last),
+          ).backButtonTooltip,
+        ),
+      );
       await tester.pumpAndSettle();
       expect(appRouter.routeInformationProvider.value.uri.path, '/profile');
       container.read(localeProvider.notifier).choose('en');

@@ -233,6 +233,11 @@ class _ConnectedAccountScreenState
     ref.watch(localeProvider);
     final identity = ref.watch(accountIdentityProvider);
     final account = identity.asData?.value;
+    final roleLabel = localize(context, switch (account?.role) {
+      'ADMIN' => 'Admin',
+      'SUPER_ADMIN' => 'Super Admin',
+      _ => 'Citizen',
+    });
     return CitizenScaffold(
       title: 'Account Access',
       backPath: '/profile',
@@ -240,13 +245,14 @@ class _ConnectedAccountScreenState
       children: [
         const WorkspaceHero(
           title: 'Account Access',
-          bangla: 'অ্যাকাউন্টে প্রবেশ',
           eyebrow: 'Sylhet pilot account',
           description: 'Sign in or create your citizen account.',
         ),
-        const WorkspaceNotice(
-          'Secure account access',
-          'Signing in does not upload local drafts, sync saved heritage, or grant administrative access.',
+        WorkspaceNotice(
+          account == null ? 'Welcome to Digital Heritage' : 'Welcome back',
+          account == null
+              ? 'Sign in or create an account to share your local heritage.'
+              : 'You can now manage your contributions and profile.',
         ),
         if (account != null)
           WorkspaceCard(
@@ -261,7 +267,7 @@ class _ConnectedAccountScreenState
               ),
               const SizedBox(height: 8),
               Text(
-                word('Account role: ', 'অ্যাকাউন্টের ভূমিকা: ') + account.role,
+                '${localize(context, 'Role')}: $roleLabel',
                 textAlign: TextAlign.center,
                 style: const TextStyle(fontSize: 12),
               ),

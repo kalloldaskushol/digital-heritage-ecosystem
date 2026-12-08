@@ -380,17 +380,15 @@ void main() {
     },
   );
   testWidgets(
-    'profile connects all citizen workspace routes and defers administrative access',
+    'signed-out profile hides staff workspaces and retired links fall back',
     (tester) async {
       final store = _DraftStore();
       await open(tester, '/profile', drafts: store);
       expect(find.text('Account not connected'), findsOneWidget);
-      await tap(tester, find.text('Super Admin Workspace'));
-      expect(appRouter.routeInformationProvider.value.uri.path, '/super-admin');
+      expect(find.text('Admin Workspace'), findsNothing);
+      expect(find.text('Super Admin Workspace'), findsNothing);
       expect(store.reads, 0);
       expect(store.saves, 0);
-      appRouter.go('/profile');
-      await tester.pumpAndSettle();
       appRouter.go('/request-admin');
       await tester.pumpAndSettle();
       expect(appRouter.routeInformationProvider.value.uri.path, '/profile');

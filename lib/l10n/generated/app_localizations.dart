@@ -11797,6 +11797,204 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Save a place, food, or tradition from Explore to find it here later.'**
   String get registryEmptyHint;
+
+  /// No description provided for @polishLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get polishLanguage;
+
+  /// No description provided for @polishEnglish.
+  ///
+  /// In en, this message translates to:
+  /// **'English'**
+  String get polishEnglish;
+
+  /// No description provided for @polishBangla.
+  ///
+  /// In en, this message translates to:
+  /// **'Bangla'**
+  String get polishBangla;
+
+  /// No description provided for @polishSiteSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Heritage of Bangladesh'**
+  String get polishSiteSubtitle;
+
+  /// No description provided for @polishAllPilotRecords.
+  ///
+  /// In en, this message translates to:
+  /// **'All published pilot record'**
+  String get polishAllPilotRecords;
+
+  /// No description provided for @polishTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Title'**
+  String get polishTitle;
+
+  /// No description provided for @polishDraft.
+  ///
+  /// In en, this message translates to:
+  /// **'Unverified Draft'**
+  String get polishDraft;
+
+  /// No description provided for @polishSaveDraft.
+  ///
+  /// In en, this message translates to:
+  /// **'Save Offline Draft'**
+  String get polishSaveDraft;
+
+  /// No description provided for @polishEnterEitherLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Can be entered in English or Bangla'**
+  String get polishEnterEitherLanguage;
+
+  /// No description provided for @polishWhoShared.
+  ///
+  /// In en, this message translates to:
+  /// **'4. Who shared this with you?'**
+  String get polishWhoShared;
+
+  /// No description provided for @polishAddName.
+  ///
+  /// In en, this message translates to:
+  /// **'Add their name'**
+  String get polishAddName;
+
+  /// No description provided for @polishPersonName.
+  ///
+  /// In en, this message translates to:
+  /// **'Person’s name'**
+  String get polishPersonName;
+
+  /// No description provided for @polishOptionalAttribution.
+  ///
+  /// In en, this message translates to:
+  /// **'If someone told you about this heritage, you can add their name.'**
+  String get polishOptionalAttribution;
+
+  /// No description provided for @polishWelcome.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome to Digital Heritage'**
+  String get polishWelcome;
+
+  /// No description provided for @polishWelcomeBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome back'**
+  String get polishWelcomeBack;
+
+  /// No description provided for @polishAccountIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in or create an account to share your local heritage.'**
+  String get polishAccountIntro;
+
+  /// No description provided for @polishAccountSignedInIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'You can now manage your contributions and profile.'**
+  String get polishAccountSignedInIntro;
+
+  /// No description provided for @polishRole.
+  ///
+  /// In en, this message translates to:
+  /// **'Role'**
+  String get polishRole;
+
+  /// No description provided for @polishCitizenRole.
+  ///
+  /// In en, this message translates to:
+  /// **'Citizen'**
+  String get polishCitizenRole;
+
+  /// No description provided for @polishAdminRole.
+  ///
+  /// In en, this message translates to:
+  /// **'Admin'**
+  String get polishAdminRole;
+
+  /// No description provided for @polishSuperAdminRole.
+  ///
+  /// In en, this message translates to:
+  /// **'Super Admin'**
+  String get polishSuperAdminRole;
+
+  /// No description provided for @polishWorkspaceAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Open workspace'**
+  String get polishWorkspaceAction;
+
+  /// No description provided for @polishChooseArea.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose area'**
+  String get polishChooseArea;
+
+  /// No description provided for @polishFirstSubmissionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Start your first submission'**
+  String get polishFirstSubmissionTitle;
+
+  /// No description provided for @polishFirstSubmissionBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a place, food, or tradition to begin.'**
+  String get polishFirstSubmissionBody;
+
+  /// No description provided for @polishSource.
+  ///
+  /// In en, this message translates to:
+  /// **'Source'**
+  String get polishSource;
+
+  /// No description provided for @polishContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get polishContinue;
+
+  /// No description provided for @polishSignOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign Out'**
+  String get polishSignOut;
+
+  /// No description provided for @polishVideoError.
+  ///
+  /// In en, this message translates to:
+  /// **'Video playback is unavailable.'**
+  String get polishVideoError;
+
+  /// No description provided for @polishCreator.
+  ///
+  /// In en, this message translates to:
+  /// **'Creator:'**
+  String get polishCreator;
+
+  /// No description provided for @polishProposed.
+  ///
+  /// In en, this message translates to:
+  /// **'Proposed:'**
+  String get polishProposed;
+
+  /// No description provided for @polishReport.
+  ///
+  /// In en, this message translates to:
+  /// **'Report Heritage'**
+  String get polishReport;
+
+  /// No description provided for @polishSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved'**
+  String get polishSaved;
 }
 
 class _AppLocalizationsDelegate

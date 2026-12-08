@@ -337,6 +337,33 @@ void main() {
     );
   }
 
+  for (final (role, workspace) in [
+    ('USER', null),
+    ('ADMIN', 'Admin Workspace'),
+    ('SUPER_ADMIN', 'Super Admin Workspace'),
+  ]) {
+    testWidgets('Profile shows only the workspace for $role', (tester) async {
+      final gateway = TestContributionGateway();
+      final accounts = FakeAccounts()
+        ..identity = AccountIdentity(
+          id: gateway.userId!,
+          role: role,
+          email: 'citizen@example.test',
+        );
+      addTearDown(accounts.events.close);
+      await open(tester, '/profile', 'en', accounts, gateway);
+      for (final label in ['Admin Workspace', 'Super Admin Workspace']) {
+        expect(
+          find.text(label),
+          label == workspace ? findsOneWidget : findsNothing,
+        );
+      }
+      expect(find.text('Support local heritage'), findsNothing);
+      expect(find.text('On this device'), findsNothing);
+      expect(find.text('ব্যবহারকারীর প্রোফাইল'), findsNothing);
+    });
+  }
+
   testWidgets(
     'retired URLs fall back safely; photos retain source, license and rights information',
     (tester) async {

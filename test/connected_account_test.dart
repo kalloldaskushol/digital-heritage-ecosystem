@@ -101,7 +101,7 @@ void main() {
     tester,
   ) async {
     final accounts = FakeAccounts();
-    await setup(tester, accounts);
+    final container = await setup(tester, accounts);
     await tester.enterText(
       find.byType(TextFormField).at(0),
       'citizen@example.com',
@@ -114,14 +114,20 @@ void main() {
     await tester.tap(find.byKey(const Key('connected-auth-submit')));
     await tester.pumpAndSettle();
     expect(find.text('citizen@example.com'), findsOneWidget);
-    expect(find.text('Account role: USER'), findsOneWidget);
+    expect(find.text('Role: Citizen'), findsOneWidget);
+    container.read(localeProvider.notifier).choose('bn');
+    await tester.pumpAndSettle();
+    expect(find.text('ভূমিকা: নাগরিক'), findsOneWidget);
+    expect(find.text('Role: Citizen'), findsNothing);
+    container.read(localeProvider.notifier).choose('en');
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Sign Out'));
     await tester.pumpAndSettle();
     expect(
       find.text('citizen@example.com'),
       findsOneWidget,
     ); // retained input, no account card
-    expect(find.text('Account role: USER'), findsNothing);
+    expect(find.text('Role: Citizen'), findsNothing);
   });
   for (final route in [
     '/super-admin?area=pilot',

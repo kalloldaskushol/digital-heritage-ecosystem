@@ -17,27 +17,9 @@ class ExploreVaultCards extends StatelessWidget {
   final List<HeritagePillar>? previewPillars;
 
   static const _vaults = [
-    (
-      id: 'places',
-      label: 'Places',
-      icon: 'building',
-      background: Color(0xFFE8F7EF),
-      foreground: Color(0xFF0B8A4B),
-    ),
-    (
-      id: 'food',
-      label: 'Food',
-      icon: 'bowl',
-      background: Color(0xFFFFF0EC),
-      foreground: Color(0xFFE85B3C),
-    ),
-    (
-      id: 'culture',
-      label: 'Culture',
-      icon: 'community',
-      background: Color(0xFFEEF4FF),
-      foreground: Color(0xFF2F6FD3),
-    ),
+    (id: 'places', label: 'Places', icon: 'building'),
+    (id: 'food', label: 'Food', icon: 'bowl'),
+    (id: 'culture', label: 'Culture', icon: 'community'),
   ];
 
   @override
@@ -56,6 +38,7 @@ class ExploreVaultCards extends StatelessWidget {
           Expanded(
             child: SurfaceCard(
               radius: 16,
+              background: const Color(0xFFFFF3ED),
               child: InkWell(
                 key: ValueKey('explore-vault-${vault.id}'),
                 onTap: () => onOpen('/${vault.id}'),
@@ -74,14 +57,14 @@ class ExploreVaultCards extends StatelessWidget {
                           width: 40,
                           height: 40,
                           decoration: BoxDecoration(
-                            color: vault.background,
+                            color: const Color(0xFFF9DED3),
                             borderRadius: BorderRadius.circular(12),
                           ),
                           child: Center(
                             child: ReferenceIcon(
                               vault.icon,
                               size: 20,
-                              color: vault.foreground,
+                              color: const Color(0xFF9D361D),
                             ),
                           ),
                         ),

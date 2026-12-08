@@ -62,11 +62,10 @@ class _ExploreScreenState extends State<ExploreScreen> {
         bottomNavigationBar: HeritageBottomNavigation(activePath: '/'),
         body: SafeArea(
           top: false,
-          child: SingleChildScrollView(
-            keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-            padding: EdgeInsets.zero,
+          child: WithMediaFooter(
+            gap: 0,
             child: Column(
-              children: <Widget>[
+              children: [
                 ContentWidth(
                   child: Padding(
                     padding: EdgeInsets.fromLTRB(
@@ -207,7 +206,6 @@ class _ExploreScreenState extends State<ExploreScreen> {
                           ),
                   ),
                 ),
-                const MediaRightsFooter(),
               ],
             ),
           ),

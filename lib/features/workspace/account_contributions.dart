@@ -11,6 +11,7 @@ import 'private_audio_controls.dart';
 import 'private_video_controls.dart';
 import 'approval_certificate_panel.dart';
 import '../../data/approval_certificate_repository.dart';
+import '../shared/app_chrome.dart' show ContentWidth;
 import 'workspace_widgets.dart';
 
 String contributionFeedback(
@@ -108,36 +109,35 @@ class ConnectedSubmissionsScreen extends ConsumerWidget {
   const ConnectedSubmissionsScreen({this.submissionId, super.key});
   final String? submissionId;
   @override
-  Widget build(BuildContext context, WidgetRef ref) => CitizenScaffold(
-    title: submissionId == null
-        ? 'My Submissions'
-        : 'Account Submission Status',
-    activePath: '/add',
-    backPath: submissionId == null ? '/add' : '/my-submissions',
-    children: [
-      WorkspaceHero(
-        title: submissionId == null
-            ? 'My Submissions'
-            : 'Account Submission Status',
-        eyebrow: 'Contributor workspace',
-        description:
-            'Account drafts and submissions are private to your signed-in account. Offline drafts remain separate.',
-      ),
-      ContributionAccountGate(
-        next: submissionId == null
-            ? '/my-submissions'
-            : '/submission-status?id=$submissionId',
-        builder: (owner) => submissionId == null
-            ? _AccountList(owner: owner)
-            : _AccountDetail(owner: owner, id: submissionId!),
-      ),
-      if (submissionId == null)
-        WorkspaceButton(
-          'Continue Editing',
-          onPressed: () => context.push('/add'),
+  Widget build(BuildContext context, WidgetRef ref) {
+    final path = GoRouterState.of(context).uri.path;
+    final title = submissionId != null
+        ? 'Account Submission Status'
+        : path == '/submission-status'
+        ? 'Submission Status'
+        : 'My Submissions';
+    return CitizenScaffold(
+      title: title,
+      activePath: '/add',
+      backPath: submissionId == null ? '/add' : '/my-submissions',
+      children: [
+        WorkspaceHero(
+          title: title,
+          eyebrow: 'Contributor workspace',
+          description:
+              'Account drafts and submissions are private to your signed-in account. Offline drafts remain separate.',
         ),
-    ],
-  );
+        ContributionAccountGate(
+          next: submissionId == null
+              ? path
+              : '/submission-status?id=$submissionId',
+          builder: (owner) => submissionId == null
+              ? _AccountList(owner: owner)
+              : _AccountDetail(owner: owner, id: submissionId!),
+        ),
+      ],
+    );
+  }
 }
 
 class _AccountList extends ConsumerStatefulWidget {
@@ -182,12 +182,27 @@ class _AccountListState extends ConsumerState<_AccountList> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               if (page.items.isEmpty)
-                const WorkspaceCard(
-                  children: [
-                    WorkspaceCopy(
-                      'No account contributions yet. Open Add Heritage to save your first text draft.',
-                    ),
-                  ],
+                ContentWidth(
+                  maxWidth: 560,
+                  child: WorkspaceCard(
+                    title: 'Start your first submission',
+                    description: 'Add a place, food, or tradition to begin.',
+                    leading: const WorkspaceEmblem('archive', size: 48),
+                    backgroundColor: const Color(0xFFFAF5EA),
+                    center: true,
+                    children: [
+                      const SizedBox(height: 16),
+                      ConstrainedBox(
+                        constraints: const BoxConstraints(maxWidth: 280),
+                        child: WorkspaceButton(
+                          'Add Heritage',
+                          primary: true,
+                          icon: 'arrow-right',
+                          onPressed: () => context.push('/add'),
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
               for (final item in page.items)
                 Padding(
@@ -220,6 +235,14 @@ class _AccountListState extends ConsumerState<_AccountList> {
                           ),
                         ),
                     ],
+                  ),
+                ),
+              if (page.items.isNotEmpty)
+                Padding(
+                  padding: const EdgeInsets.only(top: 12),
+                  child: WorkspaceButton(
+                    'Continue Editing',
+                    onPressed: () => context.push('/add'),
                   ),
                 ),
               if (_cursors.length > 1)

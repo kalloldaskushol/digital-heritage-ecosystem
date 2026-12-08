@@ -55,315 +55,308 @@ class _DiscoveryScreenState extends State<DiscoveryScreen> {
         ),
         body: SafeArea(
           top: false,
-          child: SingleChildScrollView(
-            keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-            padding: EdgeInsets.zero,
-            child: WithMediaFooter(
-              child: Padding(
-                padding: EdgeInsets.fromLTRB(
-                  screenGutter(context),
-                  12,
-                  screenGutter(context),
-                  0,
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    Container(
-                      padding: EdgeInsets.symmetric(
-                        horizontal: MediaQuery.sizeOf(context).width >= 640
-                            ? 24
-                            : 16,
-                        vertical: MediaQuery.sizeOf(context).width >= 640
-                            ? 28
-                            : 20,
-                      ),
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(22),
-                        color: culture ? context.heritage.heritage : null,
-                        gradient: culture
-                            ? null
-                            : const LinearGradient(
-                                colors: [
-                                  Color(0xFF5F320F),
-                                  Color(0xFF9A5F19),
-                                  Color(0xFFC9872E),
-                                ],
-                              ),
-                        boxShadow: softShadow,
-                      ),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          HeritageText(
-                            localize(
-                              context,
-                              culture
-                                  ? 'Sylhet pilot · Living heritage'
-                                  : 'Sylhet pilot · Candidate register',
-                            ).toUpperCase(),
-                            style: TextStyle(
-                              fontSize: 10,
-                              fontWeight: FontWeight.w700,
-                              color: culture
-                                  ? const Color(0xFFF09A77)
-                                  : const Color(0xFFFFE2A8),
-                            ),
-                          ),
-                          const SizedBox(height: 4),
-                          HeritageText(
-                            culture ? 'Culture Vault' : 'Food Heritage Vault',
-                            style: context.serif.copyWith(
-                              fontSize: MediaQuery.sizeOf(context).width >= 640
-                                  ? 30
-                                  : culture
-                                  ? 22
-                                  : 24,
-                              height: 1.25,
-                              fontWeight: FontWeight.w700,
-                              color: Colors.white,
-                            ),
-                          ),
-                          const SizedBox(height: 8),
-                          HeritageText(
-                            culture
-                                ? 'Document living traditions, community practices, music, festivals, and cultural knowledge with dignity, evidence, and custodial consent.'
-                                : 'Document traditional foods and generational food businesses without promoting unverified history as fact.',
-                            style: const TextStyle(
-                              fontSize: 12,
-                              height: 1.667,
-                              color: Color(0xFFE8F2EC),
-                            ),
-                          ),
-                          const SizedBox(height: 16),
-                          Semantics(
-                            label: localize(
-                              context,
-                              culture
-                                  ? 'Search Culture Vault'
-                                  : 'Search Food Vault',
-                            ),
-                            child: TextField(
-                              controller: _search,
-                              key: const Key('vault-search'),
-                              onChanged: (value) =>
-                                  setState(() => _query = value),
-                              style: const TextStyle(
-                                color: Colors.white,
-                                fontSize: 16,
-                              ),
-                              decoration: InputDecoration(
-                                hintText: localize(
-                                  context,
-                                  culture
-                                      ? 'Search traditions, festivals, and communities...'
-                                      : 'Search food heritage candidates...',
-                                ),
-                                hintStyle: const TextStyle(
-                                  color: Color(0xFFE8EEE9),
-                                  fontSize: 16,
-                                ),
-                                fillColor: Colors.white.withValues(alpha: .12),
-                                prefixIcon: const Padding(
-                                  padding: EdgeInsets.only(left: 14, right: 10),
-                                  child: ReferenceIcon(
-                                    'search',
-                                    size: 16,
-                                    color: Colors.white,
-                                  ),
-                                ),
-                                prefixIconConstraints: const BoxConstraints(
-                                  minWidth: 40,
-                                  maxWidth: 40,
-                                  minHeight: 48,
-                                ),
-                                suffixIcon: _query.isEmpty
-                                    ? null
-                                    : IconButton(
-                                        onPressed: () => setState(() {
-                                          _search.clear();
-                                          _query = '';
-                                        }),
-                                        tooltip: localize(
-                                          context,
-                                          culture
-                                              ? 'Clear culture search'
-                                              : 'Clear food search',
-                                        ),
-                                        icon: const ReferenceIcon(
-                                          'x',
-                                          color: Colors.white,
-                                        ),
-                                      ),
-                                enabledBorder: OutlineInputBorder(
-                                  borderRadius: BorderRadius.circular(12),
-                                  borderSide: BorderSide(
-                                    color: Colors.white.withValues(alpha: .15),
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
+          child: WithMediaFooter(
+            child: Padding(
+              padding: EdgeInsets.fromLTRB(
+                screenGutter(context),
+                12,
+                screenGutter(context),
+                0,
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Container(
+                    padding: EdgeInsets.symmetric(
+                      horizontal: MediaQuery.sizeOf(context).width >= 640
+                          ? 24
+                          : 16,
+                      vertical: MediaQuery.sizeOf(context).width >= 640
+                          ? 28
+                          : 20,
                     ),
-                    const SizedBox(height: 20),
-                    Row(
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(22),
+                      color: culture ? context.heritage.heritage : null,
+                      gradient: culture
+                          ? null
+                          : const LinearGradient(
+                              colors: [
+                                Color(0xFF5F320F),
+                                Color(0xFF9A5F19),
+                                Color(0xFFC9872E),
+                              ],
+                            ),
+                      boxShadow: softShadow,
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
-                        Expanded(
-                          child: HeritageText(
+                        HeritageText(
+                          localize(
+                            context,
                             culture
-                                ? localize(
-                                    context,
-                                    'Classifications',
-                                  ).toUpperCase()
-                                : 'Filter by Area',
-                            style: culture
-                                ? context.mono.copyWith(
-                                    fontSize: 10,
-                                    letterSpacing: 1.2,
-                                    fontWeight: FontWeight.w600,
-                                    color: const Color(0xFF59615C),
-                                  )
-                                : const TextStyle(
-                                    fontSize: 11,
-                                    fontWeight: FontWeight.w600,
-                                  ),
+                                ? 'Sylhet pilot · Living heritage'
+                                : 'Sylhet pilot · Candidate register',
+                          ).toUpperCase(),
+                          style: TextStyle(
+                            fontSize: 10,
+                            fontWeight: FontWeight.w700,
+                            color: culture
+                                ? const Color(0xFFF09A77)
+                                : const Color(0xFFFFE2A8),
                           ),
                         ),
-                        Expanded(
-                          child: Align(
-                            alignment: Alignment.centerRight,
-                            child: culture
-                                ? const HeritageText(
-                                    '5 disciplines',
-                                    style: TextStyle(
-                                      fontSize: 9,
-                                      color: Color(0xFFEB5737),
+                        const SizedBox(height: 4),
+                        HeritageText(
+                          culture ? 'Culture Vault' : 'Food Heritage Vault',
+                          style: context.serif.copyWith(
+                            fontSize: MediaQuery.sizeOf(context).width >= 640
+                                ? 30
+                                : culture
+                                ? 22
+                                : 24,
+                            height: 1.25,
+                            fontWeight: FontWeight.w700,
+                            color: Colors.white,
+                          ),
+                        ),
+                        const SizedBox(height: 8),
+                        HeritageText(
+                          culture
+                              ? 'Document living traditions, community practices, music, festivals, and cultural knowledge with dignity, evidence, and custodial consent.'
+                              : 'Document traditional foods and generational food businesses without promoting unverified history as fact.',
+                          style: const TextStyle(
+                            fontSize: 12,
+                            height: 1.667,
+                            color: Color(0xFFE8F2EC),
+                          ),
+                        ),
+                        const SizedBox(height: 16),
+                        Semantics(
+                          label: localize(
+                            context,
+                            culture
+                                ? 'Search Culture Vault'
+                                : 'Search Food Vault',
+                          ),
+                          child: TextField(
+                            controller: _search,
+                            key: const Key('vault-search'),
+                            onChanged: (value) =>
+                                setState(() => _query = value),
+                            style: const TextStyle(
+                              color: Colors.white,
+                              fontSize: 16,
+                            ),
+                            decoration: InputDecoration(
+                              hintText: localize(
+                                context,
+                                culture
+                                    ? 'Search traditions, festivals, and communities...'
+                                    : 'Search food heritage candidates...',
+                              ),
+                              hintStyle: const TextStyle(
+                                color: Color(0xFFE8EEE9),
+                                fontSize: 16,
+                              ),
+                              fillColor: Colors.white.withValues(alpha: .12),
+                              prefixIcon: const Padding(
+                                padding: EdgeInsets.only(left: 14, right: 10),
+                                child: ReferenceIcon(
+                                  'search',
+                                  size: 16,
+                                  color: Colors.white,
+                                ),
+                              ),
+                              prefixIconConstraints: const BoxConstraints(
+                                minWidth: 40,
+                                maxWidth: 40,
+                                minHeight: 48,
+                              ),
+                              suffixIcon: _query.isEmpty
+                                  ? null
+                                  : IconButton(
+                                      onPressed: () => setState(() {
+                                        _search.clear();
+                                        _query = '';
+                                      }),
+                                      tooltip: localize(
+                                        context,
+                                        culture
+                                            ? 'Clear culture search'
+                                            : 'Clear food search',
+                                      ),
+                                      icon: const ReferenceIcon(
+                                        'x',
+                                        color: Colors.white,
+                                      ),
                                     ),
-                                  )
-                                : const StatusBadge(
-                                    'Prototype candidates only',
-                                    food: true,
-                                  ),
+                              enabledBorder: OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(12),
+                                borderSide: BorderSide(
+                                  color: Colors.white.withValues(alpha: .15),
+                                ),
+                              ),
+                            ),
                           ),
                         ),
                       ],
                     ),
-                    const SizedBox(height: 8),
-                    if (culture) ...[
-                      FilterStrip(
-                        values: const [
-                          'All Culture',
-                          'Living Folklore',
-                          'Festivals',
-                          'Community Traditions',
-                          'Traditional Craft',
-                        ],
-                        selected: _classification,
-                        onSelected: (v) => setState(() => _classification = v),
-                      ),
-                      const SizedBox(height: 8),
-                    ],
-                    FilterStrip(
-                      values: culture
-                          ? const ['All Areas', 'Sylhet Region', 'Moulvibazar']
-                          : ['All', ...catalog.locations.map((e) => e.area)],
-                      allLabel: 'All candidates',
-                      food: !culture,
-                      square: culture,
-                      selected: _area.isEmpty
-                          ? culture
-                                ? 'All Areas'
-                                : 'All'
-                          : _area,
-                      onSelected: (v) => setState(() => _area = v),
-                    ),
-                    const SizedBox(height: 20),
-                    if (empty)
-                      Semantics(
-                        liveRegion: true,
-                        child: SurfaceCard(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 20,
-                            vertical: 40,
-                          ),
-                          child: Column(
-                            children: [
-                              ReferenceIcon(
-                                culture ? 'community' : 'bowl',
-                                size: 32,
-                              ),
-                              const SizedBox(height: 12),
-                              HeritageText(
-                                culture
-                                    ? 'No culture records found'
-                                    : 'No food candidates found',
-                                textAlign: TextAlign.center,
-                                style: context.serif.copyWith(
-                                  fontSize: 18,
-                                  fontWeight: FontWeight.w700,
+                  ),
+                  const SizedBox(height: 20),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: HeritageText(
+                          culture
+                              ? localize(
+                                  context,
+                                  'Classifications',
+                                ).toUpperCase()
+                              : 'Filter by Area',
+                          style: culture
+                              ? context.mono.copyWith(
+                                  fontSize: 10,
+                                  letterSpacing: 1.2,
+                                  fontWeight: FontWeight.w600,
+                                  color: const Color(0xFF59615C),
+                                )
+                              : const TextStyle(
+                                  fontSize: 11,
+                                  fontWeight: FontWeight.w600,
                                 ),
-                              ),
-                              const SizedBox(height: 8),
-                              HeritageText(
-                                culture
-                                    ? 'Try Dhamail, Seng Kut Snem, or reset the current filters.'
-                                    : 'Try Gopal, Sylhet, or reset the current area filter.',
-                                textAlign: TextAlign.center,
-                                style: const TextStyle(
-                                  fontSize: 12,
-                                  height: 1.7,
-                                ),
-                              ),
-                              const SizedBox(height: 16),
-                              FilledButton(
-                                onPressed: _reset,
-                                child: HeritageText(
-                                  culture
-                                      ? 'Show all culture'
-                                      : 'Show all candidates',
-                                ),
-                              ),
-                            ],
-                          ),
                         ),
-                      )
-                    else
-                      BalancedGrid(
-                        children: culture
-                            ? cultureRecords
-                                  .map(
-                                    (r) => _CultureCard(
-                                      record: r,
-                                      image: catalog.images[r.imageId]!,
-                                    ),
-                                  )
-                                  .toList()
-                            : foodRecords
-                                  .map(
-                                    (r) => _FoodCard(
-                                      record: r,
-                                      image: catalog.images[r.imageId]!,
-                                    ),
-                                  )
-                                  .toList(),
                       ),
-                    const SizedBox(height: 20),
-                    ResearchSection(
-                      title: culture
-                          ? 'Custodial ethics protocol'
-                          : 'Candidate does not mean verified heritage',
-                      blue: culture,
-                      child: HeritageText(
-                        culture
-                            ? 'Community visibility does not automatically make cultural knowledge appropriate for unrestricted publication. Records must respect consent, sacred boundaries, localized oral memory, and community publication decisions.'
-                            : 'Real photographs improve documentation, but historical claims still require reliable sources, community review, and controlled publication.',
-                        style: const TextStyle(fontSize: 12, height: 1.7),
+                      Expanded(
+                        child: Align(
+                          alignment: Alignment.centerRight,
+                          child: culture
+                              ? const HeritageText(
+                                  '5 disciplines',
+                                  style: TextStyle(
+                                    fontSize: 9,
+                                    color: Color(0xFFEB5737),
+                                  ),
+                                )
+                              : const StatusBadge(
+                                  'Prototype candidates only',
+                                  food: true,
+                                ),
+                        ),
                       ),
+                    ],
+                  ),
+                  const SizedBox(height: 8),
+                  if (culture) ...[
+                    FilterStrip(
+                      values: const [
+                        'All Culture',
+                        'Living Folklore',
+                        'Festivals',
+                        'Community Traditions',
+                        'Traditional Craft',
+                      ],
+                      selected: _classification,
+                      onSelected: (v) => setState(() => _classification = v),
                     ),
+                    const SizedBox(height: 8),
                   ],
-                ),
+                  FilterStrip(
+                    values: culture
+                        ? const ['All Areas', 'Sylhet Region', 'Moulvibazar']
+                        : ['All', ...catalog.locations.map((e) => e.area)],
+                    allLabel: 'All candidates',
+                    food: !culture,
+                    square: culture,
+                    selected: _area.isEmpty
+                        ? culture
+                              ? 'All Areas'
+                              : 'All'
+                        : _area,
+                    onSelected: (v) => setState(() => _area = v),
+                  ),
+                  const SizedBox(height: 20),
+                  if (empty)
+                    Semantics(
+                      liveRegion: true,
+                      child: SurfaceCard(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 20,
+                          vertical: 40,
+                        ),
+                        child: Column(
+                          children: [
+                            ReferenceIcon(
+                              culture ? 'community' : 'bowl',
+                              size: 32,
+                            ),
+                            const SizedBox(height: 12),
+                            HeritageText(
+                              culture
+                                  ? 'No culture records found'
+                                  : 'No food candidates found',
+                              textAlign: TextAlign.center,
+                              style: context.serif.copyWith(
+                                fontSize: 18,
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
+                            const SizedBox(height: 8),
+                            HeritageText(
+                              culture
+                                  ? 'Try Dhamail, Seng Kut Snem, or reset the current filters.'
+                                  : 'Try Gopal, Sylhet, or reset the current area filter.',
+                              textAlign: TextAlign.center,
+                              style: const TextStyle(fontSize: 12, height: 1.7),
+                            ),
+                            const SizedBox(height: 16),
+                            FilledButton(
+                              onPressed: _reset,
+                              child: HeritageText(
+                                culture
+                                    ? 'Show all culture'
+                                    : 'Show all candidates',
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    )
+                  else
+                    BalancedGrid(
+                      children: culture
+                          ? cultureRecords
+                                .map(
+                                  (r) => _CultureCard(
+                                    record: r,
+                                    image: catalog.images[r.imageId]!,
+                                  ),
+                                )
+                                .toList()
+                          : foodRecords
+                                .map(
+                                  (r) => _FoodCard(
+                                    record: r,
+                                    image: catalog.images[r.imageId]!,
+                                  ),
+                                )
+                                .toList(),
+                    ),
+                  const SizedBox(height: 20),
+                  ResearchSection(
+                    title: culture
+                        ? 'Custodial ethics protocol'
+                        : 'Candidate does not mean verified heritage',
+                    blue: culture,
+                    child: HeritageText(
+                      culture
+                          ? 'Community visibility does not automatically make cultural knowledge appropriate for unrestricted publication. Records must respect consent, sacred boundaries, localized oral memory, and community publication decisions.'
+                          : 'Real photographs improve documentation, but historical claims still require reliable sources, community review, and controlled publication.',
+                      style: const TextStyle(fontSize: 12, height: 1.7),
+                    ),
+                  ),
+                ],
               ),
             ),
           ),
@@ -563,19 +556,15 @@ class _CultureCard extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           HeritageText(
-                            record.title,
+                            preferredLocalizedText(
+                              context,
+                              record.title,
+                              record.titleBangla,
+                            ),
                             style: context.serif.copyWith(
                               fontSize: 20,
                               height: 1.2,
                               fontWeight: FontWeight.w700,
-                            ),
-                          ),
-                          const SizedBox(height: 4),
-                          HeritageText(
-                            record.titleBangla,
-                            style: context.bangla.copyWith(
-                              fontSize: 14,
-                              color: context.heritage.terracotta,
                             ),
                           ),
                         ],

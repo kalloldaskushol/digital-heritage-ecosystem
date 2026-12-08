@@ -277,18 +277,15 @@ class RecordButton extends StatelessWidget {
 class RecordTitlePanel extends StatelessWidget {
   const RecordTitlePanel({
     required this.title,
-    required this.bangla,
     required this.notice,
     this.description,
     this.eyebrow,
     this.focusNode,
-    this.inlineBangla = true,
     super.key,
   });
-  final String title, bangla, notice;
+  final String title, notice;
   final String? description, eyebrow;
   final FocusNode? focusNode;
-  final bool inlineBangla;
   @override
   Widget build(BuildContext context) => Focus(
     focusNode: focusNode,
@@ -301,61 +298,19 @@ class RecordTitlePanel extends StatelessWidget {
           RecordMeta(eyebrow!, color: adminCoral),
           const SizedBox(height: 4),
         ],
-        if (inlineBangla)
-          Wrap(
-            spacing: 12,
-            runSpacing: 4,
-            crossAxisAlignment: WrapCrossAlignment.center,
-            children: [
-              Semantics(
-                container: true,
-                header: true,
-                child: HeritageText(
-                  title,
-                  style: context.serif.copyWith(
-                    fontSize: MediaQuery.sizeOf(context).width >= 1024
-                        ? 28
-                        : 24,
-                    fontWeight: FontWeight.w600,
-                    height: 1.35,
-                    color: adminDeep,
-                  ),
-                ),
-              ),
-              Text(
-                bangla,
-                style: context.bangla.copyWith(
-                  fontSize: 16,
-                  height: 1.75,
-                  color: adminCoral,
-                ),
-              ),
-            ],
-          )
-        else ...[
-          Semantics(
-            container: true,
-            header: true,
-            child: HeritageText(
-              title,
-              style: context.serif.copyWith(
-                fontSize: MediaQuery.sizeOf(context).width >= 1024 ? 28 : 24,
-                fontWeight: FontWeight.w600,
-                height: 4 / 3,
-                color: adminDeep,
-              ),
+        Semantics(
+          container: true,
+          header: true,
+          child: HeritageText(
+            title,
+            style: context.serif.copyWith(
+              fontSize: MediaQuery.sizeOf(context).width >= 1024 ? 28 : 24,
+              fontWeight: FontWeight.w600,
+              height: 1.35,
+              color: adminDeep,
             ),
           ),
-          const SizedBox(height: 4),
-          Text(
-            bangla,
-            style: context.bangla.copyWith(
-              fontSize: 16,
-              height: 1.75,
-              color: adminCoral,
-            ),
-          ),
-        ],
+        ),
         if (description != null) ...[
           const SizedBox(height: 8),
           HeritageText(

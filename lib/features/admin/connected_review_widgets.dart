@@ -155,7 +155,6 @@ class _ConnectedReviewLayoutState extends State<ConnectedReviewLayout> {
       ),
       AdminHero(
         title: widget.detail ? 'Submission Review' : 'Dashboard & Review Queue',
-        bangla: widget.detail ? 'অবদান পর্যালোচনা' : 'পর্যালোচনা তালিকা',
         description:
             'Review contributions before they become heritage records.',
       ),
@@ -340,7 +339,6 @@ class ConnectedAdminHome extends StatelessWidget {
     children: [
       const AdminHero(
         title: 'Dashboard & Review Queue',
-        bangla: 'প্রশাসনিক ড্যাশবোর্ড',
         description:
             'Review contributions and maintain heritage information within assigned permissions.',
       ),

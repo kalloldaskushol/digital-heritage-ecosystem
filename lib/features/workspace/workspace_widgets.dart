@@ -13,10 +13,12 @@ class CitizenScaffold extends StatelessWidget {
     this.backPath = '/',
     this.maxWidth = 980,
     this.strip = 'Local prototype',
+    this.centerContent = false,
     super.key,
   });
   final String title, activePath, backPath, strip;
   final double maxWidth;
+  final bool centerContent;
   final List<Widget> children;
   @override
   Widget build(BuildContext context) => Scaffold(
@@ -30,36 +32,32 @@ class CitizenScaffold extends StatelessWidget {
     body: SafeArea(
       top: false,
       bottom: false,
-      child: SingleChildScrollView(
-        key: const Key('workspace-scroll'),
-        keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            ContentWidth(
-              maxWidth: maxWidth,
-              child: Padding(
-                padding: EdgeInsets.fromLTRB(
-                  maxWidth <= 520 &&
-                          MediaQuery.sizeOf(context).width >= smBreakpoint
-                      ? 20
-                      : screenGutter(context),
-                  12,
-                  maxWidth <= 520 &&
-                          MediaQuery.sizeOf(context).width >= smBreakpoint
-                      ? 20
-                      : screenGutter(context),
-                  24,
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  spacing: 16,
-                  children: children,
-                ),
-              ),
+      child: WithMediaFooter(
+        scrollKey: const Key('workspace-scroll'),
+        centerContent: centerContent,
+        gap: 0,
+        child: ContentWidth(
+          maxWidth: maxWidth,
+          child: Padding(
+            padding: EdgeInsets.fromLTRB(
+              maxWidth <= 520 &&
+                      MediaQuery.sizeOf(context).width >= smBreakpoint
+                  ? 20
+                  : screenGutter(context),
+              12,
+              maxWidth <= 520 &&
+                      MediaQuery.sizeOf(context).width >= smBreakpoint
+                  ? 20
+                  : screenGutter(context),
+              24,
             ),
-            const MediaRightsFooter(),
-          ],
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              spacing: 16,
+              children: children,
+            ),
+          ),
         ),
       ),
     ),
@@ -94,13 +92,10 @@ class _CitizenHeader extends StatelessWidget implements PreferredSizeWidget {
                       width: 48,
                       height: 48,
                     ),
-                    onPressed: () => context.go(backPath),
-                    tooltip: localize(context, switch (backPath) {
-                      '/profile' => 'Back to User Profile',
-                      '/add' => 'Back to Add Heritage',
-                      '/my-submissions' => 'Back to My Submissions',
-                      _ => 'Back to Explore',
-                    }),
+                    onPressed: () => backOrGo(context, backPath),
+                    tooltip: MaterialLocalizations.of(
+                      context,
+                    ).backButtonTooltip,
                     icon: const ReferenceIcon('arrow-left', size: 20),
                   ),
                   const SizedBox(width: 6),
@@ -232,13 +227,11 @@ class WorkspaceHero extends StatelessWidget {
     required this.title,
     required this.eyebrow,
     required this.description,
-    this.bangla,
     this.child,
     this.trailing,
     super.key,
   });
   final String title, eyebrow, description;
-  final String? bangla;
   final Widget? child;
   final Widget? trailing;
   @override
@@ -333,17 +326,6 @@ class WorkspaceHero extends StatelessWidget {
                 height: 1.25,
               ),
             ),
-            if (bangla != null) ...[
-              const SizedBox(height: 4),
-              Text(
-                bangla!,
-                style: context.bangla.copyWith(
-                  fontSize: 18,
-                  color: const Color(0xFFC1ECD4),
-                  height: 1.6,
-                ),
-              ),
-            ],
             const SizedBox(height: 8),
             HeritageText(
               description,

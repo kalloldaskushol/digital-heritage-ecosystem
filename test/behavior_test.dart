@@ -182,12 +182,10 @@ void main() {
     expect(find.text('Report Update'), findsOneWidget);
   });
 
-  testWidgets('Add renders a contained Tradition Bearer switch', (
-    tester,
-  ) async {
+  testWidgets('Add renders a contained attribution switch', (tester) async {
     await pumpRoute(tester, '/add');
     expect(find.text('Re-detect'), findsNothing);
-    expect(find.textContaining('Location Context'), findsWidgets);
+    expect(find.textContaining('Location', findRichText: true), findsWidgets);
     final switchFinder = find.byType(Switch);
     final traditionSwitch = tester.widget<Switch>(switchFinder);
     expect(traditionSwitch.value, isTrue);

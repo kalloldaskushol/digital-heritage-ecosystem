@@ -84,7 +84,6 @@ class _AccountAccessScreenState extends State<AccountAccessScreen> {
     children: [
       const WorkspaceHero(
         title: 'Account Access',
-        bangla: 'অ্যাকাউন্টে প্রবেশ',
         eyebrow: 'Prototype preview',
         description: 'Preview the sign-in and registration experience.',
       ),

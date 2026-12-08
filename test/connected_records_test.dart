@@ -150,7 +150,8 @@ void main() {
       container.read(localeProvider.notifier).choose('bn');
       await tester.pumpAndSettle();
       expect(value(tester, 'account-record-search'), 'প্রাচীন');
-      expect(find.text('Citizen literal title'), findsOneWidget);
+      expect(find.text('প্রাচীন মেনহির'), findsOneWidget);
+      expect(find.text('Citizen literal title'), findsNothing);
       container.read(localeProvider.notifier).choose('en');
       await tester.pumpAndSettle();
       await tester.ensureVisible(

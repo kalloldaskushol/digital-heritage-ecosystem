@@ -54,6 +54,17 @@ String translated(String text, AppLocalizations messages, [int depth = 0]) {
 
 String localize(BuildContext context, String text) =>
     translated(text, AppLocalizations.of(context));
+String preferredLocalizedText(
+  BuildContext context,
+  String original,
+  String? bangla,
+) =>
+    Localizations.localeOf(context).languageCode == 'bn' &&
+        bangla != null &&
+        bangla.trim().isNotEmpty
+    ? bangla
+    : original;
+
 bool bilingualMatches(Iterable<String> values, String query) {
   final needle = query.trim().toLowerCase();
   return values.any(
@@ -148,6 +159,7 @@ class LanguageOpening extends ConsumerWidget {
                     ),
                     const SizedBox(height: 24),
                     _LanguageChoices(
+                      opening: true,
                       choose: (value) =>
                           ref.read(localeProvider.notifier).choose(value),
                     ),
@@ -163,8 +175,9 @@ class LanguageOpening extends ConsumerWidget {
 }
 
 class _LanguageChoices extends StatelessWidget {
-  const _LanguageChoices({required this.choose});
+  const _LanguageChoices({required this.choose, this.opening = false});
   final ValueChanged<String> choose;
+  final bool opening;
   @override
   Widget build(BuildContext context) => Column(
     crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -173,17 +186,19 @@ class _LanguageChoices extends StatelessWidget {
         key: const Key('choose-bn'),
         onPressed: () => choose('bn'),
         style: FilledButton.styleFrom(minimumSize: const Size(48, 64)),
-        child: const Text(
-          'বাংলা',
-          style: TextStyle(fontFamily: 'NotoSerifBengali', fontSize: 20),
-        ),
+        child: opening
+            ? const Text(
+                'বাংলা',
+                style: TextStyle(fontFamily: 'NotoSerifBengali', fontSize: 20),
+              )
+            : const HeritageText('Bangla', style: TextStyle(fontSize: 20)),
       ),
       const SizedBox(height: 12),
       OutlinedButton(
         key: const Key('choose-en'),
         onPressed: () => choose('en'),
         style: OutlinedButton.styleFrom(minimumSize: const Size(48, 64)),
-        child: const Text('English', style: TextStyle(fontSize: 20)),
+        child: const HeritageText('English', style: TextStyle(fontSize: 20)),
       ),
     ],
   );
@@ -194,54 +209,55 @@ class LanguageControl extends ConsumerWidget {
   final bool onDark;
   final ButtonStyle? style;
   @override
-  Widget build(BuildContext context, WidgetRef ref) => OutlinedButton(
-    key: const Key('change-language'),
-    onPressed: () async {
-      final language = await showDialog<String>(
-        context: context,
-        builder: (dialogContext) => AlertDialog(
-          title: const Text(
-            'Choose your language / আপনার ভাষা নির্বাচন করুন',
-            style: TextStyle(fontFamilyFallback: ['NotoSerifBengali']),
-          ),
-          content: SizedBox(
-            width: 360,
-            child: SingleChildScrollView(
-              child: _LanguageChoices(
-                choose: (value) => Navigator.pop(dialogContext, value),
+  Widget build(BuildContext context, WidgetRef ref) {
+    final isBangla = Localizations.localeOf(context).languageCode == 'bn';
+    final currentLanguage = localize(context, isBangla ? 'Bangla' : 'English');
+    return OutlinedButton(
+      key: const Key('change-language'),
+      onPressed: () async {
+        final language = await showDialog<String>(
+          context: context,
+          builder: (dialogContext) => AlertDialog(
+            title: const HeritageText('Choose your language'),
+            content: SizedBox(
+              width: 360,
+              child: SingleChildScrollView(
+                child: _LanguageChoices(
+                  choose: (value) => Navigator.pop(dialogContext, value),
+                ),
               ),
             ),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.pop(dialogContext),
+                child: const HeritageText('Close'),
+              ),
+            ],
           ),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.pop(dialogContext),
-              child: const HeritageText('Close'),
-            ),
-          ],
+        );
+        if (language != null && context.mounted) {
+          ref.read(localeProvider.notifier).choose(language);
+        }
+      },
+      style: OutlinedButton.styleFrom(
+        minimumSize: const Size(48, 48),
+        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+        textStyle: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
+        foregroundColor: onDark
+            ? Colors.white
+            : Theme.of(context).colorScheme.primary,
+      ).merge(style),
+      child: Text(
+        '${localize(context, 'Language')}: $currentLanguage',
+        textAlign: TextAlign.center,
+        style: TextStyle(
+          fontFamily: isBangla ? 'NotoSerifBengali' : 'PlusJakartaSans',
+          fontFamilyFallback: const ['NotoSerifBengali'],
+          fontSize: 14,
+          fontWeight: FontWeight.w600,
         ),
-      );
-      if (language != null) ref.read(localeProvider.notifier).choose(language);
-    },
-    style: OutlinedButton.styleFrom(
-      minimumSize: const Size(48, 48),
-      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-      textStyle: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
-      foregroundColor: onDark
-          ? Colors.white
-          : Theme.of(context).colorScheme.primary,
-    ).merge(style),
-    child: Text(
-      'Language / ভাষা: ${ref.watch(localeProvider)?.languageCode == 'bn' ? 'বাংলা' : 'English'}',
-      textAlign: TextAlign.center,
-      style: TextStyle(
-        fontFamily: Localizations.localeOf(context).languageCode == 'bn'
-            ? 'NotoSerifBengali'
-            : 'PlusJakartaSans',
-        fontFamilyFallback: const ['NotoSerifBengali'],
-        fontSize: 14,
-        fontWeight: FontWeight.w600,
       ),
-    ),
-  );
+    );
+  }
 }
