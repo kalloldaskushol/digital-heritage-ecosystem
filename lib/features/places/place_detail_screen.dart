@@ -617,7 +617,6 @@ class _RelatedList extends StatelessWidget {
                       height: 48,
                       child: HeritageAssetImage(
                         image: images[record.imageId]!,
-                        showAttributionButton: false,
                         fit: BoxFit.cover,
                       ),
                     ),

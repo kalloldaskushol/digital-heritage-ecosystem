@@ -105,6 +105,14 @@ class _ConnectedAccountScreenState
       }
       if (!mounted) return;
       ref.invalidate(accountIdentityProvider);
+      if (!_register) {
+        final identity = await ref.read(accountIdentityProvider.future);
+        if (!mounted) return;
+        if (identity?.role == 'USER') {
+          context.go('/profile');
+          return;
+        }
+      }
       setState(() => _notice = _register ? 'confirmation' : 'success');
     } on Object {
       if (mounted) setState(() => _notice = 'error');

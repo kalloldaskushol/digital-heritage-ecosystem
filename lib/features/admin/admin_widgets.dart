@@ -119,11 +119,7 @@ class _AdminScaffoldState extends State<AdminScaffold> {
                         children: [
                           Row(
                             children: [
-                              Image.asset(
-                                'assets/images/heritage-logo.png',
-                                width: 40,
-                                height: 40,
-                              ),
+                              const HeaderHomeLogo(size: 40),
                               const SizedBox(width: 8),
                               Expanded(
                                 child: HeritageText(
@@ -298,18 +294,7 @@ class _AdminScaffoldState extends State<AdminScaffold> {
           children: [
             Row(
               children: [
-                InkWell(
-                  onTap: () => context.go('/'),
-                  child: Image.asset(
-                    'assets/images/heritage-logo.png',
-                    width: 32,
-                    height: 32,
-                    semanticLabel: localize(
-                      context,
-                      'Digital Heritage Ecosystem emblem',
-                    ),
-                  ),
-                ),
+                const HeaderHomeLogo(size: 32),
                 const SizedBox(width: 8),
                 Expanded(
                   child: Column(

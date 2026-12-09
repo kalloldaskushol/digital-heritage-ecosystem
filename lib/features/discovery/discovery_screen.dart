@@ -386,7 +386,6 @@ class _FoodCard extends StatelessWidget {
                 children: [
                   HeritageAssetImage(
                     image: image,
-                    attributionAlignment: Alignment.bottomRight,
                     fit: record.imageFit == BoxFitMode.contain
                         ? BoxFit.contain
                         : BoxFit.cover,
@@ -495,10 +494,7 @@ class _CultureCard extends StatelessWidget {
             child: Stack(
               fit: StackFit.expand,
               children: [
-                HeritageAssetImage(
-                  image: image,
-                  attributionAlignment: Alignment.centerRight,
-                ),
+                HeritageAssetImage(image: image),
                 const IgnorePointer(
                   child: DecoratedBox(
                     decoration: BoxDecoration(

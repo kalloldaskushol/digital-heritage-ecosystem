@@ -6067,16 +6067,6 @@ class AppLocalizationsBn extends AppLocalizations {
   String get homeAreaCancel => 'এলাকা পরিবর্তন বাতিল করুন';
 
   @override
-  String get photoAttribution => 'ছবির কৃতজ্ঞতা';
-
-  @override
-  String get photoRightsPending =>
-      'প্রোটোটাইপের ছবি—ব্যবহারের অধিকার পর্যালোচনাধীন';
-
-  @override
-  String get photoModifications => 'আকার ও ক্রপের বিবরণ';
-
-  @override
   String get adminDashboardQueue => 'ড্যাশবোর্ড ও পর্যালোচনা তালিকা';
 
   @override
@@ -6603,4 +6593,23 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get polishSaved => 'সংরক্ষিত';
+
+  @override
+  String get heritageBearerHeading => '৪. ঐতিহ্যের ধারক';
+
+  @override
+  String get heritageBearerLabel => 'ঐতিহ্যের ধারক';
+
+  @override
+  String get addHeritageBearer => 'একজন ঐতিহ্যের ধারক যোগ করুন';
+
+  @override
+  String get heritageBearerHelp =>
+      'কেউ আপনাকে এই ঐতিহ্য সম্পর্কে জানালে তাঁর নাম ও বক্তব্য লিখুন।';
+
+  @override
+  String get heritageBearerWords => 'তাঁর বক্তব্য (ঐচ্ছিক)';
+
+  @override
+  String get pilotUpazilaLabel => 'পাইলট উপজেলা';
 }

@@ -2340,9 +2340,6 @@
   "homeAreaSaved": "Home area saved.",
   "homeAreaSaveError": "The change could not be confirmed. Retry saving, or reopen Profile to check the saved area.",
   "homeAreaCancel": "Cancel area change",
-  "photoAttribution": "Photo attribution",
-  "photoRightsPending": "Prototype media—rights review pending",
-  "photoModifications": "Resizing and cropping notes",
   "adminDashboardQueue": "Dashboard & Review Queue",
   "sampleRevisionUnavailable": "Sample revision history is not connected.",
   "superPeople": "People & Admin Access",
@@ -2502,5 +2499,11 @@
   "polishCreator": "Creator:",
   "polishProposed": "Proposed:",
   "polishReport": "Report Heritage",
-  "polishSaved": "Saved"
+  "polishSaved": "Saved",
+  "heritageBearerHeading": "4. Heritage Bearer",
+  "heritageBearerLabel": "Heritage Bearer",
+  "addHeritageBearer": "Add a heritage bearer",
+  "heritageBearerHelp": "If someone shared this heritage with you, add their name and what they said.",
+  "heritageBearerWords": "What they said (optional)",
+  "pilotUpazilaLabel": "Pilot Upazila"
 }

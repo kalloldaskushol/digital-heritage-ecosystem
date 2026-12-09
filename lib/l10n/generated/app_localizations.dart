@@ -11018,24 +11018,6 @@ abstract class AppLocalizations {
   /// **'Cancel area change'**
   String get homeAreaCancel;
 
-  /// No description provided for @photoAttribution.
-  ///
-  /// In en, this message translates to:
-  /// **'Photo attribution'**
-  String get photoAttribution;
-
-  /// No description provided for @photoRightsPending.
-  ///
-  /// In en, this message translates to:
-  /// **'Prototype media—rights review pending'**
-  String get photoRightsPending;
-
-  /// No description provided for @photoModifications.
-  ///
-  /// In en, this message translates to:
-  /// **'Resizing and cropping notes'**
-  String get photoModifications;
-
   /// No description provided for @adminDashboardQueue.
   ///
   /// In en, this message translates to:
@@ -11995,6 +11977,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Saved'**
   String get polishSaved;
+
+  /// No description provided for @heritageBearerHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'4. Heritage Bearer'**
+  String get heritageBearerHeading;
+
+  /// No description provided for @heritageBearerLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Heritage Bearer'**
+  String get heritageBearerLabel;
+
+  /// No description provided for @addHeritageBearer.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a heritage bearer'**
+  String get addHeritageBearer;
+
+  /// No description provided for @heritageBearerHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'If someone shared this heritage with you, add their name and what they said.'**
+  String get heritageBearerHelp;
+
+  /// No description provided for @heritageBearerWords.
+  ///
+  /// In en, this message translates to:
+  /// **'What they said (optional)'**
+  String get heritageBearerWords;
+
+  /// No description provided for @pilotUpazilaLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Pilot Upazila'**
+  String get pilotUpazilaLabel;
 }
 
 class _AppLocalizationsDelegate

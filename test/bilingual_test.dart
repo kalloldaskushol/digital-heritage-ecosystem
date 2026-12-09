@@ -305,21 +305,19 @@ void main() {
       (tester) async {
         await open(
           tester,
-          '/places/irabati-panthashala',
+          '/places/prithimpasha-zamindar-bari',
           language: 'bn',
           launcher: (_) async {
             if (throws) throw UnsupportedError('No browser');
             return false;
           },
         );
-        await tester.ensureVisible(find.byTooltip('ছবির কৃতজ্ঞতা').first);
-        await tester.tap(find.byTooltip('ছবির কৃতজ্ঞতা').first);
-        await tester.pumpAndSettle();
-        final source = find
-            .text(
-              translated('Source', lookupAppLocalizations(const Locale('bn'))),
-            )
-            .first;
+        final source = find.text(
+          translated(
+            '• ${catalog.detail.sources.first.label}',
+            lookupAppLocalizations(const Locale('bn')),
+          ),
+        );
         await tester.ensureVisible(source);
         await tester.pumpAndSettle();
         await tester.tap(source);

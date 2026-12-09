@@ -174,9 +174,26 @@ void main() {
         isEmpty,
       );
       await tester.enterText(fields.first, 'My own heritage');
+      expect(find.text('Account Contributions'), findsNothing);
+      final toggle = find.byType(Switch);
+      await tester.ensureVisible(toggle);
+      await tester.tap(toggle);
+      await tester.pumpAndSettle();
+      await tester.enterText(
+        find.byKey(const Key('heritage-bearer-name')),
+        'Community narrator',
+      );
+      await tester.enterText(
+        find.byKey(const Key('heritage-bearer-words')),
+        'আমাদের গ্রামের কথা\nSecond line.',
+      );
       await tester.pump(const Duration(milliseconds: 800));
       await tester.pumpAndSettle();
       expect(drafts.saves, greaterThan(0));
+      expect(
+        drafts.draft?.traditionBearer,
+        'Community narrator\n\nআমাদের গ্রামের কথা\nSecond line.',
+      );
       expect(
         gateway.calls.where((v) => v.$1.contains('submission_draft')),
         isEmpty,
@@ -184,6 +201,8 @@ void main() {
       await chooseLocation(tester);
       await click(tester, 'Save account draft');
       expect(gateway.content['title'], 'My own heritage');
+      expect(gateway.content['hasTraditionBearer'], isTrue);
+      expect(gateway.content['traditionBearer'], drafts.draft?.traditionBearer);
       expect(gateway.content['mediaIds'], isEmpty);
       expect(gateway.evidence, isEmpty);
     },
@@ -192,7 +211,16 @@ void main() {
     tester,
   ) async {
     gateway.state = 'CHANGES_REQUESTED';
+    gateway.content['hasTraditionBearer'] = true;
+    gateway.content['traditionBearer'] =
+        'Community narrator\n\nRemember the old bridge.';
     await open(tester, '/add?submission=$submissionId');
+    final words = find.byKey(const Key('heritage-bearer-words'));
+    expect(
+      tester.widget<TextFormField>(words).controller!.text,
+      'Remember the old bridge.',
+    );
+    await tester.enterText(words, 'Remember the old bridge and market.');
     expect(
       tester
           .widget<TextFormField>(find.byType(TextFormField).first)
@@ -207,6 +235,10 @@ void main() {
     await click(tester, 'Save account draft');
     expect(gateway.content['title'], 'Corrected title');
     expect(gateway.content['history'], 'Historical text to preserve');
+    expect(
+      gateway.content['traditionBearer'],
+      'Community narrator\n\nRemember the old bridge and market.',
+    );
     expect(gateway.content['geography'], geography);
     expect(gateway.state, 'CHANGES_REQUESTED');
     expect(drafts.saves, 0);

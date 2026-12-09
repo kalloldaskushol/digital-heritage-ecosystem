@@ -267,7 +267,7 @@ Future<void> _summary(
               'Not provided yet',
             ),
             (
-              'Tradition Bearer',
+              'Heritage Bearer',
               draft.hasTraditionBearer ? draft.traditionBearer : '',
               draft.hasTraditionBearer
                   ? 'Name not provided yet'

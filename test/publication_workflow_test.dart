@@ -389,7 +389,7 @@ void main() {
   );
   for (final language in ['en', 'bn']) {
     testWidgets(
-      'connected catalog example has its vault icon and credited photo in $language',
+      'connected catalog example has its vault icon and photo in $language',
       (tester) async {
         public.rows = [
           {
@@ -441,7 +441,12 @@ void main() {
         );
         expect(photograph.image.id, 'gopalMishtyGhor');
         expect(photograph.fit, BoxFit.contain);
-        expect(photograph.showAttributionButton, isTrue);
+        expect(
+          find.byTooltip(
+            language == 'bn' ? 'ছবির কৃতজ্ঞতা' : 'Photo attribution',
+          ),
+          findsNothing,
+        );
         await click(tester, label('Explore Record', language));
         expect(public.calls.last['p_include_examples'], true);
         expect(find.byType(HeritageAssetImage), findsOneWidget);
@@ -556,7 +561,12 @@ void main() {
           findsOneWidget,
         );
         public.fail = true;
-        await click(tester, label('Refresh catalog', language));
+        final refresh = label('Refresh catalog', language);
+        expect(find.text(refresh), findsNothing);
+        final refreshButton = find.byTooltip(refresh);
+        await tester.ensureVisible(refreshButton);
+        await tester.tap(refreshButton);
+        await tester.pumpAndSettle();
         expect(
           find.text(
             label(
@@ -587,36 +597,92 @@ void main() {
       );
     }
   }
-  testWidgets('Explore shows the selected Upazila in the active language', (
-    tester,
-  ) async {
-    final container = await open(tester, '/');
-    expect(find.text('All published pilot record'), findsOneWidget);
-    await click(tester, 'All Areas');
-    for (final (level, name) in [
-      ('division', 'Sylhet division'),
-      ('district', 'Sylhet district'),
-      ('upazila', 'Jaintiapur'),
-    ]) {
-      final field = find.byWidgetPredicate(
-        (widget) =>
-            widget is DropdownButtonFormField<String> &&
-            widget.key.toString().contains('home-$level-'),
+  testWidgets(
+    'Explore and all vaults share the selected Upazila and its localized name',
+    (tester) async {
+      public.rows.add(
+        publicRecord(
+          id: '40000000-0000-4000-8000-000000000002',
+          title: 'Heritage outside the selected area',
+          category: 'CULTURE',
+        )..['location']['upazilaId'] = '10000000-0000-4000-8000-000000000099',
       );
-      await tester.tap(field);
-      await tester.pumpAndSettle();
-      await tester.tap(find.text(name).last);
-      await tester.pumpAndSettle();
-    }
-    await click(tester, 'Apply area');
-    expect(find.text('Jaintiapur'), findsNWidgets(2));
-    expect(public.calls.last['p_upazila_id'], upazilaId);
-    container.read(localeProvider.notifier).choose('bn');
-    await tester.pumpAndSettle();
-    expect(find.text('জৈন্তাপুর'), findsNWidgets(2));
-    expect(find.text('Selected pilot area'), findsNothing);
-    expect(tester.takeException(), isNull);
-  });
+      final container = await open(tester, '/');
+      expect(find.text('All published pilot record'), findsOneWidget);
+      await click(tester, 'All Areas');
+      for (final (level, name) in [
+        ('division', 'Sylhet division'),
+        ('district', 'Sylhet district'),
+        ('upazila', 'Jaintiapur'),
+      ]) {
+        final field = find.byWidgetPredicate(
+          (widget) =>
+              widget is DropdownButtonFormField<String> &&
+              widget.key.toString().contains('home-$level-'),
+        );
+        await tester.tap(field);
+        await tester.pumpAndSettle();
+        await tester.tap(find.text(name).last);
+        await tester.pumpAndSettle();
+      }
+      await click(tester, 'Apply area');
+      expect(find.text('Jaintiapur'), findsNWidgets(2));
+      expect(public.calls.last['p_upazila_id'], upazilaId);
+      for (final (vault, category, language, areaName) in [
+        ('places', 'PLACE', 'en', 'Jaintiapur'),
+        ('food', 'FOOD', 'en', 'Jaintiapur'),
+        ('culture', 'CULTURE', 'bn', 'জৈন্তাপুর'),
+      ]) {
+        container.read(localeProvider.notifier).choose(language);
+        await tester.pumpAndSettle();
+        final card = find.byKey(ValueKey('explore-vault-$vault'));
+        await tester.ensureVisible(card);
+        await tester.pumpAndSettle();
+        await tester.tap(card);
+        await tester.pumpAndSettle();
+        expect(appRouter.routeInformationProvider.value.uri.path, '/$vault');
+        expect(find.text(areaName), findsNWidgets(2));
+        expect(public.calls.last['p_category'], category);
+        expect(public.calls.last['p_upazila_id'], upazilaId);
+
+        if (category == 'CULTURE') {
+          expect(
+            find.text(
+              label('No published heritage matches this search or area.', 'bn'),
+            ),
+            findsOneWidget,
+          );
+          await click(tester, areaName);
+          await click(tester, label('All Areas', 'bn'));
+          expect(
+            public.calls.lastWhere(
+              (call) => call['p_category'] == 'CULTURE',
+            )['p_upazila_id'],
+            isNull,
+          );
+          expect(
+            find.text(label('All published pilot record', 'bn')),
+            findsOneWidget,
+          );
+        }
+
+        await tester.binding.handlePopRoute();
+        await tester.pumpAndSettle();
+        expect(appRouter.routeInformationProvider.value.uri.path, '/');
+        expect(
+          find.text(areaName),
+          category == 'CULTURE' ? findsNothing : findsNWidgets(2),
+        );
+      }
+      expect(
+        public.calls.lastWhere(
+          (call) => call['p_category'] == null,
+        )['p_upazila_id'],
+        isNull,
+      );
+      expect(tester.takeException(), isNull);
+    },
+  );
 
   testWidgets(
     'Registry back follows Profile and the footer stays at the bottom',

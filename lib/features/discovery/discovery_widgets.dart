@@ -33,15 +33,7 @@ class DiscoveryHeader extends StatelessWidget implements PreferredSizeWidget {
                     icon: const ReferenceIcon('arrow-left', size: 20),
                   ),
                   const SizedBox(width: 8),
-                  Image.asset(
-                    'assets/images/heritage-logo.png',
-                    width: 36,
-                    height: 36,
-                    semanticLabel: localize(
-                      context,
-                      'Digital Heritage Ecosystem emblem',
-                    ),
-                  ),
+                  const HeaderHomeLogo(size: 36),
                   const SizedBox(width: 10),
                   Expanded(
                     child: Column(

@@ -1820,9 +1820,6 @@
   "homeAreaSaved": "নিজের এলাকা সংরক্ষণ হয়েছে।",
   "homeAreaSaveError": "পরিবর্তন নিশ্চিত করা যায়নি। আবার সংরক্ষণ করুন অথবা প্রোফাইল খুলে সংরক্ষিত এলাকা দেখুন।",
   "homeAreaCancel": "এলাকা পরিবর্তন বাতিল করুন",
-  "photoAttribution": "ছবির কৃতজ্ঞতা",
-  "photoRightsPending": "প্রোটোটাইপের ছবি—ব্যবহারের অধিকার পর্যালোচনাধীন",
-  "photoModifications": "আকার ও ক্রপের বিবরণ",
   "adminDashboardQueue": "ড্যাশবোর্ড ও পর্যালোচনা তালিকা",
   "sampleRevisionUnavailable": "নমুনা রেকর্ডের সংস্করণ ইতিহাস সংযুক্ত নয়।",
   "superPeople": "নাগরিক ও অ্যাডমিনের ক্ষমতা",
@@ -1982,5 +1979,11 @@
   "polishCreator": "নির্মাতা:",
   "polishProposed": "প্রস্তাবিত:",
   "polishReport": "ঐতিহ্য সম্পর্কে জানান",
-  "polishSaved": "সংরক্ষিত"
+  "polishSaved": "সংরক্ষিত",
+  "heritageBearerHeading": "৪. ঐতিহ্যের ধারক",
+  "heritageBearerLabel": "ঐতিহ্যের ধারক",
+  "addHeritageBearer": "একজন ঐতিহ্যের ধারক যোগ করুন",
+  "heritageBearerHelp": "কেউ আপনাকে এই ঐতিহ্য সম্পর্কে জানালে তাঁর নাম ও বক্তব্য লিখুন।",
+  "heritageBearerWords": "তাঁর বক্তব্য (ঐচ্ছিক)",
+  "pilotUpazilaLabel": "পাইলট উপজেলা"
 }

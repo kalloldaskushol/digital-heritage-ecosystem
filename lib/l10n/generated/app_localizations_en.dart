@@ -6083,15 +6083,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get homeAreaCancel => 'Cancel area change';
 
   @override
-  String get photoAttribution => 'Photo attribution';
-
-  @override
-  String get photoRightsPending => 'Prototype media—rights review pending';
-
-  @override
-  String get photoModifications => 'Resizing and cropping notes';
-
-  @override
   String get adminDashboardQueue => 'Dashboard & Review Queue';
 
   @override
@@ -6619,4 +6610,23 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get polishSaved => 'Saved';
+
+  @override
+  String get heritageBearerHeading => '4. Heritage Bearer';
+
+  @override
+  String get heritageBearerLabel => 'Heritage Bearer';
+
+  @override
+  String get addHeritageBearer => 'Add a heritage bearer';
+
+  @override
+  String get heritageBearerHelp =>
+      'If someone shared this heritage with you, add their name and what they said.';
+
+  @override
+  String get heritageBearerWords => 'What they said (optional)';
+
+  @override
+  String get pilotUpazilaLabel => 'Pilot Upazila';
 }

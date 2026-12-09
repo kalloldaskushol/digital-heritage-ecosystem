@@ -49,6 +49,27 @@ void main() {
     appRouter.go('/');
   });
 
+  testWidgets('Header logos return to Explore', (tester) async {
+    await pumpRoute(tester, '/places');
+    for (final route in [
+      '/places',
+      '/food',
+      '/culture',
+      '/places/prithimpasha-zamindar-bari',
+      '/profile',
+      '/registry',
+      '/add',
+    ]) {
+      appRouter.go(route);
+      await tester.pumpAndSettle();
+      final logo = find.byType(HeaderHomeLogo);
+      expect(logo, findsOneWidget, reason: route);
+      await tester.tap(logo);
+      await tester.pumpAndSettle();
+      expect(appRouter.routeInformationProvider.value.uri.path, '/');
+    }
+  });
+
   testWidgets(
     'desktop Places shows four loaded photos and aligned record actions',
     (tester) async {

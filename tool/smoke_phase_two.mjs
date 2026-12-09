@@ -44,10 +44,7 @@ try {
   assert.equal(new URL(page.url()).pathname,'/');
   assert.equal(await page.getByRole('button',{name:'Image credits & media rights',exact:true}).count(),0);
   await page.goto(origin+'/places/irabati-panthashala');await language();
-  await page.getByRole('button',{name:'Photo attribution',exact:true}).first().click();
-  await expect(page.getByText('Photo attribution',{exact:true}).last()).toBeVisible();
-  await expect(page.getByRole('button',{name:'Source',exact:true})).toBeVisible();
-  await expect(page.getByRole('button',{name:'License',exact:true})).toBeVisible();
+  assert.equal(await page.getByRole('button',{name:'Photo attribution',exact:true}).count(),0);
   assert.deepEqual(errors,[]);
-  console.log('Phase 2 browser checks passed: startup logo, first-frame removal, reload/language/deep link preservation, retired URLs, and in-photo attribution. No authenticated writes.');
+  console.log('Phase 2 browser checks passed: startup logo, first-frame removal, reload/language/deep link preservation, retired URLs, and plain photos. No authenticated writes.');
 } finally {await browser.close();}

@@ -3,7 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 import '../../core/heritage_theme.dart';
 import '../../l10n/heritage_localizations.dart';
-import '../shared/app_chrome.dart' show WithMediaFooter;
+import '../shared/app_chrome.dart' show HeaderHomeLogo, WithMediaFooter;
 import '../shared/reference_icon.dart';
 import 'admin_widgets.dart';
 import 'management_widgets.dart';
@@ -120,18 +120,7 @@ class _SuperFrameState extends State<SuperFrame> {
         children: [
           Row(
             children: [
-              InkWell(
-                onTap: !widget.navigationEnabled ? null : () => context.go('/'),
-                child: Image.asset(
-                  'assets/images/heritage-logo.png',
-                  width: 32,
-                  height: 32,
-                  semanticLabel: localize(
-                    context,
-                    'Digital Heritage Ecosystem emblem',
-                  ),
-                ),
-              ),
+              HeaderHomeLogo(size: 32, enabled: widget.navigationEnabled),
               const SizedBox(width: 8),
               Expanded(
                 child: Column(

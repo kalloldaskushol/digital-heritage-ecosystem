@@ -148,7 +148,7 @@ void main() {
   });
 
   testWidgets(
-    'Android bilingual navigation, native storage and back behavior',
+    'Android bilingual navigation, native drafts, back navigation, and source links',
     (tester) async {
       final preferences = SharedPreferencesAsync();
       final original = await preferences.getString(
@@ -252,15 +252,15 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(const Key('choose-en')));
       await tester.pumpAndSettle();
-      final attribution = find.byKey(
-        const ValueKey('photo-attribution-jaintapurMegaliths'),
+      expect(find.byTooltip('Photo attribution'), findsNothing);
+      appRouter.go('/places/prithimpasha-zamindar-bari');
+      await tester.pumpAndSettle();
+      final source = find.text(
+        '• Prithimpasha Nawab Bari, Kulaura — Moulvibazar District Administration',
       );
-      await tester.ensureVisible(attribution);
+      await tester.ensureVisible(source);
       await tester.pumpAndSettle();
-      await tester.tap(attribution);
-      await tester.pumpAndSettle();
-      expect(find.text('Photo attribution'), findsOneWidget);
-      await tester.tap(find.widgetWithText(TextButton, 'Source'));
+      await tester.tap(source);
       await tester.pumpAndSettle();
       expect(failedLinks, 1);
       expect(find.text('The link could not be opened.'), findsOneWidget);

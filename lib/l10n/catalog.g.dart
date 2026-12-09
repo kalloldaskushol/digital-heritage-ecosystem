@@ -189,9 +189,6 @@ final catalogMessages = <String, String Function(AppLocalizations)>{
   "The change could not be confirmed. Retry saving, or reopen Profile to check the saved area.":
       (l) => l.homeAreaSaveError,
   "Cancel area change": (l) => l.homeAreaCancel,
-  "Photo attribution": (l) => l.photoAttribution,
-  "Prototype media—rights review pending": (l) => l.photoRightsPending,
-  "Resizing and cropping notes": (l) => l.photoModifications,
   "— Preview": (l) => l.mdf4d4e165438,
   "; this preview does not reclassify records.": (l) => l.mec2f42039547,
   "/ 3 added": (l) => l.mc62a137fff8b,
@@ -2406,6 +2403,13 @@ final catalogMessages = <String, String Function(AppLocalizations)>{
   "Proposed:": (l) => l.polishProposed,
   "Report Heritage": (l) => l.polishReport,
   "Saved": (l) => l.polishSaved,
+  "4. Heritage Bearer": (l) => l.heritageBearerHeading,
+  "Heritage Bearer": (l) => l.heritageBearerLabel,
+  "Add a heritage bearer": (l) => l.addHeritageBearer,
+  "If someone shared this heritage with you, add their name and what they said.":
+      (l) => l.heritageBearerHelp,
+  "What they said (optional)": (l) => l.heritageBearerWords,
+  "Pilot Upazila": (l) => l.pilotUpazilaLabel,
 };
 final catalogPatterns = <CatalogPattern>[
   CatalogPattern("{0} — edit preview", (l, a) => l.m3c3df392349a(a[0])),

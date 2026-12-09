@@ -15,6 +15,7 @@ class FakeAccounts implements AccountRepository {
   AccountIdentity? identity;
   String? submittedEmail, submittedPassword, submittedHomeUpazila;
   bool denied = false;
+  String signInRole = 'USER';
   final events = StreamController<void>.broadcast();
   @override
   Stream<void> get changes => events.stream;
@@ -25,7 +26,7 @@ class FakeAccounts implements AccountRepository {
     if (denied) throw StateError('private server detail');
     submittedEmail = email;
     submittedPassword = password;
-    identity = AccountIdentity(id: 'test', role: 'USER', email: email);
+    identity = AccountIdentity(id: 'test', role: signInRole, email: email);
     events.add(null);
   }
 
@@ -60,7 +61,7 @@ void main() {
           path: '/',
           builder: (_, _) => ConnectedAccountScreen(next: next),
         ),
-        for (final route in ['/super-admin', '/super-admin/people'])
+        for (final route in ['/profile', '/super-admin', '/super-admin/people'])
           GoRoute(
             path: route,
             builder: (_, state) => Scaffold(body: Text(state.uri.toString())),
@@ -100,7 +101,7 @@ void main() {
   testWidgets('sign-in confirms role; sign-out removes identity', (
     tester,
   ) async {
-    final accounts = FakeAccounts();
+    final accounts = FakeAccounts()..signInRole = 'ADMIN';
     final container = await setup(tester, accounts);
     await tester.enterText(
       find.byType(TextFormField).at(0),
@@ -114,11 +115,11 @@ void main() {
     await tester.tap(find.byKey(const Key('connected-auth-submit')));
     await tester.pumpAndSettle();
     expect(find.text('citizen@example.com'), findsOneWidget);
-    expect(find.text('Role: Citizen'), findsOneWidget);
+    expect(find.text('Role: Admin'), findsOneWidget);
     container.read(localeProvider.notifier).choose('bn');
     await tester.pumpAndSettle();
-    expect(find.text('ভূমিকা: নাগরিক'), findsOneWidget);
-    expect(find.text('Role: Citizen'), findsNothing);
+    expect(find.text('ভূমিকা: অ্যাডমিন'), findsOneWidget);
+    expect(find.text('Role: Admin'), findsNothing);
     container.read(localeProvider.notifier).choose('en');
     await tester.pumpAndSettle();
     await tester.tap(find.text('Sign Out'));
@@ -127,8 +128,30 @@ void main() {
       find.text('citizen@example.com'),
       findsOneWidget,
     ); // retained input, no account card
-    expect(find.text('Role: Citizen'), findsNothing);
+    expect(find.text('Role: Admin'), findsNothing);
   });
+  for (final next in [null, '/add']) {
+    testWidgets('Citizen sign-in opens Profile with next $next', (
+      tester,
+    ) async {
+      final accounts = FakeAccounts();
+      await setup(tester, accounts, next: next);
+      await tester.enterText(
+        find.byKey(const Key('connected-email')),
+        'citizen@example.com',
+      );
+      await tester.enterText(
+        find.byKey(const Key('connected-password')),
+        'local-password',
+      );
+      final submit = find.byKey(const Key('connected-auth-submit'));
+      await tester.ensureVisible(submit);
+      await tester.tap(submit);
+      await tester.pumpAndSettle();
+      expect(find.text('/profile'), findsOneWidget);
+      expect(accounts.identity?.role, 'USER');
+    });
+  }
   for (final route in [
     '/super-admin?area=pilot',
     '/super-admin/people?person=91000000-0000-4000-8000-000000000003#access',
@@ -136,7 +159,7 @@ void main() {
     testWidgets(
       'sign-in can continue to the exact Super Admin destination $route',
       (tester) async {
-        final accounts = FakeAccounts();
+        final accounts = FakeAccounts()..signInRole = 'SUPER_ADMIN';
         await setup(tester, accounts, next: route);
         await tester.enterText(
           find.byType(TextFormField).at(0),

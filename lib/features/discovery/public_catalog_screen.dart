@@ -79,6 +79,18 @@ String _recordStatus(PublicCatalogRecord record) => record.isExample
     ? 'Pilot example · Not officially verified'
     : 'Admin approved · Not officially verified';
 
+final _publicCatalogAreaProvider =
+    NotifierProvider<_PublicCatalogArea, PilotLocation?>(
+      _PublicCatalogArea.new,
+    );
+
+class _PublicCatalogArea extends Notifier<PilotLocation?> {
+  @override
+  PilotLocation? build() => null;
+
+  void select(PilotLocation? area) => state = area;
+}
+
 class PublicCatalogScreen extends ConsumerStatefulWidget {
   const PublicCatalogScreen({this.category, super.key});
   final String? category;
@@ -91,7 +103,6 @@ class _PublicCatalogScreenState extends ConsumerState<PublicCatalogScreen> {
   final _search = TextEditingController(), _focus = FocusNode();
   final _cursors = <PublicCatalogRecord?>[null];
   Timer? _debounce;
-  PilotLocation? _upazila;
   late Future<PublicCatalogPage> _page;
   @override
   void initState() {
@@ -105,7 +116,7 @@ class _PublicCatalogScreenState extends ConsumerState<PublicCatalogScreen> {
         .page(
           category: widget.category,
           search: _search.text,
-          upazilaId: _upazila?.id,
+          upazilaId: ref.read(_publicCatalogAreaProvider)?.id,
           before: _cursors.last,
         );
     // Refresh can fail before the next frame subscribes its FutureBuilder.
@@ -131,7 +142,7 @@ class _PublicCatalogScreenState extends ConsumerState<PublicCatalogScreen> {
   }
 
   Future<void> _scope() async {
-    String? selected = _upazila?.id;
+    String? selected = ref.read(_publicCatalogAreaProvider)?.id;
     await showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
@@ -170,15 +181,15 @@ class _PublicCatalogScreenState extends ConsumerState<PublicCatalogScreen> {
                             .where((location) => location.id == selected)
                             .firstOrNull;
                         if (area == null) return;
-                        _upazila = area;
-                        _refresh();
+                        ref
+                            .read(_publicCatalogAreaProvider.notifier)
+                            .select(area);
                         Navigator.pop(context);
                       },
               ),
               TextButton(
                 onPressed: () {
-                  _upazila = null;
-                  _refresh();
+                  ref.read(_publicCatalogAreaProvider.notifier).select(null);
                   Navigator.pop(context);
                 },
                 child: const HeritageText('All Areas'),
@@ -197,7 +208,8 @@ class _PublicCatalogScreenState extends ConsumerState<PublicCatalogScreen> {
   @override
   Widget build(BuildContext context) {
     ref.listen(publicCatalogEpochProvider, (_, _) => _refresh());
-    final area = _upazila;
+    ref.listen(_publicCatalogAreaProvider, (_, _) => _refresh());
+    final area = ref.watch(_publicCatalogAreaProvider);
     final areaName = area == null
         ? null
         : Localizations.localeOf(context).languageCode == 'bn'
@@ -301,10 +313,10 @@ class _PublicCatalogScreenState extends ConsumerState<PublicCatalogScreen> {
                         icon: const ReferenceIcon('location'),
                         label: HeritageText(areaName ?? 'All Areas'),
                       ),
-                      TextButton.icon(
+                      IconButton(
                         onPressed: _refresh,
+                        tooltip: localize(context, 'Refresh catalog'),
                         icon: const Icon(Icons.refresh, size: 20),
-                        label: const HeritageText('Refresh catalog'),
                       ),
                     ],
                   ),

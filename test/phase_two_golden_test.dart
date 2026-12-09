@@ -197,22 +197,6 @@ void main() {
       );
       await capture(tester, 'profile_${code}_saved');
     });
-    testWidgets('Phase 2 photo attribution $code golden', (tester) async {
-      await open(
-        tester,
-        '/places/prithimpasha-zamindar-bari',
-        code,
-        const Size(390, 844),
-      );
-      await tap(
-        tester,
-        find.byKey(
-          const ValueKey('photo-attribution-prithimpashaZamindarBari'),
-        ),
-      );
-      expect(find.byType(BottomSheet), findsOneWidget);
-      await capture(tester, 'photo_attribution_$code');
-    });
   }
 
   testWidgets(

@@ -362,12 +362,10 @@ class _AccountEditorState extends ConsumerState<_AccountEditor> {
   }
 
   @override
-  Widget build(BuildContext context) => WorkspaceCard(
-    title: 'Account Contributions',
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    spacing: 10,
     children: [
-      const WorkspaceCopy(
-        'Your offline draft stays on this device. Signing in does not upload it.',
-      ),
       if (_loading)
         const WorkspaceCopy('Loading contribution…')
       else if (_loadError != null) ...[
@@ -382,8 +380,7 @@ class _AccountEditorState extends ConsumerState<_AccountEditor> {
           LiteralContributionText(_own!.revision.id),
         ],
         if (_own?.revision.state.editable != false) ...[
-          const HeritageText('Account pilot location'),
-          const SizedBox(height: 8),
+          const HeritageText('Pilot Upazila'),
           DropdownButtonFormField<String>(
             key: ValueKey(_locationId),
             isExpanded: true,
@@ -471,10 +468,6 @@ class _AccountEditorState extends ConsumerState<_AccountEditor> {
             onPressed: () =>
                 context.push('/submission-status?id=${_own!.revision.id}'),
           ),
-        WorkspaceButton(
-          'My Submissions',
-          onPressed: () => context.push('/my-submissions'),
-        ),
       ],
     ],
   );

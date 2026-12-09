@@ -13,6 +13,7 @@ import 'package:digital_heritage_app/data/providers.dart';
 import 'package:digital_heritage_app/data/external_links.dart';
 import 'package:digital_heritage_app/l10n/generated/app_localizations.dart';
 import 'package:digital_heritage_app/l10n/heritage_localizations.dart';
+import 'package:digital_heritage_app/features/shared/app_chrome.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
@@ -364,48 +365,43 @@ void main() {
     });
   }
 
-  testWidgets(
-    'retired URLs fall back safely; photos retain source, license and rights information',
-    (tester) async {
-      final accounts = FakeAccounts();
-      addTearDown(accounts.events.close);
-      final gateway = TestContributionGateway()..userId = null;
-      await open(tester, '/request-admin', 'en', accounts, gateway);
-      expect(appRouter.routeInformationProvider.value.uri.path, '/profile');
-      expect(find.text('Request to Become Admin'), findsNothing);
-      expect(find.byKey(const Key('request-submit')), findsNothing);
-      appRouter.go('/image-credits');
-      await tester.pumpAndSettle();
-      expect(appRouter.routeInformationProvider.value.uri.path, '/');
-      expect(find.text('Image credits & media rights'), findsNothing);
-      final button = find.byTooltip('Photo attribution').first;
-      await tap(tester, button);
-      expect(find.text('Photo attribution'), findsOneWidget);
-      expect(
-        find.text('Prototype media—rights review pending'),
-        findsOneWidget,
-      );
-      expect(tester.takeException(), isNull);
-    },
-  );
-
-  testWidgets('Add evidence attribution does not overlap the remove control', (
+  testWidgets('retired URLs fall back safely without a photo credits control', (
     tester,
   ) async {
     final accounts = FakeAccounts();
     addTearDown(accounts.events.close);
     final gateway = TestContributionGateway()..userId = null;
-    await open(tester, '/add', 'en', accounts, gateway, connected: false);
-    final credit = find.byKey(
-      const ValueKey('photo-attribution-jaintapurMegaliths'),
-    );
-    expect(credit, findsOneWidget);
-    await tap(tester, credit);
-    expect(find.text('Photo attribution'), findsOneWidget);
-    expect(find.text('Anik Sarker'), findsOneWidget);
-    await tap(tester, find.text('Close'));
-    expect(credit, findsOneWidget);
+    await open(tester, '/request-admin', 'en', accounts, gateway);
+    expect(appRouter.routeInformationProvider.value.uri.path, '/profile');
+    expect(find.text('Request to Become Admin'), findsNothing);
+    expect(find.byKey(const Key('request-submit')), findsNothing);
+    appRouter.go('/image-credits');
+    await tester.pumpAndSettle();
+    expect(appRouter.routeInformationProvider.value.uri.path, '/');
+    expect(find.text('Image credits & media rights'), findsNothing);
+    expect(find.byTooltip('Photo attribution'), findsNothing);
+    expect(find.byType(HeritageAssetImage), findsWidgets);
+    expect(tester.takeException(), isNull);
   });
+
+  testWidgets(
+    'Add still shows its evidence photo without a photo credits control',
+    (tester) async {
+      final accounts = FakeAccounts();
+      addTearDown(accounts.events.close);
+      final gateway = TestContributionGateway()..userId = null;
+      await open(tester, '/add', 'en', accounts, gateway, connected: false);
+      final preview = find.byType(RegisteredAssetPreview);
+      expect(preview, findsOneWidget);
+      expect(
+        find.descendant(of: preview, matching: find.byType(HeritageAssetImage)),
+        findsOneWidget,
+      );
+      await tap(tester, preview);
+      expect(find.byTooltip('Photo attribution'), findsNothing);
+      expect(find.byType(BottomSheet), findsNothing);
+    },
+  );
 
   for (final code in ['en', 'bn']) {
     for (final (route, imageId) in [
@@ -416,7 +412,7 @@ void main() {
       ('/places/prithimpasha-zamindar-bari', 'keaneBridgeClock'),
     ]) {
       testWidgets(
-        'photo attribution $route $code is not blocked by other controls',
+        '$route $code keeps its photo and hides the photo credits control',
         (tester) async {
           final accounts = FakeAccounts();
           addTearDown(accounts.events.close);
@@ -435,28 +431,17 @@ void main() {
                 .toggle('ali-amjad-clock-keane-bridge');
             await tester.pumpAndSettle();
           }
-          final before = Set<String>.from(container.read(bookmarksProvider));
-          final credit = find
-              .byKey(ValueKey('photo-attribution-$imageId'))
-              .first;
-          await tap(tester, credit);
-          expect(find.byType(BottomSheet), findsOneWidget);
-          expect(container.read(bookmarksProvider), before);
-          await tap(
-            tester,
-            find.text(
-              MaterialLocalizations.of(
-                tester.element(find.byType(BottomSheet)),
-              ).closeButtonLabel,
+          expect(
+            find.byWidgetPredicate(
+              (widget) =>
+                  widget is HeritageAssetImage && widget.image.id == imageId,
             ),
+            findsWidgets,
           );
-          expect(credit, findsOneWidget);
+          final label = code == 'en' ? 'Photo attribution' : 'ছবির কৃতজ্ঞতা';
+          expect(find.byTooltip(label), findsNothing);
           if (route == '/food') {
             final save = find.byKey(const Key('save-gopal-mishty-ghor-sylhet'));
-            expect(
-              tester.getRect(save).overlaps(tester.getRect(credit)),
-              isFalse,
-            );
             await tap(tester, save);
             expect(
               container.read(bookmarksProvider),
@@ -466,10 +451,6 @@ void main() {
           } else if (route == '/registry') {
             final remove = find.byKey(
               const Key('remove-saved-ali-amjad-clock-keane-bridge'),
-            );
-            expect(
-              tester.getRect(remove).overlaps(tester.getRect(credit)),
-              isFalse,
             );
             await tap(tester, remove);
             expect(container.read(bookmarksProvider), isEmpty);

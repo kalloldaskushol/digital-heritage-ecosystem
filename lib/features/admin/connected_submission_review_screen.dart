@@ -272,7 +272,7 @@ class _ReviewDetailState extends ConsumerState<_ReviewDetail> {
           ('Description & Cultural Lore', item.content.description),
           ('Historical context', item.content.history),
           (
-            'Tradition Bearer',
+            'Heritage Bearer',
             item.content.hasTraditionBearer ? item.content.traditionBearer : '',
           ),
         ])

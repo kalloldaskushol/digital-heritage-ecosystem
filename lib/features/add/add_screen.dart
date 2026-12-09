@@ -32,6 +32,10 @@ class _AddScreenState extends ConsumerState<AddScreen> {
   final _landmark = TextEditingController();
   final _description = TextEditingController();
   final _bearer = TextEditingController();
+  final _bearerWords = TextEditingController();
+
+  // Store the name and words as readable text in the existing private field.
+  static const _bearerSeparator = '\n\n';
   ContributionDraft? _draft;
   List<FieldAttachment> _attachments = [...initialFieldAttachments];
   Timer? _autosave;
@@ -67,6 +71,7 @@ class _AddScreenState extends ConsumerState<AddScreen> {
       _landmark,
       _description,
       _bearer,
+      _bearerWords,
     ]) {
       controller.addListener(_onTextChanged);
     }
@@ -84,6 +89,7 @@ class _AddScreenState extends ConsumerState<AddScreen> {
       _landmark,
       _description,
       _bearer,
+      _bearerWords,
     ]) {
       controller.removeListener(_onTextChanged);
       controller.dispose();
@@ -134,7 +140,12 @@ class _AddScreenState extends ConsumerState<AddScreen> {
     _title.text = draft.title;
     _landmark.text = draft.landmark;
     _description.text = draft.description;
-    _bearer.text = draft.traditionBearer;
+    final bearer = draft.traditionBearer;
+    final split = bearer.indexOf(_bearerSeparator);
+    _bearer.text = split < 0 ? bearer : bearer.substring(0, split);
+    _bearerWords.text = split < 0
+        ? ''
+        : bearer.substring(split + _bearerSeparator.length);
   }
 
   void _onTextChanged() {
@@ -147,7 +158,9 @@ class _AddScreenState extends ConsumerState<AddScreen> {
     title: _title.text,
     landmark: _landmark.text,
     description: _description.text,
-    traditionBearer: _bearer.text,
+    traditionBearer: _bearerWords.text.isEmpty
+        ? _bearer.text
+        : '${_bearer.text}$_bearerSeparator${_bearerWords.text}',
   );
 
   void _updateDraft(ContributionDraft next) {
@@ -433,9 +446,10 @@ class _AddScreenState extends ConsumerState<AddScreen> {
                       ),
                       SizedBox(height: 16),
                       _editable(
-                        _TraditionCard(
+                        _HeritageBearerCard(
                           draft: draft,
-                          controller: _bearer,
+                          nameController: _bearer,
+                          wordsController: _bearerWords,
                           onChanged: (value) => _updateDraft(
                             draft.copyWith(hasTraditionBearer: value),
                           ),
@@ -645,11 +659,7 @@ class _AddHeader extends StatelessWidget implements PreferredSizeWidget {
                       ),
                     ),
                     SizedBox(width: 8),
-                    Image.asset(
-                      'assets/images/heritage-logo.png',
-                      width: 32,
-                      height: 32,
-                    ),
+                    const HeaderHomeLogo(size: 32),
                     SizedBox(width: 8),
                     Expanded(
                       child: Column(
@@ -1302,14 +1312,15 @@ class _EvidenceCard extends StatelessWidget {
   );
 }
 
-class _TraditionCard extends StatelessWidget {
-  const _TraditionCard({
+class _HeritageBearerCard extends StatelessWidget {
+  const _HeritageBearerCard({
     required this.draft,
-    required this.controller,
+    required this.nameController,
+    required this.wordsController,
     required this.onChanged,
   });
   final ContributionDraft draft;
-  final TextEditingController controller;
+  final TextEditingController nameController, wordsController;
   final ValueChanged<bool> onChanged;
   @override
   Widget build(BuildContext context) => _FormCard(
@@ -1319,20 +1330,10 @@ class _TraditionCard extends StatelessWidget {
         Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: <Widget>[
-                  HeritageText(
-                    '4. Who shared this with you?',
-                    style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
-                  ),
-                ],
-              ),
-            ),
+            const Expanded(child: _CardTitle(title: '4. Heritage Bearer')),
             SizedBox(width: 12),
             Semantics(
-              label: localize(context, 'Add their name'),
+              label: localize(context, 'Add a heritage bearer'),
               child: Switch(
                 value: draft.hasTraditionBearer,
                 activeThumbColor: Colors.white,
@@ -1346,7 +1347,7 @@ class _TraditionCard extends StatelessWidget {
         ),
         SizedBox(height: 8),
         HeritageText(
-          'If someone told you about this heritage, you can add their name.',
+          'If someone shared this heritage with you, add their name and what they said.',
           style: TextStyle(
             fontSize: 12,
             height: 1.55,
@@ -1358,7 +1359,8 @@ class _TraditionCard extends StatelessWidget {
           Semantics(
             label: localize(context, 'Person’s name'),
             child: TextFormField(
-              controller: controller,
+              key: const Key('heritage-bearer-name'),
+              controller: nameController,
               decoration: InputDecoration(
                 labelText: localize(context, 'Person’s name'),
                 prefixIcon: Padding(
@@ -1370,6 +1372,18 @@ class _TraditionCard extends StatelessWidget {
                   ),
                 ),
               ),
+            ),
+          ),
+          const SizedBox(height: 12),
+          TextFormField(
+            key: const Key('heritage-bearer-words'),
+            controller: wordsController,
+            minLines: 3,
+            maxLines: 6,
+            maxLength: 2000,
+            decoration: InputDecoration(
+              labelText: localize(context, 'What they said (optional)'),
+              alignLabelWithHint: true,
             ),
           ),
         ],
