@@ -361,6 +361,70 @@
       ],
       "recordHref": "/food/73100000-0000-4000-8000-000000000014",
       "imageId": "chungaPitha"
+    },
+    {
+      "key": "pilotExampleBashKurol",
+      "subject": "Bash Kurol (Bamboo Shoots)",
+      "pillar": "Food",
+      "evidenceOnly": false,
+      "format": "JPEG",
+      "usages": [
+        {
+          "label": "Bash Kurol (Bamboo Shoots)",
+          "href": "/food/73100000-0000-4000-8000-000000000017",
+          "context": "Pilot catalog example photograph"
+        }
+      ],
+      "recordHref": "/food/73100000-0000-4000-8000-000000000017",
+      "imageId": "pilotExampleBashKurol"
+    },
+    {
+      "key": "pilotExampleJaintiaHistoricalCulturalIdentity",
+      "subject": "Jaintia Historical and Cultural Identity",
+      "pillar": "Culture",
+      "evidenceOnly": false,
+      "format": "JPEG",
+      "usages": [
+        {
+          "label": "Jaintia Historical and Cultural Identity",
+          "href": "/culture/73100000-0000-4000-8000-000000000020",
+          "context": "Pilot catalog example photograph"
+        }
+      ],
+      "recordHref": "/culture/73100000-0000-4000-8000-000000000020",
+      "imageId": "pilotExampleJaintiaHistoricalCulturalIdentity"
+    },
+    {
+      "key": "pilotExampleBirunBhat",
+      "subject": "Birun Bhat",
+      "pillar": "Food",
+      "evidenceOnly": false,
+      "format": "JPEG",
+      "usages": [
+        {
+          "label": "Birun Bhat",
+          "href": "/food/73100000-0000-4000-8000-000000000023",
+          "context": "Pilot catalog example photograph"
+        }
+      ],
+      "recordHref": "/food/73100000-0000-4000-8000-000000000023",
+      "imageId": "pilotExampleBirunBhat"
+    },
+    {
+      "key": "pilotExampleHandesh",
+      "subject": "Handesh",
+      "pillar": "Food",
+      "evidenceOnly": false,
+      "format": "JPEG",
+      "usages": [
+        {
+          "label": "Handesh",
+          "href": "/food/73100000-0000-4000-8000-000000000024",
+          "context": "Pilot catalog example photograph"
+        }
+      ],
+      "recordHref": "/food/73100000-0000-4000-8000-000000000024",
+      "imageId": "pilotExampleHandesh"
     }
   ]
 }

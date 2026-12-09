@@ -6727,4 +6727,35 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get pub26c29738763a =>
       'Handesh is a sweet fried pitha made in Sylheti households for occasions such as Eid. Jaggery or sugar gives it its sweetness.';
+
+  @override
+  String get pub15958840390d => 'Loading more records…';
+
+  @override
+  String get pubf8ca24d8ab8f => 'More records could not be loaded.';
+
+  @override
+  String get pub033c76ab9aab => 'Peeled bamboo shoots at a market in Kathmandu';
+
+  @override
+  String get pubae16062dbbd9 => 'Bash Kurol (Bamboo Shoots)';
+
+  @override
+  String get pub927bbf1edc3c => 'King\'s tomb beside Dibir Haor in Jaintiapur';
+
+  @override
+  String get pub6ce182831ed2 => 'Jaintia Historical and Cultural Identity';
+
+  @override
+  String get pub65cf1f94f206 =>
+      'Cooked Birun Bhat with fried fish at a Sylheti breakfast';
+
+  @override
+  String get pub5ec6b4154c3a => 'Birun Bhat';
+
+  @override
+  String get pub566fe20d3ca5 => 'Sylheti Handesh rice cakes on a plate';
+
+  @override
+  String get pub9e5f688329f1 => 'Handesh';
 }

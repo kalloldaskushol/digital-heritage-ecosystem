@@ -101,41 +101,104 @@ class PublicCatalogScreen extends ConsumerStatefulWidget {
 
 class _PublicCatalogScreenState extends ConsumerState<PublicCatalogScreen> {
   final _search = TextEditingController(), _focus = FocusNode();
-  final _cursors = <PublicCatalogRecord?>[null];
+  final _scroll = ScrollController();
   Timer? _debounce;
-  late Future<PublicCatalogPage> _page;
+  PublicCatalogPage? _page;
+  int _request = 0;
+  bool _firstPageFailed = false;
+  bool _loadingMore = false, _moreFailed = false, _exhausted = false;
+  bool _scrollCheckQueued = false;
+
   @override
   void initState() {
     super.initState();
-    _load();
+    _scroll.addListener(_queueScrollCheck);
+    unawaited(_refresh());
   }
 
-  void _load() {
-    _page = ref
-        .read(publicCatalogRepositoryProvider)!
-        .page(
-          category: widget.category,
-          search: _search.text,
-          upazilaId: ref.read(_publicCatalogAreaProvider)?.id,
-          before: _cursors.last,
-        );
-    // Refresh can fail before the next frame subscribes its FutureBuilder.
-    // Keep the error available to the UI without an unhandled-zone exception.
-    _page.ignore();
-  }
+  Future<PublicCatalogPage> _load({PublicCatalogRecord? before}) => ref
+      .read(publicCatalogRepositoryProvider)!
+      .page(
+        category: widget.category,
+        search: _search.text,
+        upazilaId: ref.read(_publicCatalogAreaProvider)?.id,
+        before: before,
+      );
 
-  void _refresh() {
+  Future<void> _refresh() async {
+    _debounce?.cancel();
+    final request = ++_request;
     setState(() {
-      _cursors
-        ..clear()
-        ..add(null);
-      _load();
+      _page = null;
+      _firstPageFailed = _loadingMore = _moreFailed = _exhausted = false;
     });
+    if (_scroll.hasClients) _scroll.jumpTo(0);
+    try {
+      final page = await _load();
+      if (!mounted || request != _request) return;
+      setState(() => _page = page);
+      _queueScrollCheck();
+    } on Object {
+      if (mounted && request == _request) {
+        setState(() => _firstPageFailed = true);
+      }
+    }
+  }
+
+  void _queueScrollCheck() {
+    if (_scrollCheckQueued) return;
+    _scrollCheckQueued = true;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _scrollCheckQueued = false;
+      if (mounted &&
+          !_moreFailed &&
+          _scroll.hasClients &&
+          _scroll.position.hasContentDimensions &&
+          _scroll.position.extentAfter <= 600) {
+        unawaited(_loadMore());
+      }
+    });
+  }
+
+  Future<void> _loadMore() async {
+    final page = _page;
+    if (page == null ||
+        page.items.isEmpty ||
+        page.items.length >= page.total ||
+        _exhausted ||
+        _loadingMore ||
+        (_debounce?.isActive ?? false)) {
+      return;
+    }
+    final request = _request;
+    setState(() {
+      _loadingMore = true;
+      _moreFailed = false;
+    });
+    try {
+      final next = await _load(before: page.items.last);
+      if (!mounted || request != _request) return;
+      final seen = page.items.map((record) => record.id).toSet();
+      final added = next.items.where((record) => seen.add(record.id)).toList();
+      setState(() {
+        _page = PublicCatalogPage([...page.items, ...added], next.total);
+        _loadingMore = false;
+        _exhausted = added.isEmpty;
+      });
+      _queueScrollCheck();
+    } on Object {
+      if (!mounted || request != _request) return;
+      setState(() {
+        _loadingMore = false;
+        _moreFailed = true;
+      });
+    }
   }
 
   @override
   void dispose() {
     _debounce?.cancel();
+    _scroll.dispose();
     _search.dispose();
     _focus.dispose();
     super.dispose();
@@ -231,195 +294,253 @@ class _PublicCatalogScreenState extends ConsumerState<PublicCatalogScreen> {
       ),
       body: SafeArea(
         top: false,
-        child: WithMediaFooter(
-          child: ContentWidth(
-            child: Padding(
-              padding: EdgeInsets.all(screenGutter(context)),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Container(
-                    padding: const EdgeInsets.all(20),
-                    decoration: BoxDecoration(
-                      color: context.heritage.heritage,
-                      borderRadius: BorderRadius.circular(26),
-                    ),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        const HeritageText(
-                          'SYLHET HERITAGE HUB',
-                          style: TextStyle(
-                            color: Color(0xFFFFAD89),
-                            fontWeight: FontWeight.bold,
-                            fontSize: 12,
-                          ),
-                        ),
-                        const SizedBox(height: 8),
-                        HeritageText(
-                          _heading(widget.category),
-                          style: context.serif.copyWith(
-                            color: Colors.white,
-                            fontSize: 28,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                        const SizedBox(height: 10),
-                        const HeritageText(
-                          'Explore pilot examples and community contributions from Sylhet.',
-                          style: TextStyle(color: Colors.white, height: 1.6),
-                        ),
-                        const SizedBox(height: 16),
-                        TextField(
-                          key: const Key('public-catalog-search'),
-                          controller: _search,
-                          focusNode: _focus,
-                          maxLength: 200,
-                          decoration: InputDecoration(
-                            counterText: '',
-                            hintText: localize(
-                              context,
-                              'Search published heritage in English or Bangla',
-                            ),
-                            prefixIcon: const Center(
-                              widthFactor: 1,
-                              heightFactor: 1,
-                              child: ReferenceIcon('search'),
-                            ),
-                          ),
-                          onChanged: (_) {
-                            _debounce?.cancel();
-                            _debounce = Timer(
-                              const Duration(milliseconds: 350),
-                              _refresh,
-                            );
-                          },
-                        ),
-                      ],
+        child: LayoutBuilder(
+          builder: (context, limits) {
+            final gutter = screenGutter(context);
+            final extra = limits.maxWidth > 1180
+                ? (limits.maxWidth - 1180) / 2
+                : 0.0;
+            final inset = EdgeInsets.symmetric(horizontal: gutter + extra);
+            final available = limits.maxWidth - inset.horizontal;
+            final columns = available >= 900
+                ? 3
+                : available >= 640
+                ? 2
+                : 1;
+            final width = (available - 16 * (columns - 1)) / columns;
+            final page = _page;
+            return NotificationListener<ScrollMetricsNotification>(
+              onNotification: (_) {
+                _queueScrollCheck();
+                return false;
+              },
+              child: CustomScrollView(
+                key: const Key('public-catalog-scroll'),
+                controller: _scroll,
+                keyboardDismissBehavior:
+                    ScrollViewKeyboardDismissBehavior.onDrag,
+                slivers: [
+                  SliverPadding(
+                    padding: inset.add(EdgeInsets.only(top: gutter)),
+                    sliver: SliverToBoxAdapter(
+                      child: _header(context, areaName),
                     ),
                   ),
-                  const SizedBox(height: 16),
-                  if (widget.category == null) ...[
-                    ExploreVaultCards(onOpen: (path) => context.push(path)),
-                    const SizedBox(height: 12),
-                  ],
-                  Wrap(
-                    spacing: 8,
-                    runSpacing: 8,
-                    alignment: WrapAlignment.spaceBetween,
-                    children: [
-                      TextButton.icon(
-                        onPressed: _scope,
-                        icon: const ReferenceIcon('location'),
-                        label: HeritageText(areaName ?? 'All Areas'),
-                      ),
-                      IconButton(
-                        onPressed: _refresh,
-                        tooltip: localize(context, 'Refresh catalog'),
-                        icon: const Icon(Icons.refresh, size: 20),
-                      ),
-                    ],
+                  SliverPadding(
+                    padding: inset,
+                    sliver: SliverToBoxAdapter(child: _status(context, page)),
                   ),
-                  const SizedBox(height: 8),
-                  FutureBuilder<PublicCatalogPage>(
-                    future: _page,
-                    builder: (context, snapshot) {
-                      if (snapshot.connectionState != ConnectionState.done) {
-                        return const WorkspaceCard(
-                          children: [
-                            LinearProgressIndicator(),
-                            WorkspaceCopy('Loading published heritage…'),
-                          ],
-                        );
-                      }
-                      if (snapshot.hasError) {
-                        return WorkspaceCard(
-                          children: [
-                            const WorkspaceCopy(
-                              'The public catalog could not be loaded. No sample records are shown.',
-                            ),
-                            WorkspaceButton('Retry', onPressed: _refresh),
-                          ],
-                        );
-                      }
-                      final page = snapshot.data!;
-                      return Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          Text(
-                            '${NumberFormat.decimalPattern(Localizations.localeOf(context).languageCode).format(page.total)} ${localize(context, 'published records')}',
-                            style: const TextStyle(fontWeight: FontWeight.bold),
-                          ),
-                          const SizedBox(height: 12),
-                          if (page.items.isEmpty)
-                            const WorkspaceCard(
+                  if (page != null && page.items.isNotEmpty)
+                    SliverPadding(
+                      padding: inset,
+                      sliver: SliverList.builder(
+                        itemCount: (page.items.length + columns - 1) ~/ columns,
+                        itemBuilder: (context, index) {
+                          final start = index * columns;
+                          final items = page.items.skip(start).take(columns);
+                          return Padding(
+                            padding: EdgeInsets.only(top: index == 0 ? 0 : 16),
+                            child: Row(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              spacing: 16,
                               children: [
-                                WorkspaceCopy(
-                                  'No published heritage matches this search or area.',
-                                ),
+                                for (final item in items)
+                                  SizedBox(
+                                    width: width,
+                                    child: PublicRecordCard(
+                                      key: ValueKey(item.id),
+                                      item: item,
+                                    ),
+                                  ),
                               ],
                             ),
-                          LayoutBuilder(
-                            builder: (context, c) {
-                              final columns = c.maxWidth >= 900
-                                  ? 3
-                                  : c.maxWidth >= 640
-                                  ? 2
-                                  : 1;
-                              final width =
-                                  (c.maxWidth - 16 * (columns - 1)) / columns;
-                              return Wrap(
-                                spacing: 16,
-                                runSpacing: 16,
-                                children: [
-                                  for (final item in page.items)
-                                    SizedBox(
-                                      width: width,
-                                      child: PublicRecordCard(item: item),
-                                    ),
-                                ],
-                              );
-                            },
-                          ),
-                          const SizedBox(height: 16),
-                          Wrap(
-                            spacing: 8,
-                            runSpacing: 8,
-                            children: [
-                              if (_cursors.length > 1)
-                                OutlinedButton(
-                                  onPressed: () => setState(() {
-                                    _cursors.removeLast();
-                                    _load();
-                                  }),
-                                  child: const HeritageText('Previous'),
+                          );
+                        },
+                      ),
+                    ),
+                  SliverPadding(
+                    padding: inset.add(
+                      EdgeInsets.only(
+                        top: page == null ? 20 : 36,
+                        bottom: gutter,
+                      ),
+                    ),
+                    sliver: SliverToBoxAdapter(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          if (_loadingMore) ...[
+                            const LinearProgressIndicator(),
+                            const SizedBox(height: 8),
+                            Semantics(
+                              liveRegion: true,
+                              child: const WorkspaceCopy(
+                                'Loading more records…',
+                              ),
+                            ),
+                            const SizedBox(height: 16),
+                          ],
+                          if (_moreFailed) ...[
+                            WorkspaceCard(
+                              children: [
+                                const WorkspaceCopy(
+                                  'More records could not be loaded.',
                                 ),
-                              if (page.items.length == 20)
-                                OutlinedButton(
-                                  onPressed: () => setState(() {
-                                    _cursors.add(page.items.last);
-                                    _load();
-                                  }),
-                                  child: const HeritageText('Next'),
-                                ),
-                            ],
+                                WorkspaceButton('Retry', onPressed: _loadMore),
+                              ],
+                            ),
+                            const SizedBox(height: 16),
+                          ],
+                          WorkspaceButton(
+                            'Contribute Heritage',
+                            primary: true,
+                            onPressed: () => context.push('/add'),
                           ),
                         ],
-                      );
-                    },
+                      ),
+                    ),
                   ),
-                  const SizedBox(height: 20),
-                  WorkspaceButton(
-                    'Contribute Heritage',
-                    primary: true,
-                    onPressed: () => context.push('/add'),
+                  const SliverFillRemaining(
+                    hasScrollBody: false,
+                    child: Align(
+                      alignment: Alignment.bottomCenter,
+                      child: Padding(
+                        padding: EdgeInsets.only(top: 24),
+                        child: MediaRightsFooter(),
+                      ),
+                    ),
                   ),
                 ],
               ),
-            ),
-          ),
+            );
+          },
         ),
       ),
+    );
+  }
+
+  Widget _header(BuildContext context, String? areaName) => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      Container(
+        padding: const EdgeInsets.all(20),
+        decoration: BoxDecoration(
+          color: context.heritage.heritage,
+          borderRadius: BorderRadius.circular(26),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            const HeritageText(
+              'SYLHET HERITAGE HUB',
+              style: TextStyle(
+                color: Color(0xFFFFAD89),
+                fontWeight: FontWeight.bold,
+                fontSize: 12,
+              ),
+            ),
+            const SizedBox(height: 8),
+            HeritageText(
+              _heading(widget.category),
+              style: context.serif.copyWith(
+                color: Colors.white,
+                fontSize: 28,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+            const SizedBox(height: 10),
+            const HeritageText(
+              'Explore pilot examples and community contributions from Sylhet.',
+              style: TextStyle(color: Colors.white, height: 1.6),
+            ),
+            const SizedBox(height: 16),
+            TextField(
+              key: const Key('public-catalog-search'),
+              controller: _search,
+              focusNode: _focus,
+              maxLength: 200,
+              decoration: InputDecoration(
+                counterText: '',
+                hintText: localize(
+                  context,
+                  'Search published heritage in English or Bangla',
+                ),
+                prefixIcon: const Center(
+                  widthFactor: 1,
+                  heightFactor: 1,
+                  child: ReferenceIcon('search'),
+                ),
+              ),
+              onChanged: (_) {
+                _debounce?.cancel();
+                _debounce = Timer(const Duration(milliseconds: 350), _refresh);
+              },
+            ),
+          ],
+        ),
+      ),
+      const SizedBox(height: 16),
+      if (widget.category == null) ...[
+        ExploreVaultCards(onOpen: (path) => context.push(path)),
+        const SizedBox(height: 12),
+      ],
+      Wrap(
+        spacing: 8,
+        runSpacing: 8,
+        alignment: WrapAlignment.spaceBetween,
+        children: [
+          TextButton.icon(
+            onPressed: _scope,
+            icon: const ReferenceIcon('location'),
+            label: HeritageText(areaName ?? 'All Areas'),
+          ),
+          IconButton(
+            onPressed: _refresh,
+            tooltip: localize(context, 'Refresh catalog'),
+            icon: const Icon(Icons.refresh, size: 20),
+          ),
+        ],
+      ),
+      const SizedBox(height: 8),
+    ],
+  );
+
+  Widget _status(BuildContext context, PublicCatalogPage? page) {
+    if (_firstPageFailed) {
+      return WorkspaceCard(
+        children: [
+          const WorkspaceCopy(
+            'The public catalog could not be loaded. No sample records are shown.',
+          ),
+          WorkspaceButton('Retry', onPressed: _refresh),
+        ],
+      );
+    }
+    if (page == null) {
+      return const WorkspaceCard(
+        children: [
+          LinearProgressIndicator(),
+          WorkspaceCopy('Loading published heritage…'),
+        ],
+      );
+    }
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(
+          '${NumberFormat.decimalPattern(Localizations.localeOf(context).languageCode).format(page.total)} ${localize(context, 'published records')}',
+          style: const TextStyle(fontWeight: FontWeight.bold),
+        ),
+        const SizedBox(height: 12),
+        if (page.items.isEmpty)
+          const WorkspaceCard(
+            children: [
+              WorkspaceCopy(
+                'No published heritage matches this search or area.',
+              ),
+            ],
+          ),
+      ],
     );
   }
 }
@@ -507,6 +628,9 @@ class _RecordPhotograph extends ConsumerWidget {
                         'gopalMishtyGhor',
                         'jainteshwariBari',
                         'sevenColourTea',
+                        'pilotExampleBirunBhat',
+                        'pilotExampleHandesh',
+                        'pilotExampleJaintiaHistoricalCulturalIdentity',
                       }.contains(photo.id)
                       ? BoxFit.contain
                       : BoxFit.cover,

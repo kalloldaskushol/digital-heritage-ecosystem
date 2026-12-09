@@ -6709,4 +6709,35 @@ class AppLocalizationsBn extends AppLocalizations {
   @override
   String get pub26c29738763a =>
       'হান্দেশ সিলেট অঞ্চলের একটি মিষ্টি ভাজা পিঠা। ঈদের মতো উপলক্ষে অনেক বাড়িতে এটি তৈরি হয়। গুড় বা চিনি দিয়ে পিঠাটি মিষ্টি করা হয়।';
+
+  @override
+  String get pub15958840390d => 'আরও রেকর্ড লোড হচ্ছে…';
+
+  @override
+  String get pubf8ca24d8ab8f => 'আরও রেকর্ড লোড করা যায়নি।';
+
+  @override
+  String get pub033c76ab9aab => 'কাঠমান্ডুর বাজারে খোসা ছাড়ানো বাঁশের কোঁড়ল';
+
+  @override
+  String get pubae16062dbbd9 => 'বাঁশের কোঁড়ল';
+
+  @override
+  String get pub927bbf1edc3c => 'জৈন্তাপুরের ডিবির হাওরের পাশে রাজার সমাধি';
+
+  @override
+  String get pub6ce182831ed2 => 'জৈন্তিয়া ইতিহাস ও সাংস্কৃতিক পরিচয়';
+
+  @override
+  String get pub65cf1f94f206 =>
+      'সিলেটি নাশতায় ভাজা মাছের সঙ্গে রান্না করা বিরইন ভাত';
+
+  @override
+  String get pub5ec6b4154c3a => 'বিরইন ভাত';
+
+  @override
+  String get pub566fe20d3ca5 => 'থালায় সিলেটি হান্দেশ পিঠা';
+
+  @override
+  String get pub9e5f688329f1 => 'হান্দেশ';
 }

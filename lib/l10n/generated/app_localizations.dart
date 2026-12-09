@@ -12169,6 +12169,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Handesh is a sweet fried pitha made in Sylheti households for occasions such as Eid. Jaggery or sugar gives it its sweetness.'**
   String get pub26c29738763a;
+
+  /// No description provided for @pub15958840390d.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading more records…'**
+  String get pub15958840390d;
+
+  /// No description provided for @pubf8ca24d8ab8f.
+  ///
+  /// In en, this message translates to:
+  /// **'More records could not be loaded.'**
+  String get pubf8ca24d8ab8f;
+
+  /// No description provided for @pub033c76ab9aab.
+  ///
+  /// In en, this message translates to:
+  /// **'Peeled bamboo shoots at a market in Kathmandu'**
+  String get pub033c76ab9aab;
+
+  /// No description provided for @pubae16062dbbd9.
+  ///
+  /// In en, this message translates to:
+  /// **'Bash Kurol (Bamboo Shoots)'**
+  String get pubae16062dbbd9;
+
+  /// No description provided for @pub927bbf1edc3c.
+  ///
+  /// In en, this message translates to:
+  /// **'King\'s tomb beside Dibir Haor in Jaintiapur'**
+  String get pub927bbf1edc3c;
+
+  /// No description provided for @pub6ce182831ed2.
+  ///
+  /// In en, this message translates to:
+  /// **'Jaintia Historical and Cultural Identity'**
+  String get pub6ce182831ed2;
+
+  /// No description provided for @pub65cf1f94f206.
+  ///
+  /// In en, this message translates to:
+  /// **'Cooked Birun Bhat with fried fish at a Sylheti breakfast'**
+  String get pub65cf1f94f206;
+
+  /// No description provided for @pub5ec6b4154c3a.
+  ///
+  /// In en, this message translates to:
+  /// **'Birun Bhat'**
+  String get pub5ec6b4154c3a;
+
+  /// No description provided for @pub566fe20d3ca5.
+  ///
+  /// In en, this message translates to:
+  /// **'Sylheti Handesh rice cakes on a plate'**
+  String get pub566fe20d3ca5;
+
+  /// No description provided for @pub9e5f688329f1.
+  ///
+  /// In en, this message translates to:
+  /// **'Handesh'**
+  String get pub9e5f688329f1;
 }
 
 class _AppLocalizationsDelegate

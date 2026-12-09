@@ -25,9 +25,9 @@ void main() {
             as Map<String, dynamic>;
   });
   test(
-    'media records project all 14 registered images without inventing rights',
+    'media records project all registered images without inventing rights',
     () {
-      expect(media.records, hasLength(14));
+      expect(media.records, hasLength(18));
       expect(
         media.records.map((r) => r.key).toSet(),
         heritage.images.keys.toSet(),
@@ -48,7 +48,7 @@ void main() {
         media.records.where(
           (r) => r.image.rightsStatus == RightsStatus.cleared,
         ),
-        hasLength(8),
+        hasLength(12),
       );
       expect(media.find('gopalMishtyGhor')!.format, 'PNG');
       expect(media.find('shahJalalDargah')!.format, 'JPEG');
@@ -61,8 +61,8 @@ void main() {
     'search matches English Bangla and alt text regardless display language',
     () {
       expect(media.filter('', RecordPillar.places), hasLength(9));
-      expect(media.filter('', RecordPillar.food), hasLength(3));
-      expect(media.filter('', RecordPillar.culture), hasLength(2));
+      expect(media.filter('', RecordPillar.food), hasLength(6));
+      expect(media.filter('', RecordPillar.culture), hasLength(3));
       for (final search in [' GOPAL ', 'গোপাল']) {
         expect(media.filter(search, null).single.key, 'gopalMishtyGhor');
       }

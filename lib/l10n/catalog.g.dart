@@ -8,6 +8,17 @@ class CatalogPattern {
 }
 
 final catalogMessages = <String, String Function(AppLocalizations)>{
+  "Peeled bamboo shoots at a market in Kathmandu": (l) => l.pub033c76ab9aab,
+  "Bash Kurol (Bamboo Shoots)": (l) => l.pubae16062dbbd9,
+  "King's tomb beside Dibir Haor in Jaintiapur": (l) => l.pub927bbf1edc3c,
+  "Jaintia Historical and Cultural Identity": (l) => l.pub6ce182831ed2,
+  "Cooked Birun Bhat with fried fish at a Sylheti breakfast": (l) =>
+      l.pub65cf1f94f206,
+  "Birun Bhat": (l) => l.pub5ec6b4154c3a,
+  "Sylheti Handesh rice cakes on a plate": (l) => l.pub566fe20d3ca5,
+  "Handesh": (l) => l.pub9e5f688329f1,
+  "Loading more records…": (l) => l.pub15958840390d,
+  "More records could not be loaded.": (l) => l.pubf8ca24d8ab8f,
   "Hidol Shira is a Sylheti Hutki Shira made with hidol hutki, a fermented dried fish. The fish gives this broth with vegetables or greens its distinctive flavour.":
       (l) => l.pub2fe71b27be32,
   "Birun bhat is cooked sticky rice. One Sylheti family account describes serving it with thick milk and jaggery.":

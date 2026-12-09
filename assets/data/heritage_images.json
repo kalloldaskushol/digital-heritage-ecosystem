@@ -138,5 +138,45 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
     "rightsStatus": "cleared",
     "modifications": "Resized and compressed from the cropped Commons version."
+  },
+  "pilotExampleBashKurol": {
+    "assetPath": "assets/images/bash-kurol.jpg",
+    "alt": "Peeled bamboo shoots at a market in Kathmandu",
+    "creator": "Gaurav Dhwaj Khadka",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bamboo_Shoot.jpg",
+    "licenseName": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "rightsStatus": "cleared",
+    "modifications": "Resized and compressed for app delivery. Shows the ingredient at a Kathmandu market."
+  },
+  "pilotExampleJaintiaHistoricalCulturalIdentity": {
+    "assetPath": "assets/images/jaintia-history.jpg",
+    "alt": "King's tomb beside Dibir Haor in Jaintiapur",
+    "creator": "Ahnaf Tahmid Manan",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dibir_Haor_Tomb_Sylhet.jpg",
+    "licenseName": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "rightsStatus": "cleared",
+    "modifications": "Resized and compressed for app delivery."
+  },
+  "pilotExampleBirunBhat": {
+    "assetPath": "assets/images/birun-bhat.jpg",
+    "alt": "Cooked Birun Bhat with fried fish at a Sylheti breakfast",
+    "creator": "এম আবু সাঈদ (M. Abu Sayeed)",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:%EA%A0%A1%EA%A0%87%EA%A0%A3%EA%A0%9F%EA%A0%87%EA%A0%A5%EA%A0%9E_%EA%A0%98%EA%A0%A3%EA%A0%8D%EA%A0%94%EA%A0%A3_%E0%A7%A8.jpg",
+    "licenseName": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "rightsStatus": "cleared",
+    "modifications": "Resized and compressed for app delivery."
+  },
+  "pilotExampleHandesh": {
+    "assetPath": "assets/images/handesh.jpg",
+    "alt": "Sylheti Handesh rice cakes on a plate",
+    "creator": "AbuSayeed",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:%EA%A0%A2%EA%A0%A3%EA%A0%98%EA%A0%86%EA%A0%96%EA%A0%A6%EA%A0%A1.jpg",
+    "licenseName": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "rightsStatus": "cleared",
+    "modifications": "Resized and compressed for app delivery."
   }
 }

@@ -82,13 +82,13 @@ void main(List<String> arguments) {
     }
   }
 
-  if (images.length != 14) {
-    errors.add('Expected 14 registered images; found ${images.length}.');
+  if (images.length != 18) {
+    errors.add('Expected 18 registered images; found ${images.length}.');
   }
   if (prototypeOnly != 6) {
     errors.add('Expected 6 prototype-only images; found $prototypeOnly.');
   }
-  if (cleared != 8) errors.add('Expected 8 cleared images; found $cleared.');
+  if (cleared != 12) errors.add('Expected 12 cleared images; found $cleared.');
   if (releaseMode && prototypeOnly > 0) {
     errors.add('Release blocked: $prototypeOnly prototype-only images remain.');
   }

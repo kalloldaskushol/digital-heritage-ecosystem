@@ -76,7 +76,8 @@ Map<String, dynamic> certificate(String state) => {
 class _PublicRpc {
   List<Map<String, dynamic>> rows = [publicRecord()];
   final calls = <Map<String, dynamic>>[];
-  bool fail = false;
+  bool fail = false, failLaterPages = false;
+  Future<void>? laterPageGate;
   Future<Object?> call(String name, Map<String, dynamic> params) async {
     calls.add({'name': name, ...params});
     if (fail) throw StateError('Transport unavailable');
@@ -99,10 +100,15 @@ class _PublicRpc {
     final offset = params['p_before_id'] == null
         ? 0
         : filtered.indexWhere((r) => r['id'] == params['p_before_id']) + 1;
-    return {
+    final page = {
       'items': filtered.skip(offset).take(20).toList(),
       'total': filtered.length,
     };
+    if (params['p_before_id'] != null) {
+      if (failLaterPages) throw StateError('Unable to load the next page');
+      await laterPageGate;
+    }
+    return page;
   }
 }
 
@@ -253,6 +259,16 @@ void main() {
 
   String label(String text, String language) =>
       translated(text, lookupAppLocalizations(Locale(language)));
+  const catalogScrollKey = Key('public-catalog-scroll');
+  Finder catalogScrollable() => find
+      .descendant(
+        of: find.byKey(catalogScrollKey),
+        matching: find.byType(Scrollable),
+      )
+      .first;
+  Future<void> scrollTo(WidgetTester tester, Finder target) =>
+      tester.scrollUntilVisible(target, 480, scrollable: catalogScrollable());
+
   Future<void> click(WidgetTester tester, String text) async {
     final f = find.text(text).last;
     await tester.ensureVisible(f);
@@ -480,6 +496,15 @@ void main() {
         "sevenColourTea",
       ),
       (
+        "FOOD",
+        "/food",
+        "Handesh",
+        "হান্দেশ",
+        "Handesh is a sweet fried pitha made in Sylheti households for occasions such as Eid. Jaggery or sugar gives it its sweetness.",
+        "হান্দেশ সিলেট অঞ্চলের একটি মিষ্টি ভাজা পিঠা। ঈদের মতো উপলক্ষে অনেক বাড়িতে এটি তৈরি হয়। গুড় বা চিনি দিয়ে পিঠাটি মিষ্টি করা হয়।",
+        "pilotExampleHandesh",
+      ),
+      (
         "CULTURE",
         "/culture",
         "Karam Utsab",
@@ -489,7 +514,7 @@ void main() {
         "pilotExampleKaramUtsab",
       ),
     ]) {
-      testWidgets('expanded $category catalog example in $language', (
+      testWidgets('expanded $category catalog example $title in $language', (
         tester,
       ) async {
         public.rows = [
@@ -538,6 +563,15 @@ void main() {
           );
           expect(photograph.image.id, photo);
           expect(photograph.fit, BoxFit.contain);
+          if (photo == 'pilotExampleHandesh') {
+            expect(photograph.image.licenseName, 'CC BY-SA 4.0');
+            expect(
+              find.bySemanticsLabel(
+                label('Sylheti Handesh rice cakes on a plate', language),
+              ),
+              findsOneWidget,
+            );
+          }
           await settleGoldenScreen(tester, fixtures);
           expect(find.byType(RawImage), findsWidgets);
         }
@@ -675,6 +709,7 @@ void main() {
             width: width,
             scale: 2,
           );
+          await scrollTo(tester, find.text(label('Explore Record', language)));
           await click(tester, label('Explore Record', language));
           expect(find.byType(PublicRecordScreen), findsOneWidget);
           expect(tester.takeException(), isNull);
@@ -815,21 +850,48 @@ void main() {
       expect(tester.takeException(), isNull);
     },
   );
+  String catalogId(int index) =>
+      '40000000-0000-4000-8000-'
+      '${(index + 1).toString().padLeft(12, '0')}';
+  void seedLongCatalog({String category = 'PLACE'}) {
+    public.rows = List.generate(
+      21,
+      (index) => publicRecord(
+        category: category,
+        id: catalogId(index),
+        title: 'Published record $index',
+      ),
+    );
+  }
+
+  Iterable<Map<String, dynamic>> laterCalls() =>
+      public.calls.where((call) => call['p_before_id'] != null);
+
   testWidgets(
-    'public pagination loads the 21st record and bookmarking survives reopening',
+    'Explore scrolls to the next records and bookmarks survive reopening',
     (tester) async {
-      public.rows = List.generate(
-        21,
-        (i) => publicRecord(
-          id: '40000000-0000-4000-8000-${(i + 1).toString().padLeft(12, '0')}',
-          title: 'Published record $i',
-        ),
-      );
+      seedLongCatalog();
       final container = await open(tester, '/');
-      await click(tester, 'Next');
+      expect(laterCalls(), isEmpty);
+      expect(find.text('Next'), findsNothing);
+      expect(find.text('Previous'), findsNothing);
+      final lastCard = find.byKey(ValueKey(catalogId(20)));
+      await scrollTo(tester, lastCard);
+      expect(laterCalls().single['p_before_id'], catalogId(19));
       expect(find.text('Published record 20'), findsOneWidget);
-      await click(tester, 'Save');
+      final save = find.descendant(of: lastCard, matching: find.text('Save'));
+      await scrollTo(tester, save);
+      await tester.pumpAndSettle();
+      await tester.tap(save);
+      await tester.pumpAndSettle();
       await container.read(bookmarksProvider.notifier).ready;
+      final scroll = tester.widget<CustomScrollView>(
+        find.byKey(catalogScrollKey),
+      );
+      scroll.controller!.jumpTo(0);
+      await tester.pumpAndSettle();
+      expect(find.text('Published record 0'), findsOneWidget);
+      expect(laterCalls(), hasLength(1));
       appRouter.go('/registry');
       await tester.pumpAndSettle();
       expect(find.byType(PublicSavedScreen), findsOneWidget);
@@ -842,6 +904,61 @@ void main() {
       );
     },
   );
+
+  testWidgets(
+    'Food Vault retries a failed append without losing earlier records',
+    (tester) async {
+      seedLongCatalog(category: 'FOOD');
+      public.failLaterPages = true;
+      await open(tester, '/food', language: 'bn', width: 820);
+      await scrollTo(
+        tester,
+        find.text(label('More records could not be loaded.', 'bn')),
+      );
+      expect(laterCalls().single['p_before_id'], catalogId(19));
+      expect(find.text('Published record 20'), findsNothing);
+      public.failLaterPages = false;
+      await click(tester, label('Retry', 'bn'));
+      await scrollTo(tester, find.byKey(ValueKey(catalogId(20))));
+      expect(laterCalls().map((call) => call['p_before_id']), [
+        catalogId(19),
+        catalogId(19),
+      ]);
+      expect(
+        find.text(label('More records could not be loaded.', 'bn')),
+        findsNothing,
+      );
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets('a delayed page cannot append to a new catalog search', (
+    tester,
+  ) async {
+    seedLongCatalog();
+    final pending = Completer<void>();
+    public.laterPageGate = pending.future;
+    await open(tester, '/');
+    await scrollTo(tester, find.text('Loading more records…'));
+    expect(laterCalls(), hasLength(1));
+    final scroll = tester.widget<CustomScrollView>(
+      find.byKey(catalogScrollKey),
+    );
+    scroll.controller!.jumpTo(0);
+    await tester.pump();
+    await tester.enterText(
+      find.byKey(const Key('public-catalog-search')),
+      'Published record 0',
+    );
+    await tester.pump(const Duration(milliseconds: 400));
+    await tester.pumpAndSettle();
+    expect(find.text('1 published records'), findsOneWidget);
+    pending.complete();
+    await tester.pumpAndSettle();
+    expect(find.text('Published record 20'), findsNothing);
+    expect(find.byType(PublicRecordCard), findsOneWidget);
+    expect(laterCalls(), hasLength(1));
+  });
   testWidgets(
     'legacy certificate state has no download or approval-again action',
     (tester) async {

@@ -14,7 +14,7 @@ void main() {
     'fixture catalogue decodes typed records and media invariants',
     () async {
       final catalog = await FixtureHeritageRepository().loadCatalog();
-      expect(catalog.images, hasLength(14));
+      expect(catalog.images, hasLength(18));
       expect(
         catalog.images.values.where(
           (image) => image.rightsStatus == RightsStatus.prototypeOnly,
