@@ -88,5 +88,55 @@
     "licenseUrl": null,
     "rightsStatus": "prototype-only",
     "modifications": "Resized and compressed for this private prototype."
+  },
+  "jainteshwariBari": {
+    "assetPath": "assets/images/jainteshwari-bari.jpg",
+    "alt": "Overgrown arched gate at the Jainteshwari temple complex",
+    "creator": "Anik Sarker",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jaintiaswari_Bari_Gate.jpg",
+    "licenseName": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "rightsStatus": "cleared",
+    "modifications": "Resized and compressed for app delivery."
+  },
+  "shahParanDargah": {
+    "assetPath": "assets/images/shah-paran-dargah.jpg",
+    "alt": "Steps and a large tree at the Shah Paran shrine complex",
+    "creator": "CAPTAIN RAJU",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hazrat_Shah_Paran_Mazar_Sharif_in_2021.01.jpg",
+    "licenseName": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "rightsStatus": "cleared",
+    "modifications": "Resized and compressed for app delivery."
+  },
+  "jaflongKhasiPunji": {
+    "assetPath": "assets/images/jaflong-khasi-punji.jpg",
+    "alt": "A path between houses in a Khasi village near Jaflong",
+    "creator": "David Stanley",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Khasia_village_(28485259676).jpg",
+    "licenseName": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "rightsStatus": "cleared",
+    "modifications": "Resized and compressed for app delivery."
+  },
+  "sevenColourTea": {
+    "assetPath": "assets/images/seven-colour-tea.jpg",
+    "alt": "A glass of tea with distinct layers of colour",
+    "creator": "Kaushikahmed",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:7layer.JPG",
+    "licenseName": "Public domain (author dedication)",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:7layer.JPG#Licensing",
+    "rightsStatus": "cleared",
+    "modifications": "Resized and compressed for app delivery."
+  },
+  "chungaPitha": {
+    "assetPath": "assets/images/chunga-pitha.jpg",
+    "alt": "Bamboo tubes of sticky rice cooking over an open flame",
+    "creator": "Chiring chandan",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:%EA%A0%8C%EA%A0%A5%EA%A0%8B%EA%A0%80_%EA%A0%99%EA%A0%A5%EA%A0%A0%EA%A0%A3_%EA%A0%8C%EA%A0%A5%EA%A0%8B%EA%A0%80_%EA%A0%99%EA%A0%A4%EA%A0%91%EA%A0%A3.jpg",
+    "licenseName": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "rightsStatus": "cleared",
+    "modifications": "Resized and compressed from the cropped Commons version."
   }
 }

@@ -25,9 +25,9 @@ void main() {
             as Map<String, dynamic>;
   });
   test(
-    'nine media records project registered images without inventing rights',
+    'media records project all 14 registered images without inventing rights',
     () {
-      expect(media.records, hasLength(9));
+      expect(media.records, hasLength(14));
       expect(
         media.records.map((r) => r.key).toSet(),
         heritage.images.keys.toSet(),
@@ -48,7 +48,7 @@ void main() {
         media.records.where(
           (r) => r.image.rightsStatus == RightsStatus.cleared,
         ),
-        hasLength(3),
+        hasLength(8),
       );
       expect(media.find('gopalMishtyGhor')!.format, 'PNG');
       expect(media.find('shahJalalDargah')!.format, 'JPEG');
@@ -60,8 +60,8 @@ void main() {
   test(
     'search matches English Bangla and alt text regardless display language',
     () {
-      expect(media.filter('', RecordPillar.places), hasLength(6));
-      expect(media.filter('', RecordPillar.food), hasLength(1));
+      expect(media.filter('', RecordPillar.places), hasLength(9));
+      expect(media.filter('', RecordPillar.food), hasLength(3));
       expect(media.filter('', RecordPillar.culture), hasLength(2));
       for (final search in [' GOPAL ', 'গোপাল']) {
         expect(media.filter(search, null).single.key, 'gopalMishtyGhor');
@@ -77,12 +77,18 @@ void main() {
     'evidence related and conditional uses remain distinct from dossier links',
     () {
       final evidence = media.find('jaintapurMegaliths')!;
-      expect(evidence.evidenceOnly, isTrue);
-      expect(evidence.recordHref, isNull);
-      expect(evidence.usages.single.href, '/add');
+      expect(evidence.evidenceOnly, isFalse);
       expect(
-        evidence.usages.single.context,
-        'Sample evidence, not a published heritage record',
+        evidence.recordHref,
+        '/places/73100000-0000-4000-8000-000000000008',
+      );
+      expect(
+        evidence.usages.map((usage) => usage.href),
+        containsAll(['/add', evidence.recordHref]),
+      );
+      expect(
+        media.filter('সাত রঙের চা', RecordPillar.food).single.key,
+        'sevenColourTea',
       );
       expect(media.find('jaintapurRajbari')!.recordHref, isNull);
       expect(media.find('sengKutSnem')!.recordHref, isNull);

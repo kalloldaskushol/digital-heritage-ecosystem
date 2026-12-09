@@ -460,6 +460,91 @@ void main() {
       },
     );
 
+    for (final (category, route, title, banglaTitle, description, banglaDescription, photo) in [
+      (
+        "PLACE",
+        "/places",
+        "Jainteshwari Bari",
+        "জৈন্তেশ্বরী বাড়ি",
+        "The remains of the Jainteshwari temple complex stand in Jaintiapur. Its enclosure wall has plaster reliefs depicting animals and winged figures.",
+        "জৈন্তাপুরে জৈন্তেশ্বরী মন্দির চত্বরের ধ্বংসাবশেষ রয়েছে। চত্বরের সীমানাপ্রাচীরের পলেস্তারায় পশু ও ডানাযুক্ত অবয়বের উঁচু নকশা দেখা যায়।",
+        "jainteshwariBari",
+      ),
+      (
+        "FOOD",
+        "/food",
+        "Seven-Colour Tea (7 Rong Cha)",
+        "সাত রঙের চা",
+        "Tea shops in Sreemangal are known for serving tea in visible layers. A clear glass shows the different shades that give seven-colour tea its name.",
+        "শ্রীমঙ্গলের চায়ের দোকানগুলো স্তরে স্তরে সাজানো চা পরিবেশনের জন্য পরিচিত। স্বচ্ছ গ্লাসে স্তরগুলোর আলাদা রং দেখা যায়, সেখান থেকেই সাত রঙের চা নামটি এসেছে।",
+        "sevenColourTea",
+      ),
+      (
+        "CULTURE",
+        "/culture",
+        "Karam Utsab",
+        "করম উৎসব",
+        "Karam Utsab brings together several tea-garden communities in Sreemangal. At a documented gathering in Kakiyachhara, participants carried branches and baskets of grain, then joined in ritual, song, and dance.",
+        "করম উৎসবে শ্রীমঙ্গলের বিভিন্ন চা-বাগানের জনগোষ্ঠী একত্র হয়। কাকিয়াছড়ার একটি আয়োজনে অংশগ্রহণকারীরা ডাল ও শস্যভর্তি ঝুড়ি নিয়ে এসে আচার, গান ও নৃত্যে যোগ দিয়েছিলেন।",
+        "pilotExampleKaramUtsab",
+      ),
+    ]) {
+      testWidgets('expanded $category catalog example in $language', (
+        tester,
+      ) async {
+        public.rows = [
+          {
+            ...publicRecord(category: category, title: title),
+            'titleBangla': banglaTitle,
+            'description': description,
+            'verification': 'PILOT_EXAMPLE_NOT_VERIFIED',
+            'examplePhoto': photo,
+            'exampleAreaEn': '',
+            'exampleAreaBn': '',
+          },
+        ];
+        await open(tester, '/', language: language, width: 390);
+        final titleInLanguage = language == 'en' ? title : banglaTitle;
+        final localizedDescription = language == 'en'
+            ? description
+            : banglaDescription;
+        expect(find.text(titleInLanguage), findsOneWidget);
+        appRouter.go(route);
+        await tester.pumpAndSettle();
+        await tester.enterText(
+          find.byKey(const Key('public-catalog-search')),
+          language == 'en' ? title : banglaTitle,
+        );
+        await tester.pump(const Duration(milliseconds: 400));
+        await tester.pumpAndSettle();
+        expect(public.calls.last['p_category'], category);
+        expect(find.text(localizedDescription), findsOneWidget);
+        await click(tester, label('Explore Record', language));
+        expect(find.byType(PublicRecordScreen), findsOneWidget);
+        expect(find.text(localizedDescription), findsOneWidget);
+        expect(
+          find.text(label('Pilot example · Not officially verified', language)),
+          findsOneWidget,
+        );
+        if (category == 'CULTURE') {
+          expect(
+            find.text(label('No public photograph', language)),
+            findsOneWidget,
+          );
+          expect(find.byType(HeritageAssetImage), findsNothing);
+        } else {
+          final photograph = tester.widget<HeritageAssetImage>(
+            find.byType(HeritageAssetImage),
+          );
+          expect(photograph.image.id, photo);
+          expect(photograph.fit, BoxFit.contain);
+          await settleGoldenScreen(tester, fixtures);
+          expect(find.byType(RawImage), findsWidgets);
+        }
+        expect(tester.takeException(), isNull);
+      });
+    }
+
     testWidgets(
       'new approval appears in Explore/vault/detail and the applicant downloads one certificate in $language',
       (tester) async {

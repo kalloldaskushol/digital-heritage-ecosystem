@@ -6495,7 +6495,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get pubecc5a586a66e =>
-      'This record is a pilot example from the earlier catalog.';
+      'This record is an example from the Sylhet pilot.';
 
   @override
   String get registryEmptyHeading => 'Start your heritage collection';
@@ -6629,4 +6629,102 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get pilotUpazilaLabel => 'Pilot Upazila';
+
+  @override
+  String get pube6a8534b3c3a =>
+      'Around Jaintiapur stand large upright stones and stone slabs supported above the ground. These megalithic monuments are distinct from the nearby Rajbari ruins and Jainteshwari temple.';
+
+  @override
+  String get pubd5ce06b554b5 =>
+      'The remains of the Jainteshwari temple complex stand in Jaintiapur. Its enclosure wall has plaster reliefs depicting animals and winged figures.';
+
+  @override
+  String get pub3baafec7354c =>
+      'Hazrat Shah Paran’s shrine and mosque stand on a hill in Khadimpara. The shrine is a place of devotion and pilgrimage in the Sylhet area.';
+
+  @override
+  String get pube72090c81d72 =>
+      'Several Khasi villages, known as punjis, are located around Jaflong in Gowainghat. Community-led visits introduce guests to village life and the local practice of growing betel leaves.';
+
+  @override
+  String get pub40b3a6bd10dc =>
+      'Tea shops in Sreemangal are known for serving tea in visible layers. A clear glass shows the different shades that give seven-colour tea its name.';
+
+  @override
+  String get pubc38d626c6349 =>
+      'Chunga pitha is a winter preparation made by cooking sticky rice inside bamboo tubes over a fire. Cooks in Kulaura have used dhalu bamboo and local birun rice for it.';
+
+  @override
+  String get pubbfa899f40c1a =>
+      'This strongly flavoured Sylheti mash uses hidol, a fermented fish preparation. Cooks season it with ingredients such as chilli and serve it as a side with rice.';
+
+  @override
+  String get pub6ee209bb7d4c =>
+      'Hash-Bash pairs duck meat with tender bamboo shoots, known locally as korul. A documented version was served at a tea estate in Sreemangal.';
+
+  @override
+  String get pub00d2e073fe58 =>
+      'Kurol is a local name for young bamboo shoots used as a vegetable. In Sreemangal, a documented use is cooking the shoots with duck in Hash-Bash.';
+
+  @override
+  String get pub1cd44f24dd88 =>
+      'Thoikor tenga is a sour Sylheti fish curry. The local fruit called thoikor gives the light broth its tart flavour.';
+
+  @override
+  String get pubf0e7bffb2352 =>
+      'A Baul ganer asor brings singers and listeners together for live Baul songs. A documented Sylhet gathering took place beneath a banyan tree at Daldali Tea Garden near East Shahi Eidgah.';
+
+  @override
+  String get pubaf5f2ffc5d4c =>
+      'Nizpat in Jaintiapur is associated with the former Jaintia kingdom and is home to a living Jaintia community. Local accounts connect the area’s history with traditions and community memories that continue today.';
+
+  @override
+  String get pub3fd2f58f3f2a =>
+      'Karam Utsab brings together several tea-garden communities in Sreemangal. At a documented gathering in Kakiyachhara, participants carried branches and baskets of grain, then joined in ritual, song, and dance.';
+
+  @override
+  String get pub1cf2923c6ac7 =>
+      'Overgrown arched gate at the Jainteshwari temple complex';
+
+  @override
+  String get pub60bfeaa47046 =>
+      'Steps and a large tree at the Shah Paran shrine complex';
+
+  @override
+  String get pub6663b7cfde9f =>
+      'A path between houses in a Khasi village near Jaflong';
+
+  @override
+  String get puba3c88e6f786c => 'A glass of tea with distinct layers of colour';
+
+  @override
+  String get pubad59e8f13afb =>
+      'Bamboo tubes of sticky rice cooking over an open flame';
+
+  @override
+  String get pub38b65237f4c0 => 'Jainteshwari Bari';
+
+  @override
+  String get pubfbf7d1fd9130 => 'Hazrat Shah Paran Dargah';
+
+  @override
+  String get pub1eba6323ce76 => 'Jaflong Khasi Punji Area';
+
+  @override
+  String get pub463c5b0d4e50 => 'Seven-Colour Tea (7 Rong Cha)';
+
+  @override
+  String get pub380939b0cea9 => 'Chunga Pitha';
+
+  @override
+  String get pub2fe71b27be32 =>
+      'Hidol Shira is a Sylheti Hutki Shira made with hidol hutki, a fermented dried fish. The fish gives this broth with vegetables or greens its distinctive flavour.';
+
+  @override
+  String get pub59ae25830c93 =>
+      'Birun bhat is cooked sticky rice. One Sylheti family account describes serving it with thick milk and jaggery.';
+
+  @override
+  String get pub26c29738763a =>
+      'Handesh is a sweet fried pitha made in Sylheti households for occasions such as Eid. Jaggery or sugar gives it its sweetness.';
 }

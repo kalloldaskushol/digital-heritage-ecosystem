@@ -505,6 +505,8 @@ class _RecordPhotograph extends ConsumerWidget {
                       const {
                         'jaintapurRajbari',
                         'gopalMishtyGhor',
+                        'jainteshwariBari',
+                        'sevenColourTea',
                       }.contains(photo.id)
                       ? BoxFit.contain
                       : BoxFit.cover,
@@ -616,7 +618,7 @@ class _PublicRecordScreenState extends ConsumerState<PublicRecordScreen> {
                         const SizedBox(height: 12),
                         WorkspaceCopy(
                           item.isExample
-                              ? 'This record is a pilot example from the earlier catalog.'
+                              ? 'This record is an example from the Sylhet pilot.'
                               : 'Only approved public fields are shown. Private evidence, personal details and reviewer notes are not public.',
                         ),
                       ],

@@ -8,6 +8,52 @@ class CatalogPattern {
 }
 
 final catalogMessages = <String, String Function(AppLocalizations)>{
+  "Hidol Shira is a Sylheti Hutki Shira made with hidol hutki, a fermented dried fish. The fish gives this broth with vegetables or greens its distinctive flavour.":
+      (l) => l.pub2fe71b27be32,
+  "Birun bhat is cooked sticky rice. One Sylheti family account describes serving it with thick milk and jaggery.":
+      (l) => l.pub59ae25830c93,
+  "Handesh is a sweet fried pitha made in Sylheti households for occasions such as Eid. Jaggery or sugar gives it its sweetness.":
+      (l) => l.pub26c29738763a,
+  "Around Jaintiapur stand large upright stones and stone slabs supported above the ground. These megalithic monuments are distinct from the nearby Rajbari ruins and Jainteshwari temple.":
+      (l) => l.pube6a8534b3c3a,
+  "The remains of the Jainteshwari temple complex stand in Jaintiapur. Its enclosure wall has plaster reliefs depicting animals and winged figures.":
+      (l) => l.pubd5ce06b554b5,
+  "Hazrat Shah Paran’s shrine and mosque stand on a hill in Khadimpara. The shrine is a place of devotion and pilgrimage in the Sylhet area.":
+      (l) => l.pub3baafec7354c,
+  "Several Khasi villages, known as punjis, are located around Jaflong in Gowainghat. Community-led visits introduce guests to village life and the local practice of growing betel leaves.":
+      (l) => l.pube72090c81d72,
+  "Tea shops in Sreemangal are known for serving tea in visible layers. A clear glass shows the different shades that give seven-colour tea its name.":
+      (l) => l.pub40b3a6bd10dc,
+  "Chunga pitha is a winter preparation made by cooking sticky rice inside bamboo tubes over a fire. Cooks in Kulaura have used dhalu bamboo and local birun rice for it.":
+      (l) => l.pubc38d626c6349,
+  "This strongly flavoured Sylheti mash uses hidol, a fermented fish preparation. Cooks season it with ingredients such as chilli and serve it as a side with rice.":
+      (l) => l.pubbfa899f40c1a,
+  "Hash-Bash pairs duck meat with tender bamboo shoots, known locally as korul. A documented version was served at a tea estate in Sreemangal.":
+      (l) => l.pub6ee209bb7d4c,
+  "Kurol is a local name for young bamboo shoots used as a vegetable. In Sreemangal, a documented use is cooking the shoots with duck in Hash-Bash.":
+      (l) => l.pub00d2e073fe58,
+  "Thoikor tenga is a sour Sylheti fish curry. The local fruit called thoikor gives the light broth its tart flavour.":
+      (l) => l.pub1cd44f24dd88,
+  "A Baul ganer asor brings singers and listeners together for live Baul songs. A documented Sylhet gathering took place beneath a banyan tree at Daldali Tea Garden near East Shahi Eidgah.":
+      (l) => l.pubf0e7bffb2352,
+  "Nizpat in Jaintiapur is associated with the former Jaintia kingdom and is home to a living Jaintia community. Local accounts connect the area’s history with traditions and community memories that continue today.":
+      (l) => l.pubaf5f2ffc5d4c,
+  "Karam Utsab brings together several tea-garden communities in Sreemangal. At a documented gathering in Kakiyachhara, participants carried branches and baskets of grain, then joined in ritual, song, and dance.":
+      (l) => l.pub3fd2f58f3f2a,
+  "Overgrown arched gate at the Jainteshwari temple complex": (l) =>
+      l.pub1cf2923c6ac7,
+  "Steps and a large tree at the Shah Paran shrine complex": (l) =>
+      l.pub60bfeaa47046,
+  "A path between houses in a Khasi village near Jaflong": (l) =>
+      l.pub6663b7cfde9f,
+  "A glass of tea with distinct layers of colour": (l) => l.puba3c88e6f786c,
+  "Bamboo tubes of sticky rice cooking over an open flame": (l) =>
+      l.pubad59e8f13afb,
+  "Jainteshwari Bari": (l) => l.pub38b65237f4c0,
+  "Hazrat Shah Paran Dargah": (l) => l.pubfbf7d1fd9130,
+  "Jaflong Khasi Punji Area": (l) => l.pub1eba6323ce76,
+  "Seven-Colour Tea (7 Rong Cha)": (l) => l.pub463c5b0d4e50,
+  "Chunga Pitha": (l) => l.pub380939b0cea9,
   "Are you Bangladeshi?": (l) => l.pub406ed3e05a24,
   "Select Yes or No.": (l) => l.pub48045d832b79,
   "Yes": (l) => l.pub5397e0583f14,
@@ -15,8 +61,7 @@ final catalogMessages = <String, String Function(AppLocalizations)>{
   "Explore pilot examples and community contributions from Sylhet.": (l) =>
       l.pub45e9a47255b6,
   "Pilot example · Not officially verified": (l) => l.pub413ed791aa5f,
-  "This record is a pilot example from the earlier catalog.": (l) =>
-      l.pubecc5a586a66e,
+  "This record is an example from the Sylhet pilot.": (l) => l.pubecc5a586a66e,
   "Approved certificates": (l) => l.pub639fb4ddc009,
   "Loading certificates…": (l) => l.puba0b00843fdd3,
   "No approval certificates are available for this account.": (l) =>

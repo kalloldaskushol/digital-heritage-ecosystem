@@ -163,16 +163,22 @@
       "key": "jaintapurMegaliths",
       "subject": "Jaintapur Megaliths",
       "pillar": "Places",
-      "evidenceOnly": true,
+      "evidenceOnly": false,
       "format": "JPEG",
       "usages": [
         {
           "label": "Add evidence preview",
           "href": "/add",
           "context": "Sample evidence, not a published heritage record"
+        },
+        {
+          "label": "Jaintapur Megalithic Monuments",
+          "href": "/places/73100000-0000-4000-8000-000000000008",
+          "context": "Pilot catalog example photograph"
         }
       ],
-      "imageId": "jaintapurMegaliths"
+      "imageId": "jaintapurMegaliths",
+      "recordHref": "/places/73100000-0000-4000-8000-000000000008"
     },
     {
       "key": "gopalMishtyGhor",
@@ -275,6 +281,86 @@
         }
       ],
       "imageId": "sengKutSnem"
+    },
+    {
+      "key": "jainteshwariBari",
+      "subject": "Jainteshwari Bari",
+      "pillar": "Places",
+      "evidenceOnly": false,
+      "format": "JPEG",
+      "usages": [
+        {
+          "label": "Jainteshwari Bari",
+          "href": "/places/73100000-0000-4000-8000-000000000009",
+          "context": "Pilot catalog example photograph"
+        }
+      ],
+      "recordHref": "/places/73100000-0000-4000-8000-000000000009",
+      "imageId": "jainteshwariBari"
+    },
+    {
+      "key": "shahParanDargah",
+      "subject": "Hazrat Shah Paran Dargah",
+      "pillar": "Places",
+      "evidenceOnly": false,
+      "format": "JPEG",
+      "usages": [
+        {
+          "label": "Hazrat Shah Paran Dargah",
+          "href": "/places/73100000-0000-4000-8000-000000000010",
+          "context": "Pilot catalog example photograph"
+        }
+      ],
+      "recordHref": "/places/73100000-0000-4000-8000-000000000010",
+      "imageId": "shahParanDargah"
+    },
+    {
+      "key": "jaflongKhasiPunji",
+      "subject": "Jaflong Khasi Punji Area",
+      "pillar": "Places",
+      "evidenceOnly": false,
+      "format": "JPEG",
+      "usages": [
+        {
+          "label": "Jaflong Khasi Punji Area",
+          "href": "/places/73100000-0000-4000-8000-000000000011",
+          "context": "Pilot catalog example photograph"
+        }
+      ],
+      "recordHref": "/places/73100000-0000-4000-8000-000000000011",
+      "imageId": "jaflongKhasiPunji"
+    },
+    {
+      "key": "sevenColourTea",
+      "subject": "Seven-Colour Tea (7 Rong Cha)",
+      "pillar": "Food",
+      "evidenceOnly": false,
+      "format": "JPEG",
+      "usages": [
+        {
+          "label": "Seven-Colour Tea (7 Rong Cha)",
+          "href": "/food/73100000-0000-4000-8000-000000000013",
+          "context": "Pilot catalog example photograph"
+        }
+      ],
+      "recordHref": "/food/73100000-0000-4000-8000-000000000013",
+      "imageId": "sevenColourTea"
+    },
+    {
+      "key": "chungaPitha",
+      "subject": "Chunga Pitha",
+      "pillar": "Food",
+      "evidenceOnly": false,
+      "format": "JPEG",
+      "usages": [
+        {
+          "label": "Chunga Pitha",
+          "href": "/food/73100000-0000-4000-8000-000000000014",
+          "context": "Pilot catalog example photograph"
+        }
+      ],
+      "recordHref": "/food/73100000-0000-4000-8000-000000000014",
+      "imageId": "chungaPitha"
     }
   ]
 }
