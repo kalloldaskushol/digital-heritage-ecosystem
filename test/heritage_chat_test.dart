@@ -8,6 +8,7 @@ import 'package:digital_heritage_app/features/chat/heritage_chat_screen.dart';
 import 'package:digital_heritage_app/features/shared/app_chrome.dart';
 import 'package:digital_heritage_app/l10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
@@ -126,11 +127,14 @@ void main() {
         addTearDown(tester.view.resetPhysicalSize);
         addTearDown(tester.view.resetDevicePixelRatio);
         final messages = lookupAppLocalizations(Locale(locale));
+        final message =
+            '${messages.chatTravelSuggestion}\n${messages.chatTitle}';
         var requests = 0;
         final repository = _repository((request) async {
           expect(request.url.toString(), '$_endpoint/v1/chat');
           expect(request.headers, isNot(contains('authorization')));
           expect(jsonDecode(request.body)['locale'], locale);
+          expect(jsonDecode(request.body)['question'], message);
           requests++;
           if (requests == 1) return http.Response('{}', 503);
           return http.Response.bytes(
@@ -186,36 +190,70 @@ void main() {
         await tester.tap(tab);
         await tester.pumpAndSettle();
         expect(router.routeInformationProvider.value.uri.path, '/chat');
-        final scroll = find.byType(Scrollable).first;
-        final suggestion = find.widgetWithText(
-          TextButton,
-          messages.chatTravelSuggestion,
+        final conversation = find.byType(SingleChildScrollView);
+        final input = find.byType(TextField);
+        final send = find.byWidgetPredicate(
+          (widget) =>
+              widget is IconButton && widget.tooltip == messages.chatSend,
         );
-        await tester.scrollUntilVisible(
-          suggestion.hitTestable(),
-          100,
-          scrollable: scroll,
+        final composerBounds = tester.getRect(input);
+        expect(composerBounds.bottom, lessThan(tester.getTopLeft(tab).dy));
+        expect(tester.widget<IconButton>(send).onPressed, isNull);
+        await tester.enterText(input, messages.chatTravelSuggestion);
+        await tester.sendKeyDownEvent(LogicalKeyboardKey.controlLeft);
+        await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+        await tester.sendKeyUpEvent(LogicalKeyboardKey.controlLeft);
+        final controller = tester.widget<TextField>(input).controller!;
+        expect(controller.text, '${messages.chatTravelSuggestion}\n');
+        expect(requests, 0);
+        await tester.enterText(
+          input,
+          '${controller.text}${messages.chatTitle}',
         );
-        await tester.tap(suggestion);
+        await tester.pump();
+        if (locale == 'en') {
+          await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+        } else {
+          await tester.tap(send);
+        }
         await tester.pumpAndSettle();
         expect(requests, 1);
-        await tester.scrollUntilVisible(
-          find.text(messages.chatRetry).hitTestable(),
-          100,
-          scrollable: scroll,
-        );
+        final position = tester
+            .widget<SingleChildScrollView>(conversation)
+            .controller!
+            .position;
+        expect(position.extentAfter, 0);
         expect(find.text(messages.chatUnavailable), findsOneWidget);
         await tester.tap(find.text(messages.chatRetry));
         await tester.pumpAndSettle();
         expect(requests, 2);
+        expect(position.pixels, position.maxScrollExtent);
+        expect(position.maxScrollExtent, greaterThan(0));
+        expect(tester.getRect(input), composerBounds);
+        position.jumpTo(0);
+        await tester.pump();
+        expect(tester.getRect(input), composerBounds);
         final sourceTitle = locale == 'bn'
             ? 'হযরত শাহজালাল (র.)-এর দরগাহ'
             : 'Shah Jalal Dargah Complex';
         final source = find.widgetWithText(TextButton, sourceTitle);
-        await tester.scrollUntilVisible(
-          source.hitTestable(),
-          -100,
-          scrollable: scroll,
+        await tester.ensureVisible(source);
+        await tester.pumpAndSettle();
+        final questionText = find.byWidgetPredicate(
+          (widget) => widget is SelectableText && widget.data == message,
+        );
+        final replyText = find.byWidgetPredicate(
+          (widget) =>
+              widget is SelectableText &&
+              widget.data == _payload(locale)['answer'],
+        );
+        expect(
+          tester.getTopLeft(questionText).dx,
+          greaterThan(tester.getTopLeft(replyText).dx),
+        );
+        expect(
+          find.text(locale == 'bn' ? 'উত্তর কপি করুন' : 'Copy answer'),
+          findsNothing,
         );
         await tester.tap(source);
         await tester.pumpAndSettle();
