@@ -5,9 +5,27 @@ import 'connected_record_test_support.dart';
 /// by the disposable SQL regressions, not inferred from this mock.
 class WorkspaceTestGateway extends RecordTestGateway {
   bool reviewOnly = false;
+  bool scopeUnavailable = false;
+  List<Map<String, String>> assignedAreas = [
+    {
+      'id': '20000000-0000-4000-8000-000000000003',
+      'nameEn': 'Sylhet Sadar',
+      'nameBn': 'সিলেট সদর',
+    },
+  ];
   int countRequests = 0;
   @override
   Future<Object?> rpc(String name, Map<String, dynamic> params) async {
+    if (name == 'read_admin_geographic_scope') {
+      calls.add((name, Map.of(params)));
+      if (scopeUnavailable) {
+        throw const PostgrestException(message: 'UNAVAILABLE', code: '503');
+      }
+      return {
+        'allPilotAreas': role == 'SUPER_ADMIN',
+        'areas': role == 'SUPER_ADMIN' ? [] : assignedAreas,
+      };
+    }
     if (name == 'read_admin_dashboard_counts') {
       calls.add((name, Map.of(params)));
       countRequests++;

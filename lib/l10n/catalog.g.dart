@@ -8,6 +8,8 @@ class CatalogPattern {
 }
 
 final catalogMessages = <String, String Function(AppLocalizations)>{
+  "Assigned areas could not be loaded.": (l) => l.pubfad004894601,
+  "Refresh assigned areas": (l) => l.pubd2262dfa1e96,
   "Hidol bhorta served over white rice": (l) => l.pub0d800fab88cc,
   "Hidol Bhorta": (l) => l.pubfb6406662ca3,
   "Duck cooked with bamboo shoots from a Jaflong restaurant": (l) =>

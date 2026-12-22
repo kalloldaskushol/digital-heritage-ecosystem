@@ -3,6 +3,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'account_repository.dart';
 import 'contribution_repository.dart';
+import 'pilot_location_repository.dart';
 
 /// Null means no authorized area for that metric. Zero is a successful count.
 class AdminDashboardCounts {
@@ -44,6 +45,42 @@ final adminDashboardCountsProvider = FutureProvider.autoDispose
       retry: (_, _) => null,
     );
 
+class AdminGeographicScope {
+  const AdminGeographicScope({
+    required this.allPilotAreas,
+    required this.areas,
+  });
+  final bool allPilotAreas;
+  final List<PilotLocationName> areas;
+
+  factory AdminGeographicScope.fromJson(Object? value) {
+    if (value is! Map ||
+        value['allPilotAreas'] is! bool ||
+        value['areas'] is! List) {
+      throw const FormatException('Invalid Admin geographic scope');
+    }
+    final areas = (value['areas'] as List).map((area) {
+      if (area is! Map) {
+        throw const FormatException('Invalid Admin area');
+      }
+      return PilotLocationName.fromJson(area);
+    });
+    return AdminGeographicScope(
+      allPilotAreas: value['allPilotAreas'] as bool,
+      areas: List.unmodifiable(areas),
+    );
+  }
+}
+
+final adminGeographicScopeProvider = FutureProvider.autoDispose
+    .family<AdminGeographicScope, AccountIdentity>(
+      (ref, actor) => AdminDashboardRepository(
+        ref.watch(contributionGatewayProvider)!,
+        actor,
+      ).readGeographicScope(),
+      retry: (_, _) => null,
+    );
+
 /// A role label only gates UI. The no-argument RPC decides every scope and
 /// permission on the server; never infer totals from a paginated queue/list.
 class AdminDashboardRepository {
@@ -60,14 +97,20 @@ class AdminDashboardRepository {
     }
   }
 
-  Future<AdminDashboardCounts> read() async {
+  Future<AdminDashboardCounts> read() =>
+      _read('read_admin_dashboard_counts', AdminDashboardCounts.fromJson);
+
+  Future<AdminGeographicScope> readGeographicScope() =>
+      _read('read_admin_geographic_scope', AdminGeographicScope.fromJson);
+
+  Future<T> _read<T>(String rpc, T Function(Object?) decode) async {
     _checkActor();
     try {
       final result = await gateway
-          .rpc('read_admin_dashboard_counts', const {})
+          .rpc(rpc, const {})
           .timeout(const Duration(seconds: 25));
       _checkActor();
-      return AdminDashboardCounts.fromJson(result);
+      return decode(result);
     } on ContributionFailure {
       rethrow;
     } on PostgrestException catch (error) {

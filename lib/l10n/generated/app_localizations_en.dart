@@ -6799,4 +6799,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get pub520bb6044f1e => 'Karam Utsab';
+
+  @override
+  String get pubfad004894601 => 'Assigned areas could not be loaded.';
+
+  @override
+  String get pubd2262dfa1e96 => 'Refresh assigned areas';
 }

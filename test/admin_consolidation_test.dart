@@ -80,6 +80,55 @@ void main() {
     await tester.pumpAndSettle();
   }
 
+  final scopeCard = find.byKey(const Key('admin-geographic-scope'));
+  Finder scopeText(String text) =>
+      find.descendant(of: scopeCard, matching: find.text(text));
+
+  testWidgets('Geographic Scope displays assigned areas in both languages', (
+    tester,
+  ) async {
+    gateway.assignedAreas.add({
+      'id': '20000000-0000-4000-8000-000000000004',
+      'nameEn': 'Sreemangal',
+      'nameBn': 'শ্রীমঙ্গল',
+    });
+    final container = await open(tester, '/admin', width: 320, scale: 2);
+    await tester.ensureVisible(scopeCard);
+    await tester.pumpAndSettle();
+    expect(scopeText('Sylhet Sadar'), findsOneWidget);
+    expect(scopeText('Sreemangal'), findsOneWidget);
+    container.read(localeProvider.notifier).choose('bn');
+    await tester.pumpAndSettle();
+    expect(scopeText('সিলেট সদর'), findsOneWidget);
+    expect(scopeText('শ্রীমঙ্গল'), findsOneWidget);
+    expect(
+      gateway.calls.where((call) => call.$1 == 'read_admin_geographic_scope'),
+      hasLength(1),
+    );
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('Geographic Scope can retry and show no assigned areas', (
+    tester,
+  ) async {
+    gateway.scopeUnavailable = true;
+    gateway.assignedAreas = [];
+    await open(tester, '/admin');
+    expect(scopeText('Assigned areas could not be loaded.'), findsOneWidget);
+    expect(scopeText('No Admin areas assigned'), findsNothing);
+    gateway.scopeUnavailable = false;
+    await click(tester, scopeText('Refresh assigned areas'));
+    expect(scopeText('No Admin areas assigned'), findsOneWidget);
+  });
+
+  testWidgets('Geographic Scope shows all pilot areas for Super Admin', (
+    tester,
+  ) async {
+    gateway.role = 'SUPER_ADMIN';
+    await open(tester, '/admin');
+    expect(scopeText('All pilot areas'), findsOneWidget);
+  });
+
   testWidgets(
     'combined home keeps page and filters while return refreshes both totals and queue',
     (tester) async {

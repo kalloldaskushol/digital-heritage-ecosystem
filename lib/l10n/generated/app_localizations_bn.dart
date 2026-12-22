@@ -6780,4 +6780,10 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get pub520bb6044f1e => 'করম উৎসব';
+
+  @override
+  String get pubfad004894601 => 'দায়িত্বপ্রাপ্ত এলাকা লোড করা যায়নি।';
+
+  @override
+  String get pubd2262dfa1e96 => 'দায়িত্বপ্রাপ্ত এলাকা আবার লোড করুন';
 }

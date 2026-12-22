@@ -12301,6 +12301,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Karam Utsab'**
   String get pub520bb6044f1e;
+
+  /// No description provided for @pubfad004894601.
+  ///
+  /// In en, this message translates to:
+  /// **'Assigned areas could not be loaded.'**
+  String get pubfad004894601;
+
+  /// No description provided for @pubd2262dfa1e96.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh assigned areas'**
+  String get pubd2262dfa1e96;
 }
 
 class _AppLocalizationsDelegate

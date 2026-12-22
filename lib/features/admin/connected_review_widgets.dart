@@ -5,8 +5,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../data/account_repository.dart';
+import '../../data/admin_dashboard_repository.dart';
 import '../../data/connected_review_repository.dart';
 import '../../data/contribution_repository.dart';
+import '../../l10n/generated/app_localizations.dart';
 import '../../l10n/heritage_localizations.dart';
 import '../workspace/private_audio_controls.dart';
 import '../workspace/private_video_controls.dart';
@@ -355,17 +357,10 @@ class ConnectedAdminHome extends StatelessWidget {
             StaffApprovalCertificatesButton(actor: actor),
             const SizedBox(height: 16),
             ConnectedReviewQueuePanel(actor: actor),
+            const SizedBox(height: 16),
+            _AdminGeographicScopeCard(actor: actor),
           ],
         ),
-      ),
-      const AdminPanel(
-        title: 'Geographic Scope',
-        icon: 'compass',
-        children: [
-          AdminCopy(
-            'Scope and review access are checked by the server for each request. No area or total is inferred from your role label.',
-          ),
-        ],
       ),
       AdminPanel(
         title: 'Account Heritage Records',
@@ -383,4 +378,48 @@ class ConnectedAdminHome extends StatelessWidget {
       ),
     ],
   );
+}
+
+class _AdminGeographicScopeCard extends ConsumerWidget {
+  const _AdminGeographicScopeCard({required this.actor});
+  final AccountIdentity actor;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final provider = adminGeographicScopeProvider(actor);
+    return AdminPanel(
+      key: const Key('admin-geographic-scope'),
+      title: 'Geographic Scope',
+      icon: 'compass',
+      children: ref
+          .watch(provider)
+          .when(
+            skipLoadingOnRefresh: false,
+            loading: () => const [AdminCopy('Checking Admin access…')],
+            error: (_, _) => [
+              const AdminFeedback('Assigned areas could not be loaded.'),
+              const SizedBox(height: 8),
+              AdminButton(
+                'Refresh assigned areas',
+                onPressed: () => ref.invalidate(provider),
+              ),
+            ],
+            data: (scope) {
+              if (scope.allPilotAreas) {
+                return const [AdminCopy('All pilot areas', bold: true)];
+              }
+              if (scope.areas.isEmpty) {
+                return [Text(AppLocalizations.of(context).superNoAreas)];
+              }
+              return [
+                for (final area in scope.areas)
+                  ReviewLiteral(
+                    preferredLocalizedText(context, area.nameEn, area.nameBn),
+                    heading: true,
+                  ),
+              ];
+            },
+          ),
+    );
+  }
 }
