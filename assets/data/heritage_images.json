@@ -178,5 +178,65 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
     "rightsStatus": "cleared",
     "modifications": "Resized and compressed for app delivery."
+  },
+  "pilotExampleHidolBhorta": {
+    "assetPath": "assets/images/hidol-bhorta.jpg",
+    "alt": "Hidol bhorta served over white rice",
+    "creator": "Tasnuva lslam Tithi (Cookpad)",
+    "sourceUrl": "https://cookpad.com/in-bn/recipes/15712111",
+    "licenseName": "Reuse permission unverified",
+    "licenseUrl": null,
+    "rightsStatus": "prototype-only",
+    "modifications": "Resized and compressed for app delivery."
+  },
+  "pilotExampleHashBash": {
+    "assetPath": "assets/images/hash-bash.jpg",
+    "alt": "Duck cooked with bamboo shoots from a Jaflong restaurant",
+    "creator": "bdnews24.com",
+    "sourceUrl": "https://bangla.bdnews24.com/lifestyle/article1412118.bdnews",
+    "licenseName": "Reuse permission unverified",
+    "licenseUrl": null,
+    "rightsStatus": "prototype-only",
+    "modifications": "Resized and compressed for app delivery."
+  },
+  "pilotExampleThoikorTenga": {
+    "assetPath": "assets/images/thoikor-tenga.jpg",
+    "alt": "Small fish in thoikor curry with fresh thoikor beside the bowl",
+    "creator": "Prothom Alo",
+    "sourceUrl": "https://www.prothomalo.com/lifestyle/recipe/%E0%A6%8F%E0%A6%95%E0%A7%87%E0%A6%AC%E0%A6%BE%E0%A6%B0%E0%A7%87%E0%A6%87-%E0%A6%A8%E0%A6%BF%E0%A6%9C%E0%A6%B8%E0%A7%8D%E0%A6%AC",
+    "licenseName": "Reuse permission unverified",
+    "licenseUrl": null,
+    "rightsStatus": "prototype-only",
+    "modifications": "Resized and compressed for app delivery."
+  },
+  "pilotExampleHidolShira": {
+    "assetPath": "assets/images/hidol-shira.jpg",
+    "alt": "Hidol shira with mixed vegetables and leafy greens",
+    "creator": "That Foodie MCR",
+    "sourceUrl": "https://thatfoodiemcr.wixsite.com/thatfoodiemcr/post/hutki-shira",
+    "licenseName": "Reuse permission unverified",
+    "licenseUrl": null,
+    "rightsStatus": "prototype-only",
+    "modifications": "Resized and compressed for app delivery."
+  },
+  "pilotExampleBaulGanerAsor": {
+    "assetPath": "assets/images/baul-ganer-asor.jpg",
+    "alt": "Singer and musicians at the Baul gathering at Daldali Tea Garden",
+    "creator": "The Financial Express (FE Photo)",
+    "sourceUrl": "https://today.thefinancialexpress.com.bd/country/sylhet-zila-shilpakala-academy-arranged-a-cultural-programme-at-the-citys-suburban-doldoli-1556984111",
+    "licenseName": "Reuse permission unverified",
+    "licenseUrl": null,
+    "rightsStatus": "prototype-only",
+    "modifications": "Resized and compressed for app delivery."
+  },
+  "pilotExampleKaramUtsab": {
+    "assetPath": "assets/images/karam-utsab.jpg",
+    "alt": "Participants carry baskets at the Karam festival in Kakiyachhara, Sreemangal",
+    "creator": "Prothom Alo",
+    "sourceUrl": "https://www.prothomalo.com/bangladesh/district/ex40ofnwmb",
+    "licenseName": "Reuse permission unverified",
+    "licenseUrl": null,
+    "rightsStatus": "prototype-only",
+    "modifications": "Resized and compressed for app delivery."
   }
 }

@@ -425,6 +425,102 @@
       ],
       "recordHref": "/food/73100000-0000-4000-8000-000000000024",
       "imageId": "pilotExampleHandesh"
+    },
+    {
+      "key": "pilotExampleHidolBhorta",
+      "subject": "Hidol Bhorta",
+      "pillar": "Food",
+      "evidenceOnly": false,
+      "format": "JPEG",
+      "usages": [
+        {
+          "label": "Hidol Bhorta",
+          "href": "/food/73100000-0000-4000-8000-000000000015",
+          "context": "Pilot catalog example photograph"
+        }
+      ],
+      "recordHref": "/food/73100000-0000-4000-8000-000000000015",
+      "imageId": "pilotExampleHidolBhorta"
+    },
+    {
+      "key": "pilotExampleHashBash",
+      "subject": "Hash-Bash (Duck with Bamboo Shoots)",
+      "pillar": "Food",
+      "evidenceOnly": false,
+      "format": "JPEG",
+      "usages": [
+        {
+          "label": "Hash-Bash (Duck with Bamboo Shoots)",
+          "href": "/food/73100000-0000-4000-8000-000000000016",
+          "context": "Pilot catalog example photograph"
+        }
+      ],
+      "recordHref": "/food/73100000-0000-4000-8000-000000000016",
+      "imageId": "pilotExampleHashBash"
+    },
+    {
+      "key": "pilotExampleThoikorTenga",
+      "subject": "Thoikor Tenga",
+      "pillar": "Food",
+      "evidenceOnly": false,
+      "format": "JPEG",
+      "usages": [
+        {
+          "label": "Thoikor Tenga",
+          "href": "/food/73100000-0000-4000-8000-000000000018",
+          "context": "Pilot catalog example photograph"
+        }
+      ],
+      "recordHref": "/food/73100000-0000-4000-8000-000000000018",
+      "imageId": "pilotExampleThoikorTenga"
+    },
+    {
+      "key": "pilotExampleHidolShira",
+      "subject": "Hidol Shira",
+      "pillar": "Food",
+      "evidenceOnly": false,
+      "format": "JPEG",
+      "usages": [
+        {
+          "label": "Hidol Shira",
+          "href": "/food/73100000-0000-4000-8000-000000000022",
+          "context": "Pilot catalog example photograph"
+        }
+      ],
+      "recordHref": "/food/73100000-0000-4000-8000-000000000022",
+      "imageId": "pilotExampleHidolShira"
+    },
+    {
+      "key": "pilotExampleBaulGanerAsor",
+      "subject": "Baul Ganer Asor",
+      "pillar": "Culture",
+      "evidenceOnly": false,
+      "format": "JPEG",
+      "usages": [
+        {
+          "label": "Baul Ganer Asor",
+          "href": "/culture/73100000-0000-4000-8000-000000000019",
+          "context": "Pilot catalog example photograph"
+        }
+      ],
+      "recordHref": "/culture/73100000-0000-4000-8000-000000000019",
+      "imageId": "pilotExampleBaulGanerAsor"
+    },
+    {
+      "key": "pilotExampleKaramUtsab",
+      "subject": "Karam Utsab",
+      "pillar": "Culture",
+      "evidenceOnly": false,
+      "format": "JPEG",
+      "usages": [
+        {
+          "label": "Karam Utsab",
+          "href": "/culture/73100000-0000-4000-8000-000000000021",
+          "context": "Pilot catalog example photograph"
+        }
+      ],
+      "recordHref": "/culture/73100000-0000-4000-8000-000000000021",
+      "imageId": "pilotExampleKaramUtsab"
     }
   ]
 }

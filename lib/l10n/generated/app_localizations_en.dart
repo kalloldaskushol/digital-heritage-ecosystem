@@ -6758,4 +6758,45 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get pub9e5f688329f1 => 'Handesh';
+
+  @override
+  String get pub0d800fab88cc => 'Hidol bhorta served over white rice';
+
+  @override
+  String get pubfb6406662ca3 => 'Hidol Bhorta';
+
+  @override
+  String get pub4e7afea6c768 =>
+      'Duck cooked with bamboo shoots from a Jaflong restaurant';
+
+  @override
+  String get pub1c49d17ee8be => 'Hash-Bash (Duck with Bamboo Shoots)';
+
+  @override
+  String get pub565d4b86ddd5 =>
+      'Small fish in thoikor curry with fresh thoikor beside the bowl';
+
+  @override
+  String get pubaf24cf9c0e92 => 'Thoikor Tenga';
+
+  @override
+  String get pubcf39dab306ff =>
+      'Hidol shira with mixed vegetables and leafy greens';
+
+  @override
+  String get pub90a83e66843e => 'Hidol Shira';
+
+  @override
+  String get pubbe8d527adbe6 =>
+      'Singer and musicians at the Baul gathering at Daldali Tea Garden';
+
+  @override
+  String get pub7ef80302a7d6 => 'Baul Ganer Asor';
+
+  @override
+  String get puba7b79c57ffc7 =>
+      'Participants carry baskets at the Karam festival in Kakiyachhara, Sreemangal';
+
+  @override
+  String get pub520bb6044f1e => 'Karam Utsab';
 }

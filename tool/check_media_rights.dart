@@ -82,11 +82,11 @@ void main(List<String> arguments) {
     }
   }
 
-  if (images.length != 18) {
-    errors.add('Expected 18 registered images; found ${images.length}.');
+  if (images.length != 24) {
+    errors.add('Expected 24 registered images; found ${images.length}.');
   }
-  if (prototypeOnly != 6) {
-    errors.add('Expected 6 prototype-only images; found $prototypeOnly.');
+  if (prototypeOnly != 12) {
+    errors.add('Expected 12 prototype-only images; found $prototypeOnly.');
   }
   if (cleared != 12) errors.add('Expected 12 cleared images; found $cleared.');
   if (releaseMode && prototypeOnly > 0) {

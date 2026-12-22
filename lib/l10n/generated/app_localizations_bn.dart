@@ -6740,4 +6740,44 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get pub9e5f688329f1 => 'হান্দেশ';
+
+  @override
+  String get pub0d800fab88cc => 'সাদা ভাতের ওপর পরিবেশিত হিদল ভর্তা';
+
+  @override
+  String get pubfb6406662ca3 => 'হিদল ভর্তা';
+
+  @override
+  String get pub4e7afea6c768 =>
+      'জাফলংয়ের একটি রেস্তোরাঁয় বাঁশের কোঁড়ল দিয়ে রান্না করা হাঁস';
+
+  @override
+  String get pub1c49d17ee8be => 'হাঁস-বাঁশ';
+
+  @override
+  String get pub565d4b86ddd5 =>
+      'বাটিতে থৈকর দিয়ে রান্না করা ছোট মাছ, পাশে তাজা থৈকর';
+
+  @override
+  String get pubaf24cf9c0e92 => 'থৈকর টেঙ্গা';
+
+  @override
+  String get pubcf39dab306ff => 'শাক ও মিশ্র সবজি দিয়ে রান্না করা হিদল শিরা';
+
+  @override
+  String get pub90a83e66843e => 'হিদল শিরা';
+
+  @override
+  String get pubbe8d527adbe6 =>
+      'দলদলি চা-বাগানের বাউল আসরে গায়ক ও বাদ্যযন্ত্রশিল্পীরা';
+
+  @override
+  String get pub7ef80302a7d6 => 'বাউল গানের আসর';
+
+  @override
+  String get puba7b79c57ffc7 =>
+      'শ্রীমঙ্গলের কাকিয়াছড়ায় করম উৎসবে অংশগ্রহণকারীরা ঝুড়ি বহন করছেন';
+
+  @override
+  String get pub520bb6044f1e => 'করম উৎসব';
 }

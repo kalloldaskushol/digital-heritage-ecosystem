@@ -12229,6 +12229,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Handesh'**
   String get pub9e5f688329f1;
+
+  /// No description provided for @pub0d800fab88cc.
+  ///
+  /// In en, this message translates to:
+  /// **'Hidol bhorta served over white rice'**
+  String get pub0d800fab88cc;
+
+  /// No description provided for @pubfb6406662ca3.
+  ///
+  /// In en, this message translates to:
+  /// **'Hidol Bhorta'**
+  String get pubfb6406662ca3;
+
+  /// No description provided for @pub4e7afea6c768.
+  ///
+  /// In en, this message translates to:
+  /// **'Duck cooked with bamboo shoots from a Jaflong restaurant'**
+  String get pub4e7afea6c768;
+
+  /// No description provided for @pub1c49d17ee8be.
+  ///
+  /// In en, this message translates to:
+  /// **'Hash-Bash (Duck with Bamboo Shoots)'**
+  String get pub1c49d17ee8be;
+
+  /// No description provided for @pub565d4b86ddd5.
+  ///
+  /// In en, this message translates to:
+  /// **'Small fish in thoikor curry with fresh thoikor beside the bowl'**
+  String get pub565d4b86ddd5;
+
+  /// No description provided for @pubaf24cf9c0e92.
+  ///
+  /// In en, this message translates to:
+  /// **'Thoikor Tenga'**
+  String get pubaf24cf9c0e92;
+
+  /// No description provided for @pubcf39dab306ff.
+  ///
+  /// In en, this message translates to:
+  /// **'Hidol shira with mixed vegetables and leafy greens'**
+  String get pubcf39dab306ff;
+
+  /// No description provided for @pub90a83e66843e.
+  ///
+  /// In en, this message translates to:
+  /// **'Hidol Shira'**
+  String get pub90a83e66843e;
+
+  /// No description provided for @pubbe8d527adbe6.
+  ///
+  /// In en, this message translates to:
+  /// **'Singer and musicians at the Baul gathering at Daldali Tea Garden'**
+  String get pubbe8d527adbe6;
+
+  /// No description provided for @pub7ef80302a7d6.
+  ///
+  /// In en, this message translates to:
+  /// **'Baul Ganer Asor'**
+  String get pub7ef80302a7d6;
+
+  /// No description provided for @puba7b79c57ffc7.
+  ///
+  /// In en, this message translates to:
+  /// **'Participants carry baskets at the Karam festival in Kakiyachhara, Sreemangal'**
+  String get puba7b79c57ffc7;
+
+  /// No description provided for @pub520bb6044f1e.
+  ///
+  /// In en, this message translates to:
+  /// **'Karam Utsab'**
+  String get pub520bb6044f1e;
 }
 
 class _AppLocalizationsDelegate

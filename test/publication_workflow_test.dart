@@ -551,30 +551,33 @@ void main() {
           find.text(label('Pilot example · Not officially verified', language)),
           findsOneWidget,
         );
-        if (category == 'CULTURE') {
+        final photograph = tester.widget<HeritageAssetImage>(
+          find.byType(HeritageAssetImage),
+        );
+        expect(photograph.image.id, photo);
+        expect(photograph.fit, BoxFit.contain);
+        if (photo == 'pilotExampleKaramUtsab') {
+          expect(photograph.image.rightsStatus, RightsStatus.prototypeOnly);
           expect(
-            find.text(label('No public photograph', language)),
+            find.bySemanticsLabel(
+              label(
+                'Participants carry baskets at the Karam festival in Kakiyachhara, Sreemangal',
+                language,
+              ),
+            ),
             findsOneWidget,
           );
-          expect(find.byType(HeritageAssetImage), findsNothing);
-        } else {
-          final photograph = tester.widget<HeritageAssetImage>(
-            find.byType(HeritageAssetImage),
+        } else if (photo == 'pilotExampleHandesh') {
+          expect(photograph.image.licenseName, 'CC BY-SA 4.0');
+          expect(
+            find.bySemanticsLabel(
+              label('Sylheti Handesh rice cakes on a plate', language),
+            ),
+            findsOneWidget,
           );
-          expect(photograph.image.id, photo);
-          expect(photograph.fit, BoxFit.contain);
-          if (photo == 'pilotExampleHandesh') {
-            expect(photograph.image.licenseName, 'CC BY-SA 4.0');
-            expect(
-              find.bySemanticsLabel(
-                label('Sylheti Handesh rice cakes on a plate', language),
-              ),
-              findsOneWidget,
-            );
-          }
-          await settleGoldenScreen(tester, fixtures);
-          expect(find.byType(RawImage), findsWidgets);
         }
+        await settleGoldenScreen(tester, fixtures);
+        expect(find.byType(RawImage), findsWidgets);
         expect(tester.takeException(), isNull);
       });
     }

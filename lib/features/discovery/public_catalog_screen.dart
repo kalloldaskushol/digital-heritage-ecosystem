@@ -631,6 +631,12 @@ class _RecordPhotograph extends ConsumerWidget {
                         'pilotExampleBirunBhat',
                         'pilotExampleHandesh',
                         'pilotExampleJaintiaHistoricalCulturalIdentity',
+                        'pilotExampleHidolBhorta',
+                        'pilotExampleHashBash',
+                        'pilotExampleThoikorTenga',
+                        'pilotExampleHidolShira',
+                        'pilotExampleBaulGanerAsor',
+                        'pilotExampleKaramUtsab',
                       }.contains(photo.id)
                       ? BoxFit.contain
                       : BoxFit.cover,

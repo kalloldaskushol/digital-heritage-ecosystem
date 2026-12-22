@@ -1,4 +1,6 @@
 import 'dart:convert';
+import 'dart:ui' as ui;
+
 import 'package:digital_heritage_app/data/admin_media.dart';
 import 'package:digital_heritage_app/data/admin_records.dart';
 import 'package:digital_heritage_app/data/heritage_repository.dart';
@@ -27,7 +29,7 @@ void main() {
   test(
     'media records project all registered images without inventing rights',
     () {
-      expect(media.records, hasLength(18));
+      expect(media.records, hasLength(24));
       expect(
         media.records.map((r) => r.key).toSet(),
         heritage.images.keys.toSet(),
@@ -42,7 +44,7 @@ void main() {
         media.records.where(
           (r) => r.image.rightsStatus == RightsStatus.prototypeOnly,
         ),
-        hasLength(6),
+        hasLength(12),
       );
       expect(
         media.records.where(
@@ -58,11 +60,48 @@ void main() {
     },
   );
   test(
+    'selected pilot photos decode and keep their source and rights',
+    () async {
+      for (final key in [
+        'pilotExampleHidolBhorta',
+        'pilotExampleHashBash',
+        'pilotExampleThoikorTenga',
+        'pilotExampleHidolShira',
+        'pilotExampleBaulGanerAsor',
+        'pilotExampleKaramUtsab',
+      ]) {
+        final photo = media.find(key)!.image;
+        expect(photo.rightsStatus, RightsStatus.prototypeOnly, reason: key);
+        expect(
+          Uri.tryParse(photo.sourceUrl ?? '')?.scheme,
+          'https',
+          reason: key,
+        );
+        expect(photo.licenseUrl, isNull, reason: key);
+        final bytes = await rootBundle.load(photo.assetPath);
+        final codec = await ui.instantiateImageCodec(
+          bytes.buffer.asUint8List(bytes.offsetInBytes, bytes.lengthInBytes),
+        );
+        try {
+          final frame = await codec.getNextFrame();
+          try {
+            expect(frame.image.width, greaterThan(0), reason: key);
+            expect(frame.image.height, greaterThan(0), reason: key);
+          } finally {
+            frame.image.dispose();
+          }
+        } finally {
+          codec.dispose();
+        }
+      }
+    },
+  );
+  test(
     'search matches English Bangla and alt text regardless display language',
     () {
       expect(media.filter('', RecordPillar.places), hasLength(9));
-      expect(media.filter('', RecordPillar.food), hasLength(6));
-      expect(media.filter('', RecordPillar.culture), hasLength(3));
+      expect(media.filter('', RecordPillar.food), hasLength(10));
+      expect(media.filter('', RecordPillar.culture), hasLength(5));
       for (final search in [' GOPAL ', 'গোপাল']) {
         expect(media.filter(search, null).single.key, 'gopalMishtyGhor');
       }

@@ -8,6 +8,23 @@ class CatalogPattern {
 }
 
 final catalogMessages = <String, String Function(AppLocalizations)>{
+  "Hidol bhorta served over white rice": (l) => l.pub0d800fab88cc,
+  "Hidol Bhorta": (l) => l.pubfb6406662ca3,
+  "Duck cooked with bamboo shoots from a Jaflong restaurant": (l) =>
+      l.pub4e7afea6c768,
+  "Hash-Bash (Duck with Bamboo Shoots)": (l) => l.pub1c49d17ee8be,
+  "Small fish in thoikor curry with fresh thoikor beside the bowl": (l) =>
+      l.pub565d4b86ddd5,
+  "Thoikor Tenga": (l) => l.pubaf24cf9c0e92,
+  "Hidol shira with mixed vegetables and leafy greens": (l) =>
+      l.pubcf39dab306ff,
+  "Hidol Shira": (l) => l.pub90a83e66843e,
+  "Singer and musicians at the Baul gathering at Daldali Tea Garden": (l) =>
+      l.pubbe8d527adbe6,
+  "Baul Ganer Asor": (l) => l.pub7ef80302a7d6,
+  "Participants carry baskets at the Karam festival in Kakiyachhara, Sreemangal":
+      (l) => l.puba7b79c57ffc7,
+  "Karam Utsab": (l) => l.pub520bb6044f1e,
   "Peeled bamboo shoots at a market in Kathmandu": (l) => l.pub033c76ab9aab,
   "Bash Kurol (Bamboo Shoots)": (l) => l.pubae16062dbbd9,
   "King's tomb beside Dibir Haor in Jaintiapur": (l) => l.pub927bbf1edc3c,
