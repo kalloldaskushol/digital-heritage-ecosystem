@@ -5217,10 +5217,6 @@ class AppLocalizationsBn extends AppLocalizations {
       'সাইন ইন ছাড়াই ঐতিহ্য দেখুন ও স্থানীয় খসড়া রাখুন, অথবা নাগরিক অ্যাকাউন্টে প্রবেশ করুন।';
 
   @override
-  String get m1d5734d8ae59 =>
-      'অ্যাকাউন্টে প্রবেশ করলে খসড়া আপলোড বা প্রশাসনিক অনুমতি প্রদান করা হয় না।';
-
-  @override
   String get m1b6c524ffb71 => 'সাইন ইন করা আছে';
 
   @override
@@ -5645,8 +5641,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get mc64654ccb43e => 'জমা দেওয়া তথ্যের শিরোনাম খুঁজুন…';
 
   @override
-  String get m2995c0a5d6f5 =>
-      'ফিল্টার শুধু বর্তমান পাতার সর্বোচ্চ দশটি অনুমোদিত জমায় প্রযোজ্য, পুরো তালিকায় নয়। আরও জমা দেখতে পরবর্তী পাতায় যান।';
+  String get m2995c0a5d6f5 => 'ফিল্টার শুধু এই পাতায় প্রযোজ্য।';
 
   @override
   String get m50c3cf3e0732 => 'তালিকা আবার লোড করুন';
@@ -6786,4 +6781,59 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get pubd2262dfa1e96 => 'দায়িত্বপ্রাপ্ত এলাকা আবার লোড করুন';
+
+  @override
+  String get chatTitle => 'ঐতিহ্য নিয়ে প্রশ্ন করুন';
+
+  @override
+  String get chatIntro =>
+      'পাইলট ক্যাটালগের স্থান, খাবার বা লোকসংস্কৃতি নিয়ে প্রশ্ন করুন। নির্ধারিত ডেমোর সময় চ্যাট চালু থাকবে।';
+
+  @override
+  String get chatQuestion => 'ঐতিহ্য নিয়ে প্রশ্ন লিখুন';
+
+  @override
+  String get chatTravelSuggestion =>
+      'আমি সিলেট ঘুরতে চাই। দর্শনীয় স্থান বলুন।';
+
+  @override
+  String get chatUnavailable =>
+      'ঐতিহ্য চ্যাট এখন বন্ধ আছে। আপনি ক্যাটালগ দেখতে পারবেন।';
+
+  @override
+  String get chatSessionChanged => 'আপনার সেশন বদলেছে। আবার প্রশ্ন করুন।';
+
+  @override
+  String get chatDenied =>
+      'আপনার অ্যাকাউন্টের প্রবেশাধিকার নিশ্চিত করা যায়নি।';
+
+  @override
+  String get chatBusy => 'ঐতিহ্য চ্যাট এখন ব্যস্ত। একটু পর আবার চেষ্টা করুন।';
+
+  @override
+  String get chatRetry => 'আবার চেষ্টা করুন';
+
+  @override
+  String get chatClear => 'কথোপকথন মুছুন';
+
+  @override
+  String get chatSend => 'প্রশ্ন পাঠান';
+
+  @override
+  String get chatSearching => 'পাইলট ক্যাটালগে খোঁজা হচ্ছে…';
+
+  @override
+  String get chatSources => 'ক্যাটালগের সূত্র';
+
+  @override
+  String get chatCopy => 'উত্তর কপি করুন';
+
+  @override
+  String get chatCopied => 'উত্তর কপি হয়েছে';
+
+  @override
+  String get catalogRegistered => 'অ্যাপে নিবন্ধিত';
+
+  @override
+  String get chatSourceEnglish => 'সূত্রের অংশটি ইংরেজিতে আছে';
 }

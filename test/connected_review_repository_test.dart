@@ -103,34 +103,28 @@ void main() {
       );
     },
   );
+  test('queue requests five rows and a look-ahead row', () async {
+    final cursor = const ContributionCursor(
+      '2026-11-26T00:00:00Z',
+      submissionId,
+    );
+    final page = await repository.page(cursor);
+    expect(page.items.single.submission.content.title, 'Citizen literal title');
+    expect(gateway.calls.first.$1, 'list_review_queue');
+    expect(gateway.calls.first.$2, {
+      'p_limit': 6,
+      'p_before_time': cursor.time,
+      'p_before_id': cursor.id,
+    });
+    expect(gateway.calls.last.$1, 'read_review_submission');
+    expect(gateway.calls.any((v) => v.$1 == 'read_own_submission'), isFalse);
+    expect(page.cursor, isNull);
+  });
   test(
-    'queue uses ten-row cursor pagination and reviewer-only snapshot RPCs',
-    () async {
-      final cursor = const ContributionCursor(
-        '2026-11-26T00:00:00Z',
-        submissionId,
-      );
-      final page = await repository.page(cursor);
-      expect(
-        page.items.single.submission.content.title,
-        'Citizen literal title',
-      );
-      expect(gateway.calls.first.$1, 'list_review_queue');
-      expect(gateway.calls.first.$2, {
-        'p_limit': 10,
-        'p_before_time': cursor.time,
-        'p_before_id': cursor.id,
-      });
-      expect(gateway.calls.last.$1, 'read_review_submission');
-      expect(gateway.calls.any((v) => v.$1 == 'read_own_submission'), isFalse);
-      expect(page.cursor, isNull);
-    },
-  );
-  test(
-    'ten rows yield a next cursor with deterministic timestamp/id',
+    'five rows have no next page and a sixth yields a cursor at the fifth',
     () async {
       gateway.queueRows = [
-        for (var index = 1; index <= 10; index++)
+        for (var index = 1; index <= 6; index++)
           {
             'id':
                 '20000000-0000-4000-8000-${index.toString().padLeft(12, '0')}',
@@ -139,9 +133,15 @@ void main() {
             'createdAt': '2026-11-27T01:00:00Z',
           },
       ];
+      final fullQueue = gateway.queueRows!;
+      gateway.queueRows = fullQueue.take(5).toList();
+      final finalPage = await repository.page();
+      expect(finalPage.items.length, 5);
+      expect(finalPage.cursor, isNull);
+      gateway.queueRows = fullQueue;
       final page = await repository.page();
-      expect(page.items.length, 10);
-      expect(page.cursor!.id, gateway.queueRows!.last['id']);
+      expect(page.items.length, 5);
+      expect(page.cursor!.id, fullQueue[4]['id']);
       expect(page.cursor!.time, '2026-11-27T01:00:00Z');
     },
   );

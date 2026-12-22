@@ -45,6 +45,7 @@ class _ConnectedAccountScreenState
               '/my-submissions',
               '/submission-status',
               '/profile',
+              '/chat',
               '/admin',
               '/admin/review-queue',
               '/admin/heritage-records',
@@ -531,11 +532,6 @@ class _ConnectedProfileAccountState
                     }
                   },
           ),
-        ),
-        const SizedBox(height: 8),
-        const WorkspaceCopy(
-          'Account access does not upload drafts or grant administrative permissions.',
-          center: true,
         ),
       ],
     );

@@ -2115,8 +2115,6 @@ final catalogMessages = <String, String Function(AppLocalizations)>{
       (l) => l.mb7b60b7ad847,
   "Browse heritage and keep local drafts without signing in, or connect your citizen account.":
       (l) => l.md7f43d894dd5,
-  "Account access does not upload drafts or grant administrative permissions.":
-      (l) => l.m1d5734d8ae59,
   "Signed in": (l) => l.m1b6c524ffb71,
   "Not signed in": (l) => l.m848d80ca32cf,
   "Account access unavailable": (l) => l.ma7d4149abf51,
@@ -2295,8 +2293,7 @@ final catalogMessages = <String, String Function(AppLocalizations)>{
   "Admin Guidelines & Protocol": (l) => l.md7d8309d910f,
   "Search this queue page": (l) => l.m787a135c75bb,
   "Search contribution titles…": (l) => l.mc64654ccb43e,
-  "Filters apply to the current page of up to ten authorized submissions, not the entire queue. Use Next for more submissions.":
-      (l) => l.m2995c0a5d6f5,
+  "Filters apply to this page.": (l) => l.m2995c0a5d6f5,
   "Refresh queue": (l) => l.m50c3cf3e0732,
   "Loading authorized submissions…": (l) => l.mf378a57da6db,
   "No submissions on this queue page": (l) => l.ma2d198e65209,

@@ -15,6 +15,8 @@ import 'features/places/places_screen.dart';
 import 'features/discovery/discovery_screen.dart';
 import 'features/discovery/research_detail_screen.dart';
 import 'features/discovery/public_catalog_screen.dart';
+import 'features/chat/heritage_chat_screen.dart';
+import 'data/heritage_chat_repository.dart';
 import 'features/workspace/saved_screen.dart';
 import 'features/workspace/submissions_screen.dart';
 import 'features/workspace/profile_screen.dart';
@@ -43,6 +45,10 @@ GoRouter _createRouter() {
         path: '/',
         builder: (context, state) =>
             const CatalogExperience(preview: ExploreScreen()),
+      ),
+      GoRoute(
+        path: '/chat',
+        builder: (context, state) => const HeritageChatScreen(),
       ),
       for (final path in retiredAdminDemoRoutes)
         GoRoute(
@@ -165,6 +171,15 @@ GoRouter _createRouter() {
       ),
       GoRoute(
         path: '/auth',
+        redirect: (context, state) =>
+            state.uri.queryParameters['next'] == '/chat' &&
+                ProviderScope.containerOf(
+                      context,
+                      listen: false,
+                    ).read(heritageChatProvider) !=
+                    null
+            ? '/chat'
+            : null,
         builder: (context, state) => Consumer(
           builder: (context, ref, _) =>
               ref.watch(accountRepositoryProvider) == null

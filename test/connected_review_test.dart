@@ -107,10 +107,44 @@ void main() {
     'account home points to live review without invented totals or scope',
     (tester) async {
       await open(tester, '/admin');
-      expect(find.text('Account review is connected'), findsOneWidget);
+      expect(find.text('Account review is connected'), findsNothing);
+      expect(
+        find.text(
+          'Review actions are sent only after your explicit confirmation. Verification and publication remain separate.',
+        ),
+        findsNothing,
+      );
       expect(find.text('No scope assigned'), findsNothing);
       expect(find.byKey(const Key('live-queue-search')), findsOneWidget);
       expect(find.text('Citizen literal title'), findsOneWidget);
+      expect(find.byTooltip('Refresh queue'), findsOneWidget);
+    },
+  );
+  testWidgets(
+    'review queue only offers another page when a sixth record exists',
+    (tester) async {
+      final rows = [
+        for (var index = 1; index <= 6; index++)
+          {
+            'id':
+                '20000000-0000-4000-8000-${index.toString().padLeft(12, '0')}',
+            'state': 'SUBMITTED',
+            'version': 1,
+            'createdAt': '2026-11-27T01:00:00Z',
+          },
+      ];
+      gateway.queueRows = rows.take(5).toList();
+      await open(tester, '/admin');
+      expect(find.text('Next'), findsNothing);
+      expect(find.text('Previous'), findsNothing);
+      gateway.queueRows = rows;
+      final refresh = find.byKey(const Key('refresh-review-queue'));
+      await tester.ensureVisible(refresh);
+      await tester.tap(refresh);
+      await tester.pumpAndSettle();
+      expect(find.text('Next'), findsOneWidget);
+      expect(find.text('Previous'), findsNothing);
+      expect(find.byKey(Key('live-review-${rows.last['id']}')), findsNothing);
     },
   );
   testWidgets(

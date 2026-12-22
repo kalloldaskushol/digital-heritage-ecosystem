@@ -1,7 +1,8 @@
 param(
     [ValidateSet('run', 'web', 'apk')][string]$Action = 'run',
     [string]$Device = 'web-server',
-    [ValidateRange(1024, 65535)][int]$Port = 5003
+    [ValidateRange(1024, 65535)][int]$Port = 5003,
+    [string]$ChatUrl
 )
 $ErrorActionPreference = 'Stop'
 $projectRoot = Split-Path -Parent $PSScriptRoot
@@ -29,6 +30,15 @@ $flutterArguments = switch ($Action) {
     'apk' { @('build', 'apk', '--debug') }
 }
 $flutterArguments += @("--dart-define=SUPABASE_URL=$publicUrl", "--dart-define=SUPABASE_PUBLISHABLE_KEY=$publicKey")
+if ($ChatUrl) {
+    $chatOrigin = [uri]$ChatUrl
+    if (!$chatOrigin.IsAbsoluteUri -or $chatOrigin.UserInfo -or $chatOrigin.Query -or $chatOrigin.Fragment -or
+        $chatOrigin.AbsolutePath -ne '/' -or
+        ($chatOrigin.Scheme -ne 'https' -and !($chatOrigin.Scheme -eq 'http' -and $chatOrigin.IsLoopback))) {
+        throw 'ChatUrl must be an HTTPS origin or a local loopback HTTP origin.'
+    }
+    $flutterArguments += "--dart-define=HERITAGE_CHAT_URL=$ChatUrl"
+}
 if ($Action -eq 'run' -and $Device -eq 'web-server') {
     $flutterArguments += @('--web-hostname=127.0.0.1', "--web-port=$Port")
     Write-Output "When Flutter reports ready, open http://127.0.0.1:$Port in Edge or Chrome. Keep this terminal open."

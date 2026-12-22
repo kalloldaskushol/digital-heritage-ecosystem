@@ -333,6 +333,7 @@ class ConnectedAdminHome extends StatelessWidget {
   Widget build(BuildContext context) => AdminScaffold(
     connected: true,
     active: 'Dashboard',
+    footerNotice: const SizedBox.shrink(),
     onDeferred: (label) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: HeritageText(adminDeferredMessage(label))),
@@ -344,16 +345,13 @@ class ConnectedAdminHome extends StatelessWidget {
         description:
             'Review contributions and maintain heritage information within assigned permissions.',
       ),
-      const AdminNotice(
-        'Account review is connected',
-        'Review access depends on assigned scope and permissions.',
-      ),
       ReviewAccess(
         next: '/admin',
         builder: (actor) => Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             ConnectedAdminCounts(actor: actor),
+            const SizedBox(height: 12),
             StaffApprovalCertificatesButton(actor: actor),
             const SizedBox(height: 16),
             ConnectedReviewQueuePanel(actor: actor),

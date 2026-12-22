@@ -140,9 +140,12 @@ void main() {
             .data,
         '12',
       );
-      expect(find.text('Citizen literal title'), findsNWidgets(10));
+      expect(find.text('Citizen literal title'), findsNWidgets(5));
+      await click(tester, find.text('Next').last);
+      expect(find.text('Citizen literal title'), findsNWidgets(5));
       await click(tester, find.text('Next').last);
       expect(find.text('Citizen literal title'), findsNWidgets(2));
+      expect(find.text('Next'), findsNothing);
       await tester.enterText(
         find.byKey(const Key('live-queue-search')),
         'Citizen',

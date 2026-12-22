@@ -45,6 +45,8 @@ class ReferenceIcon extends StatelessWidget {
     'bookmark': '<path d="M6 4h12v17l-6-4-6 4V4Z"/>',
     'book-open':
         '<path d="M3 5.5A4.5 4.5 0 0 1 7.5 4H11v16H7.5A4.5 4.5 0 0 0 3 21.5v-16Z"/><path d="M21 5.5A4.5 4.5 0 0 0 16.5 4H13v16h3.5a4.5 4.5 0 0 1 4.5 1.5v-16Z"/>',
+    'chat':
+        '<path d="M20 11.5a8 8 0 0 1-8 8H5l1.7-3.4A8 8 0 1 1 20 11.5Z"/><path d="M9 10h6M9 14h4"/>',
     'home': '<path d="m3 11 9-8 9 8"/><path d="M5 10v11h14V10M9 21v-7h6v7"/>',
     'target':
         '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2V0M12 24v-2M2 12H0M24 12h-2"/>',

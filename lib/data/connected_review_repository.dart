@@ -103,6 +103,7 @@ final connectedReviewRepositoryProvider =
 /// gate, not proof of an area grant: SQL always decides scope and self-review.
 class ConnectedReviewRepository {
   ConnectedReviewRepository(this.gateway, this.actor);
+  static const queuePageSize = 5;
   final ContributionGateway gateway;
   final AccountIdentity actor;
   void checkActor() {
@@ -151,11 +152,11 @@ class ConnectedReviewRepository {
   });
   Future<ReviewPage> page([ContributionCursor? cursor]) => _read(() async {
     final rows = await gateway.rpc('list_review_queue', {
-      'p_limit': 10,
+      'p_limit': queuePageSize + 1,
       'p_before_time': cursor?.time,
       'p_before_id': cursor?.id,
     });
-    if (rows is! List || rows.length > 10) {
+    if (rows is! List || rows.length > queuePageSize + 1) {
       throw const FormatException('Invalid queue page');
     }
     final parsed = <({String id, String time})>[];
@@ -177,11 +178,13 @@ class ConnectedReviewRepository {
       throw const FormatException('Duplicate queue row');
     }
     final items = await Future.wait(
-      parsed.map((row) async => ReviewSummary(await read(row.id), row.time)),
+      parsed
+          .take(queuePageSize)
+          .map((row) async => ReviewSummary(await read(row.id), row.time)),
     );
     return ReviewPage(
       items,
-      items.length == 10
+      parsed.length > queuePageSize
           ? ContributionCursor(
               items.last.createdAt,
               items.last.submission.revision.id,

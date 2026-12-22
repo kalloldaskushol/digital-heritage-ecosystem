@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -61,6 +63,7 @@ class _People extends ConsumerStatefulWidget {
 class _PeopleState extends ConsumerState<_People> {
   late final _repository = ref.read(superAdminRepositoryProvider(widget.actor));
   final _search = TextEditingController();
+  Timer? _searchDebounce;
   final _cursors = <String?>[null];
   Future<SuperPeoplePage>? _page;
   String _homeMode = 'any';
@@ -75,6 +78,7 @@ class _PeopleState extends ConsumerState<_People> {
 
   @override
   void dispose() {
+    _searchDebounce?.cancel();
     _search.dispose();
     super.dispose();
   }
@@ -93,13 +97,24 @@ class _PeopleState extends ConsumerState<_People> {
     _page?.ignore();
   }
 
-  void _apply() => setState(() {
-    _appliedSearch = _search.text.trim();
-    _cursors
-      ..clear()
-      ..add(null);
-    _load();
-  });
+  void _apply() {
+    _searchDebounce?.cancel();
+    setState(() {
+      _appliedSearch = _search.text.trim();
+      _cursors
+        ..clear()
+        ..add(null);
+      _load();
+    });
+  }
+
+  void _scheduleSearch(String value) {
+    _searchDebounce?.cancel();
+    if (value.trim() != _appliedSearch) {
+      _searchDebounce = Timer(const Duration(milliseconds: 300), _apply);
+    }
+  }
+
   void _directory() => context.go('/super-admin/people');
   @override
   Widget build(BuildContext context) => PopScope(
@@ -124,6 +139,7 @@ class _PeopleState extends ConsumerState<_People> {
                     decoration: InputDecoration(
                       labelText: localize(context, 'Search by name or email'),
                     ),
+                    onChanged: _scheduleSearch,
                     onSubmitted: (_) => _apply(),
                   ),
                   const SizedBox(height: 12),

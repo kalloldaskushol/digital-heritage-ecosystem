@@ -8,12 +8,14 @@ import '../../data/public_catalog_repository.dart';
 import '../../data/pilot_location_repository.dart';
 import '../../data/providers.dart';
 import '../../l10n/heritage_localizations.dart';
+import '../../l10n/generated/app_localizations.dart';
 import '../explore/explore_vault_cards.dart';
 import '../shared/app_chrome.dart';
 import '../shared/reference_icon.dart';
 import '../workspace/home_area_picker.dart';
 import '../workspace/saved_heritage_quote_card.dart';
 import '../workspace/workspace_widgets.dart';
+import 'discovery_widgets.dart';
 
 class CatalogExperience extends ConsumerWidget {
   const CatalogExperience({
@@ -74,10 +76,6 @@ String _recordText(
   PublicCatalogRecord record,
   String text,
 ) => record.isExample ? localize(context, text) : text;
-
-String _recordStatus(PublicCatalogRecord record) => record.isExample
-    ? 'Pilot example · Not officially verified'
-    : 'Admin approved · Not officially verified';
 
 final _publicCatalogAreaProvider =
     NotifierProvider<_PublicCatalogArea, PilotLocation?>(
@@ -545,11 +543,11 @@ class _PublicCatalogScreenState extends ConsumerState<PublicCatalogScreen> {
   }
 }
 
-class PublicRecordCard extends ConsumerWidget {
+class PublicRecordCard extends StatelessWidget {
   const PublicRecordCard({required this.item, super.key});
   final PublicCatalogRecord item;
   @override
-  Widget build(BuildContext context, WidgetRef ref) => SurfaceCard(
+  Widget build(BuildContext context) => SurfaceCard(
     padding: const EdgeInsets.all(16),
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -574,29 +572,23 @@ class PublicRecordCard extends ConsumerWidget {
           style: const TextStyle(height: 1.6),
         ),
         const SizedBox(height: 12),
-        HeritageText(_recordStatus(item), style: const TextStyle(fontSize: 11)),
-        const SizedBox(height: 12),
-        WorkspaceButton(
-          'Explore Record',
-          onPressed: () => context.push(item.route),
+        Text(
+          AppLocalizations.of(context).catalogRegistered,
+          style: const TextStyle(fontSize: 11),
         ),
-        TextButton.icon(
-          onPressed: () async {
-            final ok = await ref
-                .read(bookmarksProvider.notifier)
-                .toggle(item.id);
-            if (!ok && context.mounted) {
-              showAppMessage(context, 'Saved heritage could not be updated.');
-            }
-          },
-          icon: ReferenceIcon(
-            ref.watch(bookmarksProvider).contains(item.id)
-                ? 'bookmark-filled'
-                : 'bookmark',
-          ),
-          label: HeritageText(
-            ref.watch(bookmarksProvider).contains(item.id) ? 'Saved' : 'Save',
-          ),
+        const SizedBox(height: 12),
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.end,
+          spacing: 8,
+          children: [
+            Expanded(
+              child: WorkspaceButton(
+                'Explore Record',
+                onPressed: () => context.push(item.route),
+              ),
+            ),
+            HeritageBookmarkButton(id: item.id, title: _title(context, item)),
+          ],
         ),
       ],
     ),
@@ -734,7 +726,7 @@ class _PublicRecordScreenState extends ConsumerState<PublicRecordScreen> {
                     if (item.isExample) _RecordPhotograph(item: item),
                     WorkspaceCard(
                       children: [
-                        HeritageText(_recordStatus(item)),
+                        Text(AppLocalizations.of(context).catalogRegistered),
                         Text(
                           _title(context, item),
                           style: context.serif.copyWith(

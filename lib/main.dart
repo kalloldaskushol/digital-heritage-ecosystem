@@ -4,6 +4,7 @@ import 'package:flutter_web_plugins/url_strategy.dart';
 
 import 'app.dart';
 import 'data/account_repository.dart';
+import 'data/heritage_chat_repository.dart';
 import 'data/contribution_repository.dart';
 import 'data/pilot_location_repository.dart';
 import 'data/public_catalog_repository.dart';
@@ -20,6 +21,7 @@ Future<void> main() async {
 Future<Widget> initializeApplication() async {
   const configuration = BackendConfiguration.environment;
   AccountRepository? repository;
+  HeritageChatRepository? chat;
   if (configuration.configured) {
     configuration.validate();
     await Supabase.initialize(
@@ -27,6 +29,17 @@ Future<Widget> initializeApplication() async {
       publishableKey: configuration.key,
     );
     repository = SupabaseAccountRepository(Supabase.instance.client);
+    final chatUrl = HeritageChatRepository.parseOrigin(
+      const String.fromEnvironment('HERITAGE_CHAT_URL'),
+    );
+    if (chatUrl != null) {
+      final auth = Supabase.instance.client.auth;
+      chat = HeritageChatRepository(
+        endpoint: chatUrl,
+        accessToken: () => auth.currentSession?.accessToken,
+        currentUserId: () => auth.currentUser?.id,
+      );
+    }
   }
   return ProviderScope(
     overrides: [
@@ -54,6 +67,7 @@ Future<Widget> initializeApplication() async {
             : null,
       ),
       accountRepositoryProvider.overrideWithValue(repository),
+      heritageChatProvider.overrideWithValue(chat),
       pilotLocationRepositoryProvider.overrideWithValue(
         configuration.configured
             ? PilotLocationRepository(

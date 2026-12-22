@@ -9512,12 +9512,6 @@ abstract class AppLocalizations {
   /// **'Browse heritage and keep local drafts without signing in, or connect your citizen account.'**
   String get md7f43d894dd5;
 
-  /// No description provided for @m1d5734d8ae59.
-  ///
-  /// In en, this message translates to:
-  /// **'Account access does not upload drafts or grant administrative permissions.'**
-  String get m1d5734d8ae59;
-
   /// No description provided for @m1b6c524ffb71.
   ///
   /// In en, this message translates to:
@@ -10259,7 +10253,7 @@ abstract class AppLocalizations {
   /// No description provided for @m2995c0a5d6f5.
   ///
   /// In en, this message translates to:
-  /// **'Filters apply to the current page of up to ten authorized submissions, not the entire queue. Use Next for more submissions.'**
+  /// **'Filters apply to this page.'**
   String get m2995c0a5d6f5;
 
   /// No description provided for @m50c3cf3e0732.
@@ -12313,6 +12307,108 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Refresh assigned areas'**
   String get pubd2262dfa1e96;
+
+  /// No description provided for @chatTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask Heritage'**
+  String get chatTitle;
+
+  /// No description provided for @chatIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask about places, food, or traditions in the pilot catalog. Chat is available during scheduled demos.'**
+  String get chatIntro;
+
+  /// No description provided for @chatQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask a heritage question'**
+  String get chatQuestion;
+
+  /// No description provided for @chatTravelSuggestion.
+  ///
+  /// In en, this message translates to:
+  /// **'I want to visit Sylhet. Suggest the best places.'**
+  String get chatTravelSuggestion;
+
+  /// No description provided for @chatUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Heritage chat is temporarily unavailable. You can still explore the catalog.'**
+  String get chatUnavailable;
+
+  /// No description provided for @chatSessionChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'Your session changed. Try asking again.'**
+  String get chatSessionChanged;
+
+  /// No description provided for @chatDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account access could not be confirmed.'**
+  String get chatDenied;
+
+  /// No description provided for @chatBusy.
+  ///
+  /// In en, this message translates to:
+  /// **'Heritage chat is busy. Try again shortly.'**
+  String get chatBusy;
+
+  /// No description provided for @chatRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get chatRetry;
+
+  /// No description provided for @chatClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear conversation'**
+  String get chatClear;
+
+  /// No description provided for @chatSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send question'**
+  String get chatSend;
+
+  /// No description provided for @chatSearching.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking the pilot catalog…'**
+  String get chatSearching;
+
+  /// No description provided for @chatSources.
+  ///
+  /// In en, this message translates to:
+  /// **'Catalog sources'**
+  String get chatSources;
+
+  /// No description provided for @chatCopy.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy answer'**
+  String get chatCopy;
+
+  /// No description provided for @chatCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Answer copied'**
+  String get chatCopied;
+
+  /// No description provided for @catalogRegistered.
+  ///
+  /// In en, this message translates to:
+  /// **'Registered in the app'**
+  String get catalogRegistered;
+
+  /// No description provided for @chatSourceEnglish.
+  ///
+  /// In en, this message translates to:
+  /// **'Source passage in English'**
+  String get chatSourceEnglish;
 }
 
 class _AppLocalizationsDelegate

@@ -13,7 +13,7 @@ const own = {
 const messages = ['Secure account access', 'Sign in or create your citizen account.',
   'Signing in does not upload local drafts, sync saved heritage, or grant administrative access.',
   'Browse heritage and keep local drafts without signing in, or connect your citizen account.',
-  'Account access does not upload drafts or grant administrative permissions.', 'Signed in',
+  'Signed in',
   'Not signed in', 'Account access unavailable', 'Checking account connection…',
   'Enter your account details to continue.', 'Email confirmation is required before signing in.',
   'Your password is never saved in browser storage.', 'Sylhet pilot account', 'Your full name',

@@ -8,6 +8,8 @@ import '../../core/heritage_theme.dart';
 import '../../data/models.dart';
 import '../../data/providers.dart';
 import '../../data/external_links.dart';
+import '../../data/heritage_chat_repository.dart';
+import '../../l10n/generated/app_localizations.dart';
 import 'reference_icon.dart';
 
 const double smBreakpoint = 640;
@@ -464,11 +466,13 @@ class CompactHeader extends StatelessWidget implements PreferredSizeWidget {
     required this.title,
     required this.onBack,
     this.showProfile = true,
+    this.navigationPath,
     super.key,
   });
   final String title;
   final VoidCallback onBack;
   final bool showProfile;
+  final String? navigationPath;
 
   @override
   Size get preferredSize => Size.fromHeight(64);
@@ -508,6 +512,8 @@ class CompactHeader extends StatelessWidget implements PreferredSizeWidget {
                   ),
                 ),
               ),
+              if (navigationPath != null && !usesCompactNavigation(context))
+                DesktopNavigation(activePath: navigationPath!),
               if (showProfile)
                 _HeaderButton(
                   name: 'user',
@@ -523,25 +529,33 @@ class CompactHeader extends StatelessWidget implements PreferredSizeWidget {
   );
 }
 
-class DesktopNavigation extends StatelessWidget {
+List<(String, String, String)> _navigationItems(
+  BuildContext context,
+  WidgetRef ref,
+) => [
+  ('Explore', 'home', '/'),
+  if (ref.watch(heritageChatProvider) != null)
+    (AppLocalizations.of(context).chatTitle, 'chat', '/chat')
+  else
+    ('Places', 'building', '/places'),
+  ('Add', 'plus', '/add'),
+  ('Registry', 'archive', '/registry'),
+];
+
+class DesktopNavigation extends ConsumerWidget {
   const DesktopNavigation({required this.activePath, super.key});
   final String activePath;
 
   @override
-  Widget build(BuildContext context) {
-    const items = <(String, String)>[
-      ('Explore', '/'),
-      ('Places', '/places'),
-      ('Add', '/add'),
-      ('Registry', '/registry'),
-    ];
+  Widget build(BuildContext context, WidgetRef ref) {
+    final items = _navigationItems(context, ref);
     final navigation = Row(
       mainAxisSize: MainAxisSize.min,
       children: items
           .map((item) {
-            final active = item.$2 == activePath;
+            final active = item.$3 == activePath;
             return TextButton(
-              onPressed: () => _openTab(context, item.$2),
+              onPressed: () => _openTab(context, item.$3),
               style: TextButton.styleFrom(
                 minimumSize: Size(48, 44),
                 padding: EdgeInsets.symmetric(horizontal: 12),
@@ -583,22 +597,17 @@ class DesktopNavigation extends StatelessWidget {
   }
 }
 
-class HeritageBottomNavigation extends StatelessWidget {
+class HeritageBottomNavigation extends ConsumerWidget {
   const HeritageBottomNavigation({required this.activePath, super.key});
   final String activePath;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     if (!usesCompactNavigation(context) ||
         MediaQuery.viewInsetsOf(context).bottom > 0) {
       return SizedBox.shrink();
     }
-    const items = <(String, String, String)>[
-      ('Explore', 'home', '/'),
-      ('Places', 'building', '/places'),
-      ('Add', 'plus', '/add'),
-      ('Registry', 'archive', '/registry'),
-    ];
+    final items = _navigationItems(context, ref);
     return Align(
       alignment: Alignment.bottomCenter,
       heightFactor: 1,
@@ -637,7 +646,9 @@ class HeritageBottomNavigation extends StatelessWidget {
                         button: true,
                         label: localize(context, item.$1),
                         child: InkWell(
-                          key: Key('bottom-nav-${item.$1.toLowerCase()}'),
+                          key: Key(
+                            'bottom-nav-${item.$3 == '/' ? 'explore' : item.$3.substring(1)}',
+                          ),
                           borderRadius: BorderRadius.circular(12),
                           onTap: () => _openTab(context, item.$3),
                           child: Column(
@@ -662,16 +673,18 @@ class HeritageBottomNavigation extends StatelessWidget {
                                 ),
                               ),
                               SizedBox(height: 4),
-                              HeritageText(
-                                item.$1,
-                                maxLines: 2,
-                                overflow: TextOverflow.ellipsis,
-                                textAlign: TextAlign.center,
-                                style: TextStyle(
-                                  color: color,
-                                  fontSize: 9,
-                                  height: 16 / 9,
-                                  fontWeight: FontWeight.w500,
+                              ExcludeSemantics(
+                                child: HeritageText(
+                                  item.$1,
+                                  maxLines: 2,
+                                  overflow: TextOverflow.ellipsis,
+                                  textAlign: TextAlign.center,
+                                  style: TextStyle(
+                                    color: color,
+                                    fontSize: 9,
+                                    height: 16 / 9,
+                                    fontWeight: FontWeight.w500,
+                                  ),
                                 ),
                               ),
                             ],

@@ -449,7 +449,7 @@ void main() {
         expect(appRouter.routeInformationProvider.value.uri.path, '/food');
         expect(public.calls.last['p_include_examples'], true);
         expect(
-          find.text(label('Pilot example · Not officially verified', language)),
+          find.text(lookupAppLocalizations(Locale(language)).catalogRegistered),
           findsOneWidget,
         );
         final photograph = tester.widget<HeritageAssetImage>(
@@ -467,10 +467,8 @@ void main() {
         expect(public.calls.last['p_include_examples'], true);
         expect(find.byType(HeritageAssetImage), findsOneWidget);
         expect(
-          find.text(
-            label('Admin approved · Not officially verified', language),
-          ),
-          findsNothing,
+          find.text(lookupAppLocalizations(Locale(language)).catalogRegistered),
+          findsOneWidget,
         );
         expect(tester.takeException(), isNull);
       },
@@ -548,7 +546,7 @@ void main() {
         expect(find.byType(PublicRecordScreen), findsOneWidget);
         expect(find.text(localizedDescription), findsOneWidget);
         expect(
-          find.text(label('Pilot example · Not officially verified', language)),
+          find.text(lookupAppLocalizations(Locale(language)).catalogRegistered),
           findsOneWidget,
         );
         final photograph = tester.widget<HeritageAssetImage>(
@@ -882,11 +880,21 @@ void main() {
       await scrollTo(tester, lastCard);
       expect(laterCalls().single['p_before_id'], catalogId(19));
       expect(find.text('Published record 20'), findsOneWidget);
-      final save = find.descendant(of: lastCard, matching: find.text('Save'));
+      final save = find.byKey(ValueKey('save-${catalogId(20)}'));
+      final explore = find.descendant(
+        of: lastCard,
+        matching: find.text('Explore Record'),
+      );
       await scrollTo(tester, save);
       await tester.pumpAndSettle();
+      expect(
+        tester.getRect(save).left,
+        greaterThan(tester.getRect(explore).right),
+      );
+      expect(tester.widget<IconButton>(save).isSelected, isFalse);
       await tester.tap(save);
       await tester.pumpAndSettle();
+      expect(tester.widget<IconButton>(save).isSelected, isTrue);
       await container.read(bookmarksProvider.notifier).ready;
       final scroll = tester.widget<CustomScrollView>(
         find.byKey(catalogScrollKey),

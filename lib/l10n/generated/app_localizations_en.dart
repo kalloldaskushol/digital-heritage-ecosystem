@@ -5231,10 +5231,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'Browse heritage and keep local drafts without signing in, or connect your citizen account.';
 
   @override
-  String get m1d5734d8ae59 =>
-      'Account access does not upload drafts or grant administrative permissions.';
-
-  @override
   String get m1b6c524ffb71 => 'Signed in';
 
   @override
@@ -5661,8 +5657,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mc64654ccb43e => 'Search contribution titles…';
 
   @override
-  String get m2995c0a5d6f5 =>
-      'Filters apply to the current page of up to ten authorized submissions, not the entire queue. Use Next for more submissions.';
+  String get m2995c0a5d6f5 => 'Filters apply to this page.';
 
   @override
   String get m50c3cf3e0732 => 'Refresh queue';
@@ -6805,4 +6800,58 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get pubd2262dfa1e96 => 'Refresh assigned areas';
+
+  @override
+  String get chatTitle => 'Ask Heritage';
+
+  @override
+  String get chatIntro =>
+      'Ask about places, food, or traditions in the pilot catalog. Chat is available during scheduled demos.';
+
+  @override
+  String get chatQuestion => 'Ask a heritage question';
+
+  @override
+  String get chatTravelSuggestion =>
+      'I want to visit Sylhet. Suggest the best places.';
+
+  @override
+  String get chatUnavailable =>
+      'Heritage chat is temporarily unavailable. You can still explore the catalog.';
+
+  @override
+  String get chatSessionChanged => 'Your session changed. Try asking again.';
+
+  @override
+  String get chatDenied => 'Your account access could not be confirmed.';
+
+  @override
+  String get chatBusy => 'Heritage chat is busy. Try again shortly.';
+
+  @override
+  String get chatRetry => 'Try again';
+
+  @override
+  String get chatClear => 'Clear conversation';
+
+  @override
+  String get chatSend => 'Send question';
+
+  @override
+  String get chatSearching => 'Checking the pilot catalog…';
+
+  @override
+  String get chatSources => 'Catalog sources';
+
+  @override
+  String get chatCopy => 'Copy answer';
+
+  @override
+  String get chatCopied => 'Answer copied';
+
+  @override
+  String get catalogRegistered => 'Registered in the app';
+
+  @override
+  String get chatSourceEnglish => 'Source passage in English';
 }

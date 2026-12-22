@@ -88,11 +88,11 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  testWidgets('connected home shows server 12, not the ten-item queue page', (
+  testWidgets('connected home shows server 12 across five-item queue pages', (
     tester,
   ) async {
     gateway.queueRows = List.generate(
-      10,
+      6,
       (i) => {
         ...gateway.currentVersion,
         'id': '40000000-0000-4000-8000-${i.toString().padLeft(12, '0')}',
@@ -110,9 +110,9 @@ void main() {
     );
     expect(
       gateway.calls.lastWhere((c) => c.$1 == 'list_review_queue').$2['p_limit'],
-      10,
+      6,
     );
-    expect(find.text('Citizen literal title'), findsNWidgets(10));
+    expect(find.text('Citizen literal title'), findsNWidgets(5));
   });
   testWidgets(
     'loading does not flash zero, successful authorized zero renders zero',

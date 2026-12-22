@@ -423,9 +423,11 @@ void main() {
       expect(gateway.calls.last.$2['p_after_id'], isNotNull);
       await tester.enterText(
         find.byKey(const Key('super-people-search')),
-        'citizen1@example.test',
+        'citizen1@',
       );
-      await click(tester, find.byKey(const Key('super-search-apply')));
+      await tester.pump(const Duration(milliseconds: 350));
+      await tester.pumpAndSettle();
+      expect(gateway.calls.last.$2['p_search'], 'citizen1@');
       expect(gateway.calls.last.$2['p_after_id'], isNull);
       expect(find.text('citizen11@example.test'), findsNothing);
       await click(
@@ -443,7 +445,7 @@ void main() {
             .widget<TextField>(find.byKey(const Key('super-people-search')))
             .controller!
             .text,
-        'citizen1@example.test',
+        'citizen1@',
       );
       await tester.enterText(find.byKey(const Key('super-people-search')), '');
       await click(tester, find.byKey(const Key('super-home-filter')));

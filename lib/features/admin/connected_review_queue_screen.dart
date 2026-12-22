@@ -246,7 +246,7 @@ class _QueueState extends ConsumerState<ConnectedReviewQueuePanel>
                 ),
             ],
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: 20),
           LayoutBuilder(
             builder: (context, constraints) {
               final width = constraints.maxWidth >= 380
@@ -306,30 +306,30 @@ class _QueueState extends ConsumerState<ConnectedReviewQueuePanel>
             },
           ),
           const SizedBox(height: 12),
-          const AdminCopy(
-            'Filters apply to the current page of up to ten authorized submissions, not the entire queue. Use Next for more submissions.',
-          ),
+          const AdminCopy('Filters apply to this page.'),
           if (_locationError)
             const AdminCopy(
               'Pilot location names are unavailable. Area identifiers are shown instead.',
             ),
           const SizedBox(height: 12),
-          Wrap(
-            spacing: 8,
-            runSpacing: 8,
-            children: [
-              AdminButton('Clear Filters', onPressed: _clear),
-              AdminButton(
-                'Refresh queue',
-                primary: true,
-                onPressed: () => setState(_load),
-              ),
-            ],
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: AdminButton('Clear Filters', onPressed: _clear),
           ),
         ],
       ),
       const SizedBox(height: 16),
-      const AdminHeading('Contribution Queue'),
+      Row(
+        children: [
+          const Expanded(child: AdminHeading('Contribution Queue')),
+          IconButton(
+            key: const Key('refresh-review-queue'),
+            tooltip: localize(context, 'Refresh queue'),
+            icon: const Icon(Icons.refresh),
+            onPressed: () => setState(_load),
+          ),
+        ],
+      ),
       const SizedBox(height: 12),
       FutureBuilder<ReviewPage>(
         future: _page,
@@ -371,32 +371,32 @@ class _QueueState extends ConsumerState<ConnectedReviewQueuePanel>
                 _table(rows)
               else
                 adminStack([for (final row in rows) _card(row)]),
-              const SizedBox(height: 12),
-              Wrap(
-                spacing: 8,
-                runSpacing: 8,
-                children: [
-                  AdminButton(
-                    'Previous',
-                    onPressed: _cursors.length > 1
-                        ? () => setState(() {
-                            _cursors.removeLast();
-                            _load();
-                          })
-                        : null,
-                  ),
-                  AdminButton(
-                    'Next',
-                    primary: true,
-                    onPressed: page.cursor == null
-                        ? null
-                        : () => setState(() {
-                            _cursors.add(page.cursor);
-                            _load();
-                          }),
-                  ),
-                ],
-              ),
+              if (_cursors.length > 1 || page.cursor != null) ...[
+                const SizedBox(height: 12),
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: [
+                    if (_cursors.length > 1)
+                      AdminButton(
+                        'Previous',
+                        onPressed: () => setState(() {
+                          _cursors.removeLast();
+                          _load();
+                        }),
+                      ),
+                    if (page.cursor != null)
+                      AdminButton(
+                        'Next',
+                        primary: true,
+                        onPressed: () => setState(() {
+                          _cursors.add(page.cursor);
+                          _load();
+                        }),
+                      ),
+                  ],
+                ),
+              ],
             ],
           );
         },

@@ -46,9 +46,11 @@ class WorkspaceTestGateway extends RecordTestGateway {
     }
     if (name == 'list_review_queue') {
       calls.add((name, Map.of(params)));
-      final start = params['p_before_id'] == null ? 0 : 10;
+      final cursor = params['p_before_id'] as String?;
+      final start = cursor == null ? 0 : int.parse(cursor.split('-').last) + 1;
+      final limit = params['p_limit'] as int;
       return [
-        for (var i = start; i < (start == 0 ? 10 : 12); i++)
+        for (var i = start; i < 12 && i < start + limit; i++)
           {
             ...currentVersion,
             'id': '60000000-0000-4000-8000-${i.toString().padLeft(12, '0')}',
