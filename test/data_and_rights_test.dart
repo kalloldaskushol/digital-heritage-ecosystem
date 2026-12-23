@@ -19,7 +19,7 @@ void main() {
         catalog.images.values.where(
           (image) => image.rightsStatus == RightsStatus.prototypeOnly,
         ),
-        hasLength(12),
+        hasLength(13),
       );
       expect(catalog.places.first.id, 'prithimpasha-zamindar-bari');
       expect(catalog.detail.titleBangla, 'পৃথিমপাশা জমিদার বাড়ি');

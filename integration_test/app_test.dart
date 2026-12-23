@@ -142,7 +142,7 @@ void main() {
       media.records
           .where((r) => r.image.rightsStatus.name == 'prototypeOnly')
           .length,
-      12,
+      13,
     );
     expect(tester.takeException(), isNull);
   });

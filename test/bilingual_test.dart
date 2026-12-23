@@ -114,7 +114,7 @@ void main() {
       catalog.images.values
           .where((e) => e.rightsStatus == RightsStatus.prototypeOnly)
           .length,
-      12,
+      13,
     );
   });
   testWidgets(
