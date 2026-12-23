@@ -160,14 +160,14 @@
     "modifications": "Resized and compressed for app delivery."
   },
   "pilotExampleBirunBhat": {
-    "assetPath": "assets/images/birun-bhat.jpg",
-    "alt": "Cooked Birun Bhat with fried fish at a Sylheti breakfast",
-    "creator": "এম আবু সাঈদ (M. Abu Sayeed)",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:%EA%A0%A1%EA%A0%87%EA%A0%A3%EA%A0%9F%EA%A0%87%EA%A0%A5%EA%A0%9E_%EA%A0%98%EA%A0%A3%EA%A0%8D%EA%A0%94%EA%A0%A3_%E0%A7%A8.jpg",
-    "licenseName": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-    "rightsStatus": "cleared",
-    "modifications": "Resized and compressed for app delivery."
+    "assetPath": "assets/images/birun-bhat.png",
+    "alt": "Birun Bhat with fried sides and a lime wedge on a plate",
+    "creator": "snack.o.pedia (visible watermark)",
+    "sourceUrl": null,
+    "licenseName": "Reuse permission unverified",
+    "licenseUrl": null,
+    "rightsStatus": "prototype-only",
+    "modifications": "User-supplied image with the original watermark retained."
   },
   "pilotExampleHandesh": {
     "assetPath": "assets/images/handesh.jpg",

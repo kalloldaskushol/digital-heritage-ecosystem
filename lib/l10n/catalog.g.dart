@@ -31,8 +31,8 @@ final catalogMessages = <String, String Function(AppLocalizations)>{
   "Bash Kurol (Bamboo Shoots)": (l) => l.pubae16062dbbd9,
   "King's tomb beside Dibir Haor in Jaintiapur": (l) => l.pub927bbf1edc3c,
   "Jaintia Historical and Cultural Identity": (l) => l.pub6ce182831ed2,
-  "Cooked Birun Bhat with fried fish at a Sylheti breakfast": (l) =>
-      l.pub65cf1f94f206,
+  "Birun Bhat with fried sides and a lime wedge on a plate": (l) =>
+      l.pub41d777e44912,
   "Birun Bhat": (l) => l.pub5ec6b4154c3a,
   "Sylheti Handesh rice cakes on a plate": (l) => l.pub566fe20d3ca5,
   "Handesh": (l) => l.pub9e5f688329f1,

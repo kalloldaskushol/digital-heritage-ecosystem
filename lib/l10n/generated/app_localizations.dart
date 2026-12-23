@@ -12206,11 +12206,11 @@ abstract class AppLocalizations {
   /// **'Jaintia Historical and Cultural Identity'**
   String get pub6ce182831ed2;
 
-  /// No description provided for @pub65cf1f94f206.
+  /// No description provided for @pub41d777e44912.
   ///
   /// In en, this message translates to:
-  /// **'Cooked Birun Bhat with fried fish at a Sylheti breakfast'**
-  String get pub65cf1f94f206;
+  /// **'Birun Bhat with fried sides and a lime wedge on a plate'**
+  String get pub41d777e44912;
 
   /// No description provided for @pub5ec6b4154c3a.
   ///

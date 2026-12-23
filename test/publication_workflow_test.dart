@@ -505,6 +505,15 @@ void main() {
       (
         "FOOD",
         "/food",
+        "Birun Bhat",
+        "বিরইন ভাত",
+        "Birun bhat is cooked sticky rice. One Sylheti family account describes serving it with thick milk and jaggery.",
+        "বিরইন ভাত হলো আঠালো বিরইন চালের রান্না করা ভাত। সিলেটের এক পারিবারিক স্মৃতিচারণে ঘন দুধ ও গুড় দিয়ে এই ভাত পরিবেশনের কথা আছে।",
+        "pilotExampleBirunBhat",
+      ),
+      (
+        "FOOD",
+        "/food",
         "Handesh",
         "হান্দেশ",
         "Handesh is a sweet fried pitha made in Sylheti households for occasions such as Eid. Jaggery or sugar gives it its sweetness.",
@@ -551,6 +560,15 @@ void main() {
         await tester.pumpAndSettle();
         expect(public.calls.last['p_category'], category);
         expect(find.text(localizedDescription), findsOneWidget);
+        if (photo == 'pilotExampleBirunBhat') {
+          expect(
+            tester
+                .widget<HeritageAssetImage>(find.byType(HeritageAssetImage))
+                .image
+                .assetPath,
+            'assets/images/birun-bhat.png',
+          );
+        }
         await click(tester, label('Explore Record', language));
         expect(find.byType(PublicRecordScreen), findsOneWidget);
         expect(find.text(localizedDescription), findsOneWidget);
@@ -579,6 +597,18 @@ void main() {
           expect(
             find.bySemanticsLabel(
               label('Sylheti Handesh rice cakes on a plate', language),
+            ),
+            findsOneWidget,
+          );
+        } else if (photo == 'pilotExampleBirunBhat') {
+          expect(photograph.image.assetPath, 'assets/images/birun-bhat.png');
+          expect(photograph.image.rightsStatus, RightsStatus.prototypeOnly);
+          expect(
+            find.bySemanticsLabel(
+              label(
+                'Birun Bhat with fried sides and a lime wedge on a plate',
+                language,
+              ),
             ),
             findsOneWidget,
           );

@@ -44,14 +44,19 @@ void main() {
         media.records.where(
           (r) => r.image.rightsStatus == RightsStatus.prototypeOnly,
         ),
-        hasLength(12),
+        hasLength(13),
       );
       expect(
         media.records.where(
           (r) => r.image.rightsStatus == RightsStatus.cleared,
         ),
-        hasLength(12),
+        hasLength(11),
       );
+      final birun = media.find('pilotExampleBirunBhat')!;
+      expect(birun.format, 'PNG');
+      expect(birun.image.creator, 'snack.o.pedia (visible watermark)');
+      expect(birun.image.sourceUrl, isNull);
+      expect(birun.image.licenseUrl, isNull);
       expect(media.find('gopalMishtyGhor')!.format, 'PNG');
       expect(media.find('shahJalalDargah')!.format, 'JPEG');
       expect(media.find('unknown'), isNull);

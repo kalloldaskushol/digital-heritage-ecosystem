@@ -6727,8 +6727,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get pub6ce182831ed2 => 'জৈন্তিয়া ইতিহাস ও সাংস্কৃতিক পরিচয়';
 
   @override
-  String get pub65cf1f94f206 =>
-      'সিলেটি নাশতায় ভাজা মাছের সঙ্গে রান্না করা বিরইন ভাত';
+  String get pub41d777e44912 => 'থালায় বিরইন ভাত, ভাজা খাবার ও লেবুর টুকরো';
 
   @override
   String get pub5ec6b4154c3a => 'বিরইন ভাত';

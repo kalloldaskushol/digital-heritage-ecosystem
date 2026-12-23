@@ -6745,8 +6745,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get pub6ce182831ed2 => 'Jaintia Historical and Cultural Identity';
 
   @override
-  String get pub65cf1f94f206 =>
-      'Cooked Birun Bhat with fried fish at a Sylheti breakfast';
+  String get pub41d777e44912 =>
+      'Birun Bhat with fried sides and a lime wedge on a plate';
 
   @override
   String get pub5ec6b4154c3a => 'Birun Bhat';
