@@ -53,6 +53,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
 
       return Scaffold(
         appBar: ArchiveHeader(
+          showMap: true,
           pageLabel: 'Explore',
           activePath: '/',
           scopeLabel: 'Sylhet Division · $_scope',

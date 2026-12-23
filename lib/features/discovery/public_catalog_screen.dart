@@ -6,6 +6,7 @@ import 'package:intl/intl.dart';
 import '../../core/heritage_theme.dart';
 import '../../data/public_catalog_repository.dart';
 import '../../data/pilot_location_repository.dart';
+import '../../data/heritage_map.dart';
 import '../../data/providers.dart';
 import '../../l10n/heritage_localizations.dart';
 import '../../l10n/generated/app_localizations.dart';
@@ -279,6 +280,7 @@ class _PublicCatalogScreenState extends ConsumerState<PublicCatalogScreen> {
     final scopeLabel = areaName ?? 'All published pilot record';
     return Scaffold(
       appBar: ArchiveHeader(
+        showMap: widget.category == null || widget.category == 'PLACE',
         pageLabel: widget.category == null
             ? 'Explore'
             : _heading(widget.category),
@@ -736,6 +738,20 @@ class _PublicRecordScreenState extends ConsumerState<PublicRecordScreen> {
                           ),
                         ),
                         Text(_area(context, item)),
+                        if (item.category == 'PLACE')
+                          Align(
+                            alignment: Alignment.centerLeft,
+                            child: TextButton.icon(
+                              onPressed: () =>
+                                  context.push(heritageMapRoute(item.id)),
+                              icon: const Icon(Icons.map_outlined),
+                              label: Text(
+                                AppLocalizations.of(
+                                  context,
+                                ).heritageMapViewPlace,
+                              ),
+                            ),
+                          ),
                         Text(item.id),
                         const SizedBox(height: 12),
                         WorkspaceCopy(

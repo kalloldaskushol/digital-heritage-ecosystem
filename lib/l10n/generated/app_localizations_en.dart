@@ -6851,4 +6851,62 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get chatSourceEnglish => 'Source passage in English';
+
+  @override
+  String get heritageMapTitle => 'Heritage Map';
+
+  @override
+  String get heritageMapIntro =>
+      'Choose a pin or a place from the list. Some pins mark the general area.';
+
+  @override
+  String get heritageMapApproximate => 'Approximate location';
+
+  @override
+  String get heritageMapNoPoint => 'Map location unavailable';
+
+  @override
+  String get heritageMapList => 'Places on the map';
+
+  @override
+  String get heritageMapEmpty =>
+      'There are no heritage places to show on the map yet.';
+
+  @override
+  String get heritageMapPlacesError =>
+      'Heritage places could not be loaded. Check your connection and try again.';
+
+  @override
+  String get heritageMapTilesError =>
+      'Some map tiles could not load. You can still choose a place from the list.';
+
+  @override
+  String get heritageMapViewPlace => 'View on map';
+
+  @override
+  String get heritageMapOpenRecord => 'Open record';
+
+  @override
+  String get heritageMapZoomIn => 'Zoom in';
+
+  @override
+  String get heritageMapZoomOut => 'Zoom out';
+
+  @override
+  String get heritageMapFitAll => 'Show all places';
+
+  @override
+  String get heritageMapContributors => 'contributors';
+
+  @override
+  String get heritageMapLinkError => 'Could not open the map link.';
+
+  @override
+  String heritageMapCluster(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return 'Zoom to $countString nearby places';
+  }
 }

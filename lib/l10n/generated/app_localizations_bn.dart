@@ -6833,4 +6833,62 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get chatSourceEnglish => 'সূত্রের অংশটি ইংরেজিতে আছে';
+
+  @override
+  String get heritageMapTitle => 'ঐতিহ্যের মানচিত্র';
+
+  @override
+  String get heritageMapIntro =>
+      'মানচিত্রের চিহ্ন বা তালিকা থেকে একটি স্থান বেছে নিন। কিছু চিহ্ন শুধু এলাকার আনুমানিক অবস্থান দেখায়।';
+
+  @override
+  String get heritageMapApproximate => 'আনুমানিক অবস্থান';
+
+  @override
+  String get heritageMapNoPoint => 'মানচিত্রে অবস্থান পাওয়া যায়নি';
+
+  @override
+  String get heritageMapList => 'মানচিত্রে দেখানো স্থান';
+
+  @override
+  String get heritageMapEmpty =>
+      'মানচিত্রে দেখানোর মতো কোনো ঐতিহ্যবাহী স্থান এখনো নেই।';
+
+  @override
+  String get heritageMapPlacesError =>
+      'ঐতিহ্যবাহী স্থানগুলো লোড করা যায়নি। ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।';
+
+  @override
+  String get heritageMapTilesError =>
+      'মানচিত্রের কিছু অংশ লোড হয়নি। তালিকা থেকে স্থান বেছে নিতে পারবেন।';
+
+  @override
+  String get heritageMapViewPlace => 'মানচিত্রে দেখুন';
+
+  @override
+  String get heritageMapOpenRecord => 'রেকর্ড দেখুন';
+
+  @override
+  String get heritageMapZoomIn => 'বড় করে দেখুন';
+
+  @override
+  String get heritageMapZoomOut => 'ছোট করে দেখুন';
+
+  @override
+  String get heritageMapFitAll => 'সব স্থান দেখুন';
+
+  @override
+  String get heritageMapContributors => 'অবদানকারীরা';
+
+  @override
+  String get heritageMapLinkError => 'মানচিত্রের লিংক খোলা যায়নি।';
+
+  @override
+  String heritageMapCluster(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return 'কাছাকাছি $countStringটি স্থান বড় করে দেখুন';
+  }
 }

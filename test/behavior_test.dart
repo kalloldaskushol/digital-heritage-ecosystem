@@ -168,13 +168,12 @@ void main() {
   });
 
   for (final width in [390.0, 1280.0]) {
-    testWidgets('Explore and Places have no map entry at $width', (
+    testWidgets('Explore and Places offer the header map at $width', (
       tester,
     ) async {
       await pumpRoute(tester, '/', width: width);
       await tester.pumpAndSettle();
-      expect(find.text('Map'), findsNothing);
-      expect(find.byKey(const Key('bottom-nav-map')), findsNothing);
+      expect(find.byTooltip('Heritage Map'), findsOneWidget);
       expect(find.text('Territorial Topography'), findsNothing);
       expect(find.text('Demo distances'), findsNothing);
       for (final label in ['Explore', 'Places', 'Add', 'Registry']) {
@@ -183,6 +182,7 @@ void main() {
 
       appRouter.go('/places');
       await tester.pumpAndSettle();
+      expect(find.byTooltip('Heritage Map'), findsOneWidget);
       expect(find.text('Switch to Map View (Coming Later)'), findsNothing);
       expect(find.text('Prithimpasha Zamindar Bari'), findsOneWidget);
       expect(tester.takeException(), isNull);

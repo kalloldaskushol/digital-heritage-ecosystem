@@ -2570,5 +2570,26 @@
   "chatSearching": "Checking the pilot catalog…",
   "chatSources": "Catalog sources",
   "catalogRegistered": "Registered in the app",
-  "chatSourceEnglish": "Source passage in English"
+  "chatSourceEnglish": "Source passage in English",
+  "heritageMapTitle": "Heritage Map",
+  "heritageMapIntro": "Choose a pin or a place from the list. Some pins mark the general area.",
+  "heritageMapApproximate": "Approximate location",
+  "heritageMapNoPoint": "Map location unavailable",
+  "heritageMapList": "Places on the map",
+  "heritageMapEmpty": "There are no heritage places to show on the map yet.",
+  "heritageMapPlacesError": "Heritage places could not be loaded. Check your connection and try again.",
+  "heritageMapTilesError": "Some map tiles could not load. You can still choose a place from the list.",
+  "heritageMapViewPlace": "View on map",
+  "heritageMapOpenRecord": "Open record",
+  "heritageMapZoomIn": "Zoom in",
+  "heritageMapZoomOut": "Zoom out",
+  "heritageMapFitAll": "Show all places",
+  "heritageMapContributors": "contributors",
+  "heritageMapLinkError": "Could not open the map link.",
+  "heritageMapCluster": "Zoom to {count} nearby places",
+  "@heritageMapCluster": {
+    "placeholders": {
+      "count": { "type": "int", "format": "decimalPattern" }
+    }
+  }
 }

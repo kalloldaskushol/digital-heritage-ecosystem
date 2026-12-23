@@ -4,6 +4,8 @@ import 'package:go_router/go_router.dart';
 
 import '../../core/heritage_theme.dart';
 import '../../data/models.dart';
+import '../../data/heritage_map.dart';
+import '../../l10n/generated/app_localizations.dart';
 import '../shared/app_chrome.dart';
 import '../shared/reference_icon.dart';
 import '../discovery/discovery_widgets.dart';
@@ -76,6 +78,17 @@ class PlaceDetailScreen extends StatelessWidget {
                     ),
                     SizedBox(height: 16),
                     _LocationCard(record: record),
+                    Align(
+                      alignment: Alignment.centerLeft,
+                      child: TextButton.icon(
+                        onPressed: () =>
+                            context.push(heritageMapRoute(record.id)),
+                        icon: const Icon(Icons.map_outlined),
+                        label: Text(
+                          AppLocalizations.of(context).heritageMapViewPlace,
+                        ),
+                      ),
+                    ),
                     SizedBox(height: 16),
                     Container(
                       height: 2,

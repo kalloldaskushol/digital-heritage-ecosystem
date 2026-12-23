@@ -16,6 +16,7 @@ import 'features/discovery/discovery_screen.dart';
 import 'features/discovery/research_detail_screen.dart';
 import 'features/discovery/public_catalog_screen.dart';
 import 'features/chat/heritage_chat_screen.dart';
+import 'features/map/heritage_map_screen.dart';
 import 'data/heritage_chat_repository.dart';
 import 'features/workspace/saved_screen.dart';
 import 'features/workspace/submissions_screen.dart';
@@ -49,6 +50,11 @@ GoRouter _createRouter() {
       GoRoute(
         path: '/chat',
         builder: (context, state) => const HeritageChatScreen(),
+      ),
+      GoRoute(
+        path: '/map',
+        builder: (context, state) =>
+            HeritageMapScreen(initialPlace: state.uri.queryParameters['place']),
       ),
       for (final path in retiredAdminDemoRoutes)
         GoRoute(

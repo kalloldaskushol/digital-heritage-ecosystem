@@ -254,6 +254,7 @@ class ArchiveHeader extends StatelessWidget implements PreferredSizeWidget {
     required this.scopeLabel,
     required this.onLocation,
     required this.onSearch,
+    this.showMap = false,
     this.searchPanel,
     super.key,
   });
@@ -263,6 +264,7 @@ class ArchiveHeader extends StatelessWidget implements PreferredSizeWidget {
   final String scopeLabel;
   final VoidCallback onLocation;
   final VoidCallback onSearch;
+  final bool showMap;
   final Widget? searchPanel;
 
   @override
@@ -387,25 +389,33 @@ class ArchiveHeader extends StatelessWidget implements PreferredSizeWidget {
                     ),
                   ),
                 ),
-                Container(
-                  padding: EdgeInsets.symmetric(horizontal: 8, vertical: 5),
-                  decoration: BoxDecoration(
-                    color: Color(0xFFEEF1F5),
-                    borderRadius: BorderRadius.circular(6),
-                  ),
-                  child: HeritageText(
-                    'PILOT V1.0',
-                    textScaler: MediaQuery.textScalerOf(
-                      context,
-                    ).clamp(maxScaleFactor: 1.2),
-                    style: context.mono.copyWith(
-                      fontSize: 9,
-                      fontWeight: FontWeight.w600,
-                      letterSpacing: 1,
-                      color: Color(0xFF6B7470),
+                if (showMap)
+                  IconButton(
+                    key: const Key('archive-open-map'),
+                    tooltip: AppLocalizations.of(context).heritageMapTitle,
+                    onPressed: () => context.push('/map'),
+                    icon: const Icon(Icons.map_outlined),
+                  )
+                else
+                  Container(
+                    padding: EdgeInsets.symmetric(horizontal: 8, vertical: 5),
+                    decoration: BoxDecoration(
+                      color: Color(0xFFEEF1F5),
+                      borderRadius: BorderRadius.circular(6),
+                    ),
+                    child: HeritageText(
+                      'PILOT V1.0',
+                      textScaler: MediaQuery.textScalerOf(
+                        context,
+                      ).clamp(maxScaleFactor: 1.2),
+                      style: context.mono.copyWith(
+                        fontSize: 9,
+                        fontWeight: FontWeight.w600,
+                        letterSpacing: 1,
+                        color: Color(0xFF6B7470),
+                      ),
                     ),
                   ),
-                ),
               ],
             ),
           ),

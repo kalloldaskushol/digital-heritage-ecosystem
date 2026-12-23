@@ -12403,6 +12403,102 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Source passage in English'**
   String get chatSourceEnglish;
+
+  /// No description provided for @heritageMapTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Heritage Map'**
+  String get heritageMapTitle;
+
+  /// No description provided for @heritageMapIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a pin or a place from the list. Some pins mark the general area.'**
+  String get heritageMapIntro;
+
+  /// No description provided for @heritageMapApproximate.
+  ///
+  /// In en, this message translates to:
+  /// **'Approximate location'**
+  String get heritageMapApproximate;
+
+  /// No description provided for @heritageMapNoPoint.
+  ///
+  /// In en, this message translates to:
+  /// **'Map location unavailable'**
+  String get heritageMapNoPoint;
+
+  /// No description provided for @heritageMapList.
+  ///
+  /// In en, this message translates to:
+  /// **'Places on the map'**
+  String get heritageMapList;
+
+  /// No description provided for @heritageMapEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'There are no heritage places to show on the map yet.'**
+  String get heritageMapEmpty;
+
+  /// No description provided for @heritageMapPlacesError.
+  ///
+  /// In en, this message translates to:
+  /// **'Heritage places could not be loaded. Check your connection and try again.'**
+  String get heritageMapPlacesError;
+
+  /// No description provided for @heritageMapTilesError.
+  ///
+  /// In en, this message translates to:
+  /// **'Some map tiles could not load. You can still choose a place from the list.'**
+  String get heritageMapTilesError;
+
+  /// No description provided for @heritageMapViewPlace.
+  ///
+  /// In en, this message translates to:
+  /// **'View on map'**
+  String get heritageMapViewPlace;
+
+  /// No description provided for @heritageMapOpenRecord.
+  ///
+  /// In en, this message translates to:
+  /// **'Open record'**
+  String get heritageMapOpenRecord;
+
+  /// No description provided for @heritageMapZoomIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Zoom in'**
+  String get heritageMapZoomIn;
+
+  /// No description provided for @heritageMapZoomOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Zoom out'**
+  String get heritageMapZoomOut;
+
+  /// No description provided for @heritageMapFitAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Show all places'**
+  String get heritageMapFitAll;
+
+  /// No description provided for @heritageMapContributors.
+  ///
+  /// In en, this message translates to:
+  /// **'contributors'**
+  String get heritageMapContributors;
+
+  /// No description provided for @heritageMapLinkError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open the map link.'**
+  String get heritageMapLinkError;
+
+  /// No description provided for @heritageMapCluster.
+  ///
+  /// In en, this message translates to:
+  /// **'Zoom to {count} nearby places'**
+  String heritageMapCluster(int count);
 }
 
 class _AppLocalizationsDelegate

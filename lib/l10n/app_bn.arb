@@ -2050,5 +2050,21 @@
   "chatSearching": "পাইলট ক্যাটালগে খোঁজা হচ্ছে…",
   "chatSources": "ক্যাটালগের সূত্র",
   "catalogRegistered": "অ্যাপে নিবন্ধিত",
-  "chatSourceEnglish": "সূত্রের অংশটি ইংরেজিতে আছে"
+  "chatSourceEnglish": "সূত্রের অংশটি ইংরেজিতে আছে",
+  "heritageMapTitle": "ঐতিহ্যের মানচিত্র",
+  "heritageMapIntro": "মানচিত্রের চিহ্ন বা তালিকা থেকে একটি স্থান বেছে নিন। কিছু চিহ্ন শুধু এলাকার আনুমানিক অবস্থান দেখায়।",
+  "heritageMapApproximate": "আনুমানিক অবস্থান",
+  "heritageMapNoPoint": "মানচিত্রে অবস্থান পাওয়া যায়নি",
+  "heritageMapList": "মানচিত্রে দেখানো স্থান",
+  "heritageMapEmpty": "মানচিত্রে দেখানোর মতো কোনো ঐতিহ্যবাহী স্থান এখনো নেই।",
+  "heritageMapPlacesError": "ঐতিহ্যবাহী স্থানগুলো লোড করা যায়নি। ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।",
+  "heritageMapTilesError": "মানচিত্রের কিছু অংশ লোড হয়নি। তালিকা থেকে স্থান বেছে নিতে পারবেন।",
+  "heritageMapViewPlace": "মানচিত্রে দেখুন",
+  "heritageMapOpenRecord": "রেকর্ড দেখুন",
+  "heritageMapZoomIn": "বড় করে দেখুন",
+  "heritageMapZoomOut": "ছোট করে দেখুন",
+  "heritageMapFitAll": "সব স্থান দেখুন",
+  "heritageMapContributors": "অবদানকারীরা",
+  "heritageMapLinkError": "মানচিত্রের লিংক খোলা যায়নি।",
+  "heritageMapCluster": "কাছাকাছি {count}টি স্থান বড় করে দেখুন"
 }

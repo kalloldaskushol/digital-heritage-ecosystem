@@ -45,6 +45,7 @@ class _PlacesScreenState extends ConsumerState<PlacesScreen> {
 
       return Scaffold(
         appBar: ArchiveHeader(
+          showMap: true,
           pageLabel: 'Places Vault',
           activePath: '/places',
           scopeLabel: 'Sylhet Division · $_scope',
