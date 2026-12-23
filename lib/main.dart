@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_web_plugins/url_strategy.dart';
@@ -32,11 +33,13 @@ Future<Widget> initializeApplication() async {
     final chatUrl = HeritageChatRepository.parseOrigin(
       const String.fromEnvironment('HERITAGE_CHAT_URL'),
     );
-    if (chatUrl != null) {
+    final nativeLoopbackChat = !kIsWeb && chatUrl?.scheme == 'http';
+    if (chatUrl != null && (!nativeLoopbackChat || kDebugMode)) {
       final auth = Supabase.instance.client.auth;
       chat = HeritageChatRepository(
         endpoint: chatUrl,
-        accessToken: () => auth.currentSession?.accessToken,
+        accessToken: () =>
+            nativeLoopbackChat ? null : auth.currentSession?.accessToken,
         currentUserId: () => auth.currentUser?.id,
       );
     }
