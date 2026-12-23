@@ -523,13 +523,14 @@ class WorkspaceButton extends StatelessWidget {
     this.label, {
     required this.onPressed,
     this.icon,
+    this.trailingIcon,
     this.primary = false,
     this.coral = false,
     this.buttonKey,
     super.key,
   });
   final String label;
-  final String? icon;
+  final String? icon, trailingIcon;
   final VoidCallback? onPressed;
   final bool primary, coral;
   final Key? buttonKey;
@@ -568,6 +569,10 @@ class WorkspaceButton extends StatelessWidget {
             ),
           ),
         ),
+        if (trailingIcon != null) ...[
+          const SizedBox(width: 8),
+          ReferenceIcon(trailingIcon!, size: 18),
+        ],
       ],
     ),
   );

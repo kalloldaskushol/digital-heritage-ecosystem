@@ -2279,7 +2279,8 @@
   "m899176798bd4": "Reload account records",
   "md31374fe77b2": "Loading account records…",
   "m4b744f97ebf4": "No account records on this page",
-  "mecd97366fa12": "Approved records in your assigned Admin areas will appear here.",
+  "mecd97366fa12": "Heritage records in your assigned Admin areas will appear here.",
+  "recordsOriginalCatalog": "Original catalog entry",
   "m28b95873befa": "Open Account Record",
   "me0955eddb93a": "Latest record loaded. Your proposed fields and change note are retained. Compare them before saving.",
   "m51a32a8842f5": "Confirm Record Changes",
@@ -2568,8 +2569,6 @@
   "chatSend": "Send question",
   "chatSearching": "Checking the pilot catalog…",
   "chatSources": "Catalog sources",
-  "chatCopy": "Copy answer",
-  "chatCopied": "Answer copied",
   "catalogRegistered": "Registered in the app",
   "chatSourceEnglish": "Source passage in English"
 }

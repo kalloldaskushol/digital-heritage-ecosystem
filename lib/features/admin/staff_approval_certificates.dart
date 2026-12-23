@@ -9,8 +9,13 @@ import '../workspace/approval_certificate_panel.dart';
 import 'admin_widgets.dart';
 
 class StaffApprovalCertificatesButton extends ConsumerWidget {
-  const StaffApprovalCertificatesButton({required this.actor, super.key});
+  const StaffApprovalCertificatesButton({
+    required this.actor,
+    this.primary = false,
+    super.key,
+  });
   final AccountIdentity actor;
+  final bool primary;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -19,6 +24,7 @@ class StaffApprovalCertificatesButton extends ConsumerWidget {
     }
     return AdminButton(
       'Approved certificates',
+      primary: primary,
       onPressed: () => showDialog<void>(
         context: context,
         builder: (_) => _StaffApprovalCertificates(actor: actor),
@@ -136,27 +142,19 @@ class _StaffApprovalCertificatesState
                 ],
               ),
             ),
-          Wrap(
-            spacing: 8,
-            runSpacing: 8,
-            children: [
-              if (_cursors.length > 1)
-                AdminButton(
-                  'Previous',
-                  onPressed: () => setState(() {
+          AdminPagination(
+            previous: _cursors.length > 1
+                ? () => setState(() {
                     _cursors.removeLast();
                     _load();
-                  }),
-                ),
-              if (next != null)
-                AdminButton(
-                  'Next',
-                  onPressed: () => setState(() {
+                  })
+                : null,
+            next: next == null
+                ? null
+                : () => setState(() {
                     _cursors.add(next);
                     _load();
                   }),
-                ),
-            ],
           ),
         ],
       );

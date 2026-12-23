@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/app_route_observer.dart';
 import '../../data/account_repository.dart';
 import '../../data/admin_dashboard_repository.dart';
+import '../../l10n/heritage_localizations.dart';
 import 'admin_widgets.dart';
 
 class ConnectedAdminCounts extends ConsumerStatefulWidget {
@@ -44,8 +45,19 @@ class _ConnectedAdminCountsState extends ConsumerState<ConnectedAdminCounts>
   Widget build(BuildContext context) {
     final totals = ref.watch(adminDashboardCountsProvider(widget.actor));
     return AdminPanel(
-      title: 'Live dashboard totals',
       children: [
+        Row(
+          children: [
+            const Expanded(child: AdminHeading('Live dashboard totals')),
+            IconButton(
+              key: const Key('refresh-admin-totals'),
+              tooltip: localize(context, 'Refresh totals'),
+              icon: const Icon(Icons.refresh),
+              onPressed: totals.isLoading ? null : _refresh,
+            ),
+          ],
+        ),
+        const SizedBox(height: 12),
         const AdminCopy(
           'Totals cover your authorized areas, not just the current queue page. Registered records include unpublished candidates.',
         ),
@@ -79,12 +91,6 @@ class _ConnectedAdminCountsState extends ConsumerState<ConnectedAdminCounts>
               ],
             ),
           ),
-        ),
-        const SizedBox(height: 12),
-        AdminButton(
-          'Refresh totals',
-          buttonKey: const Key('refresh-admin-totals'),
-          onPressed: totals.isLoading ? null : _refresh,
         ),
       ],
     );

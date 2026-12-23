@@ -80,8 +80,7 @@ void main() {
     expect(value(tester, 'pending-submissions-total'), pending);
   }
 
-  Future<void> click(WidgetTester tester, String label) async {
-    final finder = find.text(label).last;
+  Future<void> click(WidgetTester tester, Finder finder) async {
     await tester.ensureVisible(finder);
     await tester.pumpAndSettle();
     await tester.tap(finder);
@@ -138,7 +137,18 @@ void main() {
       expect(find.textContaining('No zero has been assumed.'), findsOneWidget);
       expect(gateway.countRequests, 1);
       gateway.countError = null;
-      await click(tester, 'Refresh totals');
+      final refresh = find.byTooltip('Refresh totals');
+      final heading = find.text('Live dashboard totals');
+      expect(find.text('Refresh totals'), findsNothing);
+      expect(
+        tester.getTopLeft(refresh).dx,
+        greaterThanOrEqualTo(tester.getTopRight(heading).dx),
+      );
+      expect(
+        tester.getCenter(refresh).dy,
+        closeTo(tester.getCenter(heading).dy, 1),
+      );
+      await click(tester, refresh);
       totals(tester, '7', '12');
       expect(gateway.countRequests, 2);
     },
@@ -152,7 +162,7 @@ void main() {
     totals(tester, '0', null);
     expect(find.text('No permission assigned for this total.'), findsOneWidget);
     gateway.registered = null;
-    await click(tester, 'Refresh totals');
+    await click(tester, find.byTooltip('Refresh totals'));
     totals(tester, null, null);
     expect(
       find.text('No permission assigned for this total.'),
@@ -208,8 +218,8 @@ void main() {
       totals(tester, '7', '12');
       appRouter.push('/admin/review-queue/$submissionId');
       await tester.pumpAndSettle();
-      await click(tester, 'Begin Review');
-      await click(tester, 'Confirm Review Decision');
+      await click(tester, find.text('Begin Review').last);
+      await click(tester, find.text('Confirm Review Decision').last);
       expect(gateway.state, 'UNDER_REVIEW');
       await tester.binding.handlePopRoute();
       await tester.pumpAndSettle();
@@ -219,8 +229,8 @@ void main() {
       expect(find.text('Under Review'), findsOneWidget);
       appRouter.push('/admin/review-queue/$submissionId');
       await tester.pumpAndSettle();
-      await click(tester, 'Approve Contribution');
-      await click(tester, 'Confirm Review Decision');
+      await click(tester, find.text('Approve Contribution').last);
+      await click(tester, find.text('Confirm Review Decision').last);
       expect(gateway.state, 'APPROVED');
       appRouter.pop();
       await tester.pumpAndSettle();

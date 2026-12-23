@@ -6,8 +6,10 @@ import 'package:digital_heritage_app/data/heritage_repository.dart';
 import 'package:digital_heritage_app/data/models.dart';
 import 'package:digital_heritage_app/data/pilot_location_repository.dart';
 import 'package:digital_heritage_app/data/providers.dart';
+import 'package:digital_heritage_app/features/admin/admin_widgets.dart';
 import 'package:digital_heritage_app/features/admin/super_admin_routes.dart';
 import 'package:digital_heritage_app/features/admin/super_overview_screen.dart';
+import 'package:digital_heritage_app/features/shared/reference_icon.dart';
 import 'package:digital_heritage_app/features/workspace/home_area_picker.dart';
 import 'package:digital_heritage_app/l10n/heritage_localizations.dart';
 import 'package:flutter/material.dart';
@@ -393,6 +395,17 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byType(SuperAreaChart), findsNothing);
     expect(find.textContaining('No zero has been assumed'), findsOneWidget);
+    final refresh = find.widgetWithText(AdminButton, 'Refresh totals');
+    expect(tester.widget<AdminButton>(refresh).primary, isTrue);
+    expect(
+      find.descendant(
+        of: refresh,
+        matching: find.byWidgetPredicate(
+          (widget) => widget is ReferenceIcon && widget.name == 'refresh',
+        ),
+      ),
+      findsOneWidget,
+    );
     gateway.overviewResponse = null;
     await click(tester, find.text('Refresh totals').last);
     expect(find.byType(SuperAreaChart), findsOneWidget);
@@ -418,9 +431,33 @@ void main() {
       await open(tester, '/super-admin/people');
       expect(find.text('citizen1@example.test'), findsOneWidget);
       expect(find.text('citizen11@example.test'), findsNothing);
-      await click(tester, find.byKey(const Key('super-people-next')));
+      final previous = find.byKey(const Key('super-people-previous'));
+      final next = find.byKey(const Key('super-people-next'));
+      expect(previous, findsNothing);
+      final nextPosition = tester.getCenter(next);
+      expect(
+        find.descendant(
+          of: next,
+          matching: find.byWidgetPredicate(
+            (widget) => widget is ReferenceIcon && widget.name == 'arrow-right',
+          ),
+        ),
+        findsOneWidget,
+      );
+      await click(tester, next);
       expect(find.text('citizen11@example.test'), findsOneWidget);
       expect(gateway.calls.last.$2['p_after_id'], isNotNull);
+      expect(next, findsNothing);
+      expect(tester.getCenter(previous).dx, lessThan(nextPosition.dx));
+      expect(
+        find.descendant(
+          of: previous,
+          matching: find.byWidgetPredicate(
+            (widget) => widget is ReferenceIcon && widget.name == 'arrow-left',
+          ),
+        ),
+        findsOneWidget,
+      );
       await tester.enterText(
         find.byKey(const Key('super-people-search')),
         'citizen1@',
@@ -607,6 +644,25 @@ void main() {
   });
 
   for (final language in ['en', 'bn']) {
+    testWidgets('Super Admin $language navigation links work directly', (
+      tester,
+    ) async {
+      await open(tester, '/super-admin', language: language, width: 320);
+      final overview = find.byKey(const Key('super-nav-/super-admin'));
+      final people = find.byKey(const Key('super-nav-/super-admin/people'));
+      expect(find.byKey(const Key('super-menu')), findsNothing);
+      expect(overview.hitTestable(), findsOneWidget);
+      expect(people.hitTestable(), findsOneWidget);
+      await click(tester, people);
+      expect(
+        appRouter.routeInformationProvider.value.uri.path,
+        '/super-admin/people',
+      );
+      expect(find.byKey(const Key('super-menu')), findsNothing);
+      await click(tester, overview);
+      expect(appRouter.routeInformationProvider.value.uri.path, '/super-admin');
+    });
+
     for (final entry in {
       'overview': '/super-admin',
       'people': '/super-admin/people',

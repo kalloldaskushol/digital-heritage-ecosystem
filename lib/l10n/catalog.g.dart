@@ -2384,8 +2384,10 @@ final catalogMessages = <String, String Function(AppLocalizations)>{
   "Reload account records": (l) => l.m899176798bd4,
   "Loading account records…": (l) => l.md31374fe77b2,
   "No account records on this page": (l) => l.m4b744f97ebf4,
-  "Approved records in your assigned Admin areas will appear here.": (l) =>
+  "Heritage records in your assigned Admin areas will appear here.": (l) =>
       l.mecd97366fa12,
+  "Original catalog entry": (l) => l.recordsOriginalCatalog,
+  "Registered in the app": (l) => l.catalogRegistered,
   "Open Account Record": (l) => l.m28b95873befa,
   "Latest record loaded. Your proposed fields and change note are retained. Compare them before saving.":
       (l) => l.me0955eddb93a,

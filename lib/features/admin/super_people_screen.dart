@@ -272,31 +272,21 @@ class _PeopleState extends ConsumerState<_People> {
                           ),
                           const SizedBox(height: 12),
                         ],
-                        Wrap(
-                          spacing: 8,
-                          runSpacing: 8,
-                          children: [
-                            AdminButton(
-                              'Previous',
-                              buttonKey: const Key('super-people-previous'),
-                              onPressed: _cursors.length == 1
-                                  ? null
-                                  : () => setState(() {
-                                      _cursors.removeLast();
-                                      _load();
-                                    }),
-                            ),
-                            AdminButton(
-                              'Next',
-                              buttonKey: const Key('super-people-next'),
-                              onPressed: page.nextCursor == null
-                                  ? null
-                                  : () => setState(() {
-                                      _cursors.add(page.nextCursor);
-                                      _load();
-                                    }),
-                            ),
-                          ],
+                        AdminPagination(
+                          previousKey: const Key('super-people-previous'),
+                          nextKey: const Key('super-people-next'),
+                          previous: _cursors.length == 1
+                              ? null
+                              : () => setState(() {
+                                  _cursors.removeLast();
+                                  _load();
+                                }),
+                          next: page.nextCursor == null
+                              ? null
+                              : () => setState(() {
+                                  _cursors.add(page.nextCursor);
+                                  _load();
+                                }),
                         ),
                       ],
                     );

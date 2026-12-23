@@ -245,21 +245,35 @@ class _AccountListState extends ConsumerState<_AccountList> {
                     onPressed: () => context.push('/add'),
                   ),
                 ),
-              if (_cursors.length > 1)
-                WorkspaceButton(
-                  'Previous contributions',
-                  onPressed: () => setState(() {
-                    _cursors.removeLast();
-                    _load();
-                  }),
-                ),
-              if (page.cursor != null)
-                WorkspaceButton(
-                  'Next contributions',
-                  onPressed: () => setState(() {
-                    _cursors.add(page.cursor);
-                    _load();
-                  }),
+              if (_cursors.length > 1 || page.cursor != null)
+                Row(
+                  spacing: 12,
+                  children: [
+                    Expanded(
+                      child: _cursors.length == 1
+                          ? const SizedBox.shrink()
+                          : WorkspaceButton(
+                              'Previous contributions',
+                              icon: 'arrow-left',
+                              onPressed: () => setState(() {
+                                _cursors.removeLast();
+                                _load();
+                              }),
+                            ),
+                    ),
+                    Expanded(
+                      child: page.cursor == null
+                          ? const SizedBox.shrink()
+                          : WorkspaceButton(
+                              'Next contributions',
+                              trailingIcon: 'arrow-right',
+                              onPressed: () => setState(() {
+                                _cursors.add(page.cursor);
+                                _load();
+                              }),
+                            ),
+                    ),
+                  ],
                 ),
             ],
           );

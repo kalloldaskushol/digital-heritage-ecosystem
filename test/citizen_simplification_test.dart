@@ -338,31 +338,50 @@ void main() {
     );
   }
 
-  for (final (role, workspace) in [
-    ('USER', null),
-    ('ADMIN', 'Admin Workspace'),
-    ('SUPER_ADMIN', 'Super Admin Workspace'),
-  ]) {
-    testWidgets('Profile shows only the workspace for $role', (tester) async {
-      final gateway = TestContributionGateway();
-      final accounts = FakeAccounts()
-        ..identity = AccountIdentity(
-          id: gateway.userId!,
-          role: role,
-          email: 'citizen@example.test',
-        );
-      addTearDown(accounts.events.close);
-      await open(tester, '/profile', 'en', accounts, gateway);
-      for (final label in ['Admin Workspace', 'Super Admin Workspace']) {
-        expect(
-          find.text(label),
-          label == workspace ? findsOneWidget : findsNothing,
-        );
-      }
-      expect(find.text('Support local heritage'), findsNothing);
-      expect(find.text('On this device'), findsNothing);
-      expect(find.text('ব্যবহারকারীর প্রোফাইল'), findsNothing);
-    });
+  for (final code in ['en', 'bn']) {
+    for (final (role, workspace) in [
+      ('USER', null),
+      ('ADMIN', 'Admin Workspace'),
+      ('SUPER_ADMIN', 'Super Admin Workspace'),
+    ]) {
+      testWidgets('Profile $code shows the right workspace order for $role', (
+        tester,
+      ) async {
+        final gateway = TestContributionGateway();
+        final accounts = FakeAccounts()
+          ..identity = AccountIdentity(
+            id: gateway.userId!,
+            role: role,
+            email: 'citizen@example.test',
+          );
+        addTearDown(accounts.events.close);
+        await open(tester, '/profile', code, accounts, gateway);
+        final saved = find.byKey(const Key('profile-link-/registry'));
+        final profileContext = tester.element(saved);
+        final staff = find.byKey(const Key('profile-staff-workspace'));
+        final personal = find.text(localize(profileContext, 'Your Workspace'));
+        expect(personal, findsOneWidget);
+        if (workspace == null) {
+          expect(staff, findsNothing);
+        } else {
+          expect(
+            tester.getBottomLeft(staff).dy,
+            lessThan(tester.getTopLeft(personal).dy),
+          );
+        }
+        for (final label in ['Admin Workspace', 'Super Admin Workspace']) {
+          expect(
+            find.text(localize(profileContext, label)),
+            label == workspace ? findsOneWidget : findsNothing,
+          );
+        }
+        expect(find.text('Support local heritage'), findsNothing);
+        expect(find.text('On this device'), findsNothing);
+        if (code == 'en') {
+          expect(find.text('ব্যবহারকারীর প্রোফাইল'), findsNothing);
+        }
+      });
+    }
   }
 
   testWidgets('retired URLs fall back safely without a photo credits control', (

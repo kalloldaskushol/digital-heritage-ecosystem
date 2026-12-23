@@ -568,14 +568,19 @@ class _RecordBodyState extends ConsumerState<_RecordBody> {
                 Material(
                   color: Colors.transparent,
                   child: ExpansionTile(
-                    title: const HeritageText(
-                      'Original approved submission snapshot',
+                    title: HeritageText(
+                      record.originatingSubmissionId == null
+                          ? 'Original catalog entry'
+                          : 'Original approved submission snapshot',
                     ),
                     children: [
-                      const AdminCopy(
-                        'Record edits do not change the citizen’s submitted evidence or the original approval.',
-                      ),
-                      ReviewLiteral(record.originatingSubmissionId),
+                      if (record.originatingSubmissionId
+                          case final sourceId?) ...[
+                        const AdminCopy(
+                          'Record edits do not change the citizen’s submitted evidence or the original approval.',
+                        ),
+                        ReviewLiteral(sourceId),
+                      ],
                       ReviewLiteral(record.sourceContent.title),
                       ReviewLiteral(record.sourceContent.description),
                       ReviewLiteral(record.sourceContent.history),
@@ -654,11 +659,11 @@ class _RecordHistoryState extends ConsumerState<_RecordHistory> {
                 color: adminBlue,
                 children: [
                   Text('${localize(context, 'Revision')} ${item.version}'),
-                  AdminCopy(
-                    item.action == 'CANDIDATE_CREATED'
-                        ? 'Candidate created'
-                        : 'Record updated',
-                  ),
+                  AdminCopy(switch (item.action) {
+                    'CANDIDATE_CREATED' => 'Candidate created',
+                    'CATALOG_IMPORTED' => 'Registered in the app',
+                    _ => 'Record updated',
+                  }),
                   ReviewLiteral(item.createdAt),
                   AdminButton(
                     '${localize(context, 'View revision')} ${item.version}',

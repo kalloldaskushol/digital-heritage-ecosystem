@@ -1,12 +1,14 @@
 import 'dart:convert';
 import 'dart:ui' show Tristate;
 import 'package:digital_heritage_app/app.dart';
+import 'package:digital_heritage_app/core/heritage_theme.dart';
 import 'package:digital_heritage_app/data/bookmark_store.dart';
 import 'package:digital_heritage_app/data/citizen_workspace.dart';
 import 'package:digital_heritage_app/data/draft_store.dart';
 import 'package:digital_heritage_app/data/heritage_repository.dart';
 import 'package:digital_heritage_app/data/models.dart';
 import 'package:digital_heritage_app/data/providers.dart';
+import 'package:digital_heritage_app/features/shared/reference_icon.dart';
 import 'package:digital_heritage_app/l10n/heritage_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -387,6 +389,11 @@ void main() {
       expect(find.text('Account not connected'), findsOneWidget);
       expect(find.text('Admin Workspace'), findsNothing);
       expect(find.text('Super Admin Workspace'), findsNothing);
+      final add = find.byKey(const Key('bottom-nav-add'));
+      final icon = tester.widget<ReferenceIcon>(
+        find.descendant(of: add, matching: find.byType(ReferenceIcon)),
+      );
+      expect(icon.color, tester.element(add).heritage.terracotta);
       expect(store.reads, 0);
       expect(store.saves, 0);
       appRouter.go('/request-admin');

@@ -25,6 +25,7 @@ class RecordTestGateway extends ReviewTestGateway {
   final revisions = <int, Map<String, dynamic>>{};
   int recordWrites = 0;
   String note = '';
+  bool catalogImported = false;
   List<Map<String, dynamic>>? recordRows;
   Map<String, dynamic> get record => {
     'id': accountRecordId,
@@ -35,7 +36,9 @@ class RecordTestGateway extends ReviewTestGateway {
     'editorial': {...editorial},
     'changeNote': note,
     'createdAt': '2026-11-27T01:00:00Z',
-    'originatingSubmissionId': '20000000-0000-4000-8000-000000000001',
+    'originatingSubmissionId': catalogImported
+        ? null
+        : '20000000-0000-4000-8000-000000000001',
     'verification': 'UNDER_REVIEW',
     'sourceReview': 'SOURCE_REVIEW_PENDING',
     'authority': 'NON_AUTHORITATIVE_PROTOTYPE',
@@ -50,6 +53,7 @@ class RecordTestGateway extends ReviewTestGateway {
     'upazilaId': (content['geography'] as Map)['upazilaId'],
     'createdAt': '2026-11-27T01:00:00Z',
     'updatedAt': '2026-11-27T01:00:00Z',
+    'catalogImported': catalogImported,
   };
   @override
   Future<Object?> rpc(String name, Map<String, dynamic> params) async {
@@ -64,7 +68,11 @@ class RecordTestGateway extends ReviewTestGateway {
     calls.add((name, cloneRecord(params)));
     if (intercept != null) return intercept!(name, params);
     if (name == 'list_heritage_records') {
-      return denyRead || empty ? [] : recordRows ?? [summary];
+      if (denyRead || empty) return [];
+      final rows = recordRows ?? [summary];
+      final start =
+          rows.indexWhere((row) => row['id'] == params['p_before_id']) + 1;
+      return rows.skip(start).take(params['p_limit'] as int).toList();
     }
     if (denyRead || params['p_id'] != accountRecordId) {
       throw const PostgrestException(message: 'NOT_FOUND', code: 'PT404');
@@ -85,7 +93,11 @@ class RecordTestGateway extends ReviewTestGateway {
             {
               'version': v,
               'createdAt': '2026-11-27T01:00:00Z',
-              'action': v == 1 ? 'CANDIDATE_CREATED' : 'RECORD_UPDATED',
+              'action': v != 1
+                  ? 'RECORD_UPDATED'
+                  : catalogImported
+                  ? 'CATALOG_IMPORTED'
+                  : 'CANDIDATE_CREATED',
             },
       ].take(10).toList();
     }

@@ -559,7 +559,7 @@ class DesktopNavigation extends ConsumerWidget {
               style: TextButton.styleFrom(
                 minimumSize: Size(48, 44),
                 padding: EdgeInsets.symmetric(horizontal: 12),
-                foregroundColor: item.$1 == 'Add' && activePath.isNotEmpty
+                foregroundColor: item.$3 == '/add'
                     ? context.heritage.terracotta
                     : Color(0xFF626963),
                 backgroundColor: active ? context.heritage.heritageSoft : null,
@@ -634,7 +634,7 @@ class HeritageBottomNavigation extends ConsumerWidget {
               children: items
                   .map((item) {
                     final active = item.$3 == activePath;
-                    final isAdd = item.$1 == 'Add' && activePath.isNotEmpty;
+                    final isAdd = item.$3 == '/add';
                     final color = active
                         ? Color(0xFF17221B)
                         : isAdd

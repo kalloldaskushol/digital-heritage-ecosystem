@@ -10655,8 +10655,14 @@ abstract class AppLocalizations {
   /// No description provided for @mecd97366fa12.
   ///
   /// In en, this message translates to:
-  /// **'Approved records in your assigned Admin areas will appear here.'**
+  /// **'Heritage records in your assigned Admin areas will appear here.'**
   String get mecd97366fa12;
+
+  /// No description provided for @recordsOriginalCatalog.
+  ///
+  /// In en, this message translates to:
+  /// **'Original catalog entry'**
+  String get recordsOriginalCatalog;
 
   /// No description provided for @m28b95873befa.
   ///
@@ -12385,18 +12391,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Catalog sources'**
   String get chatSources;
-
-  /// No description provided for @chatCopy.
-  ///
-  /// In en, this message translates to:
-  /// **'Copy answer'**
-  String get chatCopy;
-
-  /// No description provided for @chatCopied.
-  ///
-  /// In en, this message translates to:
-  /// **'Answer copied'**
-  String get chatCopied;
 
   /// No description provided for @catalogRegistered.
   ///

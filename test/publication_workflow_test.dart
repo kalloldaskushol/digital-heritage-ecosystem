@@ -11,6 +11,7 @@ import 'package:digital_heritage_app/data/models.dart';
 import 'package:digital_heritage_app/data/pilot_location_repository.dart';
 import 'package:digital_heritage_app/data/providers.dart';
 import 'package:digital_heritage_app/data/public_catalog_repository.dart';
+import 'package:digital_heritage_app/features/admin/admin_widgets.dart';
 import 'package:digital_heritage_app/features/discovery/public_catalog_screen.dart';
 import 'package:digital_heritage_app/features/shared/app_chrome.dart';
 import 'package:digital_heritage_app/features/shared/reference_icon.dart';
@@ -287,6 +288,14 @@ void main() {
         gateway.role = role;
         await open(tester, route, language: language, width: 320, scale: 2);
         expect(certificateCalls, isEmpty);
+        final certificates = find.widgetWithText(
+          AdminButton,
+          label('Approved certificates', language),
+        );
+        expect(
+          tester.widget<AdminButton>(certificates).primary,
+          role == 'SUPER_ADMIN',
+        );
         await click(tester, label('Approved certificates', language));
         expect(find.text('Approved staff certificate'), findsOneWidget);
         await click(tester, label('Open certificate', language));

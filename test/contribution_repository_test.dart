@@ -107,7 +107,7 @@ void main() {
     expect(page.cursor, isNull);
     expect(gateway.calls.first.$1, 'list_own_submissions');
     expect(gateway.calls.first.$2, {
-      'p_limit': 10,
+      'p_limit': 11,
       'p_before_time': null,
       'p_before_id': null,
     });

@@ -58,6 +58,19 @@ class UserProfileScreen extends ConsumerWidget {
         if (account != null)
           if (ref.watch(contributionGatewayProvider)?.userId == account.id)
             ProfileHomeArea(key: ValueKey(account.id), owner: account.id),
+        if (staffWorkspace != null)
+          WorkspaceCard(
+            title: staffWorkspace.$1,
+            leading: const WorkspaceEmblem('shield', size: 48),
+            children: [
+              WorkspaceButton(
+                'Open workspace',
+                buttonKey: const Key('profile-staff-workspace'),
+                icon: 'arrow-right',
+                onPressed: () => context.push(staffWorkspace.$2),
+              ),
+            ],
+          ),
         Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -159,19 +172,6 @@ class UserProfileScreen extends ConsumerWidget {
             );
           },
         ),
-        if (staffWorkspace != null)
-          WorkspaceCard(
-            title: staffWorkspace.$1,
-            leading: const WorkspaceEmblem('shield', size: 48),
-            children: [
-              WorkspaceButton(
-                'Open workspace',
-                buttonKey: const Key('profile-staff-workspace'),
-                icon: 'arrow-right',
-                onPressed: () => context.push(staffWorkspace.$2),
-              ),
-            ],
-          ),
       ],
     );
   }

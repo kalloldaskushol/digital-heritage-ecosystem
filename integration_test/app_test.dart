@@ -137,12 +137,12 @@ void main() {
     await tester.pumpAndSettle();
     expect(appRouter.routeInformationProvider.value.uri.path, '/admin');
     final media = await container.read(adminMediaProvider.future);
-    expect(media.records.length, 9);
+    expect(media.records.length, 24);
     expect(
       media.records
           .where((r) => r.image.rightsStatus.name == 'prototypeOnly')
           .length,
-      6,
+      12,
     );
     expect(tester.takeException(), isNull);
   });

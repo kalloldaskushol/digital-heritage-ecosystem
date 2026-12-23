@@ -5883,7 +5883,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mecd97366fa12 =>
-      'Approved records in your assigned Admin areas will appear here.';
+      'Heritage records in your assigned Admin areas will appear here.';
+
+  @override
+  String get recordsOriginalCatalog => 'Original catalog entry';
 
   @override
   String get m28b95873befa => 'Open Account Record';
@@ -6842,12 +6845,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get chatSources => 'Catalog sources';
-
-  @override
-  String get chatCopy => 'Copy answer';
-
-  @override
-  String get chatCopied => 'Answer copied';
 
   @override
   String get catalogRegistered => 'Registered in the app';

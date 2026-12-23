@@ -58,7 +58,7 @@ class _OverviewState extends ConsumerState<_Overview> {
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
       if (ref.watch(approvalCertificateRepositoryProvider) != null) ...[
-        StaffApprovalCertificatesButton(actor: widget.actor),
+        StaffApprovalCertificatesButton(actor: widget.actor, primary: true),
         const SizedBox(height: 16),
       ],
       AdminPanel(
@@ -72,12 +72,17 @@ class _OverviewState extends ConsumerState<_Overview> {
           ),
           if (_area != null) ...[
             const SizedBox(height: 12),
-            AdminButton('Refresh totals', onPressed: () => _load(_area)),
+            AdminButton(
+              'Refresh totals',
+              icon: 'refresh',
+              primary: true,
+              onPressed: () => _load(_area),
+            ),
           ],
         ],
       ),
-      const SizedBox(height: 16),
-      if (_totals != null)
+      if (_totals != null) ...[
+        const SizedBox(height: 16),
         FutureBuilder<SuperOverview>(
           future: _totals,
           builder: (context, snapshot) {
@@ -90,11 +95,7 @@ class _OverviewState extends ConsumerState<_Overview> {
             return SuperAreaChart(totals: snapshot.data!);
           },
         ),
-      const SizedBox(height: 16),
-      const AdminNotice(
-        'Pilot area totals',
-        'Registered records include unpublished candidates. Pending totals include all submitted and under-review contributions, including your own. Self-review remains forbidden in the Review Queue.',
-      ),
+      ],
     ],
   );
 }

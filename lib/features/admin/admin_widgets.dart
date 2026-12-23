@@ -663,6 +663,7 @@ class AdminButton extends StatelessWidget {
     this.label, {
     required this.onPressed,
     this.icon,
+    this.trailingIcon,
     this.primary = false,
     this.compact = false,
     this.color,
@@ -670,7 +671,7 @@ class AdminButton extends StatelessWidget {
     super.key,
   });
   final String label;
-  final String? icon;
+  final String? icon, trailingIcon;
   final VoidCallback? onPressed;
   final bool primary, compact;
   final Color? color;
@@ -707,9 +708,59 @@ class AdminButton extends StatelessWidget {
             ),
           ),
         ),
+        if (trailingIcon != null) ...[
+          const SizedBox(width: 8),
+          ReferenceIcon(trailingIcon!, size: 18),
+        ],
       ],
     ),
   );
+}
+
+class AdminPagination extends StatelessWidget {
+  const AdminPagination({
+    this.previous,
+    this.next,
+    this.previousKey,
+    this.nextKey,
+    this.primaryNext = false,
+    super.key,
+  });
+
+  final VoidCallback? previous, next;
+  final Key? previousKey, nextKey;
+  final bool primaryNext;
+
+  @override
+  Widget build(BuildContext context) {
+    if (previous == null && next == null) return const SizedBox.shrink();
+    return Row(
+      spacing: 12,
+      children: [
+        Expanded(
+          child: previous == null
+              ? const SizedBox.shrink()
+              : AdminButton(
+                  'Previous',
+                  icon: 'arrow-left',
+                  buttonKey: previousKey,
+                  onPressed: previous,
+                ),
+        ),
+        Expanded(
+          child: next == null
+              ? const SizedBox.shrink()
+              : AdminButton(
+                  'Next',
+                  trailingIcon: 'arrow-right',
+                  primary: primaryNext,
+                  buttonKey: nextKey,
+                  onPressed: next,
+                ),
+        ),
+      ],
+    );
+  }
 }
 
 class AdminNotice extends StatelessWidget {

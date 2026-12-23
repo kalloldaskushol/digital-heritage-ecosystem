@@ -314,7 +314,11 @@ class _QueueState extends ConsumerState<ConnectedReviewQueuePanel>
           const SizedBox(height: 12),
           Align(
             alignment: AlignmentDirectional.centerStart,
-            child: AdminButton('Clear Filters', onPressed: _clear),
+            child: AdminButton(
+              'Clear Filters',
+              primary: true,
+              onPressed: _clear,
+            ),
           ),
         ],
       ),
@@ -373,28 +377,20 @@ class _QueueState extends ConsumerState<ConnectedReviewQueuePanel>
                 adminStack([for (final row in rows) _card(row)]),
               if (_cursors.length > 1 || page.cursor != null) ...[
                 const SizedBox(height: 12),
-                Wrap(
-                  spacing: 8,
-                  runSpacing: 8,
-                  children: [
-                    if (_cursors.length > 1)
-                      AdminButton(
-                        'Previous',
-                        onPressed: () => setState(() {
+                AdminPagination(
+                  primaryNext: true,
+                  previous: _cursors.length > 1
+                      ? () => setState(() {
                           _cursors.removeLast();
                           _load();
-                        }),
-                      ),
-                    if (page.cursor != null)
-                      AdminButton(
-                        'Next',
-                        primary: true,
-                        onPressed: () => setState(() {
+                        })
+                      : null,
+                  next: page.cursor == null
+                      ? null
+                      : () => setState(() {
                           _cursors.add(page.cursor);
                           _load();
                         }),
-                      ),
-                  ],
                 ),
               ],
             ],

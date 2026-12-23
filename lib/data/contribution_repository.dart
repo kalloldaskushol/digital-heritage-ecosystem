@@ -389,16 +389,17 @@ class ContributionRepository {
       _read(PilotLocationRepository(gateway.rpc).locations);
   Future<ContributionPage> list([ContributionCursor? cursor]) =>
       _read(() async {
+        const pageSize = 10;
         final raw = await gateway.rpc('list_own_submissions', {
-          'p_limit': 10,
+          'p_limit': pageSize + 1,
           'p_before_time': cursor?.time,
           'p_before_id': cursor?.id,
         });
-        if (raw is! List || raw.length > 10) {
+        if (raw is! List || raw.length > pageSize + 1) {
           throw const FormatException('Invalid page');
         }
         final items = <ContributionSummary>[];
-        for (final r in raw) {
+        for (final r in raw.take(pageSize)) {
           final v = _map(r),
               revision = SubmissionVersion.fromJson(r),
               time = _text(v, 'createdAt', 40);
@@ -409,7 +410,7 @@ class ContributionRepository {
         }
         return ContributionPage(
           List.unmodifiable(items),
-          items.length == 10
+          raw.length > pageSize
               ? ContributionCursor(
                   items.last.createdAt,
                   items.last.submission.revision.id,

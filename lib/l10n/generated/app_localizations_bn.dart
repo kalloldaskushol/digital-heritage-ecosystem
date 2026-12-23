@@ -5867,7 +5867,10 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get mecd97366fa12 =>
-      'আপনার নির্ধারিত অ্যাডমিন এলাকার অনুমোদিত রেকর্ড এখানে দেখা যাবে।';
+      'আপনার নির্ধারিত অ্যাডমিন এলাকার ঐতিহ্য রেকর্ড এখানে দেখা যাবে।';
+
+  @override
+  String get recordsOriginalCatalog => 'মূল ক্যাটালগ রেকর্ড';
 
   @override
   String get m28b95873befa => 'অ্যাকাউন্টের রেকর্ড খুলুন';
@@ -6824,12 +6827,6 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get chatSources => 'ক্যাটালগের সূত্র';
-
-  @override
-  String get chatCopy => 'উত্তর কপি করুন';
-
-  @override
-  String get chatCopied => 'উত্তর কপি হয়েছে';
 
   @override
   String get catalogRegistered => 'অ্যাপে নিবন্ধিত';

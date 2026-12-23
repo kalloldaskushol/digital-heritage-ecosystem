@@ -28,69 +28,73 @@ class ExploreVaultCards extends StatelessWidget {
       for (final pillar in previewPillars ?? <HeritagePillar>[])
         pillar.id: pillar,
     };
-    final minHeight = MediaQuery.sizeOf(context).width >= smBreakpoint
-        ? 120.0
-        : 100.0;
+    final wide = MediaQuery.sizeOf(context).width >= smBreakpoint;
+    final medallionSize = wide ? 64.0 : 54.0;
     return Row(
       spacing: 10,
       children: [
         for (final vault in _vaults)
           Expanded(
-            child: SurfaceCard(
-              radius: 16,
-              background: const Color(0xFFFFF3ED),
-              child: InkWell(
-                key: ValueKey('explore-vault-${vault.id}'),
-                onTap: () => onOpen('/${vault.id}'),
-                borderRadius: BorderRadius.circular(16),
-                child: ConstrainedBox(
-                  constraints: BoxConstraints(minHeight: minHeight),
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 6,
-                      vertical: 12,
-                    ),
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Container(
-                          width: 40,
-                          height: 40,
-                          decoration: BoxDecoration(
-                            color: const Color(0xFFF9DED3),
-                            borderRadius: BorderRadius.circular(12),
-                          ),
-                          child: Center(
-                            child: ReferenceIcon(
-                              vault.icon,
-                              size: 20,
-                              color: const Color(0xFF9D361D),
-                            ),
+            child: InkWell(
+              key: ValueKey('explore-vault-${vault.id}'),
+              onTap: () => onOpen('/${vault.id}'),
+              borderRadius: BorderRadius.circular(16),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 6,
+                  vertical: 10,
+                ),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Container(
+                      width: medallionSize,
+                      height: medallionSize,
+                      padding: const EdgeInsets.all(4),
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        color: const Color(0xFFFFF7EF),
+                        border: Border.all(color: const Color(0xFFDAB6A3)),
+                      ),
+                      child: DecoratedBox(
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          color: const Color(0xFFF9E4D8),
+                          border: Border.all(color: const Color(0xFFE8C7B5)),
+                        ),
+                        child: Center(
+                          child: ReferenceIcon(
+                            vault.icon,
+                            size: wide ? 25 : 23,
+                            color: const Color(0xFF9D361D),
                           ),
                         ),
-                        const SizedBox(height: 7),
-                        HeritageText(
-                          vault.label,
-                          style: const TextStyle(
-                            fontSize: 12,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
-                        if (previewById[vault.id] case final pillar?) ...[
-                          const SizedBox(height: 3),
-                          HeritageText(
-                            '${pillar.count} ${localize(context, pillar.countLabel)}',
-                            maxLines: 1,
-                            style: TextStyle(
-                              fontSize: 9,
-                              fontWeight: FontWeight.w600,
-                              color: context.heritage.terracotta,
-                            ),
-                          ),
-                        ],
-                      ],
+                      ),
                     ),
-                  ),
+                    const SizedBox(height: 8),
+                    HeritageText(
+                      vault.label,
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        color: context.heritage.heritageDeep,
+                        fontSize: 13,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                    if (previewById[vault.id] case final pillar?) ...[
+                      const SizedBox(height: 3),
+                      HeritageText(
+                        '${pillar.count} ${localize(context, pillar.countLabel)}',
+                        maxLines: 1,
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                          fontSize: 9,
+                          fontWeight: FontWeight.w600,
+                          color: context.heritage.terracotta,
+                        ),
+                      ),
+                    ],
+                  ],
                 ),
               ),
             ),

@@ -73,6 +73,7 @@ class ReferenceIcon extends StatelessWidget {
     'lock':
         '<rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>',
     'history': '<path d="M3 11a9 9 0 1 1 3 7M3 4v7h7M12 7v5l3 2"/>',
+    'refresh': '<path d="M20 7v5h-5M19.3 12a7.5 7.5 0 1 0-1.6 5"/>',
     'eye':
         '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>',
     'eye-off':

@@ -140,22 +140,25 @@ void main() {
     'directory pages are bounded, typed and use the server creation cursor',
     () async {
       gateway.recordRows = [
-        for (var i = 0; i < 10; i++)
+        for (var i = 0; i < 6; i++)
           {
             ...gateway.summary,
             'id': '40000000-0000-4000-8000-${i.toString().padLeft(12, '0')}',
           },
       ];
       final page = await repository.page();
-      expect(page.items.length, 10);
+      expect(page.items.length, 5);
       expect(page.cursor!.id, page.items.last.revision.id);
       expect(() => page.items.clear(), throwsUnsupportedError);
       await repository.page(page.cursor);
       expect(gateway.calls.last.$2, {
-        'p_limit': 10,
+        'p_limit': 6,
         'p_before_time': page.cursor!.time,
         'p_before_id': page.cursor!.id,
+        'p_include_catalog': true,
       });
+      gateway.recordRows = gateway.recordRows!.take(5).toList();
+      expect((await repository.page()).cursor, isNull);
     },
   );
   test(

@@ -123,6 +123,49 @@ void main() {
       expect(find.text('Demo Records'), findsNothing);
     },
   );
+  testWidgets('directory shows five records with only usable page arrows', (
+    tester,
+  ) async {
+    gateway.recordRows = [
+      for (var i = 1; i <= 11; i++)
+        {
+          ...gateway.summary,
+          'id': '40000000-0000-4000-8000-${i.toString().padLeft(12, '0')}',
+          'title': 'Registry record $i',
+        },
+    ];
+    await open(tester, accountRecordsPath);
+    final previous = find.text('Previous');
+    final next = find.text('Next');
+    expect(previous, findsNothing);
+    expect(next, findsOneWidget);
+    expect(find.text('Registry record 5'), findsOneWidget);
+    expect(find.text('Registry record 6'), findsNothing);
+    await click(tester, 'Next');
+    expect(find.text('Registry record 10'), findsOneWidget);
+    expect(tester.getCenter(previous).dx, lessThan(tester.getCenter(next).dx));
+    expect(
+      tester.getCenter(previous).dy,
+      closeTo(tester.getCenter(next).dy, 1),
+    );
+    await click(tester, 'Next');
+    expect(find.text('Registry record 11'), findsOneWidget);
+    expect(next, findsNothing);
+    await click(tester, 'Previous');
+    expect(find.text('Registry record 6'), findsOneWidget);
+  });
+  testWidgets('registered catalog entry opens with its own source and editor', (
+    tester,
+  ) async {
+    gateway.catalogImported = true;
+    await open(tester, accountRecordsPath);
+    expect(find.text('Registered in the app'), findsOneWidget);
+    await click(tester, 'Open Account Record');
+    expect(find.text('Original catalog entry'), findsOneWidget);
+    expect(find.text('Original approved submission snapshot'), findsNothing);
+    await click(tester, 'Edit Account Record');
+    expect(value(tester, 'account-record-title'), 'Citizen literal title');
+  });
   testWidgets(
     'retired demo flags open the protected live directory, never samples',
     (tester) async {

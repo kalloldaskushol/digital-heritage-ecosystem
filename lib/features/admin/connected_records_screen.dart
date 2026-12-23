@@ -246,9 +246,7 @@ class _DirectoryState extends ConsumerState<_Directory> {
       AdminPanel(
         radius: 12,
         children: [
-          const AdminCopy(
-            'Search and filters apply to this page of up to ten account records.',
-          ),
+          const AdminCopy('Filters apply to this page.'),
           const SizedBox(height: 12),
           TextField(
             key: const Key('account-record-search'),
@@ -336,7 +334,7 @@ class _DirectoryState extends ConsumerState<_Directory> {
                 title: 'No account records on this page',
                 children: [
                   AdminCopy(
-                    'Approved records in your assigned Admin areas will appear here.',
+                    'Heritage records in your assigned Admin areas will appear here.',
                   ),
                 ],
               ),
@@ -344,12 +342,15 @@ class _DirectoryState extends ConsumerState<_Directory> {
               AdminPanel(
                 radius: 12,
                 children: [
-                  const Wrap(
+                  Wrap(
                     spacing: 8,
                     runSpacing: 8,
                     children: [
-                      AdminBadge('Under Review', coral: true),
-                      AdminBadge('Public status in record details'),
+                      if (row.catalogImported)
+                        const AdminBadge('Registered in the app')
+                      else
+                        const AdminBadge('Under Review', coral: true),
+                      const AdminBadge('Public status in record details'),
                     ],
                   ),
                   const SizedBox(height: 12),
@@ -372,30 +373,21 @@ class _DirectoryState extends ConsumerState<_Directory> {
                   ),
                 ],
               ),
-            Wrap(
-              spacing: 8,
-              runSpacing: 8,
-              children: [
-                AdminButton(
-                  'Previous',
-                  onPressed: _cursors.length > 1
-                      ? () => setState(() {
-                          _cursors.removeLast();
-                          _load();
-                        })
-                      : null,
-                ),
-                AdminButton(
-                  'Next',
-                  onPressed: page.cursor == null
-                      ? null
-                      : () => setState(() {
-                          _cursors.add(page.cursor);
-                          _load();
-                        }),
-                ),
-              ],
-            ),
+            if (_cursors.length > 1 || page.cursor != null)
+              AdminPagination(
+                previous: _cursors.length > 1
+                    ? () => setState(() {
+                        _cursors.removeLast();
+                        _load();
+                      })
+                    : null,
+                next: page.cursor == null
+                    ? null
+                    : () => setState(() {
+                        _cursors.add(page.cursor);
+                        _load();
+                      }),
+              ),
           ]);
         },
       ),

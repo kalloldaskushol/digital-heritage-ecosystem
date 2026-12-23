@@ -122,7 +122,8 @@ class AccountHeritageRecord {
   final int currentVersion;
   final ContributionContent content, sourceContent;
   final AccountRecordFields fields;
-  final String changeNote, createdAt, originatingSubmissionId;
+  final String changeNote, createdAt;
+  final String? originatingSubmissionId;
   final String publication;
   factory AccountHeritageRecord.fromJson(Object? value) {
     final v = _object(value), revision = AccountRecordVersion.fromJson(value);
@@ -130,7 +131,8 @@ class AccountHeritageRecord {
     final source = ContributionContent.fromJson(v['sourceContent']);
     final editorial = _object(v['editorial']);
     final current = _version(v['currentVersion']);
-    if (current < revision.version ||
+    if (!v.containsKey('originatingSubmissionId') ||
+        current < revision.version ||
         content.geography == null ||
         source.geography == null ||
         editorial.length != 4 ||
@@ -159,7 +161,9 @@ class AccountHeritageRecord {
       }),
       changeNote: _text(v['changeNote'], 4000),
       createdAt: _date(v['createdAt']),
-      originatingSubmissionId: _id(v['originatingSubmissionId']),
+      originatingSubmissionId: v['originatingSubmissionId'] == null
+          ? null
+          : _id(v['originatingSubmissionId']),
       publication: v['publication'] as String,
     );
   }
@@ -173,10 +177,12 @@ class AccountRecordSummary {
     this.category,
     this.upazilaId,
     this.createdAt,
-    this.updatedAt,
-  );
+    this.updatedAt, {
+    this.catalogImported = false,
+  });
   final AccountRecordVersion revision;
   final String title, titleBangla, category, upazilaId, createdAt, updatedAt;
+  final bool catalogImported;
   factory AccountRecordSummary.fromJson(Object? value) {
     final v = _object(value);
     if (!['PLACE', 'FOOD', 'CULTURE'].contains(v['category'])) {
@@ -190,6 +196,7 @@ class AccountRecordSummary {
       _id(v['upazilaId']),
       _date(v['createdAt']),
       _date(v['updatedAt']),
+      catalogImported: v['catalogImported'] == true,
     );
   }
 }
@@ -207,7 +214,11 @@ class AccountRecordHistoryItem {
   final String createdAt, action;
   factory AccountRecordHistoryItem.fromJson(Object? value) {
     final v = _object(value);
-    if (!['CANDIDATE_CREATED', 'RECORD_UPDATED'].contains(v['action'])) {
+    if (![
+      'CANDIDATE_CREATED',
+      'CATALOG_IMPORTED',
+      'RECORD_UPDATED',
+    ].contains(v['action'])) {
       throw const FormatException('Invalid revision action');
     }
     return AccountRecordHistoryItem(
@@ -274,12 +285,14 @@ class ConnectedRecordRepository {
 
   Future<AccountRecordPage> page([ContributionCursor? cursor]) =>
       _read(() async {
+        const pageSize = 5;
         final raw = await gateway.rpc('list_heritage_records', {
-          'p_limit': 10,
+          'p_limit': pageSize + 1,
           'p_before_time': cursor?.time,
           'p_before_id': cursor?.id,
+          'p_include_catalog': true,
         });
-        if (raw is! List || raw.length > 10) {
+        if (raw is! List || raw.length > pageSize + 1) {
           throw const FormatException('Invalid records page');
         }
         final rows = raw.map(AccountRecordSummary.fromJson).toList();
@@ -287,9 +300,12 @@ class ConnectedRecordRepository {
           throw const FormatException('Duplicate records');
         }
         return AccountRecordPage(
-          rows,
-          rows.length == 10
-              ? ContributionCursor(rows.last.createdAt, rows.last.revision.id)
+          rows.take(pageSize).toList(),
+          rows.length > pageSize
+              ? ContributionCursor(
+                  rows[pageSize - 1].createdAt,
+                  rows[pageSize - 1].revision.id,
+                )
               : null,
         );
       });
