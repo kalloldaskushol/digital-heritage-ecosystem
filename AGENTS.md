@@ -8,6 +8,8 @@ This repository contains the Digital Heritage Ecosystem Flutter app for Android 
 
 - `flutter pub get` installs the project's Dart dependencies.
 - `flutter run -d web-server` starts the local fixture app for browser review.
+- Select **Digital Heritage - Hosted Pilot** and press **F5** to start the connected web app with the standalone chatbot from its sibling repository.
+- `node --test tool/start_ask_heritage.test.mjs` checks the shared VS Code launch wiring.
 - `flutter analyze` checks the code against the rules in `analysis_options.yaml`.
 - `flutter test` runs the unit, widget, and screenshot tests.
 - `powershell -File tool/run_connected.ps1 -Action apk` builds an Android debug APK using the sibling Next.js project's public Supabase configuration.

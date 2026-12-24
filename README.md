@@ -53,22 +53,27 @@ Use the Supabase publishable key in the app. Keep service-role keys and worker s
 
 ### Enable Ask Heritage in VS Code
 
-Open two PowerShell terminals. In the **backend** folder, start the chatbot with Node.js.
+Install the Flutter extension for VS Code, Microsoft Edge, and [Node.js 24 LTS](https://nodejs.org/en/download/). Clone the app and chatbot repositories into the same parent folder.
 
 ```powershell
-$env:HERITAGE_CHAT_WEB_ORIGINS = 'http://127.0.0.1:5003'
-node --env-file=.env.local chatbot/server.mjs
+git clone https://github.com/kalloldaskushol/digital-heritage-ecosystem.git digital-heritage-flutter
+git clone https://github.com/kalloldaskushol/digital-heritage-app.git digital-heritage-app
 ```
 
-In the **Flutter** folder, start the connected app with the chatbot address.
+If you already cloned Flutter, clone only `digital-heritage-app` beside it. The launch also accepts the older sibling folder name `digital-heritage-app-bilingual`. Open the **Flutter folder itself** in VS Code so it loads the committed launch profile. Run `flutter pub get` once.
 
-```powershell
-powershell -NoProfile -File tool/run_connected.ps1 -Action run -Port 5003 -ChatUrl http://127.0.0.1:8787
+Create `.env.pilot.json` in the Flutter folder. Ask the project owner for the pilot’s publishable key and replace the placeholder. Keep this file local.
+
+```json
+{
+  "SUPABASE_URL": "https://fsydvpchoemrwdriftyq.supabase.co",
+  "SUPABASE_PUBLISHABLE_KEY": "PASTE_PUBLISHABLE_KEY_HERE"
+}
 ```
 
-Keep both terminals running. Open [the connected app](http://127.0.0.1:5003), choose a language, and select **Ask Heritage** in the navigation bar. Try *I want to visit Sylhet. What places do you suggest?*
+Select **Digital Heritage - Hosted Pilot** in **Run and Debug**, then press **F5**. The editor’s **Start Debugging** button also uses this profile when `lib/main.dart` is open. VS Code starts the standalone Node.js chatbot and waits for it before opening Flutter. Only the chatbot files from the backend repo are used for this launch.
 
-If your workspace already has the **Digital Heritage - Hosted Pilot** launch profile, you can select it in VS Code’s **Run and Debug** panel. The terminal commands above work on a fresh clone. For questions that need the optional local model or for phone access over HTTPS, see the [Ask Heritage deployment guide](https://github.com/kalloldaskushol/digital-heritage-app/blob/main/docs/chatbot/CHATBOT_DEPLOYMENT_GUIDE.md).
+Open [the connected app](http://127.0.0.1:5083), choose a language, and tap **Ask Heritage**. Try *I want to visit Sylhet. What places do you suggest?* Guests can ask questions. To stop the chatbot, use **Tasks: Terminate Task → Start local Ask Heritage** in VS Code. Comparison questions use the [optional local model](https://github.com/kalloldaskushol/digital-heritage-app/blob/main/docs/chatbot/CHATBOT_DEPLOYMENT_GUIDE.md).
 
 ## Build and test
 

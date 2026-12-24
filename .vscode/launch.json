@@ -1,0 +1,22 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Digital Heritage - Hosted Pilot",
+      "type": "dart",
+      "request": "launch",
+      "program": "lib/main.dart",
+      "templateFor": "lib/main.dart",
+      "cwd": "${workspaceFolder}",
+      "deviceId": "edge",
+      "preLaunchTask": "Start local Ask Heritage",
+      "toolArgs": [
+        "--dart-define-from-file=.env.pilot.json",
+        "--web-hostname=127.0.0.1",
+        "--web-port=5083",
+        "--no-web-resources-cdn",
+        "--dart-define=HERITAGE_CHAT_URL=http://127.0.0.1:8787"
+      ]
+    }
+  ]
+}

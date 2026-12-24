@@ -1,0 +1,42 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Start local Ask Heritage",
+      "type": "process",
+      "command": "node",
+      "args": ["tool/start_ask_heritage.mjs"],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "HERITAGE_CHAT_PORT": "8787",
+          "HERITAGE_CHAT_WEB_ORIGINS": "http://127.0.0.1:5083,http://localhost:5083"
+        }
+      },
+      "isBackground": true,
+      "runOptions": {
+        "instanceLimit": 1
+      },
+      "presentation": {
+        "reveal": "silent",
+        "panel": "dedicated"
+      },
+      "problemMatcher": {
+        "owner": "ask-heritage",
+        "pattern": {
+          "regexp": "^(.+):(\\d+):(\\d+): (error): (.+)$",
+          "file": 1,
+          "line": 2,
+          "column": 3,
+          "severity": 4,
+          "message": 5
+        },
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": "^Starting Ask Heritage$",
+          "endsPattern": "^Heritage Chat listening on loopback port 8787$"
+        }
+      }
+    }
+  ]
+}
